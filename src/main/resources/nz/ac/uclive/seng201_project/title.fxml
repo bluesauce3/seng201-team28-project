@@ -5,12 +5,11 @@
 <?import javafx.scene.text.Text?>
 
 
-<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.uclive.seng201_project.TitleController">
-   <children>
-      <Text layoutX="233.0" layoutY="229.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Title">
-         <font>
-            <Font size="72.0" />
-         </font>
-      </Text>
-   </children>
+<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="nz.ac.uclive.seng201_project.TitleController">
+    <Text layoutX="233.0" layoutY="229.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Title">
+        <font>
+          <Font size="72.0"/>
+        </font>
+    </Text>
 </AnchorPane>

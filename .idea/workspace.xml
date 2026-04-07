@@ -4,23 +4,14 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="c6b979b4-0c22-4977-9641-1011c0fa46a8" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.mvn/wrapper/maven-wrapper.jar" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.mvn/wrapper/maven-wrapper.properties" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mvnw" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mvnw.cmd" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/module-info.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/Launcher.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/TitleApplication.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/TitleController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/nz/ac/uclive/seng201_project/title.fxml" afterDir="false" />
+    <list default="true" id="c6b979b4-0c22-4977-9641-1011c0fa46a8" name="Changes" comment="Initialised JavaFX files, added basic title scene">
+      <change afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/Adventurer.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/Guild.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/Item.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/Launcher.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/Launcher.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/TitleController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/TitleController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/nz/ac/uclive/seng201_project/title.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/nz/ac/uclive/seng201_project/title.fxml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -31,6 +22,7 @@
     <option name="RECENT_TEMPLATES">
       <list>
         <option value="FxmlFile" />
+        <option value="Interface" />
         <option value="Class" />
       </list>
     </option>
@@ -49,6 +41,9 @@
   &quot;associatedIndex&quot;: 2
 }</component>
   <component name="ProjectId" id="3C0l32GDhPcii1wlO7B0LXTxCPS" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
@@ -79,7 +74,7 @@
       <module name="SENG201-Project" />
       <extension name="coverage">
         <pattern>
-          <option name="PATTERN" value="nz.ac.uclive.seng201_project.*" />
+          <option name="PATTERN" value="nz.ac.uclive.seng201_project.Adventurer" />
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>
@@ -109,11 +104,24 @@
       <option name="presentableId" value="Default" />
       <updated>1775530215823</updated>
       <workItem from="1775530216941" duration="1719000" />
-      <workItem from="1775531948326" duration="1824000" />
+      <workItem from="1775531948326" duration="9237000" />
     </task>
+    <task id="LOCAL-00001" summary="Initialised JavaFX files, added basic title scene">
+      <option name="closed" value="true" />
+      <created>1775538290124</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1775538290125</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="Initialised JavaFX files, added basic title scene" />
+    <option name="LAST_COMMIT_MESSAGE" value="Initialised JavaFX files, added basic title scene" />
   </component>
 </project>
