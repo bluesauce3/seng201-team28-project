@@ -13,7 +13,7 @@ public class MainApplication extends Application {
     @Override
     public void start(Stage stage) throws IOException {
         SceneManager.stage = stage;
-        stage.setTitle("Game");
+        stage.setTitle(TITLE);
         SceneManager.switchScene("title.fxml");
         stage.show();
     }
