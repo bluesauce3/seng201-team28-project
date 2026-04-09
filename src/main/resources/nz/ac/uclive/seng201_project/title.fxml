@@ -18,7 +18,7 @@
          <Rectangle2D />
       </viewport>
    </ImageView>
-    <Text layoutX="675.0" layoutY="235.0" scaleX="2.0" scaleY="2.0" scaleZ="2.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Amazing Game" textAlignment="CENTER">
+    <Text fill="#220d79" layoutX="536.0" layoutY="244.0" scaleX="2.0" scaleY="2.0" scaleZ="2.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Underwater Wonders" textAlignment="CENTER">
         <font>
           <Font name="MS Reference Specialty" size="96.0" />
         </font>
