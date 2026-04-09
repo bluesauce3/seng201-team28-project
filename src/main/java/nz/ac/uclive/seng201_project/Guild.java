@@ -7,6 +7,7 @@ public class Guild {
      * All Adventurers currently in the guild
      */
     private List<Adventurer> adventurers;
+    private List<Adventurer> activeAdventurers;
     /**
      * Name of the guild
      */

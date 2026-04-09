@@ -1,7 +1,7 @@
-package nz.ac.uclive.seng201_project;
+package nz.ac.uclive.seng201_project.controllers;
 
 import javafx.fxml.FXML;
-import javafx.scene.control.Label;
+import nz.ac.uclive.seng201_project.SceneManager;
 
 public class TitleController {
     @FXML

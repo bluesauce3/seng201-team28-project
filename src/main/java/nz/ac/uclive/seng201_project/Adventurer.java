@@ -1,6 +1,6 @@
 package nz.ac.uclive.seng201_project;
 
-public class Adventurer {
+public abstract class Adventurer {
     /**
      * A name so adventurers can easily be told apart.
      */
