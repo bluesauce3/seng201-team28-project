@@ -1,15 +1,33 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
+<?import javafx.geometry.Rectangle2D?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.uclive.seng201_project.TitleController">
-    <Text layoutX="58.0" layoutY="200.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Amazing Game" textAlignment="CENTER">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1080.0" prefWidth="1920.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.uclive.seng201_project.TitleController">
+   <ImageView fitWidth="1920.0" pickOnBounds="true" preserveRatio="true">
+      <image>
+         <Image url="@../../../../Images/Underwater.jpg" />
+      </image>
+      <viewport>
+         <Rectangle2D />
+      </viewport>
+   </ImageView>
+    <Text layoutX="675.0" layoutY="235.0" scaleX="2.0" scaleY="2.0" scaleZ="2.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Amazing Game" textAlignment="CENTER">
         <font>
-          <Font size="72.0" />
+          <Font name="MS Reference Specialty" size="96.0" />
         </font>
     </Text>
-   <Button layoutX="281.0" layoutY="247.0" mnemonicParsing="false" onAction="#startGame" text="Play" />
+   <Button fx:id="playButton" layoutX="712.0" layoutY="461.0" mnemonicParsing="false" onAction="#startGame" prefHeight="123.0" prefWidth="523.0" text="Play">
+      <font>
+         <Font size="58.0" />
+      </font>
+      <opaqueInsets>
+         <Insets />
+      </opaqueInsets></Button>
 </AnchorPane>

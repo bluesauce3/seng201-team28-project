@@ -8,7 +8,7 @@ public class Adventurer {
     /**
      * How far an adventurer can explore during an expedition.
      */
-    final private int stamina;
+    final private double stamina;
     /**
      * How likely an adventurer is to find certain items or gold during an expedition.
      */
@@ -27,7 +27,7 @@ public class Adventurer {
      */
     private Item attachedItem;
 
-    public Adventurer(String name, int stamina, double perception, int hiringCost, int pay) {
+    public Adventurer(String name, double stamina, double perception, int hiringCost, int pay) {
         this.name = name;
         this.stamina = stamina;
         this.perception = perception;
