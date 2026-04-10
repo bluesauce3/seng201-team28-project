@@ -16,6 +16,8 @@ public class SceneManager {
             stage.setScene(new Scene(FXMLLoader.load(
                     Paths.get(prefix + scenePath).toUri().toURL()
             )));
+            stage.setFullScreen(true);
+            stage.setFullScreenExitHint("");
         } catch (IOException e) {
             e.printStackTrace();
         }

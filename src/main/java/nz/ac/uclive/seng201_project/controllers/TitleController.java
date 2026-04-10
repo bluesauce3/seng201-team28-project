@@ -8,7 +8,7 @@ import javafx.scene.layout.*;
 public class TitleController {
     @FXML
     public void startGame() {
-        SceneManager.switchScene("start.fxml");
+        SceneManager.switchScene("init.fxml");
     }
     @FXML
     private ImageView backgroundImageView;
