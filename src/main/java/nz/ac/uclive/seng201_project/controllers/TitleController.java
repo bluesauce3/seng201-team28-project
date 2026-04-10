@@ -7,15 +7,16 @@ import javafx.scene.layout.*;
 
 public class TitleController {
     @FXML
-    public void startGame() {
-        SceneManager.switchScene("init.fxml");
-    }
-    @FXML
     private ImageView backgroundImageView;
 
     @FXML
     public void initialize() {
         backgroundImageView.fitWidthProperty().bind(((AnchorPane) backgroundImageView.getParent()).widthProperty());
         backgroundImageView.fitHeightProperty().bind(((AnchorPane) backgroundImageView.getParent()).heightProperty());
+    }
+
+    @FXML
+    public void startGame() {
+        SceneManager.switchView("init.fxml");
     }
 }

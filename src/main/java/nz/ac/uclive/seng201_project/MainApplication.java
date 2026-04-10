@@ -16,7 +16,7 @@ public class MainApplication extends Application {
         stage.setTitle(TITLE);
         stage.setFullScreen(true);
         stage.setFullScreenExitHint("");
-        SceneManager.switchScene("title.fxml");
+        stage.setScene(new Scene(FXMLLoader.load(getClass().getResource("main.fxml"))));
         stage.show();
     }
 

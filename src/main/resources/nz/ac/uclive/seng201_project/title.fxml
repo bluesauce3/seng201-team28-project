@@ -27,7 +27,7 @@
           </Text>
          <Button fx:id="playButton" alignment="CENTER" contentDisplay="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" mnemonicParsing="false" onAction="#startGame" prefHeight="50.0" prefWidth="80.0" text="Play" textAlignment="CENTER" translateY="40.0">
             <font>
-               <Font size="28.0" />
+               <Font size="24.0" />
             </font>
             <opaqueInsets>
                <Insets />
