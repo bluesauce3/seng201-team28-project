@@ -13,7 +13,6 @@ public class SceneManager {
 
     public static Stage stage;
     private static BorderPane mainContainer;
-    private static final String PREFIX = "";
 
     public static void setMainContainer(BorderPane mainContainer) {
         SceneManager.mainContainer = mainContainer;
@@ -21,7 +20,7 @@ public class SceneManager {
 
     public static void switchView(String fxmlPath) {
         try {
-            Parent view = FXMLLoader.load(SceneManager.class.getResource(PREFIX + fxmlPath));
+            Parent view = FXMLLoader.load(SceneManager.class.getResource(fxmlPath));
             mainContainer.setCenter(view);
         } catch (IOException e) {
             e.printStackTrace();

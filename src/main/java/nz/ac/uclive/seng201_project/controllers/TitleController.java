@@ -17,6 +17,6 @@ public class TitleController {
 
     @FXML
     public void startGame() {
-        SceneManager.switchView("init.fxml");
+        SceneManager.switchView("nameSelection.fxml");
     }
 }
