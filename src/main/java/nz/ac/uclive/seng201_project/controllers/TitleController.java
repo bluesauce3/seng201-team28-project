@@ -9,12 +9,18 @@ public class TitleController {
     @FXML
     private ImageView backgroundImageView;
 
+    /**
+     * Initialize backgroundImageView to fill screen
+     */
     @FXML
     public void initialize() {
         backgroundImageView.fitWidthProperty().bind(((AnchorPane) backgroundImageView.getParent()).widthProperty());
         backgroundImageView.fitHeightProperty().bind(((AnchorPane) backgroundImageView.getParent()).heightProperty());
     }
 
+    /**
+     * On press of play button, start game by opening name selection screen
+     */
     @FXML
     public void startGame() {
         SceneManager.switchView("nameSelection.fxml");

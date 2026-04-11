@@ -18,6 +18,10 @@ public class SceneManager {
         SceneManager.mainContainer = mainContainer;
     }
 
+    /**
+     * Switch new by loading new scene, replaces old scene
+     * @param fxmlPath scene to load from .fxml file
+     */
     public static void switchView(String fxmlPath) {
         try {
             Parent view = FXMLLoader.load(SceneManager.class.getResource(fxmlPath));

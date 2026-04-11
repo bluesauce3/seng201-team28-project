@@ -15,6 +15,10 @@ public class DiffSelectionController {
     @FXML private Slider numOfExpeditionsSlider;
     @FXML private Button selectButton;
 
+    /**
+     * Swap between selected difficulty based on toggleButton presses
+     * @param event event.getSource().getId() used to id button which was pressed
+     */
     public void selectDifficulty(ActionEvent event) {
         String buttonID = ((Button) event.getSource()).getId();
         if (Objects.equals(buttonID, "easyButton")) {

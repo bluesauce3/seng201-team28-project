@@ -4,24 +4,24 @@ public abstract class Adventurer {
     /**
      * A name so adventurers can easily be told apart.
      */
-    final private String name;
+    private final String name;
     /**
      * How far an adventurer can explore during an expedition.
      */
-    final private double stamina;
+    private final double stamina;
     /**
      * How likely an adventurer is to find certain items or gold during an expedition.
      */
-    final private double perception;
+    private final double perception;
     /**
      * How much an adventurer costs to hire (paid the first
      * time they join the 'team', this cost is waived for the starting adventurers).
      */
-    final private int hiringCost;
+    private final int hiringCost;
     /**
      * How much an adventurer must be paid per expedition.
      */
-    final private int pay;
+    private final int pay;
     /**
      * AttachableItem currently attached to adventurer - if no item attached, return None
      */

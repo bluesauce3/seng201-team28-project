@@ -1,6 +1,7 @@
 package nz.ac.uclive.seng201_project;
 
-import nz.ac.uclive.seng201_project.enums.*;
+import nz.ac.uclive.seng201_project.enums.Difficulty;
+import nz.ac.uclive.seng201_project.enums.GameState;
 
 public class GameManager {
     private static Difficulty difficulty;

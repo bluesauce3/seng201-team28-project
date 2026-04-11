@@ -13,10 +13,9 @@ public class NameSelectionController {
     @FXML private Button selectButton;
     @FXML private Text errorText;
 
-    @FXML
-    public void setStartAdventurer() {
-
-    }
+    /**
+     * Checks that guild name is valid, then sets name and move to difficulty selection screen
+     */
     @FXML
     public void selectGuildName() {
         String chosenName = nameTextField.getText();

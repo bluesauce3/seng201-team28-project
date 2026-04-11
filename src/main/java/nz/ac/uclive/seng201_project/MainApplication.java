@@ -7,9 +7,20 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
-
+/**
+ * Opens game in mainContainer into new Stage, with title
+ */
 public class MainApplication extends Application {
-    String TITLE = "Title";
+    /**
+     * Title shown at top of minimized window
+     */
+    private final String TITLE = "Title";
+    /**
+     * Runs at the launch of the game; intializes stage in fullscreen, sets title to TITLE,
+     * and opens main container
+     * @param stage Stage the game opens in
+     * @throws IOException
+     */
     @Override
     public void start(Stage stage) throws IOException {
         SceneManager.stage = stage;

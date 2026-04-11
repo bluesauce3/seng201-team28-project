@@ -23,5 +23,9 @@ public abstract class Item {
         return cost;
     }
 
+    /**
+     * Determines the effect of the item when used
+     * @param adventurer
+     */
     public abstract void use(Adventurer adventurer);
 }
