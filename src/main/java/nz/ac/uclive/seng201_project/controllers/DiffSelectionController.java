@@ -12,8 +12,9 @@ public class DiffSelectionController {
     @FXML private ToggleButton easyButton;
     @FXML private ToggleButton normalButton;
     @FXML private ToggleButton hardButton;
-    @FXML private Slider numOfExpeditionsSlider;
+    @FXML private Slider numExpeditionsSlider;
     @FXML private Button selectButton;
+    @FXML private Label numExpeditionsLabel;
 
     /**
      * Swap between selected difficulty based on toggleButton presses
@@ -34,6 +35,23 @@ public class DiffSelectionController {
             easyButton.setSelected(false);
             normalButton.setSelected(false);
         }
+    }
+
+    public void initialize() {
+        numExpeditionsSlider.valueProperty().addListener((observable, oldValue, newValue) -> {
+            int numExpeditions = Math.toIntExact(Math.round((double) newValue));
+            numExpeditionsSlider.setValue(numExpeditions);
+            GameManager.setNumExpeditions(numExpeditions);
+
+            numExpeditionsLabel.setTranslateX(calculateLabelPosition(numExpeditionsSlider, numExpeditions));
+            numExpeditionsLabel.setText(String.valueOf(numExpeditions));
+        });
+    }
+
+    double calculateLabelPosition(Slider slider, int value) {
+        double average = (slider.getMax() + slider.getMin()) / 2;
+        double gap = slider.getWidth() / slider.getMinorTickCount(); //should return an integer
+        return (value - average) * gap;
     }
 
 }
