@@ -1,0 +1,4 @@
+[
+  {"name": "Scuba Diver", "stamina": 8.0, "perception": 4.0, "hiringCost": 4, "pay": 3},
+  {"name": "Pirate", "stamina": 6.0, "perception": 5.0, "hiringCost": 6, "pay": 2}
+]

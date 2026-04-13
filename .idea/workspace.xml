@@ -4,11 +4,13 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="c6b979b4-0c22-4977-9641-1011c0fa46a8" name="Changes" comment="Added comments">
+    <list default="true" id="c6b979b4-0c22-4977-9641-1011c0fa46a8" name="Changes" comment="Slider and difficulties' buttons working">
+      <change afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/AttachableItem.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/jsons/fishes.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/jsons/humans.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/jsons/mythics.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/GameManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/GameManager.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/controllers/DiffSelectionController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/controllers/DiffSelectionController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/nz/ac/uclive/seng201_project/diffSelection.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/nz/ac/uclive/seng201_project/diffSelection.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/Adventurer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/Adventurer.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -19,8 +21,8 @@
     <option name="RECENT_TEMPLATES">
       <list>
         <option value="Interface" />
-        <option value="Class" />
         <option value="FxmlFile" />
+        <option value="Class" />
       </list>
     </option>
   </component>
@@ -150,7 +152,8 @@
       <workItem from="1775531948326" duration="9237000" />
       <workItem from="1775617037523" duration="11994000" />
       <workItem from="1775786844821" duration="15287000" />
-      <workItem from="1775883015701" duration="9314000" />
+      <workItem from="1775883015701" duration="9367000" />
+      <workItem from="1776041340909" duration="4920000" />
     </task>
     <task id="LOCAL-00001" summary="Initialised JavaFX files, added basic title scene">
       <option name="closed" value="true" />
@@ -200,7 +203,15 @@
       <option name="project" value="LOCAL" />
       <updated>1775894320423</updated>
     </task>
-    <option name="localTasksCounter" value="7" />
+    <task id="LOCAL-00007" summary="Slider and difficulties' buttons working">
+      <option name="closed" value="true" />
+      <created>1776039724507</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1776039724507</updated>
+    </task>
+    <option name="localTasksCounter" value="8" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -214,6 +225,7 @@
     <MESSAGE value="Extracted enums and fixed background image" />
     <MESSAGE value="Changed scene loading to be smoother" />
     <MESSAGE value="Added comments" />
-    <option name="LAST_COMMIT_MESSAGE" value="Added comments" />
+    <MESSAGE value="Slider and difficulties' buttons working" />
+    <option name="LAST_COMMIT_MESSAGE" value="Slider and difficulties' buttons working" />
   </component>
 </project>

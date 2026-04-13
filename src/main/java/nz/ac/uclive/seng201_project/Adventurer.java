@@ -1,42 +1,56 @@
 package nz.ac.uclive.seng201_project;
 
+import java.util.HashMap;
+import java.util.Map;
+
 public abstract class Adventurer {
     /**
      * A name so adventurers can easily be told apart.
      */
-    private final String name;
+    private String name;
     /**
-     * How far an adventurer can explore during an expedition.
-     */
-    private final double stamina;
-    /**
-     * How likely an adventurer is to find certain items or gold during an expedition.
-     */
-    private final double perception;
-    /**
-     * How much an adventurer costs to hire (paid the first
+     * Adventurer stats and costs are stored in this map
+     * @Stamina How far an adventurer can explore during an expedition.
+     * @Perception How likely an adventurer is to find certain items or gold during an expedition.
+     * @Hiring Cost How much an adventurer costs to hire (paid the first
      * time they join the 'team', this cost is waived for the starting adventurers).
+     * @Pay How much an adventurer must be paid per expedition.
      */
-    private final int hiringCost;
+    private final Map<String, Number> stats = new HashMap<>();
     /**
-     * How much an adventurer must be paid per expedition.
+     * AttachableItem currently attached to adventurer - if no item attached, return null
      */
-    private final int pay;
-    /**
-     * AttachableItem currently attached to adventurer - if no item attached, return None
-     */
-    private Item attachedItem;
+    private AttachableItem attachedItem;
 
     public Adventurer(String name, double stamina, double perception, int hiringCost, int pay) {
         this.name = name;
-        this.stamina = stamina;
-        this.perception = perception;
-        this.hiringCost = hiringCost;
-        this.pay = pay;
+
+        stats.put("Stamina", stamina);
+        stats.put("Perception", perception);
+        stats.put("Hiring Cost", hiringCost);
+        stats.put("Pay", pay);
+
         this.attachedItem = null;
     }
 
-    public void setAttachedItem(Item attachedItem) {
+    public void setAttachedItem(AttachableItem attachedItem) {
+        removeAttachedItem();
         this.attachedItem = attachedItem;
+        attachedItem.use(this);
+    }
+
+    public void removeAttachedItem() {
+        if (attachedItem != null) {
+            attachedItem.remove(this);
+        }
+        attachedItem = null;
+    }
+
+    public Number getStat(String stat) {
+        return stats.get(stat);
+    }
+
+    public void setStat(String stat, Number newValue) {
+        stats.replace(stat, newValue);
     }
 }
