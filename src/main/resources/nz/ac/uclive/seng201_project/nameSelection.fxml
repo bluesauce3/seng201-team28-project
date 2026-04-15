@@ -8,7 +8,7 @@
 <?import javafx.scene.text.Text?>
 
 
-<StackPane fx:id="nameSelection" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="360.0" prefWidth="640.0" style="-fx-background-color: DarkBlue;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.uclive.seng201_project.controllers.NameSelectionController">
+<StackPane fx:id="nameSelection" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="360.0" prefWidth="640.0" style="-fx-background-color: midnightblue;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.uclive.seng201_project.controllers.NameSelectionController">
    <children>
       <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="Guild Name:" textAlignment="CENTER" translateY="-20.0">
          <font>

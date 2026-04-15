@@ -4,6 +4,7 @@ import javafx.event.*;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import nz.ac.uclive.seng201_project.GameManager;
+import nz.ac.uclive.seng201_project.SceneManager;
 import nz.ac.uclive.seng201_project.enums.Difficulty;
 
 import java.util.Objects;
@@ -52,6 +53,10 @@ public class DiffSelectionController {
         double average = (slider.getMax() + slider.getMin()) / 2;
         double gap = slider.getWidth() / slider.getMinorTickCount(); //should return an integer
         return (value - average) * gap;
+    }
+
+    public void proceed() {
+        SceneManager.switchView("startingAdventurer.fxml");
     }
 
 }

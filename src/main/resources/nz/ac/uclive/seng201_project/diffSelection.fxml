@@ -8,7 +8,7 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<StackPane fx:id="nameSelection" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="360.0" prefWidth="640.0" style="-fx-background-color: darkblue;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.uclive.seng201_project.controllers.DiffSelectionController">
+<StackPane fx:id="nameSelection" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="360.0" prefWidth="640.0" style="-fx-background-color: midnightblue;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.uclive.seng201_project.controllers.DiffSelectionController">
    <children>
       <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="Difficulty:" translateY="-85.0">
          <font>
@@ -23,7 +23,7 @@
             <Font name="System Bold" size="24.0" />
          </font>
       </Text>
-      <Button fx:id="selectButton" mnemonicParsing="false" text="Select" translateY="90.0" />
+      <Button fx:id="selectButton" mnemonicParsing="false" onAction="#proceed" text="Select" translateY="90.0" />
       <Slider fx:id="numExpeditionsSlider" majorTickUnit="12.0" max="15.0" maxWidth="-Infinity" min="3.0" minorTickCount="13" prefWidth="210.0" showTickLabels="true" showTickMarks="true" snapToTicks="true" translateY="42.0" />
       <Label fx:id="numExpeditionsLabel" text="3" textAlignment="CENTER" textFill="WHITE" translateX="-98.0" translateY="50.0">
          <font>

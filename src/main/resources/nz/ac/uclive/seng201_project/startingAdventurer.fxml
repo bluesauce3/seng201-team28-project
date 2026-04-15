@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<StackPane xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.uclive.seng201_project.controllers.StartingAdventurerController">
+   <HBox alignment="CENTER" fillHeight="false" spacing="40.0" style="-fx-background-color: midnightblue;">
+      <children>
+         <VBox fx:id="adventurer1">
+            <children>
+               <AnchorPane>
+                  <children>
+                     <ImageView fx:id="image1" fitHeight="200.0" fitWidth="200.0">
+                        <image>
+                           <Image url="@../../../../Images/fish.png" />
+                        </image>
+                     </ImageView>
+                  </children>
+               </AnchorPane>
+               <VBox fx:id="text1" spacing="5.0" style="-fx-border-color: white;">
+                  <children>
+                     <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="Name">
+                        <font>
+                           <Font name="System Bold" size="20.0" />
+                        </font></Text>
+                     <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="Stamina">
+                        <font>
+                           <Font name="System Bold" size="20.0" />
+                        </font></Text>
+                     <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="Perception">
+                        <font>
+                           <Font name="System Bold" size="20.0" />
+                        </font></Text>
+                     <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="Hiring Cost">
+                        <font>
+                           <Font name="System Bold" size="20.0" />
+                        </font></Text>
+                     <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="Pay">
+                        <font>
+                           <Font name="System Bold" size="20.0" />
+                        </font></Text>
+                  </children>
+                  <padding>
+                     <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                  </padding>
+               </VBox>
+            </children>
+         </VBox>
+         <VBox fx:id="adventurer2" layoutX="10.0" layoutY="10.0">
+            <children>
+               <AnchorPane>
+                  <children>
+                     <ImageView fx:id="image2" fitHeight="200.0" fitWidth="200.0">
+                        <image>
+                           <Image url="@../../../../Images/fish.png" />
+                        </image>
+                     </ImageView>
+                  </children>
+               </AnchorPane>
+               <VBox fx:id="text2" spacing="5.0" style="-fx-border-color: white;">
+                  <children>
+                     <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="Name">
+                        <font>
+                           <Font name="System Bold" size="20.0" />
+                        </font></Text>
+                     <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="Stamina">
+                        <font>
+                           <Font name="System Bold" size="20.0" />
+                        </font></Text>
+                     <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="Perception">
+                        <font>
+                           <Font name="System Bold" size="20.0" />
+                        </font></Text>
+                     <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="Hiring Cost">
+                        <font>
+                           <Font name="System Bold" size="20.0" />
+                        </font></Text>
+                     <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="Pay">
+                        <font>
+                           <Font name="System Bold" size="20.0" />
+                        </font></Text>
+                  </children>
+                  <padding>
+                     <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                  </padding>
+               </VBox>
+            </children>
+         </VBox>
+         <VBox fx:id="adventurer3" layoutX="230.0" layoutY="10.0">
+            <children>
+               <AnchorPane>
+                  <children>
+                     <ImageView fx:id="image3" fitHeight="200.0" fitWidth="200.0">
+                        <image>
+                           <Image url="@../../../../Images/fish.png" />
+                        </image>
+                     </ImageView>
+                  </children>
+               </AnchorPane>
+               <VBox fx:id="text3" spacing="5.0" style="-fx-border-color: white;">
+                  <children>
+                     <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="Name">
+                        <font>
+                           <Font name="System Bold" size="20.0" />
+                        </font></Text>
+                     <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="Stamina">
+                        <font>
+                           <Font name="System Bold" size="20.0" />
+                        </font></Text>
+                     <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="Perception">
+                        <font>
+                           <Font name="System Bold" size="20.0" />
+                        </font></Text>
+                     <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="Hiring Cost">
+                        <font>
+                           <Font name="System Bold" size="20.0" />
+                        </font></Text>
+                     <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="Pay">
+                        <font>
+                           <Font name="System Bold" size="20.0" />
+                        </font></Text>
+                  </children>
+                  <padding>
+                     <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                  </padding>
+               </VBox>
+            </children>
+         </VBox>
+      </children>
+      <opaqueInsets>
+         <Insets />
+      </opaqueInsets>
+      <padding>
+         <Insets bottom="40.0" left="40.0" right="40.0" top="40.0" />
+      </padding>
+   </HBox>
+</StackPane>

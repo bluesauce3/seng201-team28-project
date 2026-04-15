@@ -10,11 +10,11 @@
 <?import javafx.scene.text.Text?>
 
 <AnchorPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" prefHeight="360.0" prefWidth="640.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.uclive.seng201_project.controllers.TitleController">
-   <ImageView fx:id="backgroundImageView" fitHeight="360.0" fitWidth="640.0" preserveRatio="false" x="1000.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
-      <image>
-         <Image url="@../../../../Images/Underwater.jpg" />
-      </image>
-   </ImageView>
+    <ImageView fx:id="backgroundImageView" fitHeight="360.0" fitWidth="640.0" preserveRatio="false" x="1000.0"
+               AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0"
+               AnchorPane.topAnchor="0.0">
+        <Image url="@../../../../Images/Underwater.jpg"/>
+    </ImageView>
    <StackPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="0.0" prefWidth="0.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
       <children>
           <Text boundsType="VISUAL" fill="#220d79" strokeType="OUTSIDE" strokeWidth="0.0" text="Underwater Wonders" textAlignment="CENTER" translateY="-20.0">
