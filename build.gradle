@@ -25,6 +25,8 @@ javafx {
 dependencies {
     testImplementation 'org.junit.jupiter:junit-jupiter-api:5.12.1'
     testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.12.1'
+    implementation 'com.fasterxml.jackson.dataformat:jackson-dataformat-xml:2.18.2'
+
 }
 
 application {

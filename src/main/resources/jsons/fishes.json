@@ -1,3 +1,9 @@
 [
-
+  {"name": "Shark", "stamina": 6.0, "perception": 4.0, "hiringCost": 19, "pay": 6},
+  {"name": "Crab", "stamina": 4.0, "perception": 3.0, "hiringCost": 14, "pay": 4},
+  {"name": "Dolphin", "stamina": 6.0, "perception": 5.0, "hiringCost": 22, "pay": 6},
+  {"name": "Octopus", "stamina": 7.0, "perception": 6.0, "hiringCost": 26, "pay": 7},
+  {"name": "Sponge", "stamina": 3.0, "perception": 2.0, "hiringCost": 10, "pay": 3},
+  {"name": "Jellyfish", "stamina": 9.0, "perception": 1.0, "hiringCost": 14, "pay": 7},
+  {"name": "Whale", "stamina": 5.0, "perception": 5.0, "hiringCost": 21, "pay": 6}
 ]

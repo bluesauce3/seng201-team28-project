@@ -4,18 +4,19 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="c6b979b4-0c22-4977-9641-1011c0fa46a8" name="Changes" comment="Made new class AttachableItem and begun jsons for different adventurers">
-      <change afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/controllers/StartingAdventurerController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/nz/ac/uclive/seng201_project/startingAdventurer.fxml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/styles/adventurerCardStyle.css" afterDir="false" />
+    <list default="true" id="c6b979b4-0c22-4977-9641-1011c0fa46a8" name="Changes" comment="Started startAdventurer selection screen">
+      <change afterPath="$PROJECT_DIR$/.idea/dictionaries/project.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/controllers/DiffSelectionController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/controllers/DiffSelectionController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/jsons/fishes.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/jsons/fishes.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/jsons/humans.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/jsons/humans.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/jsons/mythics.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/jsons/mythics.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/nz/ac/uclive/seng201_project/diffSelection.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/nz/ac/uclive/seng201_project/diffSelection.fxml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/nz/ac/uclive/seng201_project/nameSelection.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/nz/ac/uclive/seng201_project/nameSelection.fxml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/nz/ac/uclive/seng201_project/title.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/nz/ac/uclive/seng201_project/title.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/build.gradle" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/Adventurer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/Adventurer.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/Fish.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/Fish.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/Human.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/Human.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/Mythical.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/Mythical.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/controllers/StartingAdventurerController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/controllers/StartingAdventurerController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/jsons/fishes.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/jsons/fishes.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/jsons/humans.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/jsons/humans.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/jsons/mythics.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/jsons/mythics.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/styles/adventurerCardStyle.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/jsons/adventurer_balancer.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -159,7 +160,8 @@
       <workItem from="1775617037523" duration="11994000" />
       <workItem from="1775786844821" duration="15287000" />
       <workItem from="1775883015701" duration="9367000" />
-      <workItem from="1776041340909" duration="15430000" />
+      <workItem from="1776041340909" duration="15613000" />
+      <workItem from="1776298449604" duration="6513000" />
     </task>
     <task id="LOCAL-00001" summary="Initialised JavaFX files, added basic title scene">
       <option name="closed" value="true" />
@@ -225,7 +227,15 @@
       <option name="project" value="LOCAL" />
       <updated>1776046368119</updated>
     </task>
-    <option name="localTasksCounter" value="9" />
+    <task id="LOCAL-00009" summary="Started startAdventurer selection screen">
+      <option name="closed" value="true" />
+      <created>1776294195043</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1776294195043</updated>
+    </task>
+    <option name="localTasksCounter" value="10" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -241,6 +251,7 @@
     <MESSAGE value="Added comments" />
     <MESSAGE value="Slider and difficulties' buttons working" />
     <MESSAGE value="Made new class AttachableItem and begun jsons for different adventurers" />
-    <option name="LAST_COMMIT_MESSAGE" value="Made new class AttachableItem and begun jsons for different adventurers" />
+    <MESSAGE value="Started startAdventurer selection screen" />
+    <option name="LAST_COMMIT_MESSAGE" value="Started startAdventurer selection screen" />
   </component>
 </project>

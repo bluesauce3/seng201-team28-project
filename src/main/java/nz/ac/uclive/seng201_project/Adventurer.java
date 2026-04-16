@@ -3,6 +3,11 @@ package nz.ac.uclive.seng201_project;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * An adventurer the player can have in their <code>Guild</code> to go on expeditions.
+ * Each has a name and different stats that will affect their impact on the expedition.
+ * Can hold an <code>Item</code> which can affect the adventurer
+ */
 public abstract class Adventurer {
     /**
      * A name so adventurers can easily be told apart.
@@ -12,7 +17,7 @@ public abstract class Adventurer {
      * Adventurer stats and costs are stored in this map
      * @Stamina How far an adventurer can explore during an expedition.
      * @Perception How likely an adventurer is to find certain items or gold during an expedition.
-     * @Hiring Cost How much an adventurer costs to hire (paid the first
+     * @HiringCost How much an adventurer costs to hire (paid the first
      * time they join the 'team', this cost is waived for the starting adventurers).
      * @Pay How much an adventurer must be paid per expedition.
      */

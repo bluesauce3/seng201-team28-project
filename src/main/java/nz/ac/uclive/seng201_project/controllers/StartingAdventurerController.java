@@ -21,6 +21,7 @@ public class StartingAdventurerController {
 
     @FXML
     public void initialize() {
+
     }
 
 }
