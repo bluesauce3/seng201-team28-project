@@ -11,7 +11,7 @@
 <?import javafx.scene.text.Text?>
 
 <StackPane xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.uclive.seng201_project.controllers.StartingAdventurerController">
-   <HBox alignment="CENTER" fillHeight="false" spacing="40.0" style="-fx-background-color: midnightblue;">
+   <HBox alignment="CENTER" fillHeight="false" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" spacing="40.0" style="-fx-background-color: midnightblue;">
       <children>
          <VBox fx:id="adventurer1">
             <children>

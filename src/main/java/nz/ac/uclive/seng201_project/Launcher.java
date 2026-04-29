@@ -1,7 +1,6 @@
 package nz.ac.uclive.seng201_project;
 
 import javafx.application.Application;
-
 /**
  * Launches Game
  */
