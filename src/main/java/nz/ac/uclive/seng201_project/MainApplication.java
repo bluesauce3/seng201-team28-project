@@ -23,6 +23,7 @@ public class MainApplication extends Application {
      */
     @Override
     public void start(Stage stage) throws IOException {
+        System.out.println("Test2");
         GameManager.initialiseAdventurerTypes();
         SceneManager.stage = stage;
         stage.setTitle(TITLE);
@@ -31,5 +32,6 @@ public class MainApplication extends Application {
         stage.setScene(new Scene(FXMLLoader.load(getClass().getResource("main.fxml"))));
         stage.show();
     }
+
 
 }

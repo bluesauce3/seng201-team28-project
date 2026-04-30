@@ -2,6 +2,7 @@ package nz.ac.uclive.seng201_project.controllers;
 
 import javafx.event.*;
 import javafx.fxml.FXML;
+import javafx.scene.Node;
 import javafx.scene.control.*;
 import nz.ac.uclive.seng201_project.GameManager;
 import nz.ac.uclive.seng201_project.SceneManager;
@@ -40,19 +41,31 @@ public class DiffSelectionController {
 
     public void initialize() {
         numExpeditionsSlider.valueProperty().addListener((observable, oldValue, newValue) -> {
-            int numExpeditions = Math.toIntExact(Math.round((double) newValue));
+            int numExpeditions = (int) Math.round(newValue.doubleValue());
             numExpeditionsSlider.setValue(numExpeditions);
             GameManager.setNumExpeditions(numExpeditions);
-
-            numExpeditionsLabel.setTranslateX(calculateLabelPosition(numExpeditionsSlider, numExpeditions));
             numExpeditionsLabel.setText(String.valueOf(numExpeditions));
+            updateLabelPosition();
         });
     }
 
-    double calculateLabelPosition(Slider slider, int value) {
-        double average = (slider.getMax() + slider.getMin()) / 2;
-        double gap = slider.getWidth() / slider.getMinorTickCount(); //should return an integer
-        return (value - average) * gap;
+    void updateLabelPosition() {
+        Node track = numExpeditionsSlider.lookup(".track");
+        if (track == null) return;
+
+        double min = numExpeditionsSlider.getMin();
+        double max = numExpeditionsSlider.getMax();
+        double value = numExpeditionsSlider.getValue();
+
+        double range = max - min;
+        double middle = (max + min) / 2;
+
+        double trackWidth = track.getBoundsInParent().getWidth();
+        double trackX = track.getBoundsInParent().getMinX();
+
+        double transX = (value - middle) * trackWidth / range;
+
+        numExpeditionsLabel.setTranslateX(transX);
     }
 
     public void proceed() {
