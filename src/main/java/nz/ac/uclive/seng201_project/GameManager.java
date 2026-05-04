@@ -12,6 +12,7 @@ public class GameManager {
     private static int numExpeditions;
     private static GameState gameState;
     private static String guildName;
+    private static Guild guild;
     private static List<Adventurer> AllAdventurers;
 
     public static void setDifficulty(Difficulty newDifficulty) {
@@ -32,18 +33,7 @@ public class GameManager {
     }
 
     public static void initialiseAdventurerTypes() throws IOException {
-        new FishTypes();
-        new HumanTypes();
-        new MythicalTypes();
+        AdventurerTypes.initialiseTypes();
     }
 
-    public static List<AdventurerStats> loadAdventurerType(String json) throws IOException {
-        ObjectMapper mapper = new ObjectMapper();
-
-        return mapper.readValue(
-
-                GameManager.class.getResourceAsStream("/jsons/" + json),
-                new TypeReference<List<AdventurerStats>>() {}   
-        );
-    }
 }

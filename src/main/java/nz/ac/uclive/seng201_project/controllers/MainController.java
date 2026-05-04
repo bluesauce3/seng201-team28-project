@@ -20,9 +20,7 @@ public class MainController {
      */
     @FXML
     public void initialize() {
-        System.out.println("MainController initialized");
         SceneManager.setMainContainer(mainContainer);
-        SceneManager.switchView("title.fxml");
+        SceneManager.switchView("startingAdventurer.fxml");
     }
-
 }

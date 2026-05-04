@@ -61,7 +61,6 @@ public class DiffSelectionController {
         double middle = (max + min) / 2;
 
         double trackWidth = track.getBoundsInParent().getWidth();
-        double trackX = track.getBoundsInParent().getMinX();
 
         double transX = (value - middle) * trackWidth / range;
 

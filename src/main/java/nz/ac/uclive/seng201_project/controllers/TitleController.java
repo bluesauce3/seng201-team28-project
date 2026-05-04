@@ -1,7 +1,6 @@
 package nz.ac.uclive.seng201_project.controllers;
 
 import javafx.fxml.FXML;
-import nz.ac.uclive.seng201_project.FishTypes;
 import nz.ac.uclive.seng201_project.SceneManager;
 import javafx.scene.image.*;
 import javafx.scene.layout.*;

@@ -8,7 +8,7 @@ import java.util.Map;
  * Each has a name and different stats that will affect their impact on the expedition.
  * Can hold an <code>Item</code> which can affect the adventurer
  */
-public abstract class Adventurer {
+public class Adventurer {
     /**
      * A name so adventurers can easily be told apart.
      */
@@ -36,6 +36,16 @@ public abstract class Adventurer {
         stats.put("Pay", pay);
 
         this.attachedItem = null;
+    }
+
+    public Adventurer(AdventurerStats adventurerStats) {
+        this(
+                adventurerStats.name,
+                adventurerStats.stamina,
+                adventurerStats.perception,
+                adventurerStats.hiringCost,
+                adventurerStats.pay
+        );
     }
 
     public void setAttachedItem(AttachableItem attachedItem) {
