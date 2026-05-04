@@ -16,8 +16,11 @@ public class AttachableItem extends Item {
      */
     private Number effect;
 
-    AttachableItem(String name, int cost) {
+    AttachableItem(String name, int cost, String stat, String operation, Number effect) {
         super(name, cost);
+        this.stat = stat;
+        this.operation = operation;
+        this.effect = effect;
     }
     /**
      * Called when attached to an adventurer
