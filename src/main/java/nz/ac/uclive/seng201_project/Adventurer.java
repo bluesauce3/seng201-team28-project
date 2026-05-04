@@ -49,6 +49,7 @@ public class Adventurer {
     }
 
     public Adventurer(String name) {
+        //Used when clicking on Adventurer card
         this(AdventurerTypes.getAdventurerByName(name));
     }
 
@@ -71,5 +72,10 @@ public class Adventurer {
 
     public void setStat(String stat, Number newValue) {
         stats.replace(stat, newValue);
+    }
+
+    @Override
+    public String toString() {
+        return name + " Adventurer";
     }
 }

@@ -8,11 +8,11 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.*;
-import nz.ac.uclive.seng201_project.Adventurer;
-import nz.ac.uclive.seng201_project.AdventurerStats;
-import nz.ac.uclive.seng201_project.AdventurerTypes;
-import nz.ac.uclive.seng201_project.SceneManager;
+import javafx.scene.paint.Color;
+import javafx.scene.text.Text;
+import nz.ac.uclive.seng201_project.*;
 
 import java.util.*;
 
@@ -22,8 +22,10 @@ public class StartingAdventurerController {
     @FXML private VBox adventurer1;
     @FXML private VBox adventurer2;
     @FXML private VBox adventurer3;
+    private List<VBox> adventurers;
 
     @FXML private Button selectButton;
+    private Adventurer selectedAdventurer;
 
     private final Map<String, Map<String, String>> typeMap = Map.of(
             "Fish", Map.of(
@@ -43,7 +45,8 @@ public class StartingAdventurerController {
     @FXML
     public void initialize() {
 
-        List<VBox> adventurers = List.of(adventurer1, adventurer2, adventurer3);
+        adventurers = List.of(adventurer1, adventurer2, adventurer3);
+        resetBorders();
         for (VBox adventurer : adventurers) {
             AdventurerStats adventurerStats = getUnusedAdventurer();
             List<Node> children = adventurer.getChildren();
@@ -81,13 +84,34 @@ public class StartingAdventurerController {
 
     @FXML
     private void selectClicked() {
+        GameManager.addAdventurerToGuild(selectedAdventurer);
         SceneManager.switchView("homeScreen.fxml");
     }
 
     @FXML
-    private void adventurerClicked(ActionEvent event) {
+    private void adventurerClicked(MouseEvent event) {
         VBox adventurer = (VBox) event.getSource();
+        resetBorders();
+        adventurer.setBorder(new Border(new BorderStroke(
+                Color.YELLOW,
+                BorderStrokeStyle.SOLID,
+                CornerRadii.EMPTY,
+                new BorderWidths(2)
+        )));
+        VBox text = (VBox) adventurer.getChildren().get(1);
+        Label name = (Label) text.getChildren().getFirst();
+        selectedAdventurer = new Adventurer(name.getText().replace("Name: ", ""));
+    }
 
+    private void resetBorders() {
+        for (VBox adventurerBox : adventurers) {
+            adventurerBox.setBorder(new Border(new BorderStroke(
+                            Color.WHITE,
+                            BorderStrokeStyle.SOLID,
+                            CornerRadii.EMPTY,
+                            new BorderWidths(1)
+                    )));
+        }
     }
 
 }

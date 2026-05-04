@@ -32,4 +32,10 @@ public class Guild {
             adventurers.add(adventurer);
         }
     }
+
+    @Override
+    public String toString() {
+        return "All Adventurers: " + adventurers.toString() +
+                "\nActive Adventurers: " + activeAdventurers.toString();
+    }
 }
