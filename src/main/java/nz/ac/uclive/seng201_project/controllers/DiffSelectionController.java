@@ -1,17 +1,14 @@
 package nz.ac.uclive.seng201_project.controllers;
 
-import java.util.Objects;
-
-import javafx.event.ActionEvent;
+import javafx.event.*;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.Slider;
-import javafx.scene.control.ToggleButton;
+import javafx.scene.control.*;
 import nz.ac.uclive.seng201_project.GameManager;
 import nz.ac.uclive.seng201_project.SceneManager;
 import nz.ac.uclive.seng201_project.enums.Difficulty;
+
+import java.util.Objects;
 
 public class DiffSelectionController {
     @FXML private ToggleButton easyButton;
@@ -26,22 +23,19 @@ public class DiffSelectionController {
      * @param event event.getSource().getId() used to id button which was pressed
      */
     public void selectDifficulty(ActionEvent event) {
-        String buttonID = ((Node) event.getSource()).getId();
+        String buttonID = ((Button) event.getSource()).getId();
         if (Objects.equals(buttonID, "easyButton")) {
             GameManager.setDifficulty(Difficulty.EASY);
             normalButton.setSelected(false);
             hardButton.setSelected(false);
-            GameManager.setCurrency(1000);
         } else if (Objects.equals(buttonID, "normalButton")) {
             GameManager.setDifficulty(Difficulty.MEDIUM);
             easyButton.setSelected(false);
             hardButton.setSelected(false);
-            GameManager.setCurrency(750);
         } else if (Objects.equals(buttonID, "hardButton")) {
             GameManager.setDifficulty(Difficulty.HARD);
             easyButton.setSelected(false);
             normalButton.setSelected(false);
-            GameManager.setCurrency(500);
         }
     }
 

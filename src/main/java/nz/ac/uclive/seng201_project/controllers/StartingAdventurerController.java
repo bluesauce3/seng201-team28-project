@@ -50,15 +50,13 @@ public class StartingAdventurerController {
         for (VBox adventurer : adventurers) {
             AdventurerStats adventurerStats = getUnusedAdventurer();
             List<Node> children = adventurer.getChildren();
-            Pane imagePane = (Pane) children.getFirst();
-            ImageView imageView = (ImageView) imagePane.getChildren().getFirst();
-            VBox textVBox = (VBox) children.get(1);
+            ImageView imageView = (ImageView) children.getFirst();
             //format the adventurer card
             adventurer.getChildren().getFirst().setStyle(
                     "-fx-background-color: " + typeMap.get(adventurerStats.type).get("color") + ";");
             String filename = adventurerStats.name.toLowerCase().replaceAll(" ", "") + ".png";
             imageView.setImage(new Image("file:src/main/resources/Images/" + filename));
-            List<Node> stats = textVBox.getChildren();
+            List<Node> stats = children.subList(1, 6);
             List<Object> statValues = List.of(
                     adventurerStats.name,
                     adventurerStats.stamina,
