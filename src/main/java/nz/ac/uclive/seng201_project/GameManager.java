@@ -1,14 +1,10 @@
 package nz.ac.uclive.seng201_project;
 
-<<<<<<< Updated upstream
 import nz.ac.uclive.seng201_project.enums.*;
-import java.io.IOException;
-=======
 import java.io.IOException;
 
 import nz.ac.uclive.seng201_project.enums.Difficulty;
 import nz.ac.uclive.seng201_project.enums.GameState;
->>>>>>> Stashed changes
 
 public class GameManager {
     private static Difficulty difficulty;
