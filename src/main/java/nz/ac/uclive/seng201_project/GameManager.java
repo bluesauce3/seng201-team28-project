@@ -1,12 +1,7 @@
 package nz.ac.uclive.seng201_project;
 
-import com.fasterxml.jackson.core.type.TypeReference;
 import nz.ac.uclive.seng201_project.enums.*;
-import com.fasterxml.jackson.databind.ObjectMapper;
-
-import javax.naming.SizeLimitExceededException;
 import java.io.IOException;
-import java.util.List;
 
 public class GameManager {
     private static Difficulty difficulty;

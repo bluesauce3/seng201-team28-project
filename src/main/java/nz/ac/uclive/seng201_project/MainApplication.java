@@ -28,8 +28,8 @@ public class MainApplication extends Application {
         stage.setTitle(TITLE);
         stage.setFullScreen(true);
         stage.setFullScreenExitHint("");
-        stage.setMinWidth(640 + 32);
-        stage.setMinHeight(360);
+        stage.setMinWidth(640);
+        stage.setMinHeight(360 + 32);
         stage.setScene(new Scene(FXMLLoader.load(getClass().getResource("main.fxml"))));
         stage.show();
     }
