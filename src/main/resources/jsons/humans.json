@@ -1,5 +1,5 @@
 [
-  {"name": "Human", "stamina": 5.0, "perception": 5.0, "hiringCost": 20, "pay": 5},
+  {"name": "Man", "stamina": 5.0, "perception": 5.0, "hiringCost": 20, "pay": 5},
   {"name": "Scuba Diver", "stamina": 6.0, "perception": 7.0, "hiringCost": 27, "pay": 6},
   {"name": "Pirate", "stamina": 3.0, "perception": 5.0, "hiringCost": 17, "pay": 4},
   {"name": "Scientist", "stamina": 2.0, "perception": 9.0, "hiringCost": 27, "pay": 5},

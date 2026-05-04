@@ -6,6 +6,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 public class AdventurerTypes {
     public static List<AdventurerStats> types = new ArrayList<AdventurerStats>();
@@ -26,5 +27,14 @@ public class AdventurerTypes {
         adventurerStats.forEach(a -> a.setType(json));
 
         return adventurerStats;
+    }
+
+    public static AdventurerStats getAdventurerByName(String name) {
+        for (AdventurerStats stats : types) {
+            if (Objects.equals(stats.name, name)) {
+                return stats;
+            }
+        }
+        throw new IllegalArgumentException("Adventurer name doesn't exist");
     }
 }

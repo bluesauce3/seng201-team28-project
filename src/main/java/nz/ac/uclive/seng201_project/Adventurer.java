@@ -48,6 +48,10 @@ public class Adventurer {
         );
     }
 
+    public Adventurer(String name) {
+        this(AdventurerTypes.getAdventurerByName(name));
+    }
+
     public void setAttachedItem(AttachableItem attachedItem) {
         removeAttachedItem();
         this.attachedItem = attachedItem;

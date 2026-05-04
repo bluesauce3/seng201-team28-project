@@ -1,5 +1,6 @@
 package nz.ac.uclive.seng201_project.controllers;
 
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
 import javafx.scene.Parent;
@@ -8,8 +9,10 @@ import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
+import nz.ac.uclive.seng201_project.Adventurer;
 import nz.ac.uclive.seng201_project.AdventurerStats;
 import nz.ac.uclive.seng201_project.AdventurerTypes;
+import nz.ac.uclive.seng201_project.SceneManager;
 
 import java.util.*;
 
@@ -50,7 +53,8 @@ public class StartingAdventurerController {
             //format the adventurer card
             adventurer.getChildren().getFirst().setStyle(
                     "-fx-background-color: " + typeMap.get(adventurerStats.type).get("color") + ";");
-            imageView.setImage(new Image("file:src/main/resources/Images/fish.png"));
+            String filename = adventurerStats.name.toLowerCase().replaceAll(" ", "") + ".png";
+            imageView.setImage(new Image("file:src/main/resources/Images/" + filename));
             List<Node> stats = textVBox.getChildren();
             List<Object> statValues = List.of(
                     adventurerStats.name,
@@ -73,6 +77,17 @@ public class StartingAdventurerController {
         }
         usedAdventurers.add(adventurerStats);
         return adventurerStats;
+    }
+
+    @FXML
+    private void selectClicked() {
+        SceneManager.switchView("homeScreen.fxml");
+    }
+
+    @FXML
+    private void adventurerClicked(ActionEvent event) {
+        VBox adventurer = (VBox) event.getSource();
+
     }
 
 }

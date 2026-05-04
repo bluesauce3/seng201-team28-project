@@ -6,15 +6,30 @@ public class Guild {
     /**
      * All Adventurers currently in the guild
      */
-    private List<Adventurer> adventurers;
-    private List<Adventurer> activeAdventurers;
+    private final List<Adventurer> adventurers;
+    private final List<Adventurer> activeAdventurers;
     /**
      * Name of the guild
      */
     private String name;
 
-    public Guild(List<Adventurer> adventurers, String name) {
-        this.adventurers = adventurers;
+    public Guild() {
+        this.name = null;
+        this.adventurers = new ArrayList<Adventurer>();
+        this.activeAdventurers = new ArrayList<Adventurer>();
+    }
+
+    public void setName(String name) {
         this.name = name;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void addAdventurer(Adventurer adventurer) {
+        if (adventurers.size() < 10) {
+            adventurers.add(adventurer);
+        }
     }
 }
