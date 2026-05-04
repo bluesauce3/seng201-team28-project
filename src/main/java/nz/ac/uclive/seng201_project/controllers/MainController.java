@@ -21,6 +21,6 @@ public class MainController {
     @FXML
     public void initialize() {
         SceneManager.setMainContainer(mainContainer);
-        SceneManager.switchView("startingAdventurer.fxml");
+        SceneManager.switchView("title.fxml");
     }
 }
