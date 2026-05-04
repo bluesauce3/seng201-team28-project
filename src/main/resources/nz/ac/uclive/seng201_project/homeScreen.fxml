@@ -26,9 +26,9 @@
 
         <!-- Buttons Container -->
         <VBox alignment="CENTER" spacing="20" style="-fx-padding: 30; -fx-border-radius: 10; -fx-background-color: rgba(0, 0, 0, 0.3); -fx-border-color: #ffd700; -fx-border-width: 2;">
-            <Button text="⚡ START ADVENTURE" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-padding: 20; -fx-text-fill: white; -fx-background-color: linear-gradient(to bottom, #d4a574, #8b4513); -fx-border-radius: 8; -fx-background-radius: 8; -fx-cursor: hand;" prefWidth="280" />
-            <Button text="🛍 SHOP" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-padding: 20; -fx-text-fill: white; -fx-background-color: linear-gradient(to bottom, #2e7d32, #1b5e20); -fx-border-radius: 8; -fx-background-radius: 8; -fx-cursor: hand;" prefWidth="280" />
-            <Button text="🎒 INVENTORY" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-padding: 20; -fx-text-fill: white; -fx-background-color: linear-gradient(to bottom, #1565c0, #0d47a1); -fx-border-radius: 8; -fx-background-radius: 8; -fx-cursor: hand;" prefWidth="280" />
+            <Button text="⚡ START ADVENTURE" onAction="#onStartAdventure" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-padding: 20; -fx-text-fill: white; -fx-background-color: linear-gradient(to bottom, #d4a574, #8b4513); -fx-border-radius: 8; -fx-background-radius: 8; -fx-cursor: hand;" prefWidth="280" />
+            <Button text="🛍 SHOP" onAction="#onShop" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-padding: 20; -fx-text-fill: white; -fx-background-color: linear-gradient(to bottom, #2e7d32, #1b5e20); -fx-border-radius: 8; -fx-background-radius: 8; -fx-cursor: hand;" prefWidth="280" />
+            <Button text="🎒 INVENTORY" onAction="#onInventory" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-padding: 20; -fx-text-fill: white; -fx-background-color: linear-gradient(to bottom, #1565c0, #0d47a1); -fx-border-radius: 8; -fx-background-radius: 8; -fx-cursor: hand;" prefWidth="280" />
         </VBox>
 
         <!-- Spacer -->

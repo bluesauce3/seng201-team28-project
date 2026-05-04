@@ -1,11 +1,11 @@
 package nz.ac.uclive.seng201_project;
 
+import java.io.IOException;
+
 import javafx.application.Application;
-import javafx.fxml.*;
+import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
-
-import java.io.IOException;
 
 /**
  * Opens game in mainContainer into new Stage, with title
@@ -14,7 +14,7 @@ public class MainApplication extends Application {
     /**
      * Title shown at top of minimized window
      */
-    private final String TITLE = "Title";
+    private final String TITLE = "Amazon Adventure Guild Game Thats Cool in the Year 2024 in the Ocean with Fish and Stuff and also a really long title to test the window resizing and stuff like that";
     /**
      * Runs at the launch of the game; intializes stage in fullscreen, sets title to TITLE,
      * and opens main container

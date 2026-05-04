@@ -23,9 +23,9 @@ public class Adventurer {
      */
     private final Map<String, Number> stats = new HashMap<>();
     /**
-     * AttachableItem currently attached to adventurer - if no item attached, return null
+     * Item currently attached to adventurer - if no item attached, return null
      */
-    private AttachableItem attachedItem;
+    private Item attachedItem;
 
     public Adventurer(String name, double stamina, double perception, int hiringCost, int pay) {
         this.name = name;
@@ -53,7 +53,7 @@ public class Adventurer {
         this(AdventurerTypes.getAdventurerByName(name));
     }
 
-    public void setAttachedItem(AttachableItem attachedItem) {
+    public void setAttachedItem(Item attachedItem) {
         removeAttachedItem();
         this.attachedItem = attachedItem;
         attachedItem.use(this);
