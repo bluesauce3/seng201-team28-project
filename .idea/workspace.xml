@@ -4,13 +4,12 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="c2607788-73be-4732-884b-ee960fbeda4f" name="Changes" comment="made look better">
+    <list default="true" id="c2607788-73be-4732-884b-ee960fbeda4f" name="Changes" comment="diffselection working good now, and looks good">
       <change beforePath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/file-system.probe" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/file-system.probe" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/GameManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/GameManager.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/controllers/DiffSelectionController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/controllers/DiffSelectionController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/nz/ac/uclive/seng201_project/diffSelection.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/nz/ac/uclive/seng201_project/diffSelection.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/nz/ac/uclive/seng201_project/startingAdventurer.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/nz/ac/uclive/seng201_project/startingAdventurer.fxml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -203,7 +202,7 @@
       <workItem from="1777582382141" duration="5685000" />
       <workItem from="1777596872030" duration="17969000" />
       <workItem from="1777853427242" duration="13808000" />
-      <workItem from="1777872569924" duration="3304000" />
+      <workItem from="1777872569924" duration="4425000" />
     </task>
     <task id="LOCAL-00001" summary="Changed to Gradle, fully removed Maven">
       <option name="closed" value="true" />
@@ -269,7 +268,15 @@
       <option name="project" value="LOCAL" />
       <updated>1777869313231</updated>
     </task>
-    <option name="localTasksCounter" value="9" />
+    <task id="LOCAL-00009" summary="diffselection working good now, and looks good">
+      <option name="closed" value="true" />
+      <created>1777884591092</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1777884591092</updated>
+    </task>
+    <option name="localTasksCounter" value="10" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -284,7 +291,8 @@
     <MESSAGE value="images all added" />
     <MESSAGE value="idk what this is" />
     <MESSAGE value="neptune fixed" />
-    <option name="LAST_COMMIT_MESSAGE" value="neptune fixed" />
+    <MESSAGE value="diffselection working good now, and looks good" />
+    <option name="LAST_COMMIT_MESSAGE" value="diffselection working good now, and looks good" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

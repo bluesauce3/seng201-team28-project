@@ -66,24 +66,6 @@ public class DiffSelectionController {
         });
     }
 
-    void updateLabelPosition() {
-        Node track = numExpeditionsSlider.lookup(".track");
-        if (track == null) return;
-
-        double min = numExpeditionsSlider.getMin();
-        double max = numExpeditionsSlider.getMax();
-        double value = numExpeditionsSlider.getValue();
-
-        double range = max - min;
-        double middle = (max + min) / 2;
-
-        double trackWidth = track.getBoundsInParent().getWidth();
-
-        double transX = (value - middle) * trackWidth / range;
-
-        numExpeditionsLabel.setTranslateX(transX);
-    }
-
     public void proceed() {
         System.out.println(GameManager.getDifficulty());
         if (GameManager.getDifficulty() != null) {
