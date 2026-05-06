@@ -30,7 +30,18 @@ public class Guild {
     public void addAdventurer(Adventurer adventurer) {
         if (adventurers.size() < 10) {
             adventurers.add(adventurer);
+            if (activeAdventurers.size() < 5) {
+                activeAdventurers.add(adventurer);
+            }
         }
+    }
+
+    public List<Adventurer> getActiveAdventurers() {
+        return activeAdventurers;
+    }
+
+    public List<Adventurer> getAdventurers() {
+        return adventurers;
     }
 
     @Override

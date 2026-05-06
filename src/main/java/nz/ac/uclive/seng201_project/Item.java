@@ -2,7 +2,7 @@ package nz.ac.uclive.seng201_project;
 
 import java.util.Objects;
 
-public abstract class Item {
+public class Item {
     /**
      * Name of the item
      */

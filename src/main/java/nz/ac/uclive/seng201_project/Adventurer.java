@@ -93,13 +93,19 @@ public class Adventurer {
 
     public void setAdventurerCard(VBox adventurer) {
         List<Node> children = adventurer.getChildren();
-        ImageView imageView = (ImageView) children.getFirst();
+        ImageView adventurerImage = (ImageView) children.getFirst();
+        ImageView itemImage = (ImageView) children.get(1);
         //format the adventurer card
-        adventurer.getChildren().getFirst().setStyle(
+        adventurer.setStyle(
                 "-fx-background-color: " + typeMap.get(type).get("color") + ";");
-        String filename = name.toLowerCase().replaceAll(" ", "") + ".png";
-        imageView.setImage(new Image("file:src/main/resources/Images/" + filename));
-        List<Node> statLabels = children.subList(1, 6);
+        String adventurerFilename = name.toLowerCase().replaceAll(" ", "") + ".png";
+        String itemFilename;
+        if (item != null) {
+            itemFilename = item.getName().toLowerCase().replaceAll(" ", "") + ".png";
+        } else {itemFilename = "blank.png";}
+        adventurerImage.setImage(new Image("file:src/main/resources/Images/" + adventurerFilename));
+        itemImage.setImage(new Image("file:src/main/resources/Images/" + itemFilename));
+        List<Node> statLabels = children.subList(2, 7);
         List<Object> statValues = List.of(
                 name,
                 stats.get("Stamina"),
@@ -109,6 +115,21 @@ public class Adventurer {
         for (int j=0; j<statLabels.size(); j++) {
             Label stat = (Label) statLabels.get(j);
             stat.setText(stat.getText() + statValues.get(j).toString());
+        }
+    }
+
+    public static void setBlankAdventurerCard(VBox adventurer) {
+        List<Node> children = adventurer.getChildren();
+        ImageView adventurerImage = (ImageView) children.getFirst();
+        ImageView itemImage = (ImageView) children.get(1);
+        //format the adventurer card
+        adventurer.setStyle("-fx-background-color: rgba(255,255,255,0.05)");
+        Image blank = new Image("file:src/main/resources/Images/" + "blank.png");
+        adventurerImage.setImage(blank);
+        itemImage.setImage(blank);
+        for (int j=2; j<children.size(); j++) {
+            Label stat = (Label) children.get(j);
+            stat.setText("");
         }
     }
 

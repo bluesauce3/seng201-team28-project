@@ -11,7 +11,7 @@ public class GameManager {
     private static int numExpeditions;
     private static int currency;
     private static GameState gameState;
-    private static final Guild guild = new Guild();
+    public static final Guild guild = new Guild();
 
 
     public static void initialise() throws IOException {
@@ -49,5 +49,6 @@ public class GameManager {
     public static void addAdventurerToGuild(Adventurer adventurer) {
         guild.addAdventurer(adventurer);
     }
+
 
 }

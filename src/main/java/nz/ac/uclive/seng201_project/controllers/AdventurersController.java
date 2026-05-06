@@ -2,9 +2,51 @@ package nz.ac.uclive.seng201_project.controllers;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.Node;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
+import nz.ac.uclive.seng201_project.Adventurer;
+import nz.ac.uclive.seng201_project.GameManager;
 import nz.ac.uclive.seng201_project.SceneManager;
 
+import java.util.List;
+
 public class AdventurersController {
+    @FXML
+    private HBox active;
+    @FXML
+    private HBox bench;
+
+    @FXML
+    public void initialize() {
+        List<Node> activeAdventurerCardNodes = active.getChildren();
+        List<Adventurer> activeAdventurers = GameManager.guild.getActiveAdventurers();
+        for (int i = 0; i < activeAdventurerCardNodes.size(); i++) {
+            if (i < activeAdventurers.size()) {
+                activeAdventurers.get(i).setAdventurerCard((VBox) activeAdventurerCardNodes.get(i));
+            } else {
+                Adventurer.setBlankAdventurerCard((VBox) activeAdventurerCardNodes.get(i));
+            }
+        }
+        List<Node> benchAdventurerCardNodes = bench.getChildren();
+        List<Adventurer> benchAdventurers = GameManager.guild.getAdventurers()
+                .stream()
+                .filter(p -> !activeAdventurers.contains(p))
+                .toList();
+        for (int i = 0; i < benchAdventurerCardNodes.size(); i++) {
+            if (i < benchAdventurers.size()) {
+                benchAdventurers.get(i).setAdventurerCard((VBox) benchAdventurerCardNodes.get(i));
+            } else {
+                Adventurer.setBlankAdventurerCard((VBox) benchAdventurerCardNodes.get(i));
+            }
+        }
+    }
+
+    @FXML
+    public void adventurerClicked() {
+
+    }
+
     @FXML
     public void onClose() {
         SceneManager.hideOverlay();

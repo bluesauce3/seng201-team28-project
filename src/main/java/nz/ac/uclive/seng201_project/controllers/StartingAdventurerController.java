@@ -62,7 +62,6 @@ public class StartingAdventurerController {
 
     @FXML
     private void selectClicked() {
-        System.out.println("tetsts");
         GameManager.addAdventurerToGuild(selectedAdventurer);
         SceneManager.switchView("homeScreen.fxml");
     }
@@ -74,10 +73,11 @@ public class StartingAdventurerController {
         adventurer.setBorder(new Border(new BorderStroke(
                 Color.YELLOW,
                 BorderStrokeStyle.SOLID,
-                new CornerRadii(8),
+                CornerRadii.EMPTY,
                 new BorderWidths(2)
         )));
-        Label name = (Label) adventurer.getChildren().get(1);
+        System.out.println(adventurer.getChildren().get(2));
+        Label name = (Label) adventurer.getChildren().get(2);
         selectedAdventurer = AdventurerTypes.getAdventurerByName(name.getText().replace("Name: ", ""));
     }
 
@@ -86,7 +86,7 @@ public class StartingAdventurerController {
             adventurerBox.setBorder(new Border(new BorderStroke(
                             Color.WHITE,
                             BorderStrokeStyle.SOLID,
-                            new CornerRadii(8),
+                           CornerRadii.EMPTY,
                             new BorderWidths(1)
                     )));
         }
