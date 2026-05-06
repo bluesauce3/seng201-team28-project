@@ -16,17 +16,17 @@
         <Text fill="WHITE" style="-fx-font-size: 48; -fx-font-weight: bold;" text="Difficulty:" />
 
         <HBox alignment="CENTER" spacing="20" VBox.vgrow="SOMETIMES">
-         <Button fx:id="easyButton" alignment="CENTER" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#selectDifficulty" style="-fx-background-color: lightgrey;" text="Easy" HBox.hgrow="ALWAYS">
+         <Button fx:id="easyButton" alignment="CENTER" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#selectDifficulty" style="-fx-background-color: lightgrey; -fx-cursor: hand;" text="Easy" HBox.hgrow="ALWAYS">
             <font>
                <Font size="20.0" />
             </font>
          </Button>
-         <Button fx:id="normalButton" alignment="CENTER" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#selectDifficulty" style="-fx-background-color: lightgrey;" text="Normal" HBox.hgrow="ALWAYS">
+         <Button fx:id="normalButton" alignment="CENTER" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#selectDifficulty" style="-fx-background-color: lightgrey; -fx-cursor: hand;" text="Normal" HBox.hgrow="ALWAYS">
             <font>
                <Font size="20.0" />
             </font>
          </Button>
-         <Button fx:id="hardButton" alignment="CENTER" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#selectDifficulty" style="-fx-background-color: lightgrey;" text="Hard" HBox.hgrow="ALWAYS">
+         <Button fx:id="hardButton" alignment="CENTER" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#selectDifficulty" style="-fx-background-color: lightgrey; -fx-cursor: hand;" text="Hard" HBox.hgrow="ALWAYS">
             <font>
                <Font size="20.0" />
             </font>
@@ -34,9 +34,9 @@
         </HBox>
 
         <Text fill="WHITE" style="-fx-font-size: 36; -fx-font-weight: bold;" text="Number of Expeditions:" />
-         <Slider fx:id="numExpeditionsSlider" majorTickUnit="10.0" max="15" min="5.0" minorTickCount="9" prefWidth="300" showTickMarks="true" snapToTicks="true" />
+         <Slider fx:id="numExpeditionsSlider" majorTickUnit="10.0" max="15" min="5.0" minorTickCount="9" prefWidth="300" showTickMarks="true" snapToTicks="true" style="-fx-cursor: hand;" />
 
-        <Button fx:id="selectButton" onAction="#proceed" style="-fx-font-size: 22; -fx-font-weight: bold; -fx-padding: 15;                        -fx-text-fill: white;                        -fx-background-color: linear-gradient(to bottom, #d4a574, #8b4513);                        -fx-background-radius: 8;" text="Select" />
+        <Button fx:id="selectButton" onAction="#proceed" style="-fx-font-size: 22; -fx-font-weight: bold; -fx-padding: 15; -fx-text-fill: white; -fx-background-color: linear-gradient(to bottom, #d4a574, #8b4513); -fx-background-radius: 8; -fx-cursor: hand;" text="Select" />
       <Label fx:id="errorText" text="Difficulty must be selected" textFill="YELLOW" visible="false">
          <font>
             <Font size="20.0" />

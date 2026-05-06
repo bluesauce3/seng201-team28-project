@@ -1,9 +1,7 @@
 package nz.ac.uclive.seng201_project.controllers;
 
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
-import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
@@ -11,7 +9,6 @@ import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
-import javafx.scene.text.Text;
 import nz.ac.uclive.seng201_project.*;
 
 import java.util.*;
@@ -39,7 +36,7 @@ public class StartingAdventurerController {
             )
     );
 
-    private final List<AdventurerStats> usedAdventurers = new ArrayList<>();
+    private final List<Adventurer> usedAdventurers = new ArrayList<Adventurer>();
     private final Random rand = new Random();
 
     @FXML
@@ -47,41 +44,25 @@ public class StartingAdventurerController {
 
         adventurers = List.of(adventurer1, adventurer2, adventurer3);
         resetBorders();
-        for (VBox adventurer : adventurers) {
-            AdventurerStats adventurerStats = getUnusedAdventurer();
-            List<Node> children = adventurer.getChildren();
-            ImageView imageView = (ImageView) children.getFirst();
-            //format the adventurer card
-            adventurer.getChildren().getFirst().setStyle(
-                    "-fx-background-color: " + typeMap.get(adventurerStats.type).get("color") + ";");
-            String filename = adventurerStats.name.toLowerCase().replaceAll(" ", "") + ".png";
-            imageView.setImage(new Image("file:src/main/resources/Images/" + filename));
-            List<Node> stats = children.subList(1, 6);
-            List<Object> statValues = List.of(
-                    adventurerStats.name,
-                    adventurerStats.stamina,
-                    adventurerStats.perception,
-                    adventurerStats.hiringCost,
-                    adventurerStats.pay);
-            for (int j=0;j<stats.size();j++) {
-                Label stat = (Label) stats.get(j);
-                stat.setText(stat.getText() + statValues.get(j).toString());
-            }
+        for (VBox adventurerCard : adventurers) {
+            Adventurer adventurer = getUnusedAdventurer();
+            adventurer.setAdventurerCard(adventurerCard);
         }
     }
 
-    private AdventurerStats getUnusedAdventurer() {
+    private Adventurer getUnusedAdventurer() {
         int len = AdventurerTypes.types.size();
-        AdventurerStats adventurerStats = AdventurerTypes.types.get(rand.nextInt(len));
-        while (usedAdventurers.contains(adventurerStats)) {
-            adventurerStats = AdventurerTypes.types.get(rand.nextInt(len));
+        Adventurer adventurer = AdventurerTypes.types.get(rand.nextInt(len));
+        while (usedAdventurers.contains(adventurer)) {
+            adventurer = AdventurerTypes.types.get(rand.nextInt(len));
         }
-        usedAdventurers.add(adventurerStats);
-        return adventurerStats;
+        usedAdventurers.add(adventurer);
+        return adventurer;
     }
 
     @FXML
     private void selectClicked() {
+        System.out.println("tetsts");
         GameManager.addAdventurerToGuild(selectedAdventurer);
         SceneManager.switchView("homeScreen.fxml");
     }
@@ -93,12 +74,11 @@ public class StartingAdventurerController {
         adventurer.setBorder(new Border(new BorderStroke(
                 Color.YELLOW,
                 BorderStrokeStyle.SOLID,
-                CornerRadii.EMPTY,
+                new CornerRadii(8),
                 new BorderWidths(2)
         )));
-        VBox text = (VBox) adventurer.getChildren().get(1);
-        Label name = (Label) text.getChildren().getFirst();
-        selectedAdventurer = new Adventurer(name.getText().replace("Name: ", ""));
+        Label name = (Label) adventurer.getChildren().get(1);
+        selectedAdventurer = AdventurerTypes.getAdventurerByName(name.getText().replace("Name: ", ""));
     }
 
     private void resetBorders() {
@@ -106,7 +86,7 @@ public class StartingAdventurerController {
             adventurerBox.setBorder(new Border(new BorderStroke(
                             Color.WHITE,
                             BorderStrokeStyle.SOLID,
-                            CornerRadii.EMPTY,
+                            new CornerRadii(8),
                             new BorderWidths(1)
                     )));
         }

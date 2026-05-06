@@ -1,47 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.TextField?>
-<?import javafx.scene.layout.VBox?>
 <?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.text.Font?>
+<?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane xmlns="http://javafx.com/javafx/25"
-            xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="nz.ac.uclive.seng201_project.controllers.NameSelectionController"
-            prefHeight="360.0" prefWidth="640.0"
-            style="-fx-background-color: linear-gradient(to bottom, #1a1a2e, #16213e);">
+<AnchorPane prefHeight="360.0" prefWidth="640.0" style="-fx-background-color: linear-gradient(to bottom, #1a1a2e, #16213e);" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.uclive.seng201_project.controllers.NameSelectionController">
 
-   <VBox alignment="CENTER" spacing="25"
-         AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0"
-         AnchorPane.topAnchor="0" AnchorPane.bottomAnchor="0"
-         style="-fx-padding: 40;">
+   <VBox alignment="CENTER" spacing="25" style="-fx-padding: 40;" AnchorPane.bottomAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0" AnchorPane.topAnchor="0">
 
-      <Text text="Guild Name:"
-            fill="WHITE"
-            style="-fx-font-size: 48; -fx-font-weight: bold;" />
+      <Text fill="WHITE" style="-fx-font-size: 48; -fx-font-weight: bold;" text="Guild Name:" />
 
-      <TextField fx:id="nameTextField"
-                 promptText="Example Name"
-                 alignment="CENTER"
-                 style="-fx-font-size: 24; -fx-padding: 10;"
-                 maxWidth="300" />
+      <TextField fx:id="nameTextField" alignment="CENTER" maxWidth="300" promptText="Example Name" style="-fx-font-size: 24; -fx-padding: 10;" />
 
-      <Button fx:id="selectButton"
-              text="Select"
-              onAction="#selectGuildName"
-              style="-fx-font-size: 22; -fx-font-weight: bold; -fx-padding: 15;
-                       -fx-text-fill: white;
-                       -fx-background-color: linear-gradient(to bottom, #d4a574, #8b4513);
-                       -fx-background-radius: 8;" />
+      <Button fx:id="selectButton" onAction="#selectGuildName" style="-fx-font-size: 22; -fx-font-weight: bold; -fx-padding: 15; -fx-text-fill: white; -fx-background-color: linear-gradient(to bottom, #d4a574, #8b4513); -fx-background-radius: 8; -fx-cursor: hand;" text="Select" />
 
-      <Text fx:id="errorText"
-            text="Guild Name must have 3-15 characters"
-            fill="YELLOW"
-            visible="false"
-            style="-fx-font-size: 20;" />
+      <Text fx:id="errorText" fill="YELLOW" style="-fx-font-size: 20;" text="Guild Name must have 3-15 characters" visible="false" />
 
    </VBox>
 

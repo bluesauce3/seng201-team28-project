@@ -9,32 +9,34 @@ import java.util.List;
 import java.util.Objects;
 
 public class AdventurerTypes {
-    public static List<AdventurerStats> types = new ArrayList<AdventurerStats>();
+    public static List<Adventurer> types = new ArrayList<Adventurer>();
 
     public static void initialiseTypes() throws IOException {
         types.addAll(loadAdventurerType("fishes"));
         types.addAll(loadAdventurerType("humans"));
         types.addAll(loadAdventurerType("mythicals"));
     }
-    public static List<AdventurerStats> loadAdventurerType(String json) throws IOException {
+    public static List<Adventurer> loadAdventurerType(String json) throws IOException {
         ObjectMapper mapper = new ObjectMapper();
 
         List<AdventurerStats> adventurerStats = mapper.readValue(
 
                 GameManager.class.getResourceAsStream("/jsons/" + json + ".json"),
-                new TypeReference<List<AdventurerStats>>() {}
+                new TypeReference<List<AdventurerStats>>() {
+                }
         );
         adventurerStats.forEach(a -> a.setType(json));
-
-        return adventurerStats;
+        return adventurerStats.stream()
+                .map(Adventurer::new)
+                .toList();
     }
 
-    public static AdventurerStats getAdventurerByName(String name) {
-        for (AdventurerStats stats : types) {
-            if (Objects.equals(stats.name, name)) {
-                return stats;
+    public static Adventurer getAdventurerByName(String name) {
+        for (Adventurer adventurer : types) {
+            if (Objects.equals(adventurer.getName(), name)) {
+                return adventurer;
             }
         }
-        throw new IllegalArgumentException("Adventurer name doesn't exist");
+        throw new Error("Adventurer not found by name!!!");
     }
 }

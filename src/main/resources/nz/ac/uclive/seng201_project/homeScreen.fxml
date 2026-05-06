@@ -1,24 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
-<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="nz.ac.uclive.seng201_project.controllers.HomeScreenController"
-            prefHeight="600.0" prefWidth="800.0"
-            style="-fx-background-color: linear-gradient(to bottom, #1a1a2e, #16213e);">
+<AnchorPane prefHeight="600.0" prefWidth="800.0" style="-fx-background-color: linear-gradient(to bottom, #1a1a2e, #16213e);" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.uclive.seng201_project.controllers.HomeScreenController">
 
-    <VBox alignment="TOP_CENTER" spacing="30" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0" AnchorPane.topAnchor="0" AnchorPane.bottomAnchor="0" style="-fx-padding: 40;">
+    <VBox alignment="TOP_CENTER" spacing="30" style="-fx-padding: 40;" AnchorPane.bottomAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0" AnchorPane.topAnchor="0">
         <!-- Header -->
         <VBox alignment="CENTER" spacing="10">
-            <Label fx:id="guildTitleLabel" text="⚔ ADVENTURE GUILD ⚔" style="-fx-font-size: 36; -fx-font-weight: bold; -fx-text-fill: #ffd700;" alignment="CENTER" />
+            <Label fx:id="guildTitleLabel" alignment="CENTER" style="-fx-font-size: 36; -fx-font-weight: bold; -fx-text-fill: #ffd700;" text="⚔ ADVENTURE GUILD ⚔" />
             <Separator prefWidth="300" style="-fx-border-color: #ffd700; -fx-border-width: 2;" />
-            <Label text="Welcome back, adventurer!" style="-fx-font-size: 14; -fx-text-fill: #e0e0e0;" alignment="CENTER" />
+            <Label alignment="CENTER" style="-fx-font-size: 14; -fx-text-fill: #e0e0e0;" text="Welcome back, adventurer!" />
         </VBox>
 
         <!-- Spacer -->
@@ -26,16 +23,22 @@
 
         <!-- Buttons Container -->
         <VBox alignment="CENTER" spacing="20" style="-fx-padding: 30; -fx-border-radius: 10; -fx-background-color: rgba(0, 0, 0, 0.3); -fx-border-color: #ffd700; -fx-border-width: 2;">
-            <Button text="⚡ START ADVENTURE" onAction="#onStartAdventure" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-padding: 20; -fx-text-fill: white; -fx-background-color: linear-gradient(to bottom, #d4a574, #8b4513); -fx-border-radius: 8; -fx-background-radius: 8; -fx-cursor: hand;" prefWidth="280" />
-            <Button text="🛍 SHOP" onAction="#onShop" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-padding: 20; -fx-text-fill: white; -fx-background-color: linear-gradient(to bottom, #2e7d32, #1b5e20); -fx-border-radius: 8; -fx-background-radius: 8; -fx-cursor: hand;" prefWidth="280" />
-            <Button text="🎒 INVENTORY" onAction="#onInventory" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-padding: 20; -fx-text-fill: white; -fx-background-color: linear-gradient(to bottom, #1565c0, #0d47a1); -fx-border-radius: 8; -fx-background-radius: 8; -fx-cursor: hand;" prefWidth="280" />
+            <Button onAction="#onStartAdventure" prefWidth="280" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-padding: 20; -fx-text-fill: white; -fx-background-color: linear-gradient(to bottom, #d4a574, #8b4513); -fx-border-radius: 8; -fx-background-radius: 8; -fx-cursor: hand;" text="⚡ START ADVENTURE" />
+            <Button onAction="#onShop" prefWidth="280" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-padding: 20; -fx-text-fill: white; -fx-background-color: linear-gradient(to bottom, #2e7d32, #1b5e20); -fx-border-radius: 8; -fx-background-radius: 8; -fx-cursor: hand;" text="🛍 SHOP" />
+            <Button onAction="#onInventory" prefWidth="280" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-padding: 20; -fx-text-fill: white; -fx-background-color: linear-gradient(to bottom, #1565c0, #0d47a1); -fx-border-radius: 8; -fx-background-radius: 8; -fx-cursor: hand;" text="🎒 INVENTORY" />
+            <Button onAction="#onAdventurers" prefWidth="280" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-padding: 20; -fx-text-fill: white; -fx-background-color: linear-gradient(to bottom, #7315c0, #440b6e); -fx-border-radius: 8; -fx-background-radius: 8; -fx-cursor: hand;" text="🚶 ADVENTURERS" />
         </VBox>
 
         <!-- Spacer -->
         <Region VBox.vgrow="ALWAYS" />
 
         <!-- Footer -->
-        <Label text="Gold: 1000 | Level: 1 | Health: 100/100" style="-fx-font-size: 12; -fx-text-fill: #ffd700;" alignment="CENTER" />
+        <Label alignment="CENTER" style="-fx-font-size: 12; -fx-text-fill: #ffd700;" text="Gold: 1000 | Level: 1 | Health: 100/100" />
     </VBox>
+   <Button mnemonicParsing="false" onAction="#quitConfirm" style="-fx-background-color: linear-gradient(to bottom, brown, darkred); -fx-cursor: hand;" text="EXIT" textFill="WHITE" translateX="-10.0" translateY="10.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+      <font>
+         <Font name="System Bold" size="12.0" />
+      </font>
+   </Button>
 
 </AnchorPane>

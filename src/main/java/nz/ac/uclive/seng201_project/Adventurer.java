@@ -1,6 +1,13 @@
 package nz.ac.uclive.seng201_project;
 
+import javafx.scene.Node;
+import javafx.scene.control.Label;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.VBox;
+
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -13,6 +20,7 @@ public class Adventurer {
      * A name so adventurers can easily be told apart.
      */
     private String name;
+    private String type;
     /**
      * Adventurer stats and costs are stored in this map
      * @Stamina How far an adventurer can explore during an expedition.
@@ -21,26 +29,40 @@ public class Adventurer {
      * time they join the 'team', this cost is waived for the starting adventurers).
      * @Pay How much an adventurer must be paid per expedition.
      */
-    private final Map<String, Number> stats = new HashMap<>();
+    private final Map<String, Number> stats = new HashMap<String, Number>();
     /**
      * Item currently attached to adventurer - if no item attached, return null
      */
-    private Item attachedItem;
+    private Item item;
 
-    public Adventurer(String name, double stamina, double perception, int hiringCost, int pay) {
+    private final Map<String, Map<String, String>> typeMap = Map.of(
+            "Fish", Map.of(
+                    "color", "green"
+            ),
+            "Human", Map.of(
+                    "color", "blue"
+            ),
+            "Mythical", Map.of(
+                    "color", "red"
+            )
+    );
+
+    public Adventurer(String name, String type, double stamina, double perception, int hiringCost, int pay) {
         this.name = name;
+        this.type = type;
 
         stats.put("Stamina", stamina);
         stats.put("Perception", perception);
         stats.put("Hiring Cost", hiringCost);
         stats.put("Pay", pay);
 
-        this.attachedItem = null;
+        this.item = null;
     }
 
     public Adventurer(AdventurerStats adventurerStats) {
         this(
                 adventurerStats.name,
+                adventurerStats.type,
                 adventurerStats.stamina,
                 adventurerStats.perception,
                 adventurerStats.hiringCost,
@@ -48,22 +70,17 @@ public class Adventurer {
         );
     }
 
-    public Adventurer(String name) {
-        //Used when clicking on Adventurer card
-        this(AdventurerTypes.getAdventurerByName(name));
+    public void setItem(Item item) {
+        removeItem();
+        this.item = item;
+        item.use(this);
     }
 
-    public void setAttachedItem(Item attachedItem) {
-        removeAttachedItem();
-        this.attachedItem = attachedItem;
-        attachedItem.use(this);
-    }
-
-    public void removeAttachedItem() {
-        if (attachedItem != null) {
-            attachedItem.remove(this);
+    public void removeItem() {
+        if (item != null) {
+            item.remove(this);
         }
-        attachedItem = null;
+        item = null;
     }
 
     public Number getStat(String stat) {
@@ -74,8 +91,37 @@ public class Adventurer {
         stats.replace(stat, newValue);
     }
 
+    public void setAdventurerCard(VBox adventurer) {
+        List<Node> children = adventurer.getChildren();
+        ImageView imageView = (ImageView) children.getFirst();
+        //format the adventurer card
+        adventurer.getChildren().getFirst().setStyle(
+                "-fx-background-color: " + typeMap.get(type).get("color") + ";");
+        String filename = name.toLowerCase().replaceAll(" ", "") + ".png";
+        imageView.setImage(new Image("file:src/main/resources/Images/" + filename));
+        List<Node> statLabels = children.subList(1, 6);
+        List<Object> statValues = List.of(
+                name,
+                stats.get("Stamina"),
+                stats.get("Perception"),
+                stats.get("Hiring Cost"),
+                stats.get("Pay"));
+        for (int j=0; j<statLabels.size(); j++) {
+            Label stat = (Label) statLabels.get(j);
+            stat.setText(stat.getText() + statValues.get(j).toString());
+        }
+    }
+
     @Override
     public String toString() {
         return name + " Adventurer";
+    }
+
+    public String getType() {
+        return type;
+    }
+
+    public String getName() {
+        return name;
     }
 }

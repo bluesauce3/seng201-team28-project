@@ -6,7 +6,7 @@ import javafx.scene.control.ListView;
 import javafx.scene.control.TextArea;
 import nz.ac.uclive.seng201_project.SceneManager;
 
-public class InventoryController {
+public class    InventoryController {
 
     @FXML private ListView<String> inventoryListView;
     @FXML private Label itemNameLabel;

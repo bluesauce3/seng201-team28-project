@@ -1,5 +1,6 @@
 package nz.ac.uclive.seng201_project.controllers;
 
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import nz.ac.uclive.seng201_project.GameManager;
@@ -32,5 +33,15 @@ public class HomeScreenController {
     @FXML
     public void onInventory() {
         SceneManager.showOverlay("inventory.fxml");
+    }
+
+    @FXML
+    public void quitConfirm() {
+        System.out.println("test22323");
+        SceneManager.showOverlay("quitConfirm.fxml");
+    }
+
+    public void onAdventurers(ActionEvent actionEvent) {
+        SceneManager.showOverlay("adventurers.fxml");
     }
 }
