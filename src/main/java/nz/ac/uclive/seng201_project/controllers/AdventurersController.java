@@ -20,7 +20,7 @@ public class AdventurersController {
     @FXML
     public void initialize() {
         List<Node> activeAdventurerCardNodes = active.getChildren();
-        List<Adventurer> activeAdventurers = GameManager.guild.getActiveAdventurers();
+        List<Adventurer> activeAdventurers = GameManager.getActiveAdventurers();
         for (int i = 0; i < activeAdventurerCardNodes.size(); i++) {
             if (i < activeAdventurers.size()) {
                 activeAdventurers.get(i).setAdventurerCard((VBox) activeAdventurerCardNodes.get(i));
@@ -29,7 +29,7 @@ public class AdventurersController {
             }
         }
         List<Node> benchAdventurerCardNodes = bench.getChildren();
-        List<Adventurer> benchAdventurers = GameManager.guild.getAdventurers()
+        List<Adventurer> benchAdventurers = GameManager.getAdventurers()
                 .stream()
                 .filter(p -> !activeAdventurers.contains(p))
                 .toList();

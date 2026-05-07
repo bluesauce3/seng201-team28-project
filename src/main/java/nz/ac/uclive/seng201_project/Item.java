@@ -34,6 +34,10 @@ public class Item {
         return name;
     }
 
+    public int getCost() {
+        return (int) Math.round(cost);
+    }
+
     public String getDescription() {
         return description;
     }

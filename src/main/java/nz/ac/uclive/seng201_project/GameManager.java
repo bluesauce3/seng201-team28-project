@@ -1,6 +1,5 @@
 package nz.ac.uclive.seng201_project;
 
-import nz.ac.uclive.seng201_project.enums.*;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -15,6 +14,10 @@ public class GameManager {
     private static int numExpeditions;
     private static int currency;
     private static GameState gameState;
+    private static String guildName;
+    private static final List<Adventurer> adventurers = new ArrayList<>();
+    private static final List<Adventurer> activeAdventurers = new ArrayList<>();
+    private static final List<Item> inventory = new ArrayList<>();
     public static final Guild guild = new Guild();
     private static List<Integer> shopItemIndexes = new ArrayList<Integer>();
     private static final Map<String, Integer> purchasedCounts = new HashMap<>();
@@ -31,14 +34,15 @@ public class GameManager {
     public static Difficulty getDifficulty() {
         return difficulty;
     }
-    public static void setGuildName(String guildName) {
-        guild.setName(guildName);
+    public static void setGuildName(String newGuildName) {
+        guildName = newGuildName;
     }
     public static String getGuildName() {
-        return guild.getName();
+        return guildName;
     }
     public static String viewGuild() {
-        return guild.toString();
+        return "All Adventurers: " + adventurers.toString() +
+                "\nActive Adventurers: " + activeAdventurers.toString();
     }
     public static void setCurrency(int newCurrency) {
         currency = newCurrency;
@@ -54,7 +58,16 @@ public class GameManager {
     }
 
     public static void addAdventurerToGuild(Adventurer adventurer) {
-        guild.addAdventurer(adventurer);
+        if (adventurers.size() < 10) {
+            adventurers.add(adventurer);
+            if (activeAdventurers.size() < 5) {
+                activeAdventurers.add(adventurer);
+            }
+        }
+    }
+
+    public static List<Adventurer> getActiveAdventurers() {
+        return activeAdventurers;
     }
 
     public static int getPurchased(String itemName) {
@@ -63,6 +76,21 @@ public class GameManager {
 
     public static void addPurchase(String itemName) {
         purchasedCounts.put(itemName, getPurchased(itemName) + 1);
+    }
+    public static List<Adventurer> getAdventurers() {
+        return adventurers;
+    }
+
+    public static void addToInventory(Item item) {
+        inventory.add(item);
+    }
+
+    public static void removeFromInventory(Item item) {
+        inventory.remove(item);
+    }
+
+    public static List<Item> getInventory() {
+        return inventory;
     }
 
     public static void addItemToInventory(Item item) {

@@ -1,19 +1,16 @@
 package nz.ac.uclive.seng201_project.controllers;
 
-import javafx.application.Platform;
-import javafx.beans.value.ChangeListener;
-import javafx.event.*;
+import java.util.Objects;
+
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.Node;
-import javafx.scene.control.*;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.Slider;
 import javafx.scene.layout.StackPane;
 import nz.ac.uclive.seng201_project.GameManager;
 import nz.ac.uclive.seng201_project.SceneManager;
 import nz.ac.uclive.seng201_project.enums.Difficulty;
-
-import java.util.Objects;
-
-import static nz.ac.uclive.seng201_project.SceneManager.stage;
 
 public class DiffSelectionController {
     @FXML private Button easyButton;
@@ -23,6 +20,10 @@ public class DiffSelectionController {
     @FXML private Button selectButton;
     @FXML private Label numExpeditionsLabel;
     @FXML private Label errorText;
+
+    private final int EASYSTARTINGCURRENCY = 1000;
+    private final int MEDIUMSTARTINGCURRENCY = 750;
+    private final int HARDSTARTINGCURRENCY = 500;
 
     /**
      * Swap between selected difficulty based on toggleButton presses
@@ -66,9 +67,9 @@ public class DiffSelectionController {
     public void proceed() {
         if (GameManager.getDifficulty() != null) {
             switch (GameManager.getDifficulty()) {
-                case EASY -> GameManager.setCurrency(200);
-                case MEDIUM -> GameManager.setCurrency(150);
-                case HARD -> GameManager.setCurrency(100);
+                case EASY -> GameManager.setCurrency(EASYSTARTINGCURRENCY);
+                case MEDIUM -> GameManager.setCurrency(MEDIUMSTARTINGCURRENCY);
+                case HARD -> GameManager.setCurrency(HARDSTARTINGCURRENCY);
             }
             SceneManager.switchView("startingAdventurer.fxml");
         } else {
