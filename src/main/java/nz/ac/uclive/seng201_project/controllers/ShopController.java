@@ -2,6 +2,7 @@ package nz.ac.uclive.seng201_project.controllers;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
+
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -89,6 +90,7 @@ public class ShopController {
     }
 
     private void updateGoldLabel() {
+        System.out.println("Gold: " + GameManager.getCurrency());
         goldLabel.setText("Gold: " + GameManager.getCurrency());
     }
 
@@ -105,9 +107,9 @@ public class ShopController {
     public static class ShopItem {
         public String name;
         public double cost;
-        public String stat;
-        public String operation;
-        public double effect;
+        public String[] stat;
+        public String[] operation;
+        public double[] effect;
         public String description;
         public int maxPurchases;
 

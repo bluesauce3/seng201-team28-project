@@ -1,29 +1,29 @@
 [
   {
-    "name": "Health Potion",
+    "name": "Coffee",
     "cost": 20.0,
-    "stat": "stamina",
-    "operation": "+",
-    "effect": 50,
-    "description": "Restores 50 stamina.",
-    "maxPurchases": 5
-  },
-  {
-    "name": "Iron Shield",
-    "cost": 120.0,
-    "stat": "strength",
-    "operation": "+",
-    "effect": 5,
-    "description": "A sturdy shield that raises strength by 5.",
+    "stat": ["stamina"],
+    "operation": ["*"],
+    "effect": [1.1],
+    "description": "Increases stamina by 10%.",
     "maxPurchases": 2
   },
   {
-    "name": "Speed Boots",
+    "name": "Goggles",
+    "cost": 40.0,
+    "stat": ["perception"],
+    "operation": ["*"],
+    "effect": [1.1],
+    "description": "Goggles that raise perception by 10%.",
+    "maxPurchases": 2
+  },
+  {
+    "name": "Super potion",
     "cost": 90.0,
-    "stat": "agility",
-    "operation": "+",
-    "effect": 8,
-    "description": "Light boots that increase agility by 8.",
+    "stat": ["stamina", "perception"],
+    "operation": ["*", "*"],
+    "effect": [1.1, 1.1],
+    "description": "Super potion that increases stamina and perception by 10%.",
     "maxPurchases": 3
   }
 ]
