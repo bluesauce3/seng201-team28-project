@@ -17,7 +17,6 @@ public class GameManager {
     private static String guildName;
     private static final List<Adventurer> adventurers = new ArrayList<>();
     private static final List<Adventurer> activeAdventurers = new ArrayList<>();
-    private static final List<Item> inventory = new ArrayList<>();
     public static final Guild guild = new Guild();
     private static List<Integer> shopItemIndexes = new ArrayList<Integer>();
     private static final Map<String, Integer> purchasedCounts = new HashMap<>();
