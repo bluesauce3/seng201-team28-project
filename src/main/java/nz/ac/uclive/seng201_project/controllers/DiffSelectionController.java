@@ -35,19 +35,16 @@ public class DiffSelectionController {
             easyButton.setStyle("-fx-background-color: DarkGray");
             normalButton.setStyle("-fx-background-color: LightGray");
             hardButton.setStyle("-fx-background-color: LightGray");
-            System.out.println(GameManager.getDifficulty());
         } else if (Objects.equals(buttonID, "normalButton")) {
             GameManager.setDifficulty(Difficulty.MEDIUM);
             easyButton.setStyle("-fx-background-color: LightGray");
             normalButton.setStyle("-fx-background-color: DarkGray");
             hardButton.setStyle("-fx-background-color: LightGray");
-            System.out.println(GameManager.getDifficulty());
         } else if (Objects.equals(buttonID, "hardButton")) {
             GameManager.setDifficulty(Difficulty.HARD);
             easyButton.setStyle("-fx-background-color: LightGray");
             normalButton.setStyle("-fx-background-color: LightGray");
             hardButton.setStyle("-fx-background-color: DarkGray");
-            System.out.println(GameManager.getDifficulty());
         }
     }
 
@@ -67,8 +64,12 @@ public class DiffSelectionController {
     }
 
     public void proceed() {
-        System.out.println(GameManager.getDifficulty());
         if (GameManager.getDifficulty() != null) {
+            switch (GameManager.getDifficulty()) {
+                case EASY -> GameManager.setCurrency(200);
+                case MEDIUM -> GameManager.setCurrency(150);
+                case HARD -> GameManager.setCurrency(100);
+            }
             SceneManager.switchView("startingAdventurer.fxml");
         } else {
             errorText.setVisible(true);

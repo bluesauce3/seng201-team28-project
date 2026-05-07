@@ -1,62 +1,90 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.control.ListView?>
 <?import javafx.scene.control.Separator?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="nz.ac.uclive.seng201_project.controllers.ShopController"
-            maxWidth="1.7976931348623157E308" maxHeight="1.7976931348623157E308"
-            style="-fx-background-color: linear-gradient(to bottom, #1a1a2e, #16213e);">
+<AnchorPane style="-fx-background-color: linear-gradient(to bottom, #1a1a2e, #16213e);" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.uclive.seng201_project.controllers.ShopController">
 
-    <HBox spacing="20" AnchorPane.topAnchor="0" AnchorPane.bottomAnchor="0"
-          AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0"
-          style="-fx-padding: 30;">
+    <VBox alignment="CENTER" spacing="10.0" AnchorPane.bottomAnchor="20" AnchorPane.leftAnchor="20" AnchorPane.rightAnchor="20" AnchorPane.topAnchor="20">
 
-        <!-- Left panel: item list -->
-        <VBox spacing="15" prefWidth="340" HBox.hgrow="NEVER">
-            <Label text="🛍 SHOP" style="-fx-font-size: 30; -fx-font-weight: bold; -fx-text-fill: #ffd700;" />
-            <Separator style="-fx-border-color: #ffd700;" />
-            <Label text="Available Items" style="-fx-font-size: 14; -fx-text-fill: #e0e0e0;" />
-            <ListView fx:id="itemListView" VBox.vgrow="ALWAYS"
-                      style="-fx-background-color: rgba(0,0,0,0.4); -fx-border-color: #ffd700; -fx-border-width: 1; -fx-text-fill: white; -fx-font-size: 14;" />
-            <Label fx:id="goldLabel" text="Gold: 1000"
-                   style="-fx-font-size: 16; -fx-font-weight: bold; -fx-text-fill: #ffd700;" />
-        </VBox>
+        <!-- Header -->
+        <HBox alignment="CENTER_LEFT" spacing="20">
+            <Label style="-fx-font-size: 34; -fx-font-weight: bold; -fx-text-fill: #ffd700;" text="🛍 OCEAN SHOP" />
 
-        <!-- Right panel: item detail + buy -->
-        <VBox spacing="20" HBox.hgrow="ALWAYS"
-              style="-fx-padding: 20; -fx-background-color: rgba(0,0,0,0.3); -fx-border-color: #ffd700; -fx-border-width: 2; -fx-border-radius: 10; -fx-background-radius: 10;">
+            <Region HBox.hgrow="ALWAYS" />
 
-            <Label text="Item Details" style="-fx-font-size: 20; -fx-font-weight: bold; -fx-text-fill: #ffd700;" />
-            <Separator style="-fx-border-color: #555;" />
+            <Label fx:id="goldLabel" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #ffd700;" text="Gold: 1000" />
+        </HBox>
 
-            <Label fx:id="itemNameLabel" text="Select an item"
-                   style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: white;" />
-            <Label fx:id="itemDescLabel" text="—"
-                   style="-fx-font-size: 14; -fx-text-fill: #cccccc;" wrapText="true" />
-            <Label fx:id="itemCostLabel" text=""
-                   style="-fx-font-size: 18; -fx-text-fill: #ffd700;" />
-            <Label fx:id="statusLabel" text=""
-                   style="-fx-font-size: 13; -fx-text-fill: #ffdf80;" wrapText="true" />
+        <Separator style="-fx-border-color: #ffd700;" />
 
-            <Region VBox.vgrow="ALWAYS" />
+        <!-- Shop slots -->
+        <HBox alignment="CENTER" spacing="25" VBox.vgrow="ALWAYS">
 
-            <HBox spacing="15">
-                <Button fx:id="buyButton" text="Buy" onAction="#onBuy"
-                        prefWidth="120" prefHeight="45"
-                        style="-fx-font-size: 16; -fx-font-weight: bold; -fx-text-fill: white; -fx-background-color: linear-gradient(to bottom, #2e7d32, #1b5e20); -fx-background-radius: 8; -fx-cursor: hand;" />
-                <Button text="Back" onAction="#onBack"
-                        prefWidth="120" prefHeight="45"
-                        style="-fx-font-size: 16; -fx-font-weight: bold; -fx-text-fill: white; -fx-background-color: linear-gradient(to bottom, #555, #333); -fx-background-radius: 8; -fx-cursor: hand;" />
-            </HBox>
-        </VBox>
-    </HBox>
+            <!-- SLOT 1 -->
+            <VBox alignment="TOP_CENTER" prefWidth="260" spacing="12" style="-fx-background-color: rgba(0,0,0,0.35);                          -fx-border-color: #4fc3f7;                          -fx-border-radius: 14;                          -fx-background-radius: 14;                          -fx-padding: 18;">
+
+                <ImageView fx:id="itemImage1" fitHeight="140" fitWidth="140" preserveRatio="true" />
+
+                <Label fx:id="itemName1" style="-fx-font-size: 22;                               -fx-font-weight: bold;                               -fx-text-fill: white;" text="Shell Necklace" wrapText="true" />
+
+                <Label fx:id="itemDesc1" style="-fx-font-size: 13;                               -fx-text-fill: #d0d0d0;" text="A polished shell necklace that improves perception." wrapText="true" />
+
+                <Label fx:id="itemStats1" style="-fx-font-size: 15;                               -fx-font-weight: bold;                               -fx-text-fill: #80deea;" text="+1 Perception" />
+
+                <Label fx:id="itemCost1" style="-fx-font-size: 18;                               -fx-text-fill: #ffd700;" text="Cost: 4 Gold" />
+
+                <Region VBox.vgrow="ALWAYS" />
+
+                <Button fx:id="buyButton1" onAction="#onBuySlot1" prefHeight="42" prefWidth="140" style="-fx-font-size: 16;                                -fx-font-weight: bold;                                -fx-text-fill: white;                                -fx-background-color: linear-gradient(to bottom, #26a69a, #00695c);                                -fx-background-radius: 10;                                -fx-cursor: hand;" text="Buy" />
+            </VBox>
+
+            <!-- SLOT 2 -->
+            <VBox alignment="TOP_CENTER" prefWidth="260" spacing="12" style="-fx-background-color: rgba(0,0,0,0.35);                          -fx-border-color: #4fc3f7;                          -fx-border-radius: 14;                          -fx-background-radius: 14;                          -fx-padding: 18;">
+
+                <ImageView fx:id="itemImage2" fitHeight="140" fitWidth="140" preserveRatio="true" />
+
+                <Label fx:id="itemName2" style="-fx-font-size: 22;                               -fx-font-weight: bold;                               -fx-text-fill: white;" text="Seaweed Wrap" wrapText="true" />
+
+                <Label fx:id="itemDesc2" style="-fx-font-size: 13;                               -fx-text-fill: #d0d0d0;" text="Fresh seaweed bindings that improve stamina." wrapText="true" />
+
+                <Label fx:id="itemStats2" style="-fx-font-size: 15;                               -fx-font-weight: bold;                               -fx-text-fill: #80deea;" text="+1 Stamina" />
+
+                <Label fx:id="itemCost2" style="-fx-font-size: 18;                               -fx-text-fill: #ffd700;" text="Cost: 3 Gold" />
+
+                <Region VBox.vgrow="ALWAYS" />
+
+                <Button fx:id="buyButton2" onAction="#onBuySlot2" prefHeight="42" prefWidth="140" style="-fx-font-size: 16;                                -fx-font-weight: bold;                                -fx-text-fill: white;                                -fx-background-color: linear-gradient(to bottom, #26a69a, #00695c);                                -fx-background-radius: 10;                                -fx-cursor: hand;" text="Buy" />
+            </VBox>
+
+            <!-- SLOT 3 -->
+            <VBox alignment="TOP_CENTER" prefWidth="260" spacing="12" style="-fx-background-color: rgba(0,0,0,0.35);                          -fx-border-color: #4fc3f7;                          -fx-border-radius: 14;                          -fx-background-radius: 14;                          -fx-padding: 18;">
+
+                <ImageView fx:id="itemImage3" fitHeight="140" fitWidth="140" preserveRatio="true" />
+
+                <Label fx:id="itemName3" style="-fx-font-size: 22;                               -fx-font-weight: bold;                               -fx-text-fill: white;" text="Lucky Starfish" wrapText="true" />
+
+                <Label fx:id="itemDesc3" style="-fx-font-size: 13;                               -fx-text-fill: #d0d0d0;" text="A lucky charm that keeps crew costs lower." wrapText="true" />
+
+                <Label fx:id="itemStats3" style="-fx-font-size: 15;                               -fx-font-weight: bold;                               -fx-text-fill: #80deea;" text="-1 Pay" />
+
+                <Label fx:id="itemCost3" style="-fx-font-size: 18;                               -fx-text-fill: #ffd700;" text="Cost: 5 Gold" />
+
+                <Region VBox.vgrow="ALWAYS" />
+
+                <Button fx:id="buyButton3" onAction="#onBuySlot3" prefHeight="42" prefWidth="140" style="-fx-font-size: 16;                                -fx-font-weight: bold;                                -fx-text-fill: white;                                -fx-background-color: linear-gradient(to bottom, #26a69a, #00695c);                                -fx-background-radius: 10;                                -fx-cursor: hand;" text="Buy" />
+            </VBox>
+        </HBox>
+
+        <!-- Bottom bar -->
+        <HBox alignment="CENTER_RIGHT" spacing="50.0">
+            <Button onAction="#onBack" prefHeight="45" prefWidth="140" style="-fx-font-size: 16;                            -fx-font-weight: bold;                            -fx-text-fill: white;                            -fx-background-color: linear-gradient(to bottom, #555, #333);                            -fx-background-radius: 10;                            -fx-cursor: hand;" text="Back" />
+        </HBox>
+    </VBox>
 </AnchorPane>

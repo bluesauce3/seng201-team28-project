@@ -2,6 +2,10 @@ package nz.ac.uclive.seng201_project;
 
 import nz.ac.uclive.seng201_project.enums.*;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 import nz.ac.uclive.seng201_project.enums.Difficulty;
 import nz.ac.uclive.seng201_project.enums.GameState;
@@ -12,6 +16,9 @@ public class GameManager {
     private static int currency;
     private static GameState gameState;
     public static final Guild guild = new Guild();
+    private static List<Integer> shopItemIndexes = new ArrayList<Integer>();
+    private static final Map<String, Integer> purchasedCounts = new HashMap<>();
+    private static final List<Item> inventory = new ArrayList<Item>();
 
 
     public static void initialise() throws IOException {
@@ -50,5 +57,23 @@ public class GameManager {
         guild.addAdventurer(adventurer);
     }
 
+    public static int getPurchased(String itemName) {
+        return purchasedCounts.getOrDefault(itemName, 0);
+    }
 
+    public static void addPurchase(String itemName) {
+        purchasedCounts.put(itemName, getPurchased(itemName) + 1);
+    }
+
+    public static void addItemToInventory(Item item) {
+        inventory.add(item);
+    }
+
+    public static List<Integer> getShopItemIndexes() {
+        return shopItemIndexes;
+    }
+
+    public static void addShopItemIndex(int itemIndex) {
+        shopItemIndexes.add(itemIndex);
+    }
 }
