@@ -8,6 +8,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import nz.ac.uclive.seng201_project.GameManager;
+import nz.ac.uclive.seng201_project.Item;
 import nz.ac.uclive.seng201_project.SceneManager;
 
 import java.io.IOException;
@@ -17,7 +18,7 @@ import java.util.Map;
 
 public class ShopController {
 
-    @FXML private ListView<ShopItem> itemListView;
+    @FXML private ListView<Item> itemListView;
     @FXML private Label itemNameLabel;
     @FXML private Label itemDescLabel;
     @FXML private Label itemCostLabel;
@@ -34,9 +35,9 @@ public class ShopController {
 
         ObjectMapper mapper = new ObjectMapper();
         try {
-            List<ShopItem> items = mapper.readValue(
+            List<Item> items = mapper.readValue(
                 GameManager.class.getResourceAsStream("/jsons/items.json"),
-                new TypeReference<List<ShopItem>>() {}
+                new TypeReference<List<Item>>() {}
             );
             itemListView.getItems().setAll(items);
         } catch (IOException e) {
@@ -55,20 +56,20 @@ public class ShopController {
 
     @FXML
     public void onBuy() {
-        ShopItem selected = itemListView.getSelectionModel().getSelectedItem();
+        Item selected = itemListView.getSelectionModel().getSelectedItem();
         if (selected == null) {
             statusLabel.setText("Select an item first.");
             return;
         }
 
-        int purchased = purchasedCounts.getOrDefault(selected.name, 0);
+        int purchased = purchasedCounts.getOrDefault(selected.getName(), 0);
         if (purchased >= selected.maxPurchases) {
-            statusLabel.setText("Reached max purchases for " + selected.name + ".");
+            statusLabel.setText("Reached max purchases for " + selected.getName() + ".");
             buyButton.setDisable(true);
             return;
         }
 
-        int cost = selected.getCostAsInt();
+        int cost = selected.getCost();
         int currentCurrency = GameManager.getCurrency();
         if (currentCurrency < cost) {
             statusLabel.setText("Not enough gold.");
@@ -76,12 +77,12 @@ public class ShopController {
         }
 
         GameManager.changeCurrency(-cost);
-        purchasedCounts.put(selected.name, purchased + 1);
+        purchasedCounts.put(selected.getName(), purchased + 1);
+        GameManager.addToInventory(selected);
         updateGoldLabel();
         updateSelectedItemDetails(selected);
 
-        // TODO: add purchased item to player inventory once inventory model exists
-        statusLabel.setText("Bought " + selected.name + ".");
+        statusLabel.setText("Bought " + selected.getName() + ".");
     }
 
     @FXML
@@ -94,32 +95,13 @@ public class ShopController {
         goldLabel.setText("Gold: " + GameManager.getCurrency());
     }
 
-    private void updateSelectedItemDetails(ShopItem selected) {
-        int purchased = purchasedCounts.getOrDefault(selected.name, 0);
+    private void updateSelectedItemDetails(Item selected) {
+        int purchased = purchasedCounts.getOrDefault(selected.getName(), 0);
         int remaining = Math.max(0, selected.maxPurchases - purchased);
 
-        itemNameLabel.setText(selected.name);
-        itemCostLabel.setText("Cost: " + selected.getCostAsInt() + "g | Remaining: " + remaining + "/" + selected.maxPurchases);
-        itemDescLabel.setText(selected.description);
+        itemNameLabel.setText(selected.getName());
+        itemCostLabel.setText("Cost: " + selected.getCost() + "g | Remaining: " + remaining + "/" + selected.maxPurchases);
+        itemDescLabel.setText(selected.getDescription());
         buyButton.setDisable(remaining <= 0);
-    }
-
-    public static class ShopItem {
-        public String name;
-        public double cost;
-        public String[] stat;
-        public String[] operation;
-        public double[] effect;
-        public String description;
-        public int maxPurchases;
-
-        public int getCostAsInt() {
-            return (int) Math.round(cost);
-        }
-
-        @Override
-        public String toString() {
-            return name + " - " + getCostAsInt() + "g";
-        }
     }
 }

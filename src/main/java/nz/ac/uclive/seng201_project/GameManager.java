@@ -15,6 +15,7 @@ public class GameManager {
     private static String guildName;
     private static final List<Adventurer> adventurers = new ArrayList<>();
     private static final List<Adventurer> activeAdventurers = new ArrayList<>();
+    private static final List<Item> inventory = new ArrayList<>();
 
 
     public static void initialise() throws IOException {
@@ -67,5 +68,16 @@ public class GameManager {
         return adventurers;
     }
 
+    public static void addToInventory(Item item) {
+        inventory.add(item);
+    }
+
+    public static void removeFromInventory(Item item) {
+        inventory.remove(item);
+    }
+
+    public static List<Item> getInventory() {
+        return inventory;
+    }
 
 }

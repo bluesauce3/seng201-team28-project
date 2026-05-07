@@ -6,35 +6,43 @@ public class Item {
     /**
      * Name of the item
      */
-    private final String name;
+    public String name;
     /**
      * Cost of the item when purchased from the shop
      */
-    private final int cost;
+    public double cost;
     /**
-     * Stat on the adventurer to be affected by this item
+     * Stats on the adventurer to be affected by this item
      */
-    private String stat;
+    public String[] stat;
     /**
-     * String representation of operation to be done to stat
+     * String representation of operations to be done to stats
      */
-    private String operation;
+    public String[] operation;
     /**
-     * Coefficient or constant to impact the adventurer's stat
+     * Coefficients or constants to impact the adventurer's stats
      */
-    private Number effect;
+    public double[] effect;
     /**
      * Description of the item
      */
-    private String description;
+    public String description;
+    /**
+     * Maximum number of times this item can be purchased
+     */
+    public int maxPurchases;
 
-    Item(String name, int cost, String stat, String operation, Number effect, String description) {
+    public Item() {
+    }
+
+    public Item(String name, double cost, String[] stat, String[] operation, double[] effect, String description, int maxPurchases) {
         this.name = name;
         this.cost = cost;
         this.stat = stat;
         this.operation = operation;
         this.effect = effect;
         this.description = description;
+        this.maxPurchases = maxPurchases;
     }
 
     public String getName() {
@@ -42,7 +50,11 @@ public class Item {
     }
 
     public int getCost() {
-        return cost;
+        return (int) Math.round(cost);
+    }
+
+    public String getDescription() {
+        return description;
     }
 
     /**
@@ -50,18 +62,27 @@ public class Item {
      * @param adventurer
      */
     public void use(Adventurer adventurer) {
-        if (Objects.equals(operation, "+")) {
-            adventurer.setStat(stat, (double) adventurer.getStat(stat) + (double) effect);
-        } else if (Objects.equals(operation, "*")) {
-            adventurer.setStat(stat, (double) adventurer.getStat(stat) * (double) effect);
+        for (int i = 0; i < stat.length; i++) {
+            if (Objects.equals(operation[i], "+")) {
+                adventurer.setStat(stat[i], (double) adventurer.getStat(stat[i]) + effect[i]);
+            } else if (Objects.equals(operation[i], "*")) {
+                adventurer.setStat(stat[i], (double) adventurer.getStat(stat[i]) * effect[i]);
+            }
         }
     }
 
     public void remove(Adventurer adventurer) {
-        if (Objects.equals(operation, "+")) {
-            adventurer.setStat(stat, (double) adventurer.getStat(stat) - (double) effect);
-        } else if (Objects.equals(operation, "*")) {
-            adventurer.setStat(stat, (double) adventurer.getStat(stat) / (double) effect);
+        for (int i = 0; i < stat.length; i++) {
+            if (Objects.equals(operation[i], "+")) {
+                adventurer.setStat(stat[i], (double) adventurer.getStat(stat[i]) - effect[i]);
+            } else if (Objects.equals(operation[i], "*")) {
+                adventurer.setStat(stat[i], (double) adventurer.getStat(stat[i]) / effect[i]);
+            }
         }
+    }
+
+    @Override
+    public String toString() {
+        return name + " - " + getCost() + "g";
     }
 }

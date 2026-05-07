@@ -4,47 +4,50 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextArea;
+import nz.ac.uclive.seng201_project.GameManager;
+import nz.ac.uclive.seng201_project.Item;
 import nz.ac.uclive.seng201_project.SceneManager;
 
-public class    InventoryController {
+public class InventoryController {
 
-    @FXML private ListView<String> inventoryListView;
+    @FXML private ListView<Item> inventoryListView;
     @FXML private Label itemNameLabel;
     @FXML private Label itemTypeLabel;
     @FXML private TextArea itemDescArea;
 
     @FXML
     public void initialize() {
-        // TODO: populate from player's actual inventory
-        inventoryListView.getItems().addAll(
-            "Health Potion x2",
-            "Iron Shield",
-            "Speed Boots"
-        );
+        inventoryListView.getItems().setAll(GameManager.getInventory());
 
         inventoryListView.getSelectionModel().selectedItemProperty().addListener(
             (obs, old, selected) -> {
                 if (selected != null) {
-                    itemNameLabel.setText(selected);
-                    itemTypeLabel.setText("Type: Consumable");   // TODO: use real item type
-                    itemDescArea.setText("(Description placeholder for " + selected + ")");
+                    updateSelectedItemDetails(selected);
                 }
             }
         );
     }
 
+    private void updateSelectedItemDetails(Item selected) {
+        itemNameLabel.setText(selected.getName());
+        itemTypeLabel.setText("Type: Attatchable");
+        itemDescArea.setText(selected.getDescription());
+    }
+
     @FXML
     public void onUse() {
-        String selected = inventoryListView.getSelectionModel().getSelectedItem();
+        Item selected = inventoryListView.getSelectionModel().getSelectedItem();
         if (selected == null) return;
-        // TODO: apply item effect, remove from inventory
+        // TODO: apply item effect to selected adventurer, remove from inventory
+        GameManager.removeFromInventory(selected);
+        inventoryListView.getItems().remove(selected);
     }
 
     @FXML
     public void onDrop() {
-        String selected = inventoryListView.getSelectionModel().getSelectedItem();
+        Item selected = inventoryListView.getSelectionModel().getSelectedItem();
         if (selected == null) return;
-        // TODO: remove item from inventory
+        GameManager.removeFromInventory(selected);
         inventoryListView.getItems().remove(selected);
     }
 
