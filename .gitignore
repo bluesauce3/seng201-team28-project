@@ -35,6 +35,7 @@ build/
 **/.gradle/
 *.hprof
 *.class
+bin/
 out/
 **/out/
 
