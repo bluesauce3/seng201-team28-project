@@ -18,6 +18,13 @@ public class InventoryController {
     @FXML
     public void initialize() {
         inventoryListView.getItems().setAll(GameManager.getInventory());
+        inventoryListView.setCellFactory(list -> new javafx.scene.control.ListCell<>() {
+            @Override
+            protected void updateItem(Item item, boolean empty) {
+                super.updateItem(item, empty);
+                setText(empty || item == null ? "" : item.getName());
+            }
+        });
 
         inventoryListView.getSelectionModel().selectedItemProperty().addListener(
             (obs, old, selected) -> {
