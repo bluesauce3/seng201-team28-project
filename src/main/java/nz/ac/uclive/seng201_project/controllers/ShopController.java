@@ -8,6 +8,8 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.VBox;
 import nz.ac.uclive.seng201_project.GameManager;
 import nz.ac.uclive.seng201_project.Item;
 import nz.ac.uclive.seng201_project.SceneManager;
@@ -18,6 +20,16 @@ import java.util.List;
 import java.util.Random;
 
 public class ShopController {
+
+    public VBox adventurer1;
+    public VBox adventurer2;
+    public VBox adventurer3;
+    public ImageView adventurerImage1;
+    public ImageView adventurerImage2;
+    public ImageView adventurerImage3;
+    public Button buyButtonA1;
+    public Button buyButtonA2;
+    public Button buyButtonA3;
 
     @FXML private Label goldLabel;
 
@@ -193,5 +205,8 @@ public class ShopController {
 
     private String capitalize(String text) {
         return text.substring(0, 1).toUpperCase() + text.substring(1);
+    }
+
+    public void adventurerClicked(MouseEvent mouseEvent) {
     }
 }

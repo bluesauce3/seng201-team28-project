@@ -81,6 +81,74 @@
                 <Button fx:id="buyButton3" onAction="#onBuySlot3" prefHeight="42" prefWidth="140" style="-fx-font-size: 16;                                -fx-font-weight: bold;                                -fx-text-fill: white;                                -fx-background-color: linear-gradient(to bottom, #26a69a, #00695c);                                -fx-background-radius: 10;                                -fx-cursor: hand;" text="Buy" />
             </VBox>
         </HBox>
+        <!-- ADVENTURERS -->
+      <HBox alignment="CENTER" maxWidth="1.7976931348623157E308" spacing="25.0" VBox.vgrow="ALWAYS">
+         <children>
+             <VBox fx:id="adventurer1" alignment="TOP_CENTER" onMouseClicked="#adventurerClicked" prefWidth="260" spacing="12" style="-fx-background-color: rgba(0,0,0,0.35);              -fx-border-color: #4fc3f7;              -fx-border-radius: 14;              -fx-background-radius: 14;              -fx-padding: 18;" HBox.hgrow="ALWAYS">
+
+                 <!-- Image -->
+                 <ImageView fx:id="adventurerImage1" fitHeight="140" fitWidth="140" preserveRatio="true" />
+
+                 <!-- Name -->
+                 <Label style="-fx-font-size: 22;                   -fx-font-weight: bold;                   -fx-text-fill: white;" />
+
+                 <!-- Stats -->
+                 <Label style="-fx-font-size: 15;                   -fx-font-weight: bold;                   -fx-text-fill: #80deea;" text="Stamina: " />
+
+                 <Label style="-fx-font-size: 15;                   -fx-font-weight: bold;                   -fx-text-fill: #80deea;" text="Perception: " />
+
+                 <Label style="-fx-font-size: 18;                   -fx-text-fill: #ffd700;" text="Hiring Cost: " />
+
+                 <Label style="-fx-font-size: 15; -fx-font-weight: bold; -fx-text-fill: #80deea;" text="Pay: " />
+
+                 <Region VBox.vgrow="ALWAYS" />
+
+                 <Button fx:id="buyButtonA1" prefHeight="42" prefWidth="140" style="-fx-font-size: 16;                    -fx-font-weight: bold;                    -fx-text-fill: white;                    -fx-background-color: linear-gradient(to bottom, #26a69a, #00695c);                    -fx-background-radius: 10;                    -fx-cursor: hand;" text="Hire" />
+             </VBox>
+             <VBox fx:id="adventurer2" alignment="TOP_CENTER" onMouseClicked="#adventurerClicked" prefWidth="260" spacing="12" style="-fx-background-color: rgba(0,0,0,0.35);              -fx-border-color: #4fc3f7;              -fx-border-radius: 14;              -fx-background-radius: 14;              -fx-padding: 18;" HBox.hgrow="ALWAYS">
+
+                 <!-- Image -->
+                 <ImageView fx:id="adventurerImage2" fitHeight="140" fitWidth="140" preserveRatio="true" />
+
+                 <!-- Name -->
+                 <Label style="-fx-font-size: 22;                   -fx-font-weight: bold;                   -fx-text-fill: white;" />
+
+                 <!-- Stats -->
+                 <Label style="-fx-font-size: 15;                   -fx-font-weight: bold;                   -fx-text-fill: #80deea;" text="Stamina: " />
+
+                 <Label style="-fx-font-size: 15;                   -fx-font-weight: bold;                   -fx-text-fill: #80deea;" text="Perception: " />
+
+                 <Label style="-fx-font-size: 18;                   -fx-text-fill: #ffd700;" text="Hiring Cost: " />
+
+                 <Label style="-fx-font-size: 15; -fx-font-weight: bold; -fx-text-fill: #80deea;" text="Pay: " />
+
+                 <Region VBox.vgrow="ALWAYS" />
+
+                 <Button fx:id="buyButtonA2" prefHeight="42" prefWidth="140" style="-fx-font-size: 16;                    -fx-font-weight: bold;                    -fx-text-fill: white;                    -fx-background-color: linear-gradient(to bottom, #26a69a, #00695c);                    -fx-background-radius: 10;                    -fx-cursor: hand;" text="Hire" />
+             </VBox>
+             <VBox fx:id="adventurer3" alignment="TOP_CENTER" onMouseClicked="#adventurerClicked" prefWidth="260" spacing="12" style="-fx-background-color: rgba(0,0,0,0.35);              -fx-border-color: #4fc3f7;              -fx-border-radius: 14;              -fx-background-radius: 14;              -fx-padding: 18;" HBox.hgrow="ALWAYS">
+
+                 <!-- Image -->
+                 <ImageView fx:id="adventurerImage3" fitHeight="140" fitWidth="140" preserveRatio="true" />
+
+                 <!-- Name -->
+                 <Label style="-fx-font-size: 22;                   -fx-font-weight: bold;                   -fx-text-fill: white;" />
+
+                 <!-- Stats -->
+                 <Label style="-fx-font-size: 15;                   -fx-font-weight: bold;                   -fx-text-fill: #80deea;" text="Stamina: " />
+
+                 <Label style="-fx-font-size: 15;                   -fx-font-weight: bold;                   -fx-text-fill: #80deea;" text="Perception: " />
+
+                 <Label style="-fx-font-size: 18;                   -fx-text-fill: #ffd700;" text="Hiring Cost: " />
+
+                 <Label style="-fx-font-size: 15; -fx-font-weight: bold; -fx-text-fill: #80deea;" text="Pay: " />
+
+                 <Region VBox.vgrow="ALWAYS" />
+
+                 <Button fx:id="buyButtonA3" prefHeight="42" prefWidth="140" style="-fx-font-size: 16;                    -fx-font-weight: bold;                    -fx-text-fill: white;                    -fx-background-color: linear-gradient(to bottom, #26a69a, #00695c);                    -fx-background-radius: 10;                    -fx-cursor: hand;" text="Hire" />
+             </VBox>
+         </children>
+      </HBox>
 
         <!-- Bottom bar -->
         <HBox alignment="CENTER_RIGHT" spacing="50.0">
