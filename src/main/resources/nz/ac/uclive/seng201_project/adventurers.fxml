@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Separator?>
@@ -10,7 +11,6 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<?import javafx.geometry.Insets?>
 <StackPane style="-fx-background-color: rgba(0,0,0,0.65);" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.uclive.seng201_project.controllers.AdventurersController">
 
     <!-- Main Panel -->
@@ -33,7 +33,7 @@
                       <Label style="-fx-font-size: 16; -fx-font-weight: bold; -fx-text-fill: #2e7d32;" text="Active Party" />
                <HBox fx:id="active" spacing="10.0">
                   <children>
-                     <VBox fx:id="adventurer1" alignment="TOP_CENTER" onMouseClicked="#adventurerClicked" prefWidth="180" spacing="10" style="-fx-background-color: rgba(255,255,255,0.05); -fx-border-color: white; -fx-border-radius: 8; -fx-padding: 15;">
+                     <VBox fx:id="adventurer1" alignment="TOP_CENTER" maxWidth="-Infinity" minWidth="-Infinity" onMouseClicked="#adventurerClicked" prefWidth="160.0" spacing="10" style="-fx-background-color: rgba(255,255,255,0.05); -fx-border-color: white; -fx-border-radius: 8; -fx-padding: 15;">
                         <children>
                            <ImageView fx:id="image1" fitHeight="120" fitWidth="120">
                               <image>
@@ -55,7 +55,7 @@
                            <Label text="Pay:" textFill="WHITE" />
                         </children>
                      </VBox>
-                     <VBox fx:id="adventurer11" alignment="TOP_CENTER" layoutX="10.0" layoutY="10.0" onMouseClicked="#adventurerClicked" prefWidth="180" spacing="10" style="-fx-background-color: rgba(255,255,255,0.05); -fx-border-color: white; -fx-border-radius: 8; -fx-padding: 15;">
+                     <VBox fx:id="adventurer11" alignment="TOP_CENTER" layoutX="10.0" layoutY="10.0" maxWidth="-Infinity" minWidth="-Infinity" onMouseClicked="#adventurerClicked" prefWidth="160.0" spacing="10" style="-fx-background-color: rgba(255,255,255,0.05); -fx-border-color: white; -fx-border-radius: 8; -fx-padding: 15;">
                         <children>
                            <ImageView fx:id="image11" fitHeight="120" fitWidth="120">
                               <image>
@@ -77,7 +77,7 @@
                            <Label text="Pay:" textFill="WHITE" />
                         </children>
                      </VBox>
-                     <VBox fx:id="adventurer111" alignment="TOP_CENTER" layoutX="190.0" layoutY="10.0" onMouseClicked="#adventurerClicked" prefWidth="180" spacing="10" style="-fx-background-color: rgba(255,255,255,0.05); -fx-border-color: white; -fx-border-radius: 8; -fx-padding: 15;">
+                     <VBox fx:id="adventurer111" alignment="TOP_CENTER" layoutX="190.0" layoutY="10.0" maxWidth="-Infinity" minWidth="-Infinity" onMouseClicked="#adventurerClicked" prefWidth="160.0" spacing="10" style="-fx-background-color: rgba(255,255,255,0.05); -fx-border-color: white; -fx-border-radius: 8; -fx-padding: 15;">
                         <children>
                            <ImageView fx:id="image111" fitHeight="120" fitWidth="120">
                               <image>
@@ -99,7 +99,7 @@
                            <Label text="Pay:" textFill="WHITE" />
                         </children>
                      </VBox>
-                     <VBox fx:id="adventurer1111" alignment="TOP_CENTER" layoutX="370.0" layoutY="10.0" onMouseClicked="#adventurerClicked" prefWidth="180" spacing="10" style="-fx-background-color: rgba(255,255,255,0.05); -fx-border-color: white; -fx-border-radius: 8; -fx-padding: 15;">
+                     <VBox fx:id="adventurer1111" alignment="TOP_CENTER" layoutX="370.0" layoutY="10.0" maxWidth="-Infinity" minWidth="-Infinity" onMouseClicked="#adventurerClicked" prefWidth="160.0" spacing="10" style="-fx-background-color: rgba(255,255,255,0.05); -fx-border-color: white; -fx-border-radius: 8; -fx-padding: 15;">
                         <children>
                            <ImageView fx:id="image1111" fitHeight="120" fitWidth="120">
                               <image>
@@ -121,7 +121,7 @@
                            <Label text="Pay:" textFill="WHITE" />
                         </children>
                      </VBox>
-                     <VBox fx:id="adventurer11111" alignment="TOP_CENTER" layoutX="536.0" layoutY="10.0" onMouseClicked="#adventurerClicked" prefWidth="180" spacing="10" style="-fx-background-color: rgba(255,255,255,0.05); -fx-border-color: white; -fx-border-radius: 8; -fx-padding: 15;">
+                     <VBox fx:id="adventurer11111" alignment="TOP_CENTER" layoutX="536.0" layoutY="10.0" maxWidth="-Infinity" minWidth="-Infinity" onMouseClicked="#adventurerClicked" prefWidth="160.0" spacing="10" style="-fx-background-color: rgba(255,255,255,0.05); -fx-border-color: white; -fx-border-radius: 8; -fx-padding: 15;">
                         <children>
                            <ImageView fx:id="image11111" fitHeight="120" fitWidth="120">
                               <image>

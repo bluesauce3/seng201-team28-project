@@ -37,13 +37,13 @@ public class Adventurer {
 
     private final Map<String, Map<String, String>> typeMap = Map.of(
             "Fish", Map.of(
-                    "color", "green"
+                    "color", "linear-gradient(to bottom, #4ECF97, #0F6649)"
             ),
             "Human", Map.of(
-                    "color", "blue"
+                    "color", "linear-gradient(to bottom, #23C0DB, #0F6270)"
             ),
             "Mythical", Map.of(
-                    "color", "red"
+                    "color", "linear-gradient(to bottom, #4230FF, #180F85)"
             )
     );
 
@@ -98,26 +98,8 @@ public class Adventurer {
         //format the adventurer card
         String cardColor = typeMap.get(type).get("color");
         adventurer.setStyle(
-                "-fx-border-color: white;" +
                         "-fx-background-color: " + cardColor + ";" +
-                        "-fx-border-width: 3;" +
-                        "-fx-border-radius: 14;" +
-                        "-fx-background-radius: 14;" +
-                        "-fx-padding: 18;"
-        );
-        setImagesAndStats(children, adventurerImage, itemImage);
-    }
-
-    public void setSelectedAdventurerCard(VBox adventurer) {
-        List<Node> children = adventurer.getChildren();
-        ImageView adventurerImage = (ImageView) children.getFirst();
-        ImageView itemImage = (ImageView) children.get(1);
-        //format the adventurer card
-        String cardColor = typeMap.get(type).get("color");
-        adventurer.setStyle(
-                "-fx-border-color: yellow;" +
-                        "-fx-background-color: " + cardColor + ";" +
-                        "-fx-border-width: 3;" +
+                        "-fx-border-color:  #4fc3f7;" +
                         "-fx-border-radius: 14;" +
                         "-fx-background-radius: 14;" +
                         "-fx-padding: 18;"

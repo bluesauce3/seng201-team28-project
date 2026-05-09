@@ -21,9 +21,9 @@ public class DiffSelectionController {
     @FXML private Label numExpeditionsLabel;
     @FXML private Label errorText;
 
-    private final int EASYSTARTINGCURRENCY = 1000;
-    private final int MEDIUMSTARTINGCURRENCY = 750;
-    private final int HARDSTARTINGCURRENCY = 500;
+    private final int EASYSTARTINGCURRENCY = 100;
+    private final int MEDIUMSTARTINGCURRENCY = 75;
+    private final int HARDSTARTINGCURRENCY = 50;
 
     /**
      * Swap between selected difficulty based on toggleButton presses

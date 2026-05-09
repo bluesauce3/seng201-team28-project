@@ -24,18 +24,6 @@ public class StartingAdventurerController {
     @FXML private Button selectButton;
     private Adventurer selectedAdventurer;
 
-    private final Map<String, Map<String, String>> typeMap = Map.of(
-            "Fish", Map.of(
-                    "color", "green"
-            ),
-            "Human", Map.of(
-                    "color", "blue"
-            ),
-            "Mythical", Map.of(
-                    "color", "red"
-            )
-    );
-
     private final List<Adventurer> usedAdventurers = new ArrayList<Adventurer>();
     private final Random rand = new Random();
 
@@ -74,7 +62,7 @@ public class StartingAdventurerController {
                 Color.YELLOW,
                 BorderStrokeStyle.SOLID,
                 new CornerRadii(14),
-                new BorderWidths(3)
+                new BorderWidths(1)
         )));
         System.out.println(adventurer.getChildren().get(2));
         Label name = (Label) adventurer.getChildren().get(2);
@@ -84,10 +72,10 @@ public class StartingAdventurerController {
     private void resetBorders() {
         for (VBox adventurerBox : adventurers) {
             adventurerBox.setBorder(new Border(new BorderStroke(
-                            Color.WHITE,
+                            Color.rgb(79, 194, 247),
                             BorderStrokeStyle.SOLID,
                             new CornerRadii(14),
-                            new BorderWidths(3)
+                            new BorderWidths(1)
                     )));
         }
     }

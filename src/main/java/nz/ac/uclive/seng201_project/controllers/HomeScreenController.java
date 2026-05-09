@@ -5,6 +5,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import nz.ac.uclive.seng201_project.GameManager;
 import nz.ac.uclive.seng201_project.SceneManager;
+import nz.ac.uclive.seng201_project.enums.Difficulty;
 
 public class HomeScreenController {
     @FXML
@@ -12,6 +13,12 @@ public class HomeScreenController {
 
     @FXML
     public void initialize() {
+        if (GameManager.getDifficulty() == null) {
+            //for testing, if skipping difficulty screen
+            GameManager.setDifficulty(Difficulty.MEDIUM);
+            GameManager.setNumExpeditions(5);
+            GameManager.setCurrency(75);
+        }
         String guildName = GameManager.getGuildName();
         if (guildName == null || guildName.isBlank()) {
             guildTitleLabel.setText("Adventure Guild");
@@ -37,7 +44,6 @@ public class HomeScreenController {
 
     @FXML
     public void quitConfirm() {
-        System.out.println("test22323");
         SceneManager.showOverlay("quitConfirm.fxml");
     }
 

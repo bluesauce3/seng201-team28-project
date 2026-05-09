@@ -10,7 +10,7 @@ import nz.ac.uclive.seng201_project.enums.Difficulty;
 import nz.ac.uclive.seng201_project.enums.GameState;
 
 public class GameManager {
-    private static Difficulty difficulty;
+    private static Difficulty difficulty = null;
     private static int numExpeditions;
     private static int currency;
     private static GameState gameState;

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Separator?>
@@ -40,7 +41,7 @@
 
                 <Region VBox.vgrow="ALWAYS" />
 
-                <Button fx:id="buyButton1" onAction="#onBuySlot1" prefHeight="42" prefWidth="140" style="-fx-font-size: 16;                                -fx-font-weight: bold;                                -fx-text-fill: white;                                -fx-background-color: linear-gradient(to bottom, #26a69a, #00695c);                                -fx-background-radius: 10;                                -fx-cursor: hand;" text="Buy" />
+                <Button fx:id="buyButton1" onAction="#onBuyItemSlot1" prefHeight="42" prefWidth="140" style="-fx-font-size: 16;                                -fx-font-weight: bold;                                -fx-text-fill: white;                                -fx-background-color: linear-gradient(to bottom, #26a69a, #00695c);                                -fx-background-radius: 10;                                -fx-cursor: hand;" text="Buy" />
             </VBox>
 
             <!-- SLOT 2 -->
@@ -56,7 +57,7 @@
 
                 <Region VBox.vgrow="ALWAYS" />
 
-                <Button fx:id="buyButton2" onAction="#onBuySlot2" prefHeight="42" prefWidth="140" style="-fx-font-size: 16;                                -fx-font-weight: bold;                                -fx-text-fill: white;                                -fx-background-color: linear-gradient(to bottom, #26a69a, #00695c);                                -fx-background-radius: 10;                                -fx-cursor: hand;" text="Buy" />
+                <Button fx:id="buyButton2" onAction="#onBuyItemSlot2" prefHeight="42" prefWidth="140" style="-fx-font-size: 16;                                -fx-font-weight: bold;                                -fx-text-fill: white;                                -fx-background-color: linear-gradient(to bottom, #26a69a, #00695c);                                -fx-background-radius: 10;                                -fx-cursor: hand;" text="Buy" />
             </VBox>
 
             <!-- SLOT 3 -->
@@ -72,7 +73,7 @@
 
                 <Region VBox.vgrow="ALWAYS" />
 
-                <Button fx:id="buyButton3" onAction="#onBuySlot3" prefHeight="42" prefWidth="140" style="-fx-font-size: 16;                                -fx-font-weight: bold;                                -fx-text-fill: white;                                -fx-background-color: linear-gradient(to bottom, #26a69a, #00695c);                                -fx-background-radius: 10;                                -fx-cursor: hand;" text="Buy" />
+                <Button fx:id="buyButton3" onAction="#onBuyItemSlot3" prefHeight="42" prefWidth="140" style="-fx-font-size: 16;                                -fx-font-weight: bold;                                -fx-text-fill: white;                                -fx-background-color: linear-gradient(to bottom, #26a69a, #00695c);                                -fx-background-radius: 10;                                -fx-cursor: hand;" text="Buy" />
             </VBox>
         </HBox>
         <!-- ADVENTURERS -->
@@ -98,7 +99,7 @@
 
                  <Region VBox.vgrow="ALWAYS" />
 
-                 <Button fx:id="buyButtonA1" prefHeight="42" prefWidth="140" style="-fx-font-size: 16;                    -fx-font-weight: bold;                    -fx-text-fill: white;                    -fx-background-color: linear-gradient(to bottom, #26a69a, #00695c);                    -fx-background-radius: 10;                    -fx-cursor: hand;" text="Hire" />
+                 <Button fx:id="buyButtonA1" onAction="#onBuyAdventurerSlot1" prefHeight="42" prefWidth="140" style="-fx-font-size: 16;                    -fx-font-weight: bold;                    -fx-text-fill: white;                    -fx-background-color: linear-gradient(to bottom, #26a69a, #00695c);                    -fx-background-radius: 10;                    -fx-cursor: hand;" text="Hire" />
              </VBox>
              <VBox fx:id="adventurer2" alignment="TOP_CENTER" onMouseClicked="#adventurerClicked" prefWidth="320.0" style="-fx-background-color: rgba(0,0,0,0.35);              -fx-border-color: #4fc3f7;              -fx-border-radius: 14;              -fx-background-radius: 14;              -fx-padding: 18;">
 
@@ -120,7 +121,7 @@
 
                  <Region VBox.vgrow="ALWAYS" />
 
-                 <Button fx:id="buyButtonA2" prefHeight="42" prefWidth="140" style="-fx-font-size: 16;                    -fx-font-weight: bold;                    -fx-text-fill: white;                    -fx-background-color: linear-gradient(to bottom, #26a69a, #00695c);                    -fx-background-radius: 10;                    -fx-cursor: hand;" text="Hire" />
+                 <Button fx:id="buyButtonA2" onAction="#onBuyAdventurerSlot2" prefHeight="42" prefWidth="140" style="-fx-font-size: 16;                    -fx-font-weight: bold;                    -fx-text-fill: white;                    -fx-background-color: linear-gradient(to bottom, #26a69a, #00695c);                    -fx-background-radius: 10;                    -fx-cursor: hand;" text="Hire" />
              </VBox>
              <VBox fx:id="adventurer3" alignment="TOP_CENTER" onMouseClicked="#adventurerClicked" prefWidth="320.0" style="-fx-background-color: rgba(0,0,0,0.35);              -fx-border-color: #4fc3f7;              -fx-border-radius: 14;              -fx-background-radius: 14;              -fx-padding: 18;">
 
@@ -142,14 +143,17 @@
 
                  <Region VBox.vgrow="ALWAYS" />
 
-                 <Button fx:id="buyButtonA3" prefHeight="42" prefWidth="140" style="-fx-font-size: 16;                    -fx-font-weight: bold;                    -fx-text-fill: white;                    -fx-background-color: linear-gradient(to bottom, #26a69a, #00695c);                    -fx-background-radius: 10;                    -fx-cursor: hand;" text="Hire" />
+                 <Button fx:id="buyButtonA3" onAction="#onBuyAdventurerSlot3" prefHeight="42" prefWidth="140" style="-fx-font-size: 16;                    -fx-font-weight: bold;                    -fx-text-fill: white;                    -fx-background-color: linear-gradient(to bottom, #26a69a, #00695c);                    -fx-background-radius: 10;                    -fx-cursor: hand;" text="Hire" />
              </VBox>
          </children>
       </HBox>
 
         <!-- Bottom bar -->
         <HBox alignment="CENTER_RIGHT" spacing="50.0">
-            <Button onAction="#onBack" prefHeight="30.0" prefWidth="140" style="-fx-font-size: 16;                            -fx-font-weight: bold;                            -fx-text-fill: white;                            -fx-background-color: linear-gradient(to bottom, #555, #333);                            -fx-background-radius: 10;                            -fx-cursor: hand;" text="Back" />
+            <Button onAction="#onBack" prefHeight="30.0" prefWidth="140" style="-fx-font-size: 16;                            -fx-font-weight: bold;                            -fx-text-fill: white;                            -fx-background-color: linear-gradient(to bottom, #555, #333);                            -fx-background-radius: 10;                            -fx-cursor: hand;" text="Back">
+            <HBox.margin>
+               <Insets top="-10.0" />
+            </HBox.margin></Button>
         </HBox>
     </VBox>
 </AnchorPane>

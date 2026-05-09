@@ -16,6 +16,6 @@ public class MainController {
     @FXML
     public void initialize() {
         SceneManager.setMainContainer(mainContainer);
-        SceneManager.switchView("diffSelection.fxml");
+        SceneManager.switchView("homeScreen.fxml");
     }
 }

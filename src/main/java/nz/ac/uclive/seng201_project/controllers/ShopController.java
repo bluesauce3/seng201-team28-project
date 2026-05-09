@@ -1,7 +1,5 @@
 package nz.ac.uclive.seng201_project.controllers;
 
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -12,7 +10,6 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.VBox;
 import nz.ac.uclive.seng201_project.*;
 
-import java.io.IOException;
 import java.util.List;
 import java.util.Random;
 
@@ -71,9 +68,9 @@ public class ShopController {
             }
         }
 
-        loadSlot(ShopManager.getShopItemIndexes().get(0), itemImage1, itemName1, itemStats1, itemCost1, buyButton1);
-        loadSlot(ShopManager.getShopItemIndexes().get(1), itemImage2, itemName2, itemStats2, itemCost2, buyButton2);
-        loadSlot(ShopManager.getShopItemIndexes().get(2), itemImage3, itemName3, itemStats3, itemCost3, buyButton3);
+        loadItem(ShopManager.getShopItemIndexes().get(0), itemImage1, itemName1, itemStats1, itemCost1, buyButton1);
+        loadItem(ShopManager.getShopItemIndexes().get(1), itemImage2, itemName2, itemStats2, itemCost2, buyButton2);
+        loadItem(ShopManager.getShopItemIndexes().get(2), itemImage3, itemName3, itemStats3, itemCost3, buyButton3);
 
         if (ShopManager.getShopAdventurerIndexes().isEmpty()) {
             while (ShopManager.getShopAdventurerIndexes().size() < 3) {
@@ -87,16 +84,17 @@ public class ShopController {
         List<VBox> adventurerCards = List.of(adventurer1, adventurer2, adventurer3);
 
         for (int i = 0; i < adventurerCards.size(); i++) {
-            AdventurerTypes.types.get(
-                    ShopManager
-                            .getShopAdventurerIndexes()
-                            .get(i))
-                    .setAdventurerCard(
-                            adventurerCards.get(i));
+            Adventurer adventurer = AdventurerTypes.types.get(ShopManager
+                    .getShopAdventurerIndexes()
+                    .get(i));
+            adventurer.setAdventurerCard(adventurerCards.get(i));
+            if (ShopManager.getPurchased(adventurer.getName()) > 0) {
+                adventurerCards.get(i).getChildren().getLast().setDisable(true);
+            }
         }
     }
 
-    private void loadSlot(
+    private void loadItem(
             int index,
             ImageView imageView,
             Label nameLabel,
@@ -148,22 +146,21 @@ public class ShopController {
         } catch (Exception e) {
             System.out.println("Missing image for " + item.name);
         }
-        System.out.println(item.name + ": " + ShopManager.getPurchased(item.name) + " - on loadSlot");
         buyButton.setDisable(ShopManager.getPurchased(item.name) > 0);
     }
 
     @FXML
-    public void onBuySlot1(ActionEvent actionEvent) {
+    public void onBuyItemSlot1(ActionEvent actionEvent) {
         buyItem(0, actionEvent);
     }
 
     @FXML
-    public void onBuySlot2(ActionEvent actionEvent) {
+    public void onBuyItemSlot2(ActionEvent actionEvent) {
         buyItem(1, actionEvent);
     }
 
     @FXML
-    public void onBuySlot3(ActionEvent actionEvent) {
+    public void onBuyItemSlot3(ActionEvent actionEvent) {
         buyItem(2, actionEvent);
     }
 
@@ -190,6 +187,44 @@ public class ShopController {
         GameManager.addItemToInventory(item);
         ShopManager.addPurchase(item.name);
         System.out.println(item.name + ": " + ShopManager.getPurchased(item.name) + " - on buySlot");
+    }
+
+    @FXML
+    public void onBuyAdventurerSlot1(ActionEvent actionEvent) {
+        hireAdventurer(0, actionEvent);
+    }
+
+    @FXML
+    public void onBuyAdventurerSlot2(ActionEvent actionEvent) {
+        hireAdventurer(1, actionEvent);
+    }
+
+    @FXML
+    public void onBuyAdventurerSlot3(ActionEvent actionEvent) {
+        hireAdventurer(2, actionEvent);
+    }
+
+    private void hireAdventurer(int index, ActionEvent actionEvent) {
+        int adventurerIndex = ShopManager.getShopAdventurerIndexes().get(index);
+        Button button = (Button) actionEvent.getSource();
+        if (adventurerIndex >= AdventurerTypes.types.size()) {
+            return;
+        }
+        Adventurer adventurer = AdventurerTypes.types.get(adventurerIndex);
+
+        int cost = (int) adventurer.getStat("Hiring Cost");
+
+        if (GameManager.getCurrency() < cost) {
+            return;
+        }
+
+        GameManager.changeCurrency(-cost);
+
+        updateGoldLabel();
+
+        button.setDisable(true);
+        GameManager.addAdventurerToGuild(adventurer);
+        ShopManager.addPurchase(adventurer.getName());
     }
 
     @FXML
