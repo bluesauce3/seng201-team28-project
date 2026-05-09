@@ -73,8 +73,8 @@ public class StartingAdventurerController {
         adventurer.setBorder(new Border(new BorderStroke(
                 Color.YELLOW,
                 BorderStrokeStyle.SOLID,
-                CornerRadii.EMPTY,
-                new BorderWidths(2)
+                new CornerRadii(14),
+                new BorderWidths(3)
         )));
         System.out.println(adventurer.getChildren().get(2));
         Label name = (Label) adventurer.getChildren().get(2);
@@ -86,8 +86,8 @@ public class StartingAdventurerController {
             adventurerBox.setBorder(new Border(new BorderStroke(
                             Color.WHITE,
                             BorderStrokeStyle.SOLID,
-                           CornerRadii.EMPTY,
-                            new BorderWidths(1)
+                            new CornerRadii(14),
+                            new BorderWidths(3)
                     )));
         }
     }

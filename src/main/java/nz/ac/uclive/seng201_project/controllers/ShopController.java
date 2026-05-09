@@ -10,12 +10,9 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.VBox;
-import nz.ac.uclive.seng201_project.GameManager;
-import nz.ac.uclive.seng201_project.Item;
-import nz.ac.uclive.seng201_project.SceneManager;
+import nz.ac.uclive.seng201_project.*;
 
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
@@ -24,9 +21,11 @@ public class ShopController {
     public VBox adventurer1;
     public VBox adventurer2;
     public VBox adventurer3;
+
     public ImageView adventurerImage1;
     public ImageView adventurerImage2;
     public ImageView adventurerImage3;
+
     public Button buyButtonA1;
     public Button buyButtonA2;
     public Button buyButtonA3;
@@ -57,36 +56,43 @@ public class ShopController {
     @FXML private Button buyButton2;
     @FXML private Button buyButton3;
 
-    private List<Item> items;
+    private final Random rand = new Random();
 
     @FXML
     public void initialize() {
         updateGoldLabel();
 
-        ObjectMapper mapper = new ObjectMapper();
-        try {
-            items = mapper.readValue(
-                    GameManager.class.getResourceAsStream("/jsons/items.json"),
-                    new TypeReference<List<Item>>() {}
-            );
-
-            if (GameManager.getShopItemIndexes().size() == 0) {
-                Random rand = new Random();
-                while (GameManager.getShopItemIndexes().size() < 3) {
-                    int randInt = rand.nextInt(items.size());
-                    if (!GameManager.getShopItemIndexes().contains(randInt)) {
-                        GameManager.addShopItemIndex(randInt);
-                    }
+        if (ShopManager.getShopItemIndexes().isEmpty()) {
+            while (ShopManager.getShopItemIndexes().size() < 3) {
+                int randInt = rand.nextInt(ShopManager.allItems.size());
+                if (!ShopManager.getShopItemIndexes().contains(randInt)) {
+                    ShopManager.addShopItemIndex(randInt);
                 }
             }
+        }
 
-            loadSlot(GameManager.getShopItemIndexes().get(0), itemImage1, itemName1, itemDesc1, itemStats1, itemCost1, buyButton1);
-            loadSlot(GameManager.getShopItemIndexes().get(1), itemImage2, itemName2, itemDesc2, itemStats2, itemCost2, buyButton2);
-            loadSlot(GameManager.getShopItemIndexes().get(2), itemImage3, itemName3, itemDesc3, itemStats3, itemCost3, buyButton3);
+        loadSlot(ShopManager.getShopItemIndexes().get(0), itemImage1, itemName1, itemStats1, itemCost1, buyButton1);
+        loadSlot(ShopManager.getShopItemIndexes().get(1), itemImage2, itemName2, itemStats2, itemCost2, buyButton2);
+        loadSlot(ShopManager.getShopItemIndexes().get(2), itemImage3, itemName3, itemStats3, itemCost3, buyButton3);
 
-        } catch (IOException e) {
-            e.printStackTrace();
-            throw new RuntimeException("Failed loading items", e);
+        if (ShopManager.getShopAdventurerIndexes().isEmpty()) {
+            while (ShopManager.getShopAdventurerIndexes().size() < 3) {
+                int randInt = rand.nextInt(AdventurerTypes.types.size());
+                if (!ShopManager.getShopAdventurerIndexes().contains(randInt)) {
+                    ShopManager.addShopAdventurerIndex(randInt);
+                }
+            }
+        }
+
+        List<VBox> adventurerCards = List.of(adventurer1, adventurer2, adventurer3);
+
+        for (int i = 0; i < adventurerCards.size(); i++) {
+            AdventurerTypes.types.get(
+                    ShopManager
+                            .getShopAdventurerIndexes()
+                            .get(i))
+                    .setAdventurerCard(
+                            adventurerCards.get(i));
         }
     }
 
@@ -94,19 +100,17 @@ public class ShopController {
             int index,
             ImageView imageView,
             Label nameLabel,
-            Label descLabel,
             Label statsLabel,
             Label costLabel,
             Button buyButton
     ) {
-        if (index >= items.size()) {
+        if (index >= ShopManager.allItems.size()) {
             return;
         }
 
-        Item item = items.get(index);
+        Item item = ShopManager.allItems.get(index);
 
         nameLabel.setText(item.name);
-        descLabel.setText(item.description);
 
         StringBuilder statsText = new StringBuilder();
 
@@ -144,8 +148,8 @@ public class ShopController {
         } catch (Exception e) {
             System.out.println("Missing image for " + item.name);
         }
-        System.out.println(item.name + ": " + GameManager.getPurchased(item.name) + " - on loadSlot");
-        buyButton.setDisable(GameManager.getPurchased(item.name) > 0);
+        System.out.println(item.name + ": " + ShopManager.getPurchased(item.name) + " - on loadSlot");
+        buyButton.setDisable(ShopManager.getPurchased(item.name) > 0);
     }
 
     @FXML
@@ -164,13 +168,13 @@ public class ShopController {
     }
 
     private void buyItem(int index, ActionEvent actionEvent) {
-        int itemIndex = GameManager.getShopItemIndexes().get(index);
+        int itemIndex = ShopManager.getShopItemIndexes().get(index);
         Button button = (Button) actionEvent.getSource();
-        if (itemIndex >= items.size()) {
+        if (itemIndex >= ShopManager.allItems.size()) {
             return;
         }
 
-        Item item = items.get(itemIndex);
+        Item item = ShopManager.allItems.get(itemIndex);
 
         int cost = item.getCostAsInt();
 
@@ -182,16 +186,10 @@ public class ShopController {
 
         updateGoldLabel();
 
-//        switch (itemIndex) {
-//            case 0 -> loadSlot(0, itemImage1, itemName1, itemDesc1, itemStats1, itemCost1);
-//            case 1 -> loadSlot(1, itemImage2, itemName2, itemDesc2, itemStats2, itemCost2);
-//            case 2 -> loadSlot(2, itemImage3, itemName3, itemDesc3, itemStats3, itemCost3);
-//        }
-
         button.setDisable(true);
         GameManager.addItemToInventory(item);
-        GameManager.addPurchase(item.name);
-        System.out.println(item.name + ": " + GameManager.getPurchased(item.name) + " - on buySlot");
+        ShopManager.addPurchase(item.name);
+        System.out.println(item.name + ": " + ShopManager.getPurchased(item.name) + " - on buySlot");
     }
 
     @FXML
@@ -209,4 +207,5 @@ public class ShopController {
 
     public void adventurerClicked(MouseEvent mouseEvent) {
     }
+
 }

@@ -4,151 +4,132 @@
     "cost": 4.0,
     "stat": ["perception"],
     "operation": ["+"],
-    "effect": [1],
-    "description": "A polished shell necklace that helps spot movement in the water."
+    "effect": [1]
   },
   {
     "name": "Seaweed Wrap",
     "cost": 3.0,
     "stat": ["stamina"],
     "operation": ["+"],
-    "effect": [1],
-    "description": "Fresh seaweed bindings that help divers stay energized."
+    "effect": [1]
   },
   {
     "name": "Goggles",
     "cost": 8.0,
     "stat": ["perception", "stamina"],
     "operation": ["+", "+"],
-    "effect": [2, 1],
-    "description": "Clear coral-framed goggles that improve underwater visibility."
+    "effect": [2, 1]
   },
   {
     "name": "Lucky Starfish",
     "cost": 5.0,
     "stat": ["pay"],
     "operation": ["-"],
-    "effect": [1],
-    "description": "A dried starfish believed to keep crew morale high and wages low."
+    "effect": [1]
   },
   {
     "name": "Barnacle Boots",
     "cost": 6.0,
     "stat": ["stamina"],
     "operation": ["+"],
-    "effect": [2],
-    "description": "Heavy-duty boots with strong grip for rocky shores."
+    "effect": [2]
   },
   {
     "name": "Driftwood Charm",
     "cost": 5.0,
     "stat": ["perception"],
     "operation": ["*"],
-    "effect": [1.1],
-    "description": "A carved charm carried by experienced sailors."
+    "effect": [1.1]
   },
   {
     "name": "Turtle Shell",
     "cost": 7.0,
     "stat": ["stamina", "pay"],
     "operation": ["+", "-"],
-    "effect": [2, 1],
-    "description": "Protective shell padding that reduces exhaustion and complaints."
+    "effect": [2, 1]
   },
   {
     "name": "Pearl Earrings",
     "cost": 9.0,
     "stat": ["perception"],
     "operation": ["+"],
-    "effect": [3],
-    "description": "Bright pearl earrings prized by treasure hunters."
+    "effect": [3]
   },
   {
     "name": "Freshwater Flask",
     "cost": 3.0,
     "stat": ["stamina"],
     "operation": ["*"],
-    "effect": [1.1],
-    "description": "A sturdy flask that keeps workers refreshed longer."
+    "effect": [1.1]
   },
   {
     "name": "Gold Ring",
     "cost": 6.0,
     "stat": ["perception", "pay"],
     "operation": ["+", "-"],
-    "effect": [2, 1],
-    "description": "A smooth ring said to improve focus and discipline."
+    "effect": [2, 1]
   },
   {
     "name": "Kelp Cape",
     "cost": 5.0,
     "stat": ["stamina"],
     "operation": ["+"],
-    "effect": [1],
-    "description": "A lightweight cape woven from dried kelp."
+    "effect": [1]
   },
   {
     "name": "Conch Horn",
     "cost": 8.0,
     "stat": ["perception"],
     "operation": ["*"],
-    "effect": [1.2],
-    "description": "A loud shell horn used to coordinate crews at sea."
+    "effect": [1.2]
   },
   {
     "name": "Satchel",
     "cost": 6.0,
     "stat": ["pay"],
     "operation": ["-"],
-    "effect": [1],
-    "description": "A compact satchel that keeps equipment organized and crews efficient."
+    "effect": [1]
   },
   {
     "name": "Brass Compass",
     "cost": 10.0,
     "stat": ["perception", "stamina"],
     "operation": ["+", "*"],
-    "effect": [2, 1.1],
-    "description": "A reliable compass that prevents wasted travel."
+    "effect": [2, 1.1]
   },
   {
     "name": "Rope Harness",
     "cost": 5.0,
     "stat": ["stamina"],
     "operation": ["+"],
-    "effect": [2],
-    "description": "A sturdy harness that reduces strain while diving."
+    "effect": [2]
   },
   {
     "name": "Moon Shell",
     "cost": 7.0,
     "stat": ["perception"],
     "operation": ["+"],
-    "effect": [2],
-    "description": "A pale shell that glows faintly underwater."
+    "effect": [2]
   },
   {
     "name": "Anchor Charm",
     "cost": 6.0,
     "stat": ["pay"],
     "operation": ["*"],
-    "effect": [0.9],
-    "description": "A small iron anchor charm that improves crew discipline."
+    "effect": [0.9]
   },
   {
     "name": "Jandals",
     "cost": 4.0,
     "stat": ["stamina", "perception"],
     "operation": ["+", "+"],
-    "effect": [1, 1],
-    "description": "Comfortable jandals designed for slippery reefs."
+    "effect": [1, 1]
   },
   {
     "name": "Divers Charm",
     "cost": 9.0,
     "stat": ["stamina", "perception", "pay"],
     "operation": ["+", "+", "-"],
-    "effect": [1, 2, 1],
-    "description": "A treasured charm passed between experienced divers."
+    "effect": [1, 2, 1]
   }
 ]

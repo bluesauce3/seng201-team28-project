@@ -96,8 +96,36 @@ public class Adventurer {
         ImageView adventurerImage = (ImageView) children.getFirst();
         ImageView itemImage = (ImageView) children.get(1);
         //format the adventurer card
+        String cardColor = typeMap.get(type).get("color");
         adventurer.setStyle(
-                "-fx-background-color: " + typeMap.get(type).get("color") + ";");
+                "-fx-border-color: white;" +
+                        "-fx-background-color: " + cardColor + ";" +
+                        "-fx-border-width: 3;" +
+                        "-fx-border-radius: 14;" +
+                        "-fx-background-radius: 14;" +
+                        "-fx-padding: 18;"
+        );
+        setImagesAndStats(children, adventurerImage, itemImage);
+    }
+
+    public void setSelectedAdventurerCard(VBox adventurer) {
+        List<Node> children = adventurer.getChildren();
+        ImageView adventurerImage = (ImageView) children.getFirst();
+        ImageView itemImage = (ImageView) children.get(1);
+        //format the adventurer card
+        String cardColor = typeMap.get(type).get("color");
+        adventurer.setStyle(
+                "-fx-border-color: yellow;" +
+                        "-fx-background-color: " + cardColor + ";" +
+                        "-fx-border-width: 3;" +
+                        "-fx-border-radius: 14;" +
+                        "-fx-background-radius: 14;" +
+                        "-fx-padding: 18;"
+        );
+        setImagesAndStats(children, adventurerImage, itemImage);
+    }
+
+    private void setImagesAndStats(List<Node> children, ImageView adventurerImage, ImageView itemImage) {
         String adventurerFilename = name.toLowerCase().replaceAll(" ", "") + ".png";
         String itemFilename;
         if (item != null) {

@@ -18,8 +18,6 @@ public class GameManager {
     private static final List<Adventurer> adventurers = new ArrayList<>();
     private static final List<Adventurer> activeAdventurers = new ArrayList<>();
     public static final Guild guild = new Guild();
-    private static List<Integer> shopItemIndexes = new ArrayList<Integer>();
-    private static final Map<String, Integer> purchasedCounts = new HashMap<>();
     private static final List<Item> inventory = new ArrayList<Item>();
 
 
@@ -69,13 +67,6 @@ public class GameManager {
         return activeAdventurers;
     }
 
-    public static int getPurchased(String itemName) {
-        return purchasedCounts.getOrDefault(itemName, 0);
-    }
-
-    public static void addPurchase(String itemName) {
-        purchasedCounts.put(itemName, getPurchased(itemName) + 1);
-    }
     public static List<Adventurer> getAdventurers() {
         return adventurers;
     }
@@ -96,11 +87,4 @@ public class GameManager {
         inventory.add(item);
     }
 
-    public static List<Integer> getShopItemIndexes() {
-        return shopItemIndexes;
-    }
-
-    public static void addShopItemIndex(int itemIndex) {
-        shopItemIndexes.add(itemIndex);
-    }
 }

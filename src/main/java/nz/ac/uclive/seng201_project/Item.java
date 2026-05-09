@@ -10,7 +10,6 @@ public class Item {
     public List<String> stat;
     public List<String> operation;
     public List<Double> effect;
-    public String description;
 
     public Item() {}
 
@@ -19,15 +18,13 @@ public class Item {
             double cost,
             List<String> stat,
             List<String> operation,
-            List<Double> effect,
-            String description
+            List<Double> effect
     ) {
         this.name = name;
         this.cost = cost;
         this.stat = stat;
         this.operation = operation;
         this.effect = effect;
-        this.description = description;
     }
 
     public String getName() {
@@ -36,10 +33,6 @@ public class Item {
 
     public int getCost() {
         return (int) Math.round(cost);
-    }
-
-    public String getDescription() {
-        return description;
     }
 
     /**

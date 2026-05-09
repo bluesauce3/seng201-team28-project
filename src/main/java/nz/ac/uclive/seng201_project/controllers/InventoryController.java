@@ -30,8 +30,7 @@ public class InventoryController {
 
     private void updateSelectedItemDetails(Item selected) {
         itemNameLabel.setText(selected.getName());
-        itemTypeLabel.setText("Type: Attatchable");
-        itemDescArea.setText(selected.getDescription());
+        itemTypeLabel.setText("Type: Attachable");
     }
 
     @FXML
