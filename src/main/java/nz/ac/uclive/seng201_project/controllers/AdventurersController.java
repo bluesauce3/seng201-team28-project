@@ -3,11 +3,11 @@ package nz.ac.uclive.seng201_project.controllers;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
+import javafx.scene.control.Label;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
-import nz.ac.uclive.seng201_project.Adventurer;
-import nz.ac.uclive.seng201_project.GameManager;
-import nz.ac.uclive.seng201_project.SceneManager;
+import nz.ac.uclive.seng201_project.*;
 
 import java.util.List;
 
@@ -43,8 +43,13 @@ public class AdventurersController {
     }
 
     @FXML
-    public void adventurerClicked() {
-
+    public void adventurerClicked(MouseEvent event) {
+        ShopManager.setInventoryState("attach");
+        VBox adventurer = (VBox) event.getSource();
+        Label name = (Label) adventurer.getChildren().get(2);
+        Adventurer selectedAdventurer = AdventurerTypes.getAdventurerByName(name.getText().replace("Name: ", ""));
+        ShopManager.setSelectedAdventurer(selectedAdventurer);
+        SceneManager.showOverlay("inventory.fxml");
     }
 
     @FXML

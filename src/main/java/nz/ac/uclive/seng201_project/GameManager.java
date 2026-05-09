@@ -2,9 +2,7 @@ package nz.ac.uclive.seng201_project;
 
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 import nz.ac.uclive.seng201_project.enums.Difficulty;
 import nz.ac.uclive.seng201_project.enums.GameState;
@@ -18,7 +16,7 @@ public class GameManager {
     private static final List<Adventurer> adventurers = new ArrayList<>();
     private static final List<Adventurer> activeAdventurers = new ArrayList<>();
     public static final Guild guild = new Guild();
-    private static final List<Item> inventory = new ArrayList<Item>();
+    private static final List<Item> inventory = new ArrayList<>();
 
 
     public static void initialise() throws IOException {

@@ -64,7 +64,6 @@ public class StartingAdventurerController {
                 new CornerRadii(14),
                 new BorderWidths(1)
         )));
-        System.out.println(adventurer.getChildren().get(2));
         Label name = (Label) adventurer.getChildren().get(2);
         selectedAdventurer = AdventurerTypes.getAdventurerByName(name.getText().replace("Name: ", ""));
     }

@@ -18,6 +18,9 @@ public class ShopManager {
     private static ObjectMapper mapper = new ObjectMapper();
     public static final List<Item> allItems;
 
+    private static String inventoryState = null;
+    private static Adventurer selectedAdventurer = null;
+
     static {
         try {
             allItems = mapper.readValue(
@@ -49,4 +52,17 @@ public class ShopManager {
     }
 
     public static void addShopAdventurerIndex(int adventurerIndex) {shopAdventurerIndexes.add(adventurerIndex);}
+
+    public static void setInventoryState(String inventoryState) {
+        ShopManager.inventoryState = inventoryState;
+    }
+    public static String getInventoryState() {
+        return inventoryState;
+    }
+    public static void setSelectedAdventurer(Adventurer selectedAdventurer) {
+        ShopManager.selectedAdventurer = selectedAdventurer;
+    }
+    public static Adventurer getSelectedAdventurer() {
+        return selectedAdventurer;
+    }
 }

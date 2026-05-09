@@ -9,7 +9,6 @@ public class MainController {
      * Parent container all game scenes will be in
      */
     public StackPane mainContainer;
-
     /**
      * Initialize mainContainer in SceneManager and open title screen
      */
