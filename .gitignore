@@ -9,6 +9,9 @@ target/
 .idea/jarRepositories.xml
 .idea/compiler.xml
 .idea/libraries/
+.idea/workspace.xml
+.idea/shelf/
+.idea/.name
 *.iws
 *.iml
 *.ipr
@@ -35,6 +38,7 @@ build/
 **/.gradle/
 *.hprof
 *.class
+bin/
 out/
 **/out/
 
