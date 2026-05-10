@@ -31,4 +31,5 @@ dependencies {
 application {
     mainModule = 'nz.ac.uclive.seng201_project'
     mainClass = 'nz.ac.uclive.seng201_project.Launcher'
+    applicationDefaultJvmArgs = ['--enable-native-access=javafx.graphics']
 }

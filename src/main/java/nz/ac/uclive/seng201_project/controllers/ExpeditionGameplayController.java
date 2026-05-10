@@ -1,0 +1,615 @@
+package nz.ac.uclive.seng201_project.controllers;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Random;
+
+import javafx.animation.RotateTransition;
+import javafx.fxml.FXML;
+import javafx.geometry.Bounds;
+import javafx.geometry.Pos;
+import javafx.scene.Group;
+import javafx.scene.Parent;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.VBox;
+import javafx.scene.shape.Arc;
+import javafx.scene.transform.Rotate;
+import javafx.util.Duration;
+import nz.ac.uclive.seng201_project.Adventurer;
+import nz.ac.uclive.seng201_project.ExpeditionDefinition;
+import nz.ac.uclive.seng201_project.GameManager;
+import nz.ac.uclive.seng201_project.SceneManager;
+
+public class ExpeditionGameplayController {
+    @FXML private ImageView backgroundImageView;
+    @FXML private Label expeditionNameLabel;
+    @FXML private Label expeditionDescLabel;
+    @FXML private Label goldLabel;
+    @FXML private Label chanceLabel;
+    @FXML private Label rollLabel;
+    @FXML private Label promptLabel;
+    @FXML private Label resultLabel;
+    @FXML private VBox optionsBox;
+    @FXML private HBox adventurerCardsBox;
+    @FXML private VBox wheelPanel;
+    @FXML private Button continueRollButton;
+    @FXML private Button returnHomeButton;
+    @FXML private Group chanceRingGroup;
+    @FXML private Arc successArc;
+    @FXML private Arc failureArc;
+
+    private final Random random = new Random();
+
+    private ExpeditionDefinition currentExpedition;
+    private ExpeditionDefinition.ExpeditionNode currentNode;
+
+    private final List<Adventurer> party = new ArrayList<>();
+    private final Map<Adventurer, Double> adventurerStamina = new LinkedHashMap<>();
+    private Adventurer selectedAdventurer;
+    private boolean expeditionLocked;
+    private boolean expeditionEnded;
+    private boolean awaitingContinue;
+
+    private ExpeditionDefinition.ExpeditionOption pendingOption;
+    private ExpeditionDefinition.ExpeditionOutcome pendingOutcome;
+    private double pendingChance;
+    private int pendingRoll;
+
+    @FXML
+    public void initialize() {
+        bindBackgroundToParent();
+        loadParty();
+        refreshCurrencyLabel();
+
+        expeditionNameLabel.setText("Expedition");
+        expeditionDescLabel.setText("Preparing contract details...");
+        promptLabel.setText("Preparing expedition...");
+        resultLabel.setText("Your whole active party goes on the expedition.");
+        resetSpinUi();
+        continueRollButton.setVisible(false);
+        continueRollButton.setManaged(false);
+        returnHomeButton.setVisible(false);
+        returnHomeButton.setManaged(false);
+
+        ExpeditionDefinition selectedExpedition = GameManager.getSelectedExpedition();
+        if (selectedExpedition == null) {
+            promptLabel.setText("No expedition selected.");
+            resultLabel.setText("Return home and pick a contract first.");
+            returnHomeButton.setVisible(true);
+            returnHomeButton.setManaged(true);
+            expeditionEnded = true;
+            return;
+        }
+
+        startExpedition(selectedExpedition);
+    }
+
+    private void bindBackgroundToParent() {
+        Parent parent = backgroundImageView.getParent();
+        if (parent != null) {
+            backgroundImageView.fitWidthProperty().bind(parent.layoutBoundsProperty().map(bounds -> bounds.getWidth()));
+            backgroundImageView.fitHeightProperty().bind(parent.layoutBoundsProperty().map(bounds -> bounds.getHeight()));
+        }
+    }
+
+    private void loadParty() {
+        party.clear();
+        adventurerStamina.clear();
+        for (Adventurer adventurer : GameManager.getActiveAdventurers()) {
+            party.add(adventurer);
+            adventurerStamina.put(adventurer, adventurer.getStat("Stamina").doubleValue());
+        }
+        selectedAdventurer = party.stream().filter(this::isUsable).findFirst().orElse(null);
+        refreshAdventurerCards();
+    }
+
+    private void startExpedition(ExpeditionDefinition expedition) {
+        if (expeditionLocked) {
+            return;
+        }
+        if (party.isEmpty()) {
+            expeditionEnded = true;
+            returnHomeButton.setVisible(true);
+            returnHomeButton.setManaged(true);
+            promptLabel.setText("No Active Adventurers");
+            resultLabel.setText("You need at least one active adventurer before starting an expedition.");
+            return;
+        }
+
+        currentExpedition = expedition;
+        expeditionLocked = true;
+        expeditionEnded = false;
+        applyExpeditionPay();
+        setBackgroundImage(expedition.backgroundImage);
+
+        expeditionNameLabel.setText(expedition.name);
+        expeditionDescLabel.setText(expedition.description == null ? "" : expedition.description);
+        promptLabel.setText(expedition.introText == null ? "" : expedition.introText);
+        resultLabel.setText("Contract accepted. You are committed until this expedition ends.");
+
+        refreshCurrencyLabel();
+        refreshAdventurerCards();
+
+        currentNode = expedition.getNode(expedition.startNodeId);
+        if (currentNode == null) {
+            optionsBox.getChildren().clear();
+            resultLabel.setText("Expedition data error: start node not found.");
+            return;
+        }
+        renderNode(currentNode);
+    }
+
+    private void applyExpeditionPay() {
+        if (currentExpedition == null) {
+            return;
+        }
+        double payMultiplier = currentExpedition.payMultiplier <= 0 ? 1.0 : currentExpedition.payMultiplier;
+        int basePay = GameManager.getActiveAdventurers().stream()
+                .mapToInt(a -> a.getStat("Pay").intValue())
+                .sum();
+        int totalPay = (int) Math.ceil(basePay * payMultiplier);
+        GameManager.changeCurrency(-totalPay);
+        resultLabel.setText("Expedition wages paid: -" + totalPay + " gold.");
+    }
+
+    private void renderNode(ExpeditionDefinition.ExpeditionNode node) {
+        optionsBox.getChildren().clear();
+        promptLabel.setText(node.text == null ? "" : node.text);
+
+        if (node.endExpedition || node.options == null || node.options.isEmpty()) {
+            endExpedition("This expedition path has ended.");
+            return;
+        }
+
+        resetSpinUi();
+        refreshAdventurerCards();
+        resultLabel.setText("Choose an option and click an adventurer card below to set who acts.");
+
+        for (ExpeditionDefinition.ExpeditionOption option : node.options) {
+            optionsBox.getChildren().add(buildOptionRow(option));
+        }
+    }
+
+    private void onOptionSelected(ExpeditionDefinition.ExpeditionOption option) {
+        if (awaitingContinue) {
+            resultLabel.setText("Press Continue to apply the spin result first.");
+            return;
+        }
+
+        Adventurer actingAdventurer = selectedAdventurer;
+        if (actingAdventurer == null) {
+            resultLabel.setText("Select an adventurer card with remaining stamina first.");
+            return;
+        }
+
+        double currentStamina = getCurrentStamina(actingAdventurer);
+        if (currentStamina < option.staminaCost) {
+            resultLabel.setText(actingAdventurer.getName() + " does not have enough stamina for that action.");
+            return;
+        }
+
+        setCurrentStamina(actingAdventurer, currentStamina - option.staminaCost);
+        refreshAdventurerCards();
+
+        if (!hasUsableAdventurer()) {
+            endExpedition("All adventurers are exhausted and must retreat.");
+            return;
+        }
+
+        if (option.baseSuccessChance < 0) {
+            applyOutcome(option, option.success, false, 0, 0);
+            return;
+        }
+
+        double chance = calculateChance(option, actingAdventurer);
+        int roll = random.nextInt(100) + 1;
+        boolean success = roll <= chance;
+        ExpeditionDefinition.ExpeditionOutcome outcome = success ? option.success : option.failure;
+
+        wheelPanel.setVisible(true);
+        wheelPanel.setManaged(true);
+        updateChanceRing(chance);
+
+        pendingOption = option;
+        pendingOutcome = outcome;
+        pendingChance = chance;
+        pendingRoll = roll;
+
+        animateWheel(chance, success, () -> {
+            awaitingContinue = true;
+            continueRollButton.setVisible(true);
+            continueRollButton.setManaged(true);
+            rollLabel.setText("Roll: " + roll + (success ? " (SUCCESS)" : " (FAILURE)"));
+            resultLabel.setText("Spin finished. Press Continue to apply this outcome.");
+        });
+    }
+
+    private double calculateChance(ExpeditionDefinition.ExpeditionOption option, Adventurer adventurer) {
+        double statValue = adventurer.getStat(option.stat).doubleValue();
+        double chance = option.baseSuccessChance + (statValue * option.statWeight);
+        chance = Math.max(option.minChance, chance);
+        chance = Math.min(option.maxChance, chance);
+        return chance;
+    }
+
+    private void animateWheel(double chance, boolean success, Runnable onComplete) {
+        chanceLabel.setText("Chance: " + Math.round(chance) + "%");
+        rollLabel.setText("Roll: spinning...");
+
+        double successSweep = chance * 3.6;
+        double targetBandStart = success ? 0.0 : successSweep;
+        double targetBandWidth = success ? successSweep : (360.0 - successSweep);
+        double targetInBand = targetBandWidth <= 0.0 ? 0.0 : random.nextDouble() * targetBandWidth;
+        double targetDegreesFromTop = targetBandStart + targetInBand;
+
+        double alignRotation = (360.0 - targetDegreesFromTop) % 360.0;
+        double spinRotation = (random.nextInt(5) + 5) * 360.0 + alignRotation;
+
+        chanceRingGroup.setRotate(0);
+        
+        // Set rotation pivot to center of the Group's bounds
+        Bounds bounds = chanceRingGroup.getBoundsInParent();
+        double pivotX = bounds.getCenterX();
+        double pivotY = bounds.getCenterY();
+        
+        Rotate rotationPivot = new Rotate(0, pivotX, pivotY);
+        chanceRingGroup.getTransforms().clear();
+        chanceRingGroup.getTransforms().add(rotationPivot);
+        
+        RotateTransition rotateTransition = new RotateTransition(Duration.seconds(1.6), chanceRingGroup);
+        rotateTransition.setByAngle(spinRotation);
+        rotateTransition.setOnFinished(event -> onComplete.run());
+        rotateTransition.play();
+    }
+
+    private void applyOutcome(
+            ExpeditionDefinition.ExpeditionOption option,
+            ExpeditionDefinition.ExpeditionOutcome outcome,
+            boolean rolled,
+            double chance,
+            int roll
+    ) {
+        Adventurer actingAdventurer = selectedAdventurer;
+        if (outcome == null) {
+            outcome = new ExpeditionDefinition.ExpeditionOutcome();
+        }
+
+        GameManager.changeCurrency(outcome.goldChange);
+        if (actingAdventurer != null && Math.abs(outcome.staminaChange) > 0.0001) {
+            double newStamina = getCurrentStamina(actingAdventurer) + outcome.staminaChange;
+            setCurrentStamina(actingAdventurer, newStamina);
+        }
+
+        refreshCurrencyLabel();
+        refreshAdventurerCards();
+
+        StringBuilder message = new StringBuilder();
+        if (rolled) {
+            if (actingAdventurer != null) {
+                message.append(actingAdventurer.getName()).append(" rolled ");
+            } else {
+                message.append("Rolled ");
+            }
+            message.append(roll).append(" vs ").append(Math.round(chance)).append("% chance. ");
+        }
+        if (outcome.resultText != null && !outcome.resultText.isBlank()) {
+            message.append(outcome.resultText).append(" ");
+        }
+        if (outcome.goldChange != 0) {
+            message.append("Gold ").append(outcome.goldChange > 0 ? "+" : "").append(outcome.goldChange).append(". ");
+        }
+        if (Math.abs(outcome.staminaChange) > 0.0001) {
+            message.append("Stamina ").append(outcome.staminaChange > 0 ? "+" : "").append(outcome.staminaChange).append(". ");
+        }
+        resultLabel.setText(message.toString().trim());
+
+        if (outcome.endExpedition) {
+            endExpedition("This route ended your expedition.");
+            return;
+        }
+
+        if (!hasUsableAdventurer()) {
+            endExpedition("All adventurers are exhausted and must retreat.");
+            return;
+        }
+
+        String nextNodeId = outcome.nextNodeId != null ? outcome.nextNodeId : option.nextNodeId;
+        if (nextNodeId == null || nextNodeId.isBlank()) {
+            endExpedition("No further path found. Expedition complete.");
+            return;
+        }
+
+        ExpeditionDefinition.ExpeditionNode next = currentExpedition.getNode(nextNodeId);
+        if (next == null) {
+            endExpedition("Expedition data error: next node not found.");
+            return;
+        }
+
+        currentNode = next;
+        renderNode(currentNode);
+    }
+
+    private void endExpedition(String summary) {
+        expeditionEnded = true;
+        optionsBox.getChildren().clear();
+        resetSpinUi();
+        returnHomeButton.setVisible(true);
+        returnHomeButton.setManaged(true);
+        resultLabel.setText(summary + " You can now return to the guild.");
+        promptLabel.setText("Expedition Complete");
+        GameManager.clearSelectedExpedition();
+        refreshAdventurerCards();
+    }
+
+    private void setBackgroundImage(String backgroundImage) {
+        if (backgroundImage == null || backgroundImage.isBlank()) {
+            return;
+        }
+
+        try (InputStream stream = GameManager.class.getResourceAsStream("/" + backgroundImage)) {
+            if (stream == null) {
+                return;
+            }
+            backgroundImageView.setImage(new Image(stream));
+        } catch (IOException ignored) {
+        }
+    }
+
+    private void refreshCurrencyLabel() {
+        goldLabel.setText("Gold: " + GameManager.getCurrency());
+    }
+
+    private HBox buildOptionRow(ExpeditionDefinition.ExpeditionOption option) {
+        HBox row = new HBox(10);
+        row.setAlignment(Pos.CENTER_LEFT);
+        row.setMaxWidth(Double.MAX_VALUE);
+        row.setStyle("-fx-background-color: linear-gradient(to bottom, #8b4513, #5b2c0d);"
+                + "-fx-background-radius: 8;"
+                + "-fx-padding: 10;"
+                + "-fx-cursor: hand;");
+
+        Label optionText = new Label(option.text == null ? "" : option.text);
+        optionText.setWrapText(true);
+        optionText.setStyle("-fx-text-fill: white; -fx-font-size: 14;");
+        optionText.setMaxWidth(Double.MAX_VALUE);
+        HBox.setHgrow(optionText, Priority.ALWAYS);
+
+        VBox detailsBox = new VBox(4);
+        detailsBox.setPrefWidth(225);
+        detailsBox.setMaxWidth(225);
+        detailsBox.setStyle("-fx-background-color: rgba(255,255,255,0.12); -fx-background-radius: 8; -fx-padding: 6;");
+
+        String chanceText;
+        if (option.baseSuccessChance < 0) {
+            chanceText = "Chance: Guaranteed";
+        } else if (selectedAdventurer == null) {
+            chanceText = "Chance: Select adventurer";
+        } else {
+            chanceText = "Chance: " + Math.round(calculateChance(option, selectedAdventurer)) + "%";
+        }
+        Label chanceInfo = new Label(chanceText);
+        chanceInfo.setWrapText(true);
+        chanceInfo.setStyle("-fx-text-fill: #e6f6ff; -fx-font-size: 12; -fx-font-weight: bold;");
+
+        Label costInfo = new Label("Cost: Stamina -" + String.format("%.1f", option.staminaCost));
+        costInfo.setWrapText(true);
+        costInfo.setStyle("-fx-text-fill: #ffd166; -fx-font-size: 12;");
+
+        Label gainInfo = new Label("Gain: " + summarisePositive(option.success));
+        gainInfo.setWrapText(true);
+        gainInfo.setStyle("-fx-text-fill: #76ff9a; -fx-font-size: 12;");
+
+        Label lossInfo = new Label("Loss: " + summariseNegative(option.failure));
+        lossInfo.setWrapText(true);
+        lossInfo.setStyle("-fx-text-fill: #ff8f8f; -fx-font-size: 12;");
+
+        detailsBox.getChildren().addAll(chanceInfo, costInfo, gainInfo, lossInfo);
+
+        row.getChildren().addAll(optionText, detailsBox);
+        row.setOnMouseClicked(event -> onOptionSelected(option));
+        return row;
+    }
+
+    private String summarisePositive(ExpeditionDefinition.ExpeditionOutcome outcome) {
+        if (outcome == null) {
+            return "None";
+        }
+        StringBuilder summary = new StringBuilder();
+        if (outcome.goldChange > 0) {
+            summary.append("Gold +").append(outcome.goldChange).append(" ");
+        }
+        if (outcome.staminaChange > 0.0001) {
+            summary.append("Stamina +").append(String.format("%.1f", outcome.staminaChange)).append(" ");
+        }
+        if (summary.isEmpty()) {
+            summary.append("None");
+        }
+        return summary.toString().trim();
+    }
+
+    private String summariseNegative(ExpeditionDefinition.ExpeditionOutcome outcome) {
+        StringBuilder summary = new StringBuilder();
+        if (outcome != null) {
+            if (outcome.goldChange < 0) {
+                summary.append("Gold ").append(outcome.goldChange).append(" ");
+            }
+            if (outcome.staminaChange < -0.0001) {
+                summary.append("Extra Stamina ").append(String.format("%.1f", outcome.staminaChange)).append(" ");
+            }
+        }
+        if (summary.isEmpty()) {
+            summary.append("None");
+        }
+        return summary.toString().trim();
+    }
+
+    private void resetSpinUi() {
+        wheelPanel.setVisible(false);
+        wheelPanel.setManaged(false);
+        continueRollButton.setVisible(false);
+        continueRollButton.setManaged(false);
+        chanceLabel.setText("Chance: -");
+        rollLabel.setText("Roll: -");
+        awaitingContinue = false;
+        pendingOption = null;
+        pendingOutcome = null;
+        pendingChance = 0;
+        pendingRoll = 0;
+    }
+
+    private void refreshAdventurerCards() {
+        if (adventurerCardsBox == null) {
+            return;
+        }
+
+        if (selectedAdventurer != null && !isUsable(selectedAdventurer)) {
+            selectedAdventurer = party.stream().filter(this::isUsable).findFirst().orElse(null);
+        }
+
+        adventurerCardsBox.getChildren().clear();
+        for (Adventurer adventurer : party) {
+            double currentStamina = getCurrentStamina(adventurer);
+            boolean exhausted = currentStamina <= 0.0001;
+            boolean selected = adventurer == selectedAdventurer;
+
+            VBox card = new VBox(4);
+            card.setPrefWidth(170);
+            card.setStyle(cardStyle(selected, exhausted));
+
+            ImageView portrait = new ImageView(loadAdventurerImage(adventurer));
+            portrait.setFitHeight(70);
+            portrait.setFitWidth(70);
+            portrait.setPreserveRatio(true);
+
+            Label name = new Label(adventurer.getName());
+            name.setStyle("-fx-text-fill: white; -fx-font-size: 14; -fx-font-weight: bold;");
+
+            Label type = new Label("Type: " + adventurer.getType());
+            type.setStyle("-fx-text-fill: #d6e5fa; -fx-font-size: 12;");
+
+            Label perception = new Label("Perception: " + adventurer.getStat("Perception"));
+            perception.setStyle("-fx-text-fill: #d6e5fa; -fx-font-size: 12;");
+
+            Label baseStamina = new Label("Base Stamina: " + adventurer.getStat("Stamina"));
+            baseStamina.setStyle("-fx-text-fill: #d6e5fa; -fx-font-size: 12;");
+
+            Label stamina = new Label("Current Stamina: " + String.format("%.1f", currentStamina));
+            stamina.setStyle(exhausted
+                    ? "-fx-text-fill: #ff8f8f; -fx-font-size: 12; -fx-font-weight: bold;"
+                    : "-fx-text-fill: #9effa1; -fx-font-size: 12; -fx-font-weight: bold;");
+
+            card.getChildren().addAll(portrait, name, type, perception, baseStamina, stamina);
+            card.setOpacity(exhausted ? 0.55 : 1.0);
+
+            card.setOnMouseClicked(event -> {
+                if (expeditionEnded || awaitingContinue || exhausted) {
+                    return;
+                }
+                selectedAdventurer = adventurer;
+                if (currentNode != null) {
+                    renderNode(currentNode);
+                } else {
+                    refreshAdventurerCards();
+                }
+            });
+
+            adventurerCardsBox.getChildren().add(card);
+        }
+
+        if (selectedAdventurer != null) {
+            resultLabel.setText("Selected adventurer: " + selectedAdventurer.getName());
+        }
+    }
+
+    private String cardStyle(boolean selected, boolean exhausted) {
+        String borderColor = selected ? "#ffd700" : "#4fc2f7";
+        String background = exhausted ? "rgba(120,120,120,0.35)" : "rgba(255,255,255,0.08)";
+        return "-fx-background-color: " + background + ";"
+                + " -fx-border-color: " + borderColor + ";"
+                + " -fx-border-width: 2;"
+                + " -fx-border-radius: 10;"
+                + " -fx-background-radius: 10;"
+                + " -fx-padding: 8;"
+                + " -fx-cursor: hand;";
+    }
+
+    private Image loadAdventurerImage(Adventurer adventurer) {
+        String fileName = adventurer.getName().toLowerCase().replaceAll(" ", "") + ".png";
+        String fallback = "/Images/blank.png";
+        try (InputStream stream = GameManager.class.getResourceAsStream("/Images/" + fileName)) {
+            if (stream != null) {
+                return new Image(stream);
+            }
+        } catch (IOException ignored) {
+        }
+
+        try (InputStream stream = GameManager.class.getResourceAsStream(fallback)) {
+            if (stream != null) {
+                return new Image(stream);
+            }
+        } catch (IOException ignored) {
+        }
+        return null;
+    }
+
+    private double getCurrentStamina(Adventurer adventurer) {
+        return adventurerStamina.getOrDefault(adventurer, 0.0);
+    }
+
+    private void setCurrentStamina(Adventurer adventurer, double stamina) {
+        adventurerStamina.put(adventurer, Math.max(0, stamina));
+    }
+
+    private boolean isUsable(Adventurer adventurer) {
+        return getCurrentStamina(adventurer) > 0.0001;
+    }
+
+    private boolean hasUsableAdventurer() {
+        return party.stream().anyMatch(this::isUsable);
+    }
+
+    private void updateChanceRing(double chance) {
+        double clampedChance = Math.max(0, Math.min(100, chance));
+        double successSweep = clampedChance * 3.6;
+        successArc.setStartAngle(90);
+        successArc.setLength(-successSweep);
+        failureArc.setStartAngle(90 - successSweep);
+        failureArc.setLength(-(360 - successSweep));
+    }
+
+    @FXML
+    public void onContinueAfterRoll() {
+        if (!awaitingContinue || pendingOption == null || pendingOutcome == null) {
+            return;
+        }
+
+        awaitingContinue = false;
+        continueRollButton.setVisible(false);
+        continueRollButton.setManaged(false);
+
+        applyOutcome(pendingOption, pendingOutcome, true, pendingChance, pendingRoll);
+
+        pendingOption = null;
+        pendingOutcome = null;
+        pendingChance = 0;
+        pendingRoll = 0;
+    }
+
+    @FXML
+    public void onReturnHome() {
+        if (!expeditionEnded) {
+            resultLabel.setText("You cannot leave until the selected expedition is finished.");
+            return;
+        }
+        SceneManager.switchView("homeScreen.fxml");
+    }
+}

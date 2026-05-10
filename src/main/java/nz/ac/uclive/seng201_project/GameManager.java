@@ -13,6 +13,7 @@ public class GameManager {
     private static int currency;
     private static GameState gameState;
     private static String guildName;
+    private static ExpeditionDefinition selectedExpedition;
     private static final List<Adventurer> adventurers = new ArrayList<>();
     private static final List<Adventurer> activeAdventurers = new ArrayList<>();
     public static final Guild guild = new Guild();
@@ -83,6 +84,18 @@ public class GameManager {
 
     public static void addItemToInventory(Item item) {
         inventory.add(item);
+    }
+
+    public static void setSelectedExpedition(ExpeditionDefinition expedition) {
+        selectedExpedition = expedition;
+    }
+
+    public static ExpeditionDefinition getSelectedExpedition() {
+        return selectedExpedition;
+    }
+
+    public static void clearSelectedExpedition() {
+        selectedExpedition = null;
     }
 
 }

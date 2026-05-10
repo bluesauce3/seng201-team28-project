@@ -32,8 +32,6 @@
         <!-- Spacer -->
         <Region VBox.vgrow="ALWAYS" />
 
-        <!-- Footer -->
-        <Label alignment="CENTER" style="-fx-font-size: 12; -fx-text-fill: #ffd700;" text="Gold: 1000 | Level: 1 | Health: 100/100" />
     </VBox>
    <Button mnemonicParsing="false" onAction="#quitConfirm" style="-fx-background-color: linear-gradient(to bottom, brown, darkred); -fx-cursor: hand;" text="EXIT" textFill="WHITE" translateX="-10.0" translateY="10.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
       <font>

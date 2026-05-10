@@ -1,0 +1,158 @@
+{
+  "id": "sunken_ruins",
+  "name": "Sunken Ruins",
+  "description": "Ancient halls with unstable traps and hidden vaults.",
+  "introText": "Your guild dives into a drowned city searching for relics. Decide whether to take the risky direct route or safer side passages to secure loot.",
+  "backgroundImage": "Images/underwater_ruins.png",
+  "startNodeId": "crossroads",
+  "minimumEvents": 5,
+  "payMultiplier": 1.0,
+  "nodes": [
+    {
+      "id": "crossroads",
+      "text": "You arrive at a broken stone crossroads. Which tunnel does the party take?",
+      "options": [
+        {
+          "id": "to_vault",
+          "text": "Swim toward the glowing vault hall.",
+          "staminaCost": 1.0,
+          "baseSuccessChance": -1,
+          "nextNodeId": "vault_gate",
+          "success": {"resultText": "You avoid drifting debris and reach the vault hall."}
+        },
+        {
+          "id": "to_shaft",
+          "text": "Take the narrow shaft lined with old statues.",
+          "staminaCost": 1.0,
+          "baseSuccessChance": -1,
+          "nextNodeId": "statue_shaft",
+          "success": {"resultText": "A chill runs through the party as you enter the shaft."}
+        }
+      ]
+    },
+    {
+      "id": "vault_gate",
+      "text": "A pressure lock bars the vault. Who handles the mechanism?",
+      "options": [
+        {
+          "id": "pick_lock",
+          "text": "Attempt precise lockwork.",
+          "staminaCost": 0.7,
+          "baseSuccessChance": 35,
+          "stat": "Perception",
+          "statWeight": 7.5,
+          "success": {
+            "resultText": "The lock clicks open and treasure spills out.",
+            "goldChange": 15,
+            "nextNodeId": "mosaic_hall"
+          },
+          "failure": {
+            "resultText": "A dart trap goes off and the team retreats.",
+            "goldChange": -6,
+            "staminaChange": -1,
+            "nextNodeId": "mosaic_hall"
+          }
+        }
+      ]
+    },
+    {
+      "id": "statue_shaft",
+      "text": "A statue's eyes begin to glow. The shaft starts collapsing.",
+      "options": [
+        {
+          "id": "dash_forward",
+          "text": "Dash through before the tunnel closes.",
+          "staminaCost": 1.1,
+          "baseSuccessChance": 42,
+          "stat": "Stamina",
+          "statWeight": 6.0,
+          "success": {
+            "resultText": "You burst through and grab a hidden coin cache.",
+            "goldChange": 10,
+            "nextNodeId": "mosaic_hall"
+          },
+          "failure": {
+            "resultText": "Rubble crushes your supplies.",
+            "goldChange": -8,
+            "staminaChange": -1.2,
+            "nextNodeId": "mosaic_hall"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mosaic_hall",
+      "text": "A mural chamber has three murals that hint at safe routes.",
+      "options": [
+        {
+          "id": "read_murals",
+          "text": "Study the murals for hidden clues.",
+          "staminaCost": 0.8,
+          "baseSuccessChance": 40,
+          "stat": "Perception",
+          "statWeight": 7.0,
+          "success": {
+            "resultText": "You find a hidden locker of old guild marks.",
+            "goldChange": 12,
+            "nextNodeId": "eel_nest"
+          },
+          "failure": {
+            "resultText": "A toxic cloud erupts from a bad tile.",
+            "goldChange": -4,
+            "staminaChange": -0.8,
+            "nextNodeId": "eel_nest"
+          }
+        }
+      ]
+    },
+    {
+      "id": "eel_nest",
+      "text": "Electric eels block the final corridor to the relic room.",
+      "options": [
+        {
+          "id": "bait_eels",
+          "text": "Throw bait and slip around them.",
+          "staminaCost": 0.9,
+          "baseSuccessChance": 45,
+          "stat": "Perception",
+          "statWeight": 6.5,
+          "success": {
+            "resultText": "The eels chase the bait and you rush in.",
+            "goldChange": 9,
+            "nextNodeId": "relic_room"
+          },
+          "failure": {
+            "resultText": "The party gets shocked and drops some loot.",
+            "goldChange": -7,
+            "staminaChange": -0.9,
+            "nextNodeId": "relic_room"
+          }
+        }
+      ]
+    },
+    {
+      "id": "relic_room",
+      "text": "The relic room is in sight. Take one final action.",
+      "options": [
+        {
+          "id": "lift_relic",
+          "text": "Lift the relic from its pedestal.",
+          "staminaCost": 0.8,
+          "baseSuccessChance": 38,
+          "stat": "Stamina",
+          "statWeight": 6.5,
+          "success": {
+            "resultText": "You secure the relic and escape with profit.",
+            "goldChange": 20,
+            "endExpedition": true
+          },
+          "failure": {
+            "resultText": "A defense pulse forces a fast retreat.",
+            "goldChange": -10,
+            "endExpedition": true
+          }
+        }
+      ]
+    }
+  ]
+}

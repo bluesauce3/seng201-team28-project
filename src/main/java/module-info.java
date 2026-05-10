@@ -1,6 +1,8 @@
 module nz.ac.uclive.seng201_project {
-    requires javafx.controls;
-    requires javafx.fxml;
+    requires transitive javafx.base;
+    requires transitive javafx.graphics;
+    requires transitive javafx.controls;
+    requires transitive javafx.fxml;
     requires com.fasterxml.jackson.databind;
     requires com.fasterxml.jackson.core;
     requires java.naming;

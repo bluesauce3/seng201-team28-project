@@ -30,7 +30,7 @@ public class HomeScreenController {
 
     @FXML
     public void onStartAdventure() {
-        SceneManager.switchView("diffSelection.fxml");
+        SceneManager.switchView("expeditionSelection.fxml");
     }
 
     @FXML

@@ -1,0 +1,102 @@
+{
+  "id": "old_castle",
+  "name": "Old Castle",
+  "description": "A cursed fortress with elite loot and expensive danger pay.",
+  "introText": "Your guild enters the Old Castle where nobles once hid artifacts. This route is dangerous but rewards can be excellent.",
+  "backgroundImage": "Images/old_castle.png",
+  "startNodeId": "castle_gate",
+  "minimumEvents": 6,
+  "payMultiplier": 1.5,
+  "nodes": [
+    {
+      "id": "castle_gate",
+      "text": "At the gate, your scout spots movement on the ramparts.",
+      "options": [
+        {
+          "id": "sneak_in",
+          "text": "Sneak through a cracked side entry.",
+          "staminaCost": 1.0,
+          "baseSuccessChance": 40,
+          "stat": "Perception",
+          "statWeight": 7.0,
+          "success": {"resultText": "You avoid patrols.", "goldChange": 6, "nextNodeId": "gallery"},
+          "failure": {"resultText": "A patrol spots you and steals supplies.", "goldChange": -7, "staminaChange": -0.8, "nextNodeId": "gallery"}
+        },
+        {
+          "id": "front_push",
+          "text": "Force the front gate open quickly.",
+          "staminaCost": 1.3,
+          "baseSuccessChance": 35,
+          "stat": "Stamina",
+          "statWeight": 7.2,
+          "success": {"resultText": "The gate crashes open and morale rises.", "goldChange": 8, "nextNodeId": "gallery"},
+          "failure": {"resultText": "You bruise the team and lose momentum.", "goldChange": -5, "staminaChange": -1.0, "nextNodeId": "gallery"}
+        }
+      ]
+    },
+    {
+      "id": "gallery",
+      "text": "The grand gallery holds trapped displays and silverware.",
+      "options": [
+        {
+          "id": "search_cases",
+          "text": "Search display cases for valuables.",
+          "staminaCost": 0.8,
+          "baseSuccessChance": 42,
+          "stat": "Perception",
+          "statWeight": 6.8,
+          "success": {"resultText": "You gather untouched silver.", "goldChange": 12, "nextNodeId": "library"},
+          "failure": {"resultText": "Needle traps trigger under your gloves.", "goldChange": -6, "staminaChange": -0.7, "nextNodeId": "library"}
+        }
+      ]
+    },
+    {
+      "id": "library",
+      "text": "In the library, a rotating shelf hides either a vault or a prison cell.",
+      "options": [
+        {
+          "id": "decode_index",
+          "text": "Decode the catalog marks before touching shelves.",
+          "staminaCost": 0.7,
+          "baseSuccessChance": 44,
+          "stat": "Perception",
+          "statWeight": 7.5,
+          "success": {"resultText": "You reveal the vault corridor.", "goldChange": 10, "nextNodeId": "vault_corridor"},
+          "failure": {"resultText": "You open a prison hatch and waste time escaping.", "goldChange": -4, "staminaChange": -0.9, "nextNodeId": "vault_corridor"}
+        }
+      ]
+    },
+    {
+      "id": "vault_corridor",
+      "text": "Stone guardians activate as you near the final vault.",
+      "options": [
+        {
+          "id": "bait_guardians",
+          "text": "Lure guardians into old pit traps.",
+          "staminaCost": 1.0,
+          "baseSuccessChance": 37,
+          "stat": "Stamina",
+          "statWeight": 7.0,
+          "success": {"resultText": "The guardians fall and the path is clear.", "goldChange": 11, "nextNodeId": "final_vault"},
+          "failure": {"resultText": "One guardian lands a crushing strike.", "goldChange": -9, "staminaChange": -1.2, "nextNodeId": "final_vault"}
+        }
+      ]
+    },
+    {
+      "id": "final_vault",
+      "text": "You reach the final vault door with one chance to open it before reinforcements arrive.",
+      "options": [
+        {
+          "id": "force_vault",
+          "text": "Attempt a fast forced entry.",
+          "staminaCost": 1.1,
+          "baseSuccessChance": 32,
+          "stat": "Stamina",
+          "statWeight": 8.0,
+          "success": {"resultText": "The vault cracks and your guild claims royal treasure.", "goldChange": 28, "endExpedition": true},
+          "failure": {"resultText": "The vault alarms trigger and you evacuate empty-handed.", "goldChange": -12, "endExpedition": true}
+        }
+      ]
+    }
+  ]
+}

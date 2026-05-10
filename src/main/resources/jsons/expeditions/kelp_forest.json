@@ -1,0 +1,98 @@
+{
+  "id": "kelp_forest",
+  "name": "Kelp Forest",
+  "description": "Wide routes with frequent events and moderate pay.",
+  "introText": "Your crew enters dense kelp mazes where smugglers hide chests. The route is long, with many decision points and shifting currents.",
+  "backgroundImage": "Images/kelp_forest.png",
+  "startNodeId": "forest_entry",
+  "minimumEvents": 5,
+  "payMultiplier": 1.1,
+  "nodes": [
+    {
+      "id": "forest_entry",
+      "text": "At the forest edge, currents split into east and west trails.",
+      "options": [
+        {
+          "id": "east_route",
+          "text": "Take the fast east route.",
+          "staminaCost": 0.9,
+          "baseSuccessChance": -1,
+          "nextNodeId": "smuggler_cache",
+          "success": {"resultText": "You ride the current toward smuggler territory."}
+        },
+        {
+          "id": "west_route",
+          "text": "Take the quieter west route.",
+          "staminaCost": 0.9,
+          "baseSuccessChance": -1,
+          "nextNodeId": "reef_edge",
+          "success": {"resultText": "You move slowly through thick kelp walls."}
+        }
+      ]
+    },
+    {
+      "id": "smuggler_cache",
+      "text": "You find sealed crates and suspicious tripwire shells.",
+      "options": [
+        {
+          "id": "careful_open",
+          "text": "Disarm wires before opening crates.",
+          "staminaCost": 0.8,
+          "baseSuccessChance": 43,
+          "stat": "Perception",
+          "statWeight": 7.0,
+          "success": {"resultText": "Clean disarm and tidy profit.", "goldChange": 11, "nextNodeId": "whirlpool"},
+          "failure": {"resultText": "A shell bursts and scatters loot.", "goldChange": -5, "staminaChange": -0.6, "nextNodeId": "whirlpool"}
+        }
+      ]
+    },
+    {
+      "id": "reef_edge",
+      "text": "A reef predator circles your group near a sunken canoe.",
+      "options": [
+        {
+          "id": "evade_predator",
+          "text": "Distract it with scrap and slip by.",
+          "staminaCost": 1.0,
+          "baseSuccessChance": 40,
+          "stat": "Stamina",
+          "statWeight": 6.5,
+          "success": {"resultText": "You pass and salvage the canoe lockbox.", "goldChange": 9, "nextNodeId": "whirlpool"},
+          "failure": {"resultText": "The predator tears a satchel open.", "goldChange": -7, "staminaChange": -1.0, "nextNodeId": "whirlpool"}
+        }
+      ]
+    },
+    {
+      "id": "whirlpool",
+      "text": "A whirlpool forms suddenly near the central basin.",
+      "options": [
+        {
+          "id": "anchor_line",
+          "text": "Deploy anchor lines to stabilize the team.",
+          "staminaCost": 1.0,
+          "baseSuccessChance": 36,
+          "stat": "Stamina",
+          "statWeight": 7.3,
+          "success": {"resultText": "You hold formation and recover drift loot.", "goldChange": 10, "nextNodeId": "deep_grove"},
+          "failure": {"resultText": "The current drags gear into the basin.", "goldChange": -8, "staminaChange": -1.1, "nextNodeId": "deep_grove"}
+        }
+      ]
+    },
+    {
+      "id": "deep_grove",
+      "text": "The deepest grove hides a final chest wrapped in chain-kelp.",
+      "options": [
+        {
+          "id": "cut_kelp",
+          "text": "Cut and unwind the chain-kelp quickly.",
+          "staminaCost": 0.9,
+          "baseSuccessChance": 39,
+          "stat": "Perception",
+          "statWeight": 6.9,
+          "success": {"resultText": "You free the chest and claim the haul.", "goldChange": 18, "endExpedition": true},
+          "failure": {"resultText": "The chest sinks deeper before you can secure it.", "goldChange": -9, "endExpedition": true}
+        }
+      ]
+    }
+  ]
+}

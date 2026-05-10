@@ -1,17 +1,15 @@
 package nz.ac.uclive.seng201_project.controllers;
 
-import javafx.event.ActionEvent;
+import java.util.Objects;
+
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
-import javafx.scene.control.TextArea;
 import nz.ac.uclive.seng201_project.GameManager;
 import nz.ac.uclive.seng201_project.Item;
 import nz.ac.uclive.seng201_project.SceneManager;
 import nz.ac.uclive.seng201_project.ShopManager;
-
-import java.util.Objects;
 
 public class InventoryController {
 

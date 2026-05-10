@@ -1,0 +1,65 @@
+{
+  "id": "template_expedition",
+  "name": "Template Expedition",
+  "description": "Describe what makes this expedition distinct.",
+  "introText": "Set the scene and explain the expedition goal.",
+  "backgroundImage": "Images/your_background.png",
+  "startNodeId": "start",
+  "minimumEvents": 5,
+  "payMultiplier": 1.0,
+  "nodes": [
+    {
+      "id": "start",
+      "text": "First decision point.",
+      "options": [
+        {
+          "id": "route_a",
+          "text": "Take route A.",
+          "staminaCost": 1.0,
+          "nextNodeId": "second_node",
+          "baseSuccessChance": -1,
+          "success": {
+            "resultText": "Route event text for this choice.",
+            "goldChange": 0,
+            "staminaChange": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "second_node",
+      "text": "Second decision point with a wheel roll.",
+      "options": [
+        {
+          "id": "skill_check_choice",
+          "text": "Attempt the risky action.",
+          "staminaCost": 0.8,
+          "nextNodeId": "end_node",
+          "baseSuccessChance": 40,
+          "stat": "Perception",
+          "statWeight": 7.0,
+          "minChance": 5,
+          "maxChance": 95,
+          "success": {
+            "resultText": "Successful outcome text.",
+            "goldChange": 10,
+            "staminaChange": 0.0,
+            "nextNodeId": "end_node"
+          },
+          "failure": {
+            "resultText": "Failure outcome text.",
+            "goldChange": -5,
+            "staminaChange": -1.0,
+            "nextNodeId": "end_node"
+          }
+        }
+      ]
+    },
+    {
+      "id": "end_node",
+      "text": "Expedition wraps up.",
+      "endExpedition": true,
+      "options": []
+    }
+  ]
+}

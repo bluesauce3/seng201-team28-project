@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.Group?>
+<?import javafx.scene.shape.Arc?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.shape.Polygon?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="720.0" prefWidth="1200.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.uclive.seng201_project.controllers.ExpeditionGameplayController">
+    <children>
+        <ImageView fx:id="backgroundImageView" fitHeight="720.0" fitWidth="1200.0" preserveRatio="false" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+            <image>
+                <Image url="@../../../../Images/Underwater.jpg" />
+            </image>
+        </ImageView>
+
+        <VBox spacing="12.0" style="-fx-background-color: rgba(0, 0, 0, 0.50); -fx-background-radius: 12; -fx-padding: 14; -fx-border-color: #6ec6ff; -fx-border-radius: 12;" AnchorPane.bottomAnchor="12.0" AnchorPane.leftAnchor="12.0" AnchorPane.rightAnchor="12.0" AnchorPane.topAnchor="12.0">
+            <children>
+                <HBox alignment="CENTER_LEFT" spacing="16.0">
+                    <children>
+                        <Label fx:id="expeditionNameLabel" text="Expedition" textFill="WHITE">
+                            <font>
+                                <Font name="System Bold" size="24.0" />
+                            </font>
+                        </Label>
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Button fx:id="returnHomeButton" mnemonicParsing="false" onAction="#onReturnHome" prefHeight="36.0" text="Return to Guild" visible="false" managed="false" />
+                        <Label fx:id="goldLabel" text="Gold: 0" textFill="#ffd166" />
+                    </children>
+                </HBox>
+
+                <Label fx:id="expeditionDescLabel" text="Expedition details." textFill="#d4e6f8" wrapText="true" />
+
+                <Label fx:id="promptLabel" text="Prompt" textFill="WHITE" wrapText="true" VBox.vgrow="ALWAYS">
+                    <font>
+                        <Font size="18.0" />
+                    </font>
+                    <padding>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                    </padding>
+                </Label>
+
+                <HBox spacing="16.0" VBox.vgrow="ALWAYS">
+                    <children>
+                        <VBox spacing="10.0" HBox.hgrow="ALWAYS">
+                            <children>
+                                <Label text="Choices" textFill="WHITE">
+                                    <font>
+                                        <Font name="System Bold" size="18.0" />
+                                    </font>
+                                </Label>
+                                <ScrollPane fitToWidth="true" prefHeight="240.0" VBox.vgrow="ALWAYS">
+                                    <content>
+                                        <VBox fx:id="optionsBox" spacing="8.0" style="-fx-padding: 6;" />
+                                    </content>
+                                </ScrollPane>
+                                <Label fx:id="resultLabel" text="Results appear here." textFill="#fff2a8" wrapText="true" />
+                            </children>
+                        </VBox>
+
+                        <VBox fx:id="wheelPanel" alignment="TOP_CENTER" managed="false" prefWidth="220.0" spacing="8.0" style="-fx-background-color: rgba(255,255,255,0.08); -fx-padding: 10; -fx-background-radius: 8; -fx-border-color: #d8f3dc; -fx-border-radius: 8;" visible="false">
+                            <children>
+                                <Label text="Success Wheel" textFill="WHITE" />
+                                <StackPane prefHeight="180.0" prefWidth="180.0" alignment="CENTER">
+                                    <children>
+                                        <Group fx:id="chanceRingGroup">
+                                            <children>
+                                                <Arc fx:id="successArc" fill="TRANSPARENT" length="-180.0" radiusX="62.0" radiusY="62.0" startAngle="90.0" stroke="#00d24a" strokeLineCap="BUTT" strokeWidth="18.0" />
+                                                <Arc fx:id="failureArc" fill="TRANSPARENT" length="-180.0" radiusX="62.0" radiusY="62.0" startAngle="-90.0" stroke="#ff0000" strokeLineCap="BUTT" strokeWidth="18.0" />
+                                            </children>
+                                        </Group>
+                                        <Circle fill="TRANSPARENT" radius="62.0" stroke="#dff3ff00" strokeWidth="2.0" />
+                                        <Polygon fill="#ffd166" points="0,-75,-12,-60,12,-60" stroke="#fff3c9" strokeWidth="1.0" />
+                                    </children>
+                                </StackPane>
+                                <Label fx:id="chanceLabel" text="Chance: -" textFill="#dff3ff" />
+                                <Label fx:id="rollLabel" text="Roll: -" textFill="#ffd166" />
+                                <Button fx:id="continueRollButton" managed="false" mnemonicParsing="false" onAction="#onContinueAfterRoll" text="Continue" visible="false" />
+                            </children>
+                        </VBox>
+                    </children>
+                </HBox>
+
+                <Label text="Adventurers" textFill="WHITE">
+                    <font>
+                        <Font name="System Bold" size="16.0" />
+                    </font>
+                </Label>
+
+                <HBox fx:id="adventurerCardsBox" alignment="CENTER_LEFT" prefHeight="190.0" spacing="10.0" style="-fx-padding: 6; -fx-background-color: rgba(255,255,255,0.04); -fx-background-radius: 8;" />
+            </children>
+        </VBox>
+    </children>
+</AnchorPane>

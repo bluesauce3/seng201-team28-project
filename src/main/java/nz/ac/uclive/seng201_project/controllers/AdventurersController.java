@@ -1,15 +1,18 @@
 package nz.ac.uclive.seng201_project.controllers;
 
-import javafx.event.ActionEvent;
+import java.util.List;
+
 import javafx.fxml.FXML;
 import javafx.scene.Node;
 import javafx.scene.control.Label;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
-import nz.ac.uclive.seng201_project.*;
-
-import java.util.List;
+import nz.ac.uclive.seng201_project.Adventurer;
+import nz.ac.uclive.seng201_project.AdventurerTypes;
+import nz.ac.uclive.seng201_project.GameManager;
+import nz.ac.uclive.seng201_project.SceneManager;
+import nz.ac.uclive.seng201_project.ShopManager;
 
 public class AdventurersController {
     @FXML
