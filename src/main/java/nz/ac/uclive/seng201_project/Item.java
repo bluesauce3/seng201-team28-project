@@ -38,11 +38,12 @@ public class Item {
     /**
      * Apply item effects
      */
-    public void use(Adventurer adventurer) {
+    public void attach(Adventurer adventurer) {
 
         for (int i = 0; i < stat.size(); i++) {
 
-            String currentStat = stat.get(i);
+            String currentStat = formatStatForAdventurer(stat.get(i));
+            System.out.println(currentStat);
             String currentOperation = operation.get(i);
             double currentEffect = effect.get(i);
 
@@ -50,21 +51,21 @@ public class Item {
 
                 adventurer.setStat(
                         currentStat,
-                        (double) adventurer.getStat(currentStat) + currentEffect
+                        adventurer.getStat(currentStat).doubleValue() + currentEffect
                 );
 
             } else if (Objects.equals(currentOperation, "-")) {
 
                 adventurer.setStat(
                         currentStat,
-                        (double) adventurer.getStat(currentStat) - currentEffect
+                        adventurer.getStat(currentStat).doubleValue() - currentEffect
                 );
 
             } else if (Objects.equals(currentOperation, "*")) {
 
                 adventurer.setStat(
                         currentStat,
-                        (double) adventurer.getStat(currentStat) * currentEffect
+                        adventurer.getStat(currentStat).doubleValue() * currentEffect
                 );
             }
         }
@@ -77,7 +78,7 @@ public class Item {
 
         for (int i = 0; i < stat.size(); i++) {
 
-            String currentStat = stat.get(i);
+            String currentStat = formatStatForAdventurer(stat.get(i));
             String currentOperation = operation.get(i);
             double currentEffect = effect.get(i);
 
@@ -85,21 +86,21 @@ public class Item {
 
                 adventurer.setStat(
                         currentStat,
-                        (double) adventurer.getStat(currentStat) - currentEffect
+                        adventurer.getStat(currentStat).doubleValue() - currentEffect
                 );
 
             } else if (Objects.equals(currentOperation, "-")) {
 
                 adventurer.setStat(
                         currentStat,
-                        (double) adventurer.getStat(currentStat) + currentEffect
+                        adventurer.getStat(currentStat).doubleValue() + currentEffect
                 );
 
             } else if (Objects.equals(currentOperation, "*")) {
 
                 adventurer.setStat(
                         currentStat,
-                        (double) adventurer.getStat(currentStat) / currentEffect
+                        adventurer.getStat(currentStat).doubleValue() / currentEffect
                 );
             }
         }
@@ -107,5 +108,9 @@ public class Item {
 
     public int getCostAsInt() {
         return (int) cost;
+    }
+
+    public String formatStatForAdventurer(String stat) {
+        return Character.toUpperCase(stat.charAt(0)) + stat.substring(1);
     }
 }

@@ -73,17 +73,16 @@ public class Adventurer {
     public void setItem(Item item) {
         removeItem();
         this.item = item;
-        item.use(this);
+        item.attach(this);
     }
 
     public void removeItem() {
-        if (item != null) {
-            item.remove(this);
-        }
+        if (item != null) {item.remove(this);}
         item = null;
     }
 
     public Number getStat(String stat) {
+        System.err.println(stat);
         return stats.get(stat);
     }
 

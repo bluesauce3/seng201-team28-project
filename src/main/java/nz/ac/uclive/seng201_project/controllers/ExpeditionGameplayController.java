@@ -255,8 +255,7 @@ public class ExpeditionGameplayController {
         double spinRotation = (random.nextInt(5) + 5) * 360.0 + alignRotation;
 
         chanceRingGroup.setRotate(0);
-        
-        // Set rotation pivot to center of the Group's bounds
+
         Bounds bounds = chanceRingGroup.getBoundsInParent();
         double pivotX = bounds.getCenterX();
         double pivotY = bounds.getCenterY();

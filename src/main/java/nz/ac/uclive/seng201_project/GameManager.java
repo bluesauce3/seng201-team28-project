@@ -75,6 +75,7 @@ public class GameManager {
     }
 
     public static void removeFromInventory(Item item) {
+        System.out.println("item");
         inventory.remove(item);
     }
 
