@@ -28,11 +28,11 @@ public class StartingAdventurerController {
     public void initialize() {
 
         adventurers = List.of(adventurer1, adventurer2, adventurer3);
-        resetBorders();
         for (VBox adventurerCard : adventurers) {
             Adventurer adventurer = getUnusedAdventurer();
             adventurer.setAdventurerCard(adventurerCard);
         }
+        resetBorders();
     }
 
     private Adventurer getUnusedAdventurer() {
@@ -55,24 +55,14 @@ public class StartingAdventurerController {
     private void adventurerClicked(MouseEvent event) {
         VBox adventurer = (VBox) event.getSource();
         resetBorders();
-        adventurer.setBorder(new Border(new BorderStroke(
-                Color.YELLOW,
-                BorderStrokeStyle.SOLID,
-                new CornerRadii(14),
-                new BorderWidths(1)
-        )));
+        Adventurer.setSelectedBorder(adventurer);
         Label name = (Label) adventurer.getChildren().get(2);
         selectedAdventurer = AdventurerTypes.getAdventurerByName(name.getText().replace("Name: ", ""));
     }
 
     private void resetBorders() {
         for (VBox adventurerBox : adventurers) {
-            adventurerBox.setBorder(new Border(new BorderStroke(
-                            Color.rgb(79, 194, 247),
-                            BorderStrokeStyle.SOLID,
-                            new CornerRadii(14),
-                            new BorderWidths(1)
-                    )));
+            Adventurer.resetBorder(adventurerBox);
         }
     }
 

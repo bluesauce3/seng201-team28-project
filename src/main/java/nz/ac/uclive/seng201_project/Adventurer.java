@@ -4,7 +4,8 @@ import javafx.scene.Node;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.layout.VBox;
+import javafx.scene.layout.*;
+import javafx.scene.paint.Color;
 
 import java.util.HashMap;
 import java.util.List;
@@ -98,12 +99,29 @@ public class Adventurer {
         String cardColor = typeMap.get(type).get("color");
         adventurer.setStyle(
                         "-fx-background-color: " + cardColor + ";" +
-                        "-fx-border-color:  #4fc3f7;" +
-                        "-fx-border-radius: 14;" +
                         "-fx-background-radius: 14;" +
                         "-fx-padding: 18;"
         );
+        resetBorder(adventurer);
         setImagesAndStats(children, adventurerImage, itemImage);
+    }
+
+    public static void resetBorder(VBox adventurerBox) {
+        adventurerBox.setBorder(new Border(new BorderStroke(
+                Color.rgb(79, 194, 247),
+                BorderStrokeStyle.SOLID,
+                new CornerRadii(14),
+                new BorderWidths(3)
+        )));
+    }
+
+    public static void setSelectedBorder(VBox adventurerBox) {
+        adventurerBox.setBorder(new Border(new BorderStroke(
+                Color.YELLOW,
+                BorderStrokeStyle.SOLID,
+                new CornerRadii(14),
+                new BorderWidths(3)
+        )));
     }
 
     private void setImagesAndStats(List<Node> children, ImageView adventurerImage, ImageView itemImage) {

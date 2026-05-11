@@ -27,7 +27,7 @@
       <HBox alignment="CENTER" spacing="30" style="-fx-padding: 30; -fx-background-color: rgba(0,0,0,0.3); -fx-border-color: #ffd700; -fx-border-width: 2; -fx-border-radius: 10; -fx-background-radius: 10;">
 
          <!-- Adventurer Card Template -->
-         <VBox fx:id="adventurer1" alignment="TOP_CENTER" onMouseClicked="#adventurerClicked" prefWidth="180" spacing="10" style="-fx-background-color: rgba(255,255,255,0.05); -fx-border-color: white; -fx-border-radius: 8; -fx-padding: 15; -fx-cursor: hand;" HBox.hgrow="ALWAYS">
+         <VBox fx:id="adventurer1" alignment="TOP_CENTER" onMouseClicked="#adventurerClicked" prefWidth="180" spacing="10" style="-fx-background-color: rgba(255,255,255,0.05); -fx-border-color: rgb(79, 194, 247); -fx-border-radius: 14; -fx-padding: 15; -fx-cursor: hand; -fx-border-width: 3;" HBox.hgrow="ALWAYS">
 
             <ImageView fx:id="image1" fitHeight="120" fitWidth="120">
                <image>
@@ -52,7 +52,7 @@
          </VBox>
 
          <!-- Adventurer 2 -->
-         <VBox fx:id="adventurer2" alignment="TOP_CENTER" onMouseClicked="#adventurerClicked" prefWidth="180" spacing="10" style="-fx-background-color: rgba(255,255,255,0.05); -fx-border-color: white; -fx-border-radius: 8; -fx-padding: 15; -fx-cursor: hand;" HBox.hgrow="ALWAYS">
+         <VBox fx:id="adventurer2" alignment="TOP_CENTER" onMouseClicked="#adventurerClicked" prefWidth="180" spacing="10" style="-fx-background-color: rgba(255,255,255,0.05); -fx-border-color: rgb(79, 194, 247); -fx-border-radius: 14; -fx-padding: 15; -fx-cursor: hand; -fx-border-width: 3;" HBox.hgrow="ALWAYS">
 
             <ImageView fx:id="image11" fitHeight="120" fitWidth="120">
                <image>
@@ -77,7 +77,7 @@
          </VBox>
 
          <!-- Adventurer 3 -->
-         <VBox fx:id="adventurer3" alignment="TOP_CENTER" onMouseClicked="#adventurerClicked" prefWidth="180" spacing="10" style="-fx-background-color: rgba(255,255,255,0.05); -fx-border-color: white; -fx-border-radius: 8; -fx-padding: 15; -fx-cursor: hand;" HBox.hgrow="ALWAYS">
+         <VBox fx:id="adventurer3" alignment="TOP_CENTER" onMouseClicked="#adventurerClicked" prefWidth="180" spacing="10" style="-fx-background-color: rgba(255,255,255,0.05); -fx-border-color: rgb(79, 194, 247); -fx-border-radius: 14; -fx-padding: 15; -fx-cursor: hand; -fx-border-width: 3;" HBox.hgrow="ALWAYS">
 
             <ImageView fx:id="image111" fitHeight="120" fitWidth="120">
                <image>
