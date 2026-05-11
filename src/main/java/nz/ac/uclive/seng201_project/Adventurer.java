@@ -155,8 +155,14 @@ public class Adventurer {
         adventurerImage.setImage(blank);
         itemImage.setImage(blank);
         for (int j=2; j<children.size(); j++) {
-            Label stat = (Label) children.get(j);
-            stat.setText("");
+            Node child = children.get(j);
+            if (child instanceof Label) {
+                Label stat = (Label) children.get(j);
+                stat.setText("");
+            } else if (child instanceof HBox) {
+                child.setVisible(false);
+            }
+
         }
     }
 

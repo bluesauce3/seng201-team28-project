@@ -19,7 +19,10 @@ public class ShopManager {
     public static final List<Item> allItems;
 
     private static String inventoryState = null;
-    private static Adventurer selectedAdventurer = null;
+    private static Adventurer selectedAdventurer;
+    private static Item selectedItem;
+
+    private static Adventurer adventurerToAttachTo;
 
     static {
         try {
@@ -64,5 +67,12 @@ public class ShopManager {
     }
     public static Adventurer getSelectedAdventurer() {
         return selectedAdventurer;
+    }
+    public static Item getSelectedItem() {return selectedItem;}
+    public static void setSelectedItem(Item selectedItem) {
+        ShopManager.selectedItem = selectedItem;}
+
+    public static void setAdventurerToAttachTo(Adventurer adventurerToAttachTo) {
+        ShopManager.adventurerToAttachTo = adventurerToAttachTo;
     }
 }

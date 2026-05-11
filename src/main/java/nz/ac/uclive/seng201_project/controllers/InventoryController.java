@@ -27,12 +27,11 @@ public class InventoryController {
     @FXML
     public void initialize() {
         loadInventoryItems();
-        if (Objects.equals(ShopManager.getInventoryState(), "sell")) {
-            attachButton.setVisible(false);
+        if (Objects.equals(ShopManager.getInventoryState(), "fromHomeScreen")) {
             sellButton.setVisible(true);
             title.setText("\uD83C\uDF92 INVENTORY");
             adventurerImage.setImage(new Image("file:src/main/resources/Images/blank.png"));
-        } else if (Objects.equals(ShopManager.getInventoryState(), "attach")) {
+        } else if (Objects.equals(ShopManager.getInventoryState(), "fromAdventurers")) {
             attachButton.setVisible(true);
             sellButton.setVisible(false);
             title.setText("SELECT ITEM FOR " + ShopManager.getSelectedAdventurer().getName().toUpperCase());
@@ -73,6 +72,7 @@ public class InventoryController {
         GameManager.removeFromInventory(selected);
         inventoryListView.getItems().remove(selected);
     }
+
     @FXML
     public void onDrop() {
         Item selected = inventoryListView.getSelectionModel().getSelectedItem();
@@ -80,13 +80,20 @@ public class InventoryController {
         GameManager.removeFromInventory(selected);
         inventoryListView.getItems().remove(selected);
     }
+
     @FXML
     public void onAttach() {
         Item selected = inventoryListView.getSelectionModel().getSelectedItem();
         if (selected == null) return;
-        ShopManager.getSelectedAdventurer().setItem(selected);
-        GameManager.removeFromInventory(selected);
-        onClose();
+        if (ShopManager.getInventoryState().equals("fromAdventurers")) {
+            ShopManager.getSelectedAdventurer().setItem(selected);
+            GameManager.removeFromInventory(selected);
+            onClose();
+        } else if (ShopManager.getInventoryState().equals("fromHomeScreen")) {
+            ShopManager.setSelectedItem(selected);
+            SceneManager.showOverlay("adventurers.fxml");
+        }
+
     }
     @FXML
     public void onSell() {

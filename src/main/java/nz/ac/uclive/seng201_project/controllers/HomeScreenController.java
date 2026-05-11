@@ -40,8 +40,7 @@ public class HomeScreenController {
 
     @FXML
     public void onInventory() {
-        ShopManager.setInventoryState("sell");
-        System.out.println(ShopManager.getInventoryState());
+        ShopManager.setInventoryState("fromHomeScreen");
         SceneManager.showOverlay("inventory.fxml");
     }
 
@@ -51,6 +50,7 @@ public class HomeScreenController {
     }
 
     public void onAdventurers(ActionEvent actionEvent) {
+        ShopManager.setInventoryState("fromAdventurers");
         SceneManager.showOverlay("adventurers.fxml");
     }
 }

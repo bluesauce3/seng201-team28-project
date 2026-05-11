@@ -1,9 +1,12 @@
 package nz.ac.uclive.seng201_project.controllers;
 
 import java.util.List;
+import java.util.Objects;
 
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
@@ -22,11 +25,15 @@ public class AdventurersController {
 
     @FXML
     public void initialize() {
+        boolean hideButtons = ShopManager.getInventoryState().equals("fromHomeScreen");
         List<Node> activeAdventurerCardNodes = active.getChildren();
         List<Adventurer> activeAdventurers = GameManager.getActiveAdventurers();
         for (int i = 0; i < activeAdventurerCardNodes.size(); i++) {
             if (i < activeAdventurers.size()) {
                 activeAdventurers.get(i).setAdventurerCard((VBox) activeAdventurerCardNodes.get(i));
+                if (hideButtons) {
+                    ((VBox) activeAdventurerCardNodes.get(i)).getChildren().getLast().setVisible(false);
+                }
             } else {
                 Adventurer.setBlankAdventurerCard((VBox) activeAdventurerCardNodes.get(i));
             }
@@ -46,17 +53,31 @@ public class AdventurersController {
     }
 
     @FXML
-    public void adventurerClicked(MouseEvent event) {
-        ShopManager.setInventoryState("attach");
-        VBox adventurer = (VBox) event.getSource();
+    public void onAttach(ActionEvent event) {
+        ShopManager.setInventoryState("fromAdventurers");
+        Button button = (Button) event.getSource();
+        VBox adventurer = (VBox) button.getParent().getParent();
         Label name = (Label) adventurer.getChildren().get(2);
         Adventurer selectedAdventurer = AdventurerTypes.getAdventurerByName(name.getText().replace("Name: ", ""));
         ShopManager.setSelectedAdventurer(selectedAdventurer);
         SceneManager.showOverlay("inventory.fxml");
     }
+    public void onCardClick(MouseEvent event) {
+        if (!Objects.equals(ShopManager.getInventoryState(), "fromHomeScreen")) {return;}
+        VBox adventurerVbox = (VBox) event.getSource();
+        Label name = (Label) adventurerVbox.getChildren().get(2);
+        Adventurer selectedAdventurer = AdventurerTypes.getAdventurerByName(name.getText().replace("Name: ", ""));
+        selectedAdventurer.setItem(ShopManager.getSelectedItem());
+        GameManager.removeFromInventory(ShopManager.getSelectedItem());
+        SceneManager.hideOverlay();
+    }
 
     @FXML
     public void onClose() {
         SceneManager.hideOverlay();
+        if  (ShopManager.getInventoryState().equals("fromHomeScreen")) {
+            SceneManager.showOverlay("inventory.fxml");
+        }
     }
+
 }

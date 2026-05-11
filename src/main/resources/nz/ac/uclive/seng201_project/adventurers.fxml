@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.Cursor?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Separator?>
@@ -11,10 +12,10 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<StackPane style="-fx-background-color: rgba(0,0,0,0.65);" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.uclive.seng201_project.controllers.AdventurersController">
+<StackPane maxHeight="400.0" style="-fx-background-color: rgba(0,0,0,0.65);" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.uclive.seng201_project.controllers.AdventurersController">
 
     <!-- Main Panel -->
-    <VBox alignment="TOP_CENTER" maxHeight="520" maxWidth="800" spacing="16" style="-fx-background-color: #1a1a2e; -fx-border-color: #ffd700; -fx-border-width: 2; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 30;">
+    <VBox alignment="TOP_CENTER" maxHeight="520" maxWidth="800" spacing="10.0" style="-fx-background-color: #1a1a2e; -fx-border-color: #ffd700; -fx-border-width: 2; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 30;">
 
         <!-- Header -->
         <HBox alignment="CENTER_LEFT" spacing="10.0">
@@ -33,7 +34,7 @@
                       <Label style="-fx-font-size: 16; -fx-font-weight: bold; -fx-text-fill: #2e7d32;" text="Active Party" />
                <HBox fx:id="active" spacing="10.0">
                   <children>
-                     <VBox fx:id="adventurer1" alignment="TOP_CENTER" maxWidth="-Infinity" minWidth="-Infinity" onMouseClicked="#adventurerClicked" prefWidth="160.0" spacing="10" style="-fx-background-color: rgba(255,255,255,0.05); -fx-border-color: white; -fx-border-radius: 8; -fx-padding: 15;">
+                     <VBox fx:id="adventurer1" alignment="TOP_CENTER" maxWidth="-Infinity" minWidth="-Infinity" onMouseClicked="#onCardClick" prefWidth="160.0" spacing="5.0" style="-fx-background-color: rgba(255,255,255,0.05); -fx-border-color: white; -fx-border-radius: 8; -fx-padding: 15;">
                         <children>
                            <ImageView fx:id="image1" fitHeight="120" fitWidth="120">
                               <image>
@@ -53,9 +54,23 @@
                            <Label text="Perception:" textFill="WHITE" />
                            <Label text="Hiring Cost:" textFill="WHITE" />
                            <Label text="Pay:" textFill="WHITE" />
+                           <HBox alignment="CENTER" spacing="10.0">
+                              <children>
+                                 <Button fx:id="attachActive1" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onAttach" text="Attach" HBox.hgrow="ALWAYS">
+                                    <cursor>
+                                       <Cursor fx:constant="HAND" />
+                                    </cursor>
+                                 </Button>
+                                 <Button fx:id="sellActive1" maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Sell" HBox.hgrow="ALWAYS">
+                                    <cursor>
+                                       <Cursor fx:constant="HAND" />
+                                    </cursor>
+                                 </Button>
+                              </children>
+                           </HBox>
                         </children>
                      </VBox>
-                     <VBox fx:id="adventurer11" alignment="TOP_CENTER" layoutX="10.0" layoutY="10.0" maxWidth="-Infinity" minWidth="-Infinity" onMouseClicked="#adventurerClicked" prefWidth="160.0" spacing="10" style="-fx-background-color: rgba(255,255,255,0.05); -fx-border-color: white; -fx-border-radius: 8; -fx-padding: 15;">
+                     <VBox fx:id="adventurer11" alignment="TOP_CENTER" layoutX="10.0" layoutY="10.0" maxWidth="-Infinity" minWidth="-Infinity" onMouseClicked="#onCardClick" prefWidth="160.0" spacing="5.0" style="-fx-background-color: rgba(255,255,255,0.05); -fx-border-color: white; -fx-border-radius: 8; -fx-padding: 15;">
                         <children>
                            <ImageView fx:id="image11" fitHeight="120" fitWidth="120">
                               <image>
@@ -75,9 +90,23 @@
                            <Label text="Perception:" textFill="WHITE" />
                            <Label text="Hiring Cost:" textFill="WHITE" />
                            <Label text="Pay:" textFill="WHITE" />
+                            <HBox alignment="CENTER" spacing="10.0">
+                                <children>
+                                    <Button fx:id="attachActive2" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onAttach" text="Attach" HBox.hgrow="ALWAYS">
+                                        <cursor>
+                                            <Cursor fx:constant="HAND" />
+                                        </cursor>
+                                    </Button>
+                                    <Button fx:id="sellActive2" maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Sell" HBox.hgrow="ALWAYS">
+                                        <cursor>
+                                            <Cursor fx:constant="HAND" />
+                                        </cursor>
+                                    </Button>
+                                </children>
+                            </HBox>
                         </children>
                      </VBox>
-                     <VBox fx:id="adventurer111" alignment="TOP_CENTER" layoutX="190.0" layoutY="10.0" maxWidth="-Infinity" minWidth="-Infinity" onMouseClicked="#adventurerClicked" prefWidth="160.0" spacing="10" style="-fx-background-color: rgba(255,255,255,0.05); -fx-border-color: white; -fx-border-radius: 8; -fx-padding: 15;">
+                     <VBox fx:id="adventurer111" alignment="TOP_CENTER" layoutX="190.0" layoutY="10.0" maxWidth="-Infinity" minWidth="-Infinity" onMouseClicked="#onCardClick" prefWidth="160.0" spacing="5.0" style="-fx-background-color: rgba(255,255,255,0.05); -fx-border-color: white; -fx-border-radius: 8; -fx-padding: 15;">
                         <children>
                            <ImageView fx:id="image111" fitHeight="120" fitWidth="120">
                               <image>
@@ -97,9 +126,23 @@
                            <Label text="Perception:" textFill="WHITE" />
                            <Label text="Hiring Cost:" textFill="WHITE" />
                            <Label text="Pay:" textFill="WHITE" />
+                            <HBox alignment="CENTER" spacing="10.0">
+                                <children>
+                                    <Button fx:id="attachActive3" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onAttach" text="Attach" HBox.hgrow="ALWAYS">
+                                        <cursor>
+                                            <Cursor fx:constant="HAND" />
+                                        </cursor>
+                                    </Button>
+                                    <Button fx:id="sellActive3" maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Sell" HBox.hgrow="ALWAYS">
+                                        <cursor>
+                                            <Cursor fx:constant="HAND" />
+                                        </cursor>
+                                    </Button>
+                                </children>
+                            </HBox>
                         </children>
                      </VBox>
-                     <VBox fx:id="adventurer1111" alignment="TOP_CENTER" layoutX="370.0" layoutY="10.0" maxWidth="-Infinity" minWidth="-Infinity" onMouseClicked="#adventurerClicked" prefWidth="160.0" spacing="10" style="-fx-background-color: rgba(255,255,255,0.05); -fx-border-color: white; -fx-border-radius: 8; -fx-padding: 15;">
+                     <VBox fx:id="adventurer1111" alignment="TOP_CENTER" layoutX="370.0" layoutY="10.0" maxWidth="-Infinity" minWidth="-Infinity" onMouseClicked="#onCardClick" prefWidth="160.0" spacing="5.0" style="-fx-background-color: rgba(255,255,255,0.05); -fx-border-color: white; -fx-border-radius: 8; -fx-padding: 15;">
                         <children>
                            <ImageView fx:id="image1111" fitHeight="120" fitWidth="120">
                               <image>
@@ -119,9 +162,23 @@
                            <Label text="Perception:" textFill="WHITE" />
                            <Label text="Hiring Cost:" textFill="WHITE" />
                            <Label text="Pay:" textFill="WHITE" />
+                            <HBox alignment="CENTER" spacing="10.0">
+                                <children>
+                                    <Button fx:id="attachActive4" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onAttach" text="Attach" HBox.hgrow="ALWAYS">
+                                        <cursor>
+                                            <Cursor fx:constant="HAND" />
+                                        </cursor>
+                                    </Button>
+                                    <Button fx:id="sellActive4" maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Sell" HBox.hgrow="ALWAYS">
+                                        <cursor>
+                                            <Cursor fx:constant="HAND" />
+                                        </cursor>
+                                    </Button>
+                                </children>
+                            </HBox>
                         </children>
                      </VBox>
-                     <VBox fx:id="adventurer11111" alignment="TOP_CENTER" layoutX="536.0" layoutY="10.0" maxWidth="-Infinity" minWidth="-Infinity" onMouseClicked="#adventurerClicked" prefWidth="160.0" spacing="10" style="-fx-background-color: rgba(255,255,255,0.05); -fx-border-color: white; -fx-border-radius: 8; -fx-padding: 15;">
+                     <VBox fx:id="adventurer11111" alignment="TOP_CENTER" layoutX="536.0" layoutY="10.0" maxWidth="-Infinity" minWidth="-Infinity" onMouseClicked="#onCardClick" prefWidth="160.0" spacing="5.0" style="-fx-background-color: rgba(255,255,255,0.05); -fx-border-color: white; -fx-border-radius: 8; -fx-padding: 15;">
                         <children>
                            <ImageView fx:id="image11111" fitHeight="120" fitWidth="120">
                               <image>
@@ -141,6 +198,20 @@
                            <Label text="Perception:" textFill="WHITE" />
                            <Label text="Hiring Cost:" textFill="WHITE" />
                            <Label text="Pay:" textFill="WHITE" />
+                            <HBox alignment="CENTER" spacing="10.0">
+                                <children>
+                                    <Button fx:id="attachActive5" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onAttach" text="Attach" HBox.hgrow="ALWAYS">
+                                        <cursor>
+                                            <Cursor fx:constant="HAND" />
+                                        </cursor>
+                                    </Button>
+                                    <Button fx:id="sellActive5" maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Sell" HBox.hgrow="ALWAYS">
+                                        <cursor>
+                                            <Cursor fx:constant="HAND" />
+                                        </cursor>
+                                    </Button>
+                                </children>
+                            </HBox>
                         </children>
                      </VBox>
                   </children>
@@ -153,7 +224,7 @@
                       <Label style="-fx-font-size: 16; -fx-font-weight: bold; -fx-text-fill: #1565c0;" text="Bench" />
                <HBox fx:id="bench" prefHeight="100.0" prefWidth="200.0" spacing="10.0">
                   <children>
-                     <VBox fx:id="adventurer12" alignment="TOP_CENTER" onMouseClicked="#adventurerClicked" prefWidth="180" spacing="10" style="-fx-background-color: rgba(255,255,255,0.05); -fx-border-color: white; -fx-border-radius: 8; -fx-padding: 15;">
+                     <VBox fx:id="adventurer12" alignment="TOP_CENTER" onMouseClicked="#onCardClick" prefWidth="180" spacing="5.0" style="-fx-background-color: rgba(255,255,255,0.05); -fx-border-color: white; -fx-border-radius: 8; -fx-padding: 15;">
                         <children>
                            <ImageView fx:id="image12" fitHeight="120" fitWidth="120">
                               <image>
@@ -173,9 +244,23 @@
                            <Label text="Perception:" textFill="WHITE" />
                            <Label text="Hiring Cost:" textFill="WHITE" />
                            <Label text="Pay:" textFill="WHITE" />
+                            <HBox alignment="CENTER" spacing="10.0">
+                                <children>
+                                    <Button fx:id="attachBench1" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onAttach" text="Attach" HBox.hgrow="ALWAYS">
+                                        <cursor>
+                                            <Cursor fx:constant="HAND" />
+                                        </cursor>
+                                    </Button>
+                                    <Button fx:id="sellBench1" maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Sell" HBox.hgrow="ALWAYS">
+                                        <cursor>
+                                            <Cursor fx:constant="HAND" />
+                                        </cursor>
+                                    </Button>
+                                </children>
+                            </HBox>
                         </children>
                      </VBox>
-                     <VBox fx:id="adventurer112" alignment="TOP_CENTER" onMouseClicked="#adventurerClicked" prefWidth="180" spacing="10" style="-fx-background-color: rgba(255,255,255,0.05); -fx-border-color: white; -fx-border-radius: 8; -fx-padding: 15;">
+                     <VBox fx:id="adventurer112" alignment="TOP_CENTER" onMouseClicked="#onCardClick" prefWidth="180" spacing="5.0" style="-fx-background-color: rgba(255,255,255,0.05); -fx-border-color: white; -fx-border-radius: 8; -fx-padding: 15;">
                         <children>
                            <ImageView fx:id="image112" fitHeight="120" fitWidth="120">
                               <image>
@@ -195,9 +280,23 @@
                            <Label text="Perception:" textFill="WHITE" />
                            <Label text="Hiring Cost:" textFill="WHITE" />
                            <Label text="Pay:" textFill="WHITE" />
+                            <HBox alignment="CENTER" spacing="10.0">
+                                <children>
+                                    <Button fx:id="attachBench2" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onAttach" text="Attach" HBox.hgrow="ALWAYS">
+                                        <cursor>
+                                            <Cursor fx:constant="HAND" />
+                                        </cursor>
+                                    </Button>
+                                    <Button fx:id="sellBench2" maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Sell" HBox.hgrow="ALWAYS">
+                                        <cursor>
+                                            <Cursor fx:constant="HAND" />
+                                        </cursor>
+                                    </Button>
+                                </children>
+                            </HBox>
                         </children>
                      </VBox>
-                     <VBox fx:id="adventurer1112" alignment="TOP_CENTER" onMouseClicked="#adventurerClicked" prefWidth="180" spacing="10" style="-fx-background-color: rgba(255,255,255,0.05); -fx-border-color: white; -fx-border-radius: 8; -fx-padding: 15;">
+                     <VBox fx:id="adventurer1112" alignment="TOP_CENTER" onMouseClicked="#onCardClick" prefWidth="180" spacing="5.0" style="-fx-background-color: rgba(255,255,255,0.05); -fx-border-color: white; -fx-border-radius: 8; -fx-padding: 15;">
                         <children>
                            <ImageView fx:id="image1112" fitHeight="120" fitWidth="120">
                               <image>
@@ -217,9 +316,23 @@
                            <Label text="Perception:" textFill="WHITE" />
                            <Label text="Hiring Cost:" textFill="WHITE" />
                            <Label text="Pay:" textFill="WHITE" />
+                            <HBox alignment="CENTER" spacing="10.0">
+                                <children>
+                                    <Button fx:id="attachBench3" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onAttach" text="Attach" HBox.hgrow="ALWAYS">
+                                        <cursor>
+                                            <Cursor fx:constant="HAND" />
+                                        </cursor>
+                                    </Button>
+                                    <Button fx:id="sellBench3" maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Sell" HBox.hgrow="ALWAYS">
+                                        <cursor>
+                                            <Cursor fx:constant="HAND" />
+                                        </cursor>
+                                    </Button>
+                                </children>
+                            </HBox>
                         </children>
                      </VBox>
-                     <VBox fx:id="adventurer11112" alignment="TOP_CENTER" onMouseClicked="#adventurerClicked" prefWidth="180" spacing="10" style="-fx-background-color: rgba(255,255,255,0.05); -fx-border-color: white; -fx-border-radius: 8; -fx-padding: 15;">
+                     <VBox fx:id="adventurer11112" alignment="TOP_CENTER" onMouseClicked="#onCardClick" prefWidth="180" spacing="5.0" style="-fx-background-color: rgba(255,255,255,0.05); -fx-border-color: white; -fx-border-radius: 8; -fx-padding: 15;">
                         <children>
                            <ImageView fx:id="image11112" fitHeight="120" fitWidth="120">
                               <image>
@@ -239,9 +352,23 @@
                            <Label text="Perception:" textFill="WHITE" />
                            <Label text="Hiring Cost:" textFill="WHITE" />
                            <Label text="Pay:" textFill="WHITE" />
+                            <HBox alignment="CENTER" spacing="10.0">
+                                <children>
+                                    <Button fx:id="attachBench4" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onAttach" text="Attach" HBox.hgrow="ALWAYS">
+                                        <cursor>
+                                            <Cursor fx:constant="HAND" />
+                                        </cursor>
+                                    </Button>
+                                    <Button fx:id="sellBench4" maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Sell" HBox.hgrow="ALWAYS">
+                                        <cursor>
+                                            <Cursor fx:constant="HAND" />
+                                        </cursor>
+                                    </Button>
+                                </children>
+                            </HBox>
                         </children>
                      </VBox>
-                     <VBox fx:id="adventurer111111" alignment="TOP_CENTER" onMouseClicked="#adventurerClicked" prefWidth="180" spacing="10" style="-fx-background-color: rgba(255,255,255,0.05); -fx-border-color: white; -fx-border-radius: 8; -fx-padding: 15;">
+                     <VBox fx:id="adventurer111111" alignment="TOP_CENTER" onMouseClicked="#onCardClick" prefWidth="180" spacing="5.0" style="-fx-background-color: rgba(255,255,255,0.05); -fx-border-color: white; -fx-border-radius: 8; -fx-padding: 15;">
                         <children>
                            <ImageView fx:id="image111111" fitHeight="120" fitWidth="120">
                               <image>
@@ -261,6 +388,20 @@
                            <Label text="Perception:" textFill="WHITE" />
                            <Label text="Hiring Cost:" textFill="WHITE" />
                            <Label text="Pay:" textFill="WHITE" />
+                            <HBox alignment="CENTER" spacing="10.0">
+                                <children>
+                                    <Button fx:id="attachBench5" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onAttach" text="Attach" HBox.hgrow="ALWAYS">
+                                        <cursor>
+                                            <Cursor fx:constant="HAND" />
+                                        </cursor>
+                                    </Button>
+                                    <Button fx:id="sellBench5" maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Sell" HBox.hgrow="ALWAYS">
+                                        <cursor>
+                                            <Cursor fx:constant="HAND" />
+                                        </cursor>
+                                    </Button>
+                                </children>
+                            </HBox>
                         </children>
                      </VBox>
                   </children></HBox>
