@@ -75,7 +75,7 @@
                                        <Cursor fx:constant="HAND" />
                                     </cursor>
                                  </Button>
-                                 <Button fx:id="sellActive1" maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Sell" HBox.hgrow="ALWAYS">
+                                 <Button fx:id="sellActive1" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onSell" text="Sell" HBox.hgrow="ALWAYS">
                                     <cursor>
                                        <Cursor fx:constant="HAND" />
                                     </cursor>
@@ -125,7 +125,7 @@
                                             <Cursor fx:constant="HAND" />
                                         </cursor>
                                     </Button>
-                                    <Button fx:id="sellActive2" maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Sell" HBox.hgrow="ALWAYS">
+                                    <Button fx:id="sellActive2" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onSell" text="Sell" HBox.hgrow="ALWAYS">
                                         <cursor>
                                             <Cursor fx:constant="HAND" />
                                         </cursor>
@@ -175,7 +175,7 @@
                                             <Cursor fx:constant="HAND" />
                                         </cursor>
                                     </Button>
-                                    <Button fx:id="sellActive3" maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Sell" HBox.hgrow="ALWAYS">
+                                    <Button fx:id="sellActive3" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onSell" text="Sell" HBox.hgrow="ALWAYS">
                                         <cursor>
                                             <Cursor fx:constant="HAND" />
                                         </cursor>
@@ -225,7 +225,7 @@
                                             <Cursor fx:constant="HAND" />
                                         </cursor>
                                     </Button>
-                                    <Button fx:id="sellActive4" maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Sell" HBox.hgrow="ALWAYS">
+                                    <Button fx:id="sellActive4" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onSell" text="Sell" HBox.hgrow="ALWAYS">
                                         <cursor>
                                             <Cursor fx:constant="HAND" />
                                         </cursor>
@@ -275,7 +275,7 @@
                                             <Cursor fx:constant="HAND" />
                                         </cursor>
                                     </Button>
-                                    <Button fx:id="sellActive5" maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Sell" HBox.hgrow="ALWAYS">
+                                    <Button fx:id="sellActive5" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onSell" text="Sell" HBox.hgrow="ALWAYS">
                                         <cursor>
                                             <Cursor fx:constant="HAND" />
                                         </cursor>
@@ -335,7 +335,7 @@
                                             <Cursor fx:constant="HAND" />
                                         </cursor>
                                     </Button>
-                                    <Button fx:id="sellBench1" maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Sell" HBox.hgrow="ALWAYS">
+                                    <Button fx:id="sellBench1" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onSell" text="Sell" HBox.hgrow="ALWAYS">
                                         <cursor>
                                             <Cursor fx:constant="HAND" />
                                         </cursor>
@@ -385,7 +385,7 @@
                                             <Cursor fx:constant="HAND" />
                                         </cursor>
                                     </Button>
-                                    <Button fx:id="sellBench2" maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Sell" HBox.hgrow="ALWAYS">
+                                    <Button fx:id="sellBench2" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onSell" text="Sell" HBox.hgrow="ALWAYS">
                                         <cursor>
                                             <Cursor fx:constant="HAND" />
                                         </cursor>
@@ -435,7 +435,7 @@
                                             <Cursor fx:constant="HAND" />
                                         </cursor>
                                     </Button>
-                                    <Button fx:id="sellBench3" maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Sell" HBox.hgrow="ALWAYS">
+                                    <Button fx:id="sellBench3" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onSell" text="Sell" HBox.hgrow="ALWAYS">
                                         <cursor>
                                             <Cursor fx:constant="HAND" />
                                         </cursor>
@@ -485,7 +485,7 @@
                                             <Cursor fx:constant="HAND" />
                                         </cursor>
                                     </Button>
-                                    <Button fx:id="sellBench4" maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Sell" HBox.hgrow="ALWAYS">
+                                    <Button fx:id="sellBench4" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onSell" text="Sell" HBox.hgrow="ALWAYS">
                                         <cursor>
                                             <Cursor fx:constant="HAND" />
                                         </cursor>
@@ -535,7 +535,7 @@
                                             <Cursor fx:constant="HAND" />
                                         </cursor>
                                     </Button>
-                                    <Button fx:id="sellBench5" maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Sell" HBox.hgrow="ALWAYS">
+                                    <Button fx:id="sellBench5" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onSell" text="Sell" HBox.hgrow="ALWAYS">
                                         <cursor>
                                             <Cursor fx:constant="HAND" />
                                         </cursor>

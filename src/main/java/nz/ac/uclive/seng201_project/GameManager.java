@@ -16,7 +16,6 @@ public class GameManager {
     private static ExpeditionDefinition selectedExpedition;
     private static final List<Adventurer> adventurers = new ArrayList<>();
     private static final List<Adventurer> activeAdventurers = new ArrayList<>();
-    public static final Guild guild = new Guild();
     private static final List<Item> inventory = new ArrayList<>();
 
 
@@ -60,6 +59,21 @@ public class GameManager {
                 activeAdventurers.add(adventurer);
             }
         }
+    }
+
+    public static void sellAdventurerFromGuild(Adventurer adventurer) {
+        if (!getAdventurers().contains(adventurer)) {
+            throw new Error("Adventurer isnt in guild G");
+        }
+        changeCurrency((int) Math.floor(adventurer.getStat("Hiring Cost").doubleValue() * 0.5));
+        for (int i=0; i<3; i++) {
+            Item item = adventurer.removeItem(i) ;
+            if (item != null) {
+                inventory.add(item);
+            }
+        }
+        adventurers.remove(adventurer);
+        activeAdventurers.remove(adventurer);
     }
 
     public static List<Adventurer> getActiveAdventurers() {

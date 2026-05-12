@@ -91,11 +91,13 @@ public class Adventurer {
         }
     }
 
-    public void removeItem(int index) {
-        if (items.get(index) != null) {
+    public Item removeItem(int index) {
+        Item item = items.get(index);
+        if (item != null) {
             items.remove(index);
             items.add(index, null);
         }
+        return item;
     }
 
     public Number getStat(String stat) {
@@ -137,6 +139,14 @@ public class Adventurer {
                 BorderStrokeStyle.SOLID,
                 new CornerRadii(14),
                 new BorderWidths(3)
+        )));
+    }
+    public static void setBlankBorder(VBox adventurerBox) {
+        adventurerBox.setBorder(new Border(new BorderStroke(
+                Color.TRANSPARENT,
+                BorderStrokeStyle.SOLID,
+                new CornerRadii(0),
+                new BorderWidths(0)
         )));
     }
 
@@ -185,6 +195,7 @@ public class Adventurer {
             }
 
         }
+        setBlankBorder(adventurer);
     }
 
     @Override

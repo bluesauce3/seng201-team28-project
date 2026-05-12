@@ -49,7 +49,7 @@ public class HomeScreenController {
         SceneManager.showOverlay("quitConfirm.fxml");
     }
 
-    public void onAdventurers(ActionEvent actionEvent) {
+    public void onAdventurers() {
         ShopManager.setInventoryState("fromAdventurers");
         SceneManager.showOverlay("adventurers.fxml");
     }

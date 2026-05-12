@@ -80,4 +80,14 @@ public class AdventurersController {
         }
     }
 
+    @FXML
+    public void onSell(ActionEvent event) {
+        Button sellButton = (Button) event.getSource();
+        VBox adventurerVbox = (VBox) sellButton.getParent().getParent();
+        Label name = (Label) adventurerVbox.getChildren().get(2);
+        Adventurer adventurer = AdventurerTypes.getAdventurerByName(name.getText().replace("Name: ", ""));
+        GameManager.sellAdventurerFromGuild(adventurer);
+        Adventurer.setBlankAdventurerCard(adventurerVbox);
+    }
+
 }
