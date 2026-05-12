@@ -3,7 +3,7 @@
   "name": "Frozen Reef",
   "description": "An icy underwater reef where frozen wrecks hide preserved treasure.",
   "introText": "Far beneath drifting ice sheets, an abandoned trade route lies perfectly preserved in freezing waters.",
-  "backgroundImage": "Images/frozen_intro.png",
+  "backgroundImage": "Images/frozen_cave.png",
   "startNodeId": "ice_drop",
   "minimumEvents": 6,
   "payMultiplier": 1.35,
@@ -11,7 +11,7 @@
     {
       "id": "ice_drop",
       "text": "Chunks of ice drift above as visibility fades into pale blue darkness.",
-      "backgroundImage": "Images/ice_descent.png",
+      "backgroundImage": "Images/dark_cavern.png",
       "options": [
         {
           "id": "follow_anchor",
@@ -28,7 +28,7 @@
     {
       "id": "frozen_wreck",
       "text": "The wreck is sealed in thick ice with cargo visible inside.",
-      "backgroundImage": "Images/frozen_wreck.png",
+      "backgroundImage": "Images/shipwreck.png",
       "options": [
         {
           "id": "break_ice",
@@ -57,7 +57,7 @@
     {
       "id": "ice_tunnel",
       "text": "A narrow tunnel snakes beneath massive frozen shelves.",
-      "backgroundImage": "Images/ice_tunnel.png",
+      "backgroundImage": "Images/dark_cavern.png",
       "options": [
         {
           "id": "navigate_tunnel",
@@ -84,7 +84,7 @@
     {
       "id": "crystal_cavern",
       "text": "An enormous cavern sparkles with frozen mineral formations.",
-      "backgroundImage": "Images/crystal_cavern.png",
+      "backgroundImage": "Images/dark_cavern.png",
       "options": [
         {
           "id": "harvest_crystals",
@@ -111,7 +111,7 @@
     {
       "id": "surface_escape",
       "text": "The ice above cracks as your crew rises toward the surface.",
-      "backgroundImage": "Images/frozen_escape.png",
+      "backgroundImage": "Images/frozen_cave.png",
       "endExpedition": true,
       "options": []
     }

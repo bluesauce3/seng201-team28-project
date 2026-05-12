@@ -3,7 +3,7 @@
   "name": "Volcanic Depths",
   "description": "A hazardous volcanic seabed overflowing with magma vents and rare ore.",
   "introText": "Your expedition ventures into boiling waters where volcanic eruptions constantly reshape the ocean floor.",
-  "backgroundImage": "Images/volcanic_intro.png",
+  "backgroundImage": "Images/volcano.png",
   "startNodeId": "magma_entry",
   "minimumEvents": 6,
   "payMultiplier": 1.5,
@@ -11,7 +11,7 @@
     {
       "id": "magma_entry",
       "text": "Glowing cracks split the seabed ahead.",
-      "backgroundImage": "Images/magma_entry.png",
+      "backgroundImage": "Images/volcano.png",
       "options": [
         {
           "id": "cross_lava_field",
@@ -28,7 +28,7 @@
     {
       "id": "vent_cluster",
       "text": "Explosive thermal vents erupt unpredictably.",
-      "backgroundImage": "Images/thermal_vents.png",
+      "backgroundImage": "Images/dark_cavern.png",
       "options": [
         {
           "id": "time_bursts",
@@ -55,7 +55,7 @@
     {
       "id": "ore_chamber",
       "text": "Molten ore veins glow within a cavern wall.",
-      "backgroundImage": "Images/ore_chamber.png",
+      "backgroundImage": "Images/dark_cavern.png",
       "options": [
         {
           "id": "mine_ore",
@@ -82,7 +82,7 @@
     {
       "id": "eruption_zone",
       "text": "The volcano begins erupting beneath the seabed.",
-      "backgroundImage": "Images/eruption_zone.png",
+      "backgroundImage": "Images/volcano.png",
       "options": [
         {
           "id": "escape_current",
@@ -109,7 +109,7 @@
     {
       "id": "lava_escape",
       "text": "Ash clouds darken the water as you flee the volcanic zone.",
-      "backgroundImage": "Images/volcanic_escape.png",
+      "backgroundImage": "Images/volcano.png",
       "endExpedition": true,
       "options": []
     }

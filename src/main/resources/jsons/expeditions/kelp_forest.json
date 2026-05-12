@@ -38,7 +38,7 @@
     {
       "id": "smuggler_cache",
       "text": "You find sealed crates and suspicious tripwire shells.",
-      "backgroundImage": "Images/cargo_hold.png",
+      "backgroundImage": "Images/shipwreck.png",
       "options": [
         {
           "id": "careful_open",
@@ -64,7 +64,7 @@
     {
       "id": "reef_edge",
       "text": "A reef predator circles your group near a sunken canoe.",
-      "backgroundImage": "Images/coral_garden.png",
+      "backgroundImage": "Images/coral_reef.png",
       "options": [
         {
           "id": "evade_predator",
@@ -90,7 +90,7 @@
     {
       "id": "whirlpool",
       "text": "A whirlpool forms suddenly near the central basin.",
-      "backgroundImage": "Images/thermal_vents.png",
+      "backgroundImage": "Images/dark_cavern.png",
       "options": [
         {
           "id": "anchor_line",
@@ -116,7 +116,7 @@
     {
       "id": "deep_grove",
       "text": "The deepest grove hides a final chest wrapped in chain-kelp.",
-      "backgroundImage": "Images/throne_room.png",
+      "backgroundImage": "Images/ancient_hall.png",
       "options": [
         {
           "id": "cut_kelp",

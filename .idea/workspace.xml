@@ -4,24 +4,19 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="c2607788-73be-4732-884b-ee960fbeda4f" name="Changes" comment="can sell adventurers">
-      <change afterPath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/abyssal_trench.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/coral_palace.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/deep_migration_route.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/frozen_reef.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/ghost_ship_graveyard.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/sunken_market.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/volcanic_depths.json" afterDir="false" />
+    <list default="true" id="c2607788-73be-4732-884b-ee960fbeda4f" name="Changes" comment="more expeditions with node backgrounds">
       <change beforePath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gradle/file-system.probe" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/file-system.probe" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/ExpeditionDefinition.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/ExpeditionDefinition.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/controllers/ExpeditionGameplayController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/controllers/ExpeditionGameplayController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/expedition_template.example.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/expedition_template.example.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/abyssal_trench.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/abyssal_trench.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/coral_palace.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/coral_palace.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/deep_migration_route.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/deep_migration_route.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/frozen_reef.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/frozen_reef.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/ghost_ship_graveyard.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/ghost_ship_graveyard.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/kelp_forest.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/kelp_forest.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/old_castle.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/old_castle.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/sunken_market.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/sunken_market.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/sunken_ruins.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/sunken_ruins.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/volcanic_depths.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/volcanic_depths.json" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -236,7 +231,7 @@
       <workItem from="1778546047998" duration="3536000" />
       <workItem from="1778549718553" duration="33000" />
       <workItem from="1778553416369" duration="1726000" />
-      <workItem from="1778560483150" duration="3070000" />
+      <workItem from="1778560483150" duration="7008000" />
     </task>
     <task id="LOCAL-00001" summary="Changed to Gradle, fully removed Maven">
       <option name="closed" value="true" />
@@ -430,7 +425,15 @@
       <option name="project" value="LOCAL" />
       <updated>1778555120205</updated>
     </task>
-    <option name="localTasksCounter" value="25" />
+    <task id="LOCAL-00025" summary="more expeditions with node backgrounds">
+      <option name="closed" value="true" />
+      <created>1778563850673</created>
+      <option name="number" value="00025" />
+      <option name="presentableId" value="LOCAL-00025" />
+      <option name="project" value="LOCAL" />
+      <updated>1778563850673</updated>
+    </task>
+    <option name="localTasksCounter" value="26" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -461,7 +464,8 @@
     <MESSAGE value="can attach items both from adventurers and inventory now" />
     <MESSAGE value="can attach multiple items to an adventurer" />
     <MESSAGE value="can sell adventurers" />
-    <option name="LAST_COMMIT_MESSAGE" value="can sell adventurers" />
+    <MESSAGE value="more expeditions with node backgrounds" />
+    <option name="LAST_COMMIT_MESSAGE" value="more expeditions with node backgrounds" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

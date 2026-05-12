@@ -3,7 +3,7 @@
   "name": "Abyssal Trench",
   "description": "A dangerous descent into crushing depths filled with rare minerals and strange creatures.",
   "introText": "Your crew lowers into the black trench where ancient cargo and glowing lifeforms drift through the darkness.",
-  "backgroundImage": "Images/trench_intro.png",
+  "backgroundImage": "Images/deep_ravine.png",
   "startNodeId": "descent",
   "minimumEvents": 6,
   "payMultiplier": 1.4,
@@ -11,7 +11,7 @@
     {
       "id": "descent",
       "text": "The trench wall drops endlessly below you while loose debris tumbles into the dark.",
-      "backgroundImage": "Images/trench_descent.png",
+      "backgroundImage": "Images/deep_ravine.png",
       "options": [
         {
           "id": "follow_lights",
@@ -67,7 +67,7 @@
     {
       "id": "cargo_hold",
       "text": "A cracked cargo hold contains sealed pressure crates.",
-      "backgroundImage": "Images/cargo_hold.png",
+      "backgroundImage": "Images/ruins.png",
       "options": [
         {
           "id": "open_crates",
@@ -96,7 +96,7 @@
     {
       "id": "pressure_crack",
       "text": "A giant crack in the trench wall releases bursts of superheated water.",
-      "backgroundImage": "Images/thermal_vents.png",
+      "backgroundImage": "Images/dark_cavern.png",
       "options": [
         {
           "id": "cross_vents",
@@ -125,7 +125,7 @@
     {
       "id": "ancient_machine",
       "text": "An enormous machine sits embedded in the trench floor, still humming faintly.",
-      "backgroundImage": "Images/ancient_machine.png",
+      "backgroundImage": "Images/ancient_hall.png",
       "options": [
         {
           "id": "activate_machine",
@@ -154,7 +154,7 @@
     {
       "id": "escape_rise",
       "text": "The trench begins rumbling as unstable currents pull upward.",
-      "backgroundImage": "Images/trench_escape.png",
+      "backgroundImage": "Images/deep_ravine.png",
       "endExpedition": true,
       "options": []
     }

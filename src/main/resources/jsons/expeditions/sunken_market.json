@@ -3,7 +3,7 @@
   "name": "Sunken Market",
   "description": "A flooded trading city with branching paths, hidden vaults, and dangerous scavengers.",
   "introText": "Beneath layers of coral and debris lies an ancient underwater marketplace abandoned after a catastrophic flood.",
-  "backgroundImage": "Images/coral_gate.png",
+  "backgroundImage": "Images/coral_reef.png",
   "startNodeId": "market_entrance",
   "minimumEvents": 8,
   "payMultiplier": 1.35,
@@ -11,7 +11,7 @@
     {
       "id": "market_entrance",
       "text": "Collapsed merchant stalls spread across a massive stone plaza.",
-      "backgroundImage": "Images/coral_gate.png",
+      "backgroundImage": "Images/coral_reef.png",
       "options": [
         {
           "id": "north_bazaar",
@@ -39,7 +39,7 @@
     {
       "id": "northern_stalls",
       "text": "Broken market booths still contain sealed containers.",
-      "backgroundImage": "Images/cargo_hold.png",
+      "backgroundImage": "Images/ruins.png",
       "options": [
         {
           "id": "loot_stalls",
@@ -87,7 +87,7 @@
     {
       "id": "canal_crossing",
       "text": "The canals twist through narrow stone tunnels.",
-      "backgroundImage": "Images/chain_maze.png",
+      "backgroundImage": "Images/kelp_forest.png",
       "options": [
         {
           "id": "follow_current",
@@ -135,7 +135,7 @@
     {
       "id": "watchtower",
       "text": "A ruined watchtower overlooks the flooded city.",
-      "backgroundImage": "Images/throne_room.png",
+      "backgroundImage": "Images/ancient_hall.png",
       "options": [
         {
           "id": "scan_city",
@@ -163,7 +163,7 @@
     {
       "id": "smuggler_cache",
       "text": "Waterlogged crates are hidden behind collapsed canal walls.",
-      "backgroundImage": "Images/cargo_hold.png",
+      "backgroundImage": "Images/ruins.png",
       "options": [
         {
           "id": "break_cache",
@@ -191,7 +191,7 @@
     {
       "id": "forgotten_shrine",
       "text": "Ancient statues surround a glowing underwater shrine.",
-      "backgroundImage": "Images/throne_room.png",
+      "backgroundImage": "Images/ancient_hall.png",
       "options": [
         {
           "id": "take_offerings",
@@ -219,7 +219,7 @@
     {
       "id": "central_square",
       "text": "The city's central plaza begins collapsing as currents intensify.",
-      "backgroundImage": "Images/coral_escape.png",
+      "backgroundImage": "Images/coral_reef.png",
       "options": [
         {
           "id": "escape_market",
@@ -247,7 +247,7 @@
     {
       "id": "market_exit",
       "text": "You rise toward the surface as the ruined city disappears into darkness.",
-      "backgroundImage": "Images/frozen_escape.png",
+      "backgroundImage": "Images/frozen_cave.png",
       "endExpedition": true,
       "options": []
     }

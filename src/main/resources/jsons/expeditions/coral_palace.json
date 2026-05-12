@@ -3,7 +3,7 @@
   "name": "Coral Palace",
   "description": "A vibrant but unstable coral fortress filled with hidden treasure chambers.",
   "introText": "Colorful reefs conceal the remains of an underwater palace abandoned centuries ago.",
-  "backgroundImage": "Images/coral_palace_intro.png",
+  "backgroundImage": "Images/coral_reef.png",
   "startNodeId": "reef_gate",
   "minimumEvents": 5,
   "payMultiplier": 1.15,
@@ -11,7 +11,7 @@
     {
       "id": "reef_gate",
       "text": "Towering coral arches mark the palace entrance.",
-      "backgroundImage": "Images/coral_gate.png",
+      "backgroundImage": "Images/coral_reef.png",
       "options": [
         {
           "id": "main_courtyard",
@@ -28,7 +28,7 @@
     {
       "id": "garden_maze",
       "text": "Overgrown coral gardens twist into a maze of narrow paths.",
-      "backgroundImage": "Images/coral_garden.png",
+      "backgroundImage": "Images/coral_reef.png",
       "options": [
         {
           "id": "navigate_maze",
@@ -57,7 +57,7 @@
     {
       "id": "royal_vault",
       "text": "A sealed vault door rests behind statues coated in coral growth.",
-      "backgroundImage": "Images/royal_vault.png",
+      "backgroundImage": "Images/ancient_hall.png",
       "options": [
         {
           "id": "force_vault",
@@ -86,7 +86,7 @@
     {
       "id": "throne_room",
       "text": "The palace throne room glows with bioluminescent coral.",
-      "backgroundImage": "Images/throne_room.png",
+      "backgroundImage": "Images/ancient_hall.png",
       "options": [
         {
           "id": "claim_crown",
@@ -115,7 +115,7 @@
     {
       "id": "reef_collapse",
       "text": "Fragments of coral rain down as currents pull you toward the exit.",
-      "backgroundImage": "Images/coral_escape.png",
+      "backgroundImage": "Images/coral_reef.png",
       "endExpedition": true,
       "options": []
     }

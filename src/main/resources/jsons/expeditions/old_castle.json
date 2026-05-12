@@ -3,7 +3,7 @@
   "name": "Old Castle",
   "description": "A cursed fortress with elite loot and expensive danger pay.",
   "introText": "Your guild enters the Old Castle where nobles once hid artifacts. This route is dangerous but rewards can be excellent.",
-  "backgroundImage": "Images/old_castle.png",
+  "backgroundImage": "Images/ruins.png",
   "startNodeId": "castle_gate",
   "minimumEvents": 6,
   "payMultiplier": 1.5,
@@ -11,7 +11,7 @@
     {
       "id": "castle_gate",
       "text": "At the gate, your scout spots movement on the ramparts.",
-      "backgroundImage": "Images/old_castle.png",
+      "backgroundImage": "Images/ruins.png",
       "options": [
         {
           "id": "sneak_in",
@@ -56,7 +56,7 @@
     {
       "id": "gallery",
       "text": "The grand gallery holds trapped displays and silverware.",
-      "backgroundImage": "Images/throne_room.png",
+      "backgroundImage": "Images/ancient_hall.png",
       "options": [
         {
           "id": "search_cases",
@@ -82,7 +82,7 @@
     {
       "id": "library",
       "text": "In the library, a rotating shelf hides either a vault or a prison cell.",
-      "backgroundImage": "Images/control_hall.png",
+      "backgroundImage": "Images/ancient_hall.png",
       "options": [
         {
           "id": "decode_index",
@@ -108,7 +108,7 @@
     {
       "id": "vault_corridor",
       "text": "Stone guardians activate as you near the final vault.",
-      "backgroundImage": "Images/royal_vault.png",
+      "backgroundImage": "Images/ancient_hall.png",
       "options": [
         {
           "id": "bait_guardians",
@@ -134,7 +134,7 @@
     {
       "id": "final_vault",
       "text": "You reach the final vault door with one chance to open it before reinforcements arrive.",
-      "backgroundImage": "Images/royal_vault.png",
+      "backgroundImage": "Images/ancient_hall.png",
       "options": [
         {
           "id": "force_vault",

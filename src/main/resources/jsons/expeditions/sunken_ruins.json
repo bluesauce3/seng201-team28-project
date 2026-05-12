@@ -38,7 +38,7 @@
     {
       "id": "vault_gate",
       "text": "A pressure lock bars the vault. Who handles the mechanism?",
-      "backgroundImage": "Images/royal_vault.png",
+      "backgroundImage": "Images/ancient_hall.png",
       "options": [
         {
           "id": "pick_lock",
@@ -64,7 +64,7 @@
     {
       "id": "statue_shaft",
       "text": "A statue's eyes begin to glow. The shaft starts collapsing.",
-      "backgroundImage": "Images/throne_room.png",
+      "backgroundImage": "Images/ancient_hall.png",
       "options": [
         {
           "id": "dash_forward",
@@ -90,7 +90,7 @@
     {
       "id": "mosaic_hall",
       "text": "A mural chamber has three murals that hint at safe routes.",
-      "backgroundImage": "Images/control_hall.png",
+      "backgroundImage": "Images/ancient_hall.png",
       "options": [
         {
           "id": "read_murals",
@@ -142,7 +142,7 @@
     {
       "id": "relic_room",
       "text": "The relic room is in sight. Take one final action.",
-      "backgroundImage": "Images/throne_room.png",
+      "backgroundImage": "Images/ancient_hall.png",
       "options": [
         {
           "id": "lift_relic",

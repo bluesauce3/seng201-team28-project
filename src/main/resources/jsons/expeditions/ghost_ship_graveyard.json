@@ -3,7 +3,7 @@
   "name": "Ghost Ship Graveyard",
   "description": "A field of ruined ships haunted by dangerous currents and forgotten riches.",
   "introText": "Countless wrecks rest tangled together in a cursed underwater graveyard.",
-  "backgroundImage": "Images/graveyard_intro.png",
+  "backgroundImage": "Images/ancient_hall.png",
   "startNodeId": "wreck_field",
   "minimumEvents": 5,
   "payMultiplier": 1.25,
@@ -11,7 +11,7 @@
     {
       "id": "wreck_field",
       "text": "Broken ship masts stretch upward like skeletal trees.",
-      "backgroundImage": "Images/wreck_field.png",
+      "backgroundImage": "Images/shipwreck.png",
       "options": [
         {
           "id": "board_flagship",
@@ -28,7 +28,7 @@
     {
       "id": "captains_quarters",
       "text": "The captain's cabin still contains sealed lockers.",
-      "backgroundImage": "Images/captains_quarters.png",
+      "backgroundImage": "Images/shipwreck.png",
       "options": [
         {
           "id": "open_lockers",
@@ -55,7 +55,7 @@
     {
       "id": "chain_maze",
       "text": "Massive anchor chains create a tangled maze between wrecks.",
-      "backgroundImage": "Images/chain_maze.png",
+      "backgroundImage": "Images/kelp_forest.png",
       "options": [
         {
           "id": "navigate_chains",
@@ -82,7 +82,7 @@
     {
       "id": "treasure_hold",
       "text": "A sealed treasure hold lies beneath the wreckage.",
-      "backgroundImage": "Images/treasure_hold.png",
+      "backgroundImage": "Images/treasure_trove.png",
       "options": [
         {
           "id": "claim_treasure",
@@ -109,7 +109,7 @@
     {
       "id": "graveyard_exit",
       "text": "Dark currents guide you out of the ship graveyard.",
-      "backgroundImage": "Images/graveyard_exit.png",
+      "backgroundImage": "Images/dark_cavern.png",
       "endExpedition": true,
       "options": []
     }

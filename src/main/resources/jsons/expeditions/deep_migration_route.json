@@ -3,7 +3,7 @@
   "name": "Deep Migration Route",
   "description": "Follow massive underwater migration paths filled with predators, drifting cargo, and hidden rewards.",
   "introText": "Your crew tracks an ancient migration route where giant sea creatures travel through the abyss each season.",
-  "backgroundImage": "Images/trench_descent.png",
+  "backgroundImage": "Images/deep_ravine.png",
   "startNodeId": "migration_edge",
   "minimumEvents": 7,
   "payMultiplier": 1.3,
@@ -11,7 +11,7 @@
     {
       "id": "migration_edge",
       "text": "Huge shadows move beneath the distant currents.",
-      "backgroundImage": "Images/trench_descent.png",
+      "backgroundImage": "Images/deep_ravine.png",
       "options": [
         {
           "id": "follow_creatures",
@@ -28,7 +28,7 @@
     {
       "id": "feeding_ground",
       "text": "The seafloor is littered with shells and drifting debris.",
-      "backgroundImage": "Images/coral_garden.png",
+      "backgroundImage": "Images/coral_reef.png",
       "options": [
         {
           "id": "search_debris",
@@ -82,7 +82,7 @@
     {
       "id": "ancient_bones",
       "text": "Enormous skeletal remains rest across the seabed.",
-      "backgroundImage": "Images/wreck_field.png",
+      "backgroundImage": "Images/shipwreck.png",
       "options": [
         {
           "id": "search_skeleton",
@@ -109,7 +109,7 @@
     {
       "id": "migration_exit",
       "text": "The migration path rises toward calmer waters.",
-      "backgroundImage": "Images/frozen_escape.png",
+      "backgroundImage": "Images/frozen_cave.png",
       "endExpedition": true,
       "options": []
     }
