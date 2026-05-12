@@ -163,6 +163,8 @@ public class ExpeditionGameplayController {
 
     private void renderNode(ExpeditionDefinition.ExpeditionNode node) {
         optionsBox.getChildren().clear();
+        System.out.println(node.backgroundImage);
+        setBackgroundImage(node.backgroundImage);
         promptLabel.setText(node.text == null ? "" : node.text);
 
         if (node.endExpedition || node.options == null || node.options.isEmpty()) {

@@ -1,0 +1,117 @@
+{
+  "id": "ghost_ship_graveyard",
+  "name": "Ghost Ship Graveyard",
+  "description": "A field of ruined ships haunted by dangerous currents and forgotten riches.",
+  "introText": "Countless wrecks rest tangled together in a cursed underwater graveyard.",
+  "backgroundImage": "Images/graveyard_intro.png",
+  "startNodeId": "wreck_field",
+  "minimumEvents": 5,
+  "payMultiplier": 1.25,
+  "nodes": [
+    {
+      "id": "wreck_field",
+      "text": "Broken ship masts stretch upward like skeletal trees.",
+      "backgroundImage": "Images/wreck_field.png",
+      "options": [
+        {
+          "id": "board_flagship",
+          "text": "Explore the largest wreck.",
+          "staminaCost": 0.9,
+          "nextNodeId": "captains_quarters",
+          "baseSuccessChance": -1,
+          "success": {
+            "resultText": "You drift toward the shattered flagship."
+          }
+        }
+      ]
+    },
+    {
+      "id": "captains_quarters",
+      "text": "The captain's cabin still contains sealed lockers.",
+      "backgroundImage": "Images/captains_quarters.png",
+      "options": [
+        {
+          "id": "open_lockers",
+          "text": "Force open the rusted lockers.",
+          "staminaCost": 0.8,
+          "nextNodeId": "chain_maze",
+          "baseSuccessChance": 44,
+          "stat": "Stamina",
+          "statWeight": 6.7,
+          "success": {
+            "resultText": "You recover gold bars wrapped in old cloth.",
+            "goldChange": 15,
+            "nextNodeId": "chain_maze"
+          },
+          "failure": {
+            "resultText": "Rust clouds blind you while supplies drift away.",
+            "goldChange": -5,
+            "staminaChange": -0.7,
+            "nextNodeId": "chain_maze"
+          }
+        }
+      ]
+    },
+    {
+      "id": "chain_maze",
+      "text": "Massive anchor chains create a tangled maze between wrecks.",
+      "backgroundImage": "Images/chain_maze.png",
+      "options": [
+        {
+          "id": "navigate_chains",
+          "text": "Swim through the chains carefully.",
+          "staminaCost": 1.0,
+          "nextNodeId": "treasure_hold",
+          "baseSuccessChance": 40,
+          "stat": "Perception",
+          "statWeight": 7.3,
+          "success": {
+            "resultText": "You discover hidden cargo untouched for decades.",
+            "goldChange": 19,
+            "nextNodeId": "treasure_hold"
+          },
+          "failure": {
+            "resultText": "Your gear snags on the chains and tears apart.",
+            "goldChange": -7,
+            "staminaChange": -1.1,
+            "nextNodeId": "treasure_hold"
+          }
+        }
+      ]
+    },
+    {
+      "id": "treasure_hold",
+      "text": "A sealed treasure hold lies beneath the wreckage.",
+      "backgroundImage": "Images/treasure_hold.png",
+      "options": [
+        {
+          "id": "claim_treasure",
+          "text": "Recover the buried treasure chest.",
+          "staminaCost": 1.1,
+          "nextNodeId": "graveyard_exit",
+          "baseSuccessChance": 37,
+          "stat": "Stamina",
+          "statWeight": 7.6,
+          "success": {
+            "resultText": "You haul up a legendary captain's fortune.",
+            "goldChange": 28,
+            "nextNodeId": "graveyard_exit"
+          },
+          "failure": {
+            "resultText": "The wreck shifts and crushes part of the treasure.",
+            "goldChange": -12,
+            "staminaChange": -1.4,
+            "nextNodeId": "graveyard_exit"
+          }
+        }
+      ]
+    },
+    {
+      "id": "graveyard_exit",
+      "text": "Dark currents guide you out of the ship graveyard.",
+      "backgroundImage": "Images/graveyard_exit.png",
+      "endExpedition": true,
+      "options": []
+    }
+  ]
+}

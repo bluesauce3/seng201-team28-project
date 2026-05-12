@@ -1,0 +1,117 @@
+{
+  "id": "deep_migration_route",
+  "name": "Deep Migration Route",
+  "description": "Follow massive underwater migration paths filled with predators, drifting cargo, and hidden rewards.",
+  "introText": "Your crew tracks an ancient migration route where giant sea creatures travel through the abyss each season.",
+  "backgroundImage": "Images/trench_descent.png",
+  "startNodeId": "migration_edge",
+  "minimumEvents": 7,
+  "payMultiplier": 1.3,
+  "nodes": [
+    {
+      "id": "migration_edge",
+      "text": "Huge shadows move beneath the distant currents.",
+      "backgroundImage": "Images/trench_descent.png",
+      "options": [
+        {
+          "id": "follow_creatures",
+          "text": "Follow the migration deeper.",
+          "staminaCost": 0.9,
+          "nextNodeId": "feeding_ground",
+          "baseSuccessChance": -1,
+          "success": {
+            "resultText": "You move alongside the migrating creatures."
+          }
+        }
+      ]
+    },
+    {
+      "id": "feeding_ground",
+      "text": "The seafloor is littered with shells and drifting debris.",
+      "backgroundImage": "Images/coral_garden.png",
+      "options": [
+        {
+          "id": "search_debris",
+          "text": "Search the debris field.",
+          "staminaCost": 0.8,
+          "nextNodeId": "predator_pass",
+          "baseSuccessChance": 43,
+          "stat": "Perception",
+          "statWeight": 7.0,
+          "success": {
+            "resultText": "You recover valuable cargo lost by earlier expeditions.",
+            "goldChange": 14,
+            "nextNodeId": "predator_pass"
+          },
+          "failure": {
+            "resultText": "Sharp coral tears open one of your supply bags.",
+            "goldChange": -5,
+            "staminaChange": -0.7,
+            "nextNodeId": "predator_pass"
+          }
+        }
+      ]
+    },
+    {
+      "id": "predator_pass",
+      "text": "Predators circle the migration route waiting for weak prey.",
+      "backgroundImage": "Images/eel_nest.png",
+      "options": [
+        {
+          "id": "sneak_past",
+          "text": "Quietly sneak past the predators.",
+          "staminaCost": 1.0,
+          "nextNodeId": "ancient_bones",
+          "baseSuccessChance": 39,
+          "stat": "Perception",
+          "statWeight": 7.4,
+          "success": {
+            "resultText": "You pass unnoticed and discover scattered valuables.",
+            "goldChange": 18,
+            "nextNodeId": "ancient_bones"
+          },
+          "failure": {
+            "resultText": "A predator attacks and damages your equipment.",
+            "goldChange": -8,
+            "staminaChange": -1.1,
+            "nextNodeId": "ancient_bones"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ancient_bones",
+      "text": "Enormous skeletal remains rest across the seabed.",
+      "backgroundImage": "Images/wreck_field.png",
+      "options": [
+        {
+          "id": "search_skeleton",
+          "text": "Search beneath the giant skeleton.",
+          "staminaCost": 0.9,
+          "nextNodeId": "migration_exit",
+          "baseSuccessChance": 36,
+          "stat": "Stamina",
+          "statWeight": 7.6,
+          "success": {
+            "resultText": "You uncover rare pearls trapped beneath the bones.",
+            "goldChange": 24,
+            "nextNodeId": "migration_exit"
+          },
+          "failure": {
+            "resultText": "The skeleton collapses and crushes part of your haul.",
+            "goldChange": -10,
+            "staminaChange": -1.2,
+            "nextNodeId": "migration_exit"
+          }
+        }
+      ]
+    },
+    {
+      "id": "migration_exit",
+      "text": "The migration path rises toward calmer waters.",
+      "backgroundImage": "Images/frozen_escape.png",
+      "endExpedition": true,
+      "options": []
+    }
+  ]
+}

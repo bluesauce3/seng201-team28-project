@@ -1,5 +1,7 @@
 package nz.ac.uclive.seng201_project;
 
+import javafx.scene.image.Image;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -40,6 +42,7 @@ public class ExpeditionDefinition {
     public static class ExpeditionNode {
         public String id;
         public String text;
+        public String backgroundImage;
         public boolean endExpedition;
         public List<ExpeditionOption> options = new ArrayList<>();
     }

@@ -1,0 +1,255 @@
+{
+  "id": "sunken_market",
+  "name": "Sunken Market",
+  "description": "A flooded trading city with branching paths, hidden vaults, and dangerous scavengers.",
+  "introText": "Beneath layers of coral and debris lies an ancient underwater marketplace abandoned after a catastrophic flood.",
+  "backgroundImage": "Images/coral_gate.png",
+  "startNodeId": "market_entrance",
+  "minimumEvents": 8,
+  "payMultiplier": 1.35,
+  "nodes": [
+    {
+      "id": "market_entrance",
+      "text": "Collapsed merchant stalls spread across a massive stone plaza.",
+      "backgroundImage": "Images/coral_gate.png",
+      "options": [
+        {
+          "id": "north_bazaar",
+          "text": "Explore the northern bazaar.",
+          "staminaCost": 0.8,
+          "nextNodeId": "northern_stalls",
+          "baseSuccessChance": -1,
+          "success": {
+            "resultText": "You swim into rows of collapsed trade stalls."
+          }
+        },
+        {
+          "id": "south_canals",
+          "text": "Follow the flooded canals south.",
+          "staminaCost": 0.9,
+          "nextNodeId": "canal_crossing",
+          "baseSuccessChance": -1,
+          "success": {
+            "resultText": "You drift into darker canal tunnels beneath the city."
+          }
+        }
+      ]
+    },
+
+    {
+      "id": "northern_stalls",
+      "text": "Broken market booths still contain sealed containers.",
+      "backgroundImage": "Images/cargo_hold.png",
+      "options": [
+        {
+          "id": "loot_stalls",
+          "text": "Search the abandoned stalls.",
+          "staminaCost": 0.8,
+          "nextNodeId": "central_square",
+          "baseSuccessChance": 44,
+          "stat": "Perception",
+          "statWeight": 6.9,
+          "success": {
+            "resultText": "You uncover hidden gems beneath rotten fabrics.",
+            "goldChange": 13,
+            "nextNodeId": "central_square"
+          },
+          "failure": {
+            "resultText": "Sharp debris tears through your packs.",
+            "goldChange": -5,
+            "staminaChange": -0.7,
+            "nextNodeId": "central_square"
+          }
+        },
+        {
+          "id": "climb_balcony",
+          "text": "Climb toward the upper balconies.",
+          "staminaCost": 1.0,
+          "nextNodeId": "watchtower",
+          "baseSuccessChance": 39,
+          "stat": "Stamina",
+          "statWeight": 7.2,
+          "success": {
+            "resultText": "You reach an untouched noble trading room.",
+            "goldChange": 17,
+            "nextNodeId": "watchtower"
+          },
+          "failure": {
+            "resultText": "The balcony collapses beneath you.",
+            "goldChange": -7,
+            "staminaChange": -1.0,
+            "nextNodeId": "watchtower"
+          }
+        }
+      ]
+    },
+
+    {
+      "id": "canal_crossing",
+      "text": "The canals twist through narrow stone tunnels.",
+      "backgroundImage": "Images/chain_maze.png",
+      "options": [
+        {
+          "id": "follow_current",
+          "text": "Ride the faster current.",
+          "staminaCost": 0.7,
+          "nextNodeId": "smuggler_cache",
+          "baseSuccessChance": 42,
+          "stat": "Perception",
+          "statWeight": 7.1,
+          "success": {
+            "resultText": "You find hidden smuggler crates wedged in the tunnels.",
+            "goldChange": 15,
+            "nextNodeId": "smuggler_cache"
+          },
+          "failure": {
+            "resultText": "The current slams you into the tunnel wall.",
+            "goldChange": -6,
+            "staminaChange": -0.8,
+            "nextNodeId": "smuggler_cache"
+          }
+        },
+        {
+          "id": "quiet_route",
+          "text": "Take the quieter side passage.",
+          "staminaCost": 0.9,
+          "nextNodeId": "forgotten_shrine",
+          "baseSuccessChance": 40,
+          "stat": "Perception",
+          "statWeight": 7.0,
+          "success": {
+            "resultText": "You discover an untouched shrine filled with offerings.",
+            "goldChange": 18,
+            "nextNodeId": "forgotten_shrine"
+          },
+          "failure": {
+            "resultText": "You disturb aggressive reef creatures hiding nearby.",
+            "goldChange": -8,
+            "staminaChange": -1.0,
+            "nextNodeId": "forgotten_shrine"
+          }
+        }
+      ]
+    },
+
+    {
+      "id": "watchtower",
+      "text": "A ruined watchtower overlooks the flooded city.",
+      "backgroundImage": "Images/throne_room.png",
+      "options": [
+        {
+          "id": "scan_city",
+          "text": "Search the tower for hidden valuables.",
+          "staminaCost": 0.8,
+          "nextNodeId": "central_square",
+          "baseSuccessChance": 41,
+          "stat": "Perception",
+          "statWeight": 7.4,
+          "success": {
+            "resultText": "You recover ancient trade maps and coins.",
+            "goldChange": 14,
+            "nextNodeId": "central_square"
+          },
+          "failure": {
+            "resultText": "Loose stone collapses around the tower stairs.",
+            "goldChange": -5,
+            "staminaChange": -0.8,
+            "nextNodeId": "central_square"
+          }
+        }
+      ]
+    },
+
+    {
+      "id": "smuggler_cache",
+      "text": "Waterlogged crates are hidden behind collapsed canal walls.",
+      "backgroundImage": "Images/cargo_hold.png",
+      "options": [
+        {
+          "id": "break_cache",
+          "text": "Break open the smuggler cache.",
+          "staminaCost": 0.9,
+          "nextNodeId": "central_square",
+          "baseSuccessChance": 38,
+          "stat": "Stamina",
+          "statWeight": 7.5,
+          "success": {
+            "resultText": "You uncover contraband jewels and rare metals.",
+            "goldChange": 22,
+            "nextNodeId": "central_square"
+          },
+          "failure": {
+            "resultText": "The unstable wall collapses onto the cache.",
+            "goldChange": -9,
+            "staminaChange": -1.1,
+            "nextNodeId": "central_square"
+          }
+        }
+      ]
+    },
+
+    {
+      "id": "forgotten_shrine",
+      "text": "Ancient statues surround a glowing underwater shrine.",
+      "backgroundImage": "Images/throne_room.png",
+      "options": [
+        {
+          "id": "take_offerings",
+          "text": "Collect the offerings from the shrine.",
+          "staminaCost": 0.8,
+          "nextNodeId": "central_square",
+          "baseSuccessChance": 37,
+          "stat": "Perception",
+          "statWeight": 7.7,
+          "success": {
+            "resultText": "You recover rare ceremonial treasures.",
+            "goldChange": 24,
+            "nextNodeId": "central_square"
+          },
+          "failure": {
+            "resultText": "A hidden trap floods the chamber with debris.",
+            "goldChange": -10,
+            "staminaChange": -1.2,
+            "nextNodeId": "central_square"
+          }
+        }
+      ]
+    },
+
+    {
+      "id": "central_square",
+      "text": "The city's central plaza begins collapsing as currents intensify.",
+      "backgroundImage": "Images/coral_escape.png",
+      "options": [
+        {
+          "id": "escape_market",
+          "text": "Escape through the collapsing plaza.",
+          "staminaCost": 1.0,
+          "nextNodeId": "market_exit",
+          "baseSuccessChance": 40,
+          "stat": "Stamina",
+          "statWeight": 7.8,
+          "success": {
+            "resultText": "You escape carrying a fortune from the lost market.",
+            "goldChange": 20,
+            "nextNodeId": "market_exit"
+          },
+          "failure": {
+            "resultText": "Falling debris forces you to abandon part of your haul.",
+            "goldChange": -11,
+            "staminaChange": -1.3,
+            "nextNodeId": "market_exit"
+          }
+        }
+      ]
+    },
+
+    {
+      "id": "market_exit",
+      "text": "You rise toward the surface as the ruined city disappears into darkness.",
+      "backgroundImage": "Images/frozen_escape.png",
+      "endExpedition": true,
+      "options": []
+    }
+  ]
+}

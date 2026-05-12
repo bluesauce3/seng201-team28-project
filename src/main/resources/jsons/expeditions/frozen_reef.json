@@ -1,0 +1,119 @@
+{
+  "id": "frozen_reef",
+  "name": "Frozen Reef",
+  "description": "An icy underwater reef where frozen wrecks hide preserved treasure.",
+  "introText": "Far beneath drifting ice sheets, an abandoned trade route lies perfectly preserved in freezing waters.",
+  "backgroundImage": "Images/frozen_intro.png",
+  "startNodeId": "ice_drop",
+  "minimumEvents": 6,
+  "payMultiplier": 1.35,
+  "nodes": [
+    {
+      "id": "ice_drop",
+      "text": "Chunks of ice drift above as visibility fades into pale blue darkness.",
+      "backgroundImage": "Images/ice_descent.png",
+      "options": [
+        {
+          "id": "follow_anchor",
+          "text": "Follow an old anchor chain downward.",
+          "staminaCost": 0.8,
+          "nextNodeId": "frozen_wreck",
+          "baseSuccessChance": -1,
+          "success": {
+            "resultText": "You descend beside a frozen merchant vessel."
+          }
+        }
+      ]
+    },
+    {
+      "id": "frozen_wreck",
+      "text": "The wreck is sealed in thick ice with cargo visible inside.",
+      "backgroundImage": "Images/frozen_wreck.png",
+      "options": [
+        {
+          "id": "break_ice",
+          "text": "Break through the frozen hull.",
+          "staminaCost": 1.0,
+          "nextNodeId": "ice_tunnel",
+          "baseSuccessChance": 42,
+          "stat": "Stamina",
+          "statWeight": 7.0,
+          "minChance": 10,
+          "maxChance": 95,
+          "success": {
+            "resultText": "You recover preserved trade goods and coins.",
+            "goldChange": 16,
+            "nextNodeId": "ice_tunnel"
+          },
+          "failure": {
+            "resultText": "The ice fractures violently and damages equipment.",
+            "goldChange": -6,
+            "staminaChange": -1.0,
+            "nextNodeId": "ice_tunnel"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ice_tunnel",
+      "text": "A narrow tunnel snakes beneath massive frozen shelves.",
+      "backgroundImage": "Images/ice_tunnel.png",
+      "options": [
+        {
+          "id": "navigate_tunnel",
+          "text": "Push through the unstable tunnel.",
+          "staminaCost": 0.9,
+          "nextNodeId": "crystal_cavern",
+          "baseSuccessChance": 40,
+          "stat": "Perception",
+          "statWeight": 7.2,
+          "success": {
+            "resultText": "You avoid collapsing ice and discover glowing crystals.",
+            "goldChange": 14,
+            "nextNodeId": "crystal_cavern"
+          },
+          "failure": {
+            "resultText": "Falling ice forces you to abandon supplies.",
+            "goldChange": -5,
+            "staminaChange": -0.8,
+            "nextNodeId": "crystal_cavern"
+          }
+        }
+      ]
+    },
+    {
+      "id": "crystal_cavern",
+      "text": "An enormous cavern sparkles with frozen mineral formations.",
+      "backgroundImage": "Images/crystal_cavern.png",
+      "options": [
+        {
+          "id": "harvest_crystals",
+          "text": "Harvest the rare frozen crystals.",
+          "staminaCost": 1.1,
+          "nextNodeId": "surface_escape",
+          "baseSuccessChance": 36,
+          "stat": "Perception",
+          "statWeight": 7.8,
+          "success": {
+            "resultText": "You secure highly valuable crystal clusters.",
+            "goldChange": 24,
+            "nextNodeId": "surface_escape"
+          },
+          "failure": {
+            "resultText": "The cavern trembles and crystals shatter around you.",
+            "goldChange": -10,
+            "staminaChange": -1.2,
+            "nextNodeId": "surface_escape"
+          }
+        }
+      ]
+    },
+    {
+      "id": "surface_escape",
+      "text": "The ice above cracks as your crew rises toward the surface.",
+      "backgroundImage": "Images/frozen_escape.png",
+      "endExpedition": true,
+      "options": []
+    }
+  ]
+}

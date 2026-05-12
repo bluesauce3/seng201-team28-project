@@ -11,6 +11,7 @@
     {
       "id": "castle_gate",
       "text": "At the gate, your scout spots movement on the ramparts.",
+      "backgroundImage": "Images/old_castle.png",
       "options": [
         {
           "id": "sneak_in",
@@ -19,8 +20,17 @@
           "baseSuccessChance": 40,
           "stat": "Perception",
           "statWeight": 7.0,
-          "success": {"resultText": "You avoid patrols.", "goldChange": 6, "nextNodeId": "gallery"},
-          "failure": {"resultText": "A patrol spots you and steals supplies.", "goldChange": -7, "staminaChange": -0.8, "nextNodeId": "gallery"}
+          "success": {
+            "resultText": "You avoid patrols.",
+            "goldChange": 6,
+            "nextNodeId": "gallery"
+          },
+          "failure": {
+            "resultText": "A patrol spots you and steals supplies.",
+            "goldChange": -7,
+            "staminaChange": -0.8,
+            "nextNodeId": "gallery"
+          }
         },
         {
           "id": "front_push",
@@ -29,14 +39,24 @@
           "baseSuccessChance": 35,
           "stat": "Stamina",
           "statWeight": 7.2,
-          "success": {"resultText": "The gate crashes open and morale rises.", "goldChange": 8, "nextNodeId": "gallery"},
-          "failure": {"resultText": "You bruise the team and lose momentum.", "goldChange": -5, "staminaChange": -1.0, "nextNodeId": "gallery"}
+          "success": {
+            "resultText": "The gate crashes open and morale rises.",
+            "goldChange": 8,
+            "nextNodeId": "gallery"
+          },
+          "failure": {
+            "resultText": "You bruise the team and lose momentum.",
+            "goldChange": -5,
+            "staminaChange": -1.0,
+            "nextNodeId": "gallery"
+          }
         }
       ]
     },
     {
       "id": "gallery",
       "text": "The grand gallery holds trapped displays and silverware.",
+      "backgroundImage": "Images/throne_room.png",
       "options": [
         {
           "id": "search_cases",
@@ -45,14 +65,24 @@
           "baseSuccessChance": 42,
           "stat": "Perception",
           "statWeight": 6.8,
-          "success": {"resultText": "You gather untouched silver.", "goldChange": 12, "nextNodeId": "library"},
-          "failure": {"resultText": "Needle traps trigger under your gloves.", "goldChange": -6, "staminaChange": -0.7, "nextNodeId": "library"}
+          "success": {
+            "resultText": "You gather untouched silver.",
+            "goldChange": 12,
+            "nextNodeId": "library"
+          },
+          "failure": {
+            "resultText": "Needle traps trigger under your gloves.",
+            "goldChange": -6,
+            "staminaChange": -0.7,
+            "nextNodeId": "library"
+          }
         }
       ]
     },
     {
       "id": "library",
       "text": "In the library, a rotating shelf hides either a vault or a prison cell.",
+      "backgroundImage": "Images/control_hall.png",
       "options": [
         {
           "id": "decode_index",
@@ -61,14 +91,24 @@
           "baseSuccessChance": 44,
           "stat": "Perception",
           "statWeight": 7.5,
-          "success": {"resultText": "You reveal the vault corridor.", "goldChange": 10, "nextNodeId": "vault_corridor"},
-          "failure": {"resultText": "You open a prison hatch and waste time escaping.", "goldChange": -4, "staminaChange": -0.9, "nextNodeId": "vault_corridor"}
+          "success": {
+            "resultText": "You reveal the vault corridor.",
+            "goldChange": 10,
+            "nextNodeId": "vault_corridor"
+          },
+          "failure": {
+            "resultText": "You open a prison hatch and waste time escaping.",
+            "goldChange": -4,
+            "staminaChange": -0.9,
+            "nextNodeId": "vault_corridor"
+          }
         }
       ]
     },
     {
       "id": "vault_corridor",
       "text": "Stone guardians activate as you near the final vault.",
+      "backgroundImage": "Images/royal_vault.png",
       "options": [
         {
           "id": "bait_guardians",
@@ -77,14 +117,24 @@
           "baseSuccessChance": 37,
           "stat": "Stamina",
           "statWeight": 7.0,
-          "success": {"resultText": "The guardians fall and the path is clear.", "goldChange": 11, "nextNodeId": "final_vault"},
-          "failure": {"resultText": "One guardian lands a crushing strike.", "goldChange": -9, "staminaChange": -1.2, "nextNodeId": "final_vault"}
+          "success": {
+            "resultText": "The guardians fall and the path is clear.",
+            "goldChange": 11,
+            "nextNodeId": "final_vault"
+          },
+          "failure": {
+            "resultText": "One guardian lands a crushing strike.",
+            "goldChange": -9,
+            "staminaChange": -1.2,
+            "nextNodeId": "final_vault"
+          }
         }
       ]
     },
     {
       "id": "final_vault",
       "text": "You reach the final vault door with one chance to open it before reinforcements arrive.",
+      "backgroundImage": "Images/royal_vault.png",
       "options": [
         {
           "id": "force_vault",
@@ -93,8 +143,16 @@
           "baseSuccessChance": 32,
           "stat": "Stamina",
           "statWeight": 8.0,
-          "success": {"resultText": "The vault cracks and your guild claims royal treasure.", "goldChange": 28, "endExpedition": true},
-          "failure": {"resultText": "The vault alarms trigger and you evacuate empty-handed.", "goldChange": -12, "endExpedition": true}
+          "success": {
+            "resultText": "The vault cracks and your guild claims royal treasure.",
+            "goldChange": 28,
+            "endExpedition": true
+          },
+          "failure": {
+            "resultText": "The vault alarms trigger and you evacuate empty-handed.",
+            "goldChange": -12,
+            "endExpedition": true
+          }
         }
       ]
     }

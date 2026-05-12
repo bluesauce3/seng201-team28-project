@@ -1,0 +1,117 @@
+{
+  "id": "volcanic_depths",
+  "name": "Volcanic Depths",
+  "description": "A hazardous volcanic seabed overflowing with magma vents and rare ore.",
+  "introText": "Your expedition ventures into boiling waters where volcanic eruptions constantly reshape the ocean floor.",
+  "backgroundImage": "Images/volcanic_intro.png",
+  "startNodeId": "magma_entry",
+  "minimumEvents": 6,
+  "payMultiplier": 1.5,
+  "nodes": [
+    {
+      "id": "magma_entry",
+      "text": "Glowing cracks split the seabed ahead.",
+      "backgroundImage": "Images/magma_entry.png",
+      "options": [
+        {
+          "id": "cross_lava_field",
+          "text": "Swim across the volcanic field.",
+          "staminaCost": 1.0,
+          "nextNodeId": "vent_cluster",
+          "baseSuccessChance": -1,
+          "success": {
+            "resultText": "Heat waves distort the water around you."
+          }
+        }
+      ]
+    },
+    {
+      "id": "vent_cluster",
+      "text": "Explosive thermal vents erupt unpredictably.",
+      "backgroundImage": "Images/thermal_vents.png",
+      "options": [
+        {
+          "id": "time_bursts",
+          "text": "Move between vent eruptions.",
+          "staminaCost": 1.0,
+          "nextNodeId": "ore_chamber",
+          "baseSuccessChance": 39,
+          "stat": "Perception",
+          "statWeight": 7.5,
+          "success": {
+            "resultText": "You pass safely and collect volcanic minerals.",
+            "goldChange": 18,
+            "nextNodeId": "ore_chamber"
+          },
+          "failure": {
+            "resultText": "Scalding water damages your diving gear.",
+            "goldChange": -8,
+            "staminaChange": -1.2,
+            "nextNodeId": "ore_chamber"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ore_chamber",
+      "text": "Molten ore veins glow within a cavern wall.",
+      "backgroundImage": "Images/ore_chamber.png",
+      "options": [
+        {
+          "id": "mine_ore",
+          "text": "Extract the glowing ore.",
+          "staminaCost": 1.1,
+          "nextNodeId": "eruption_zone",
+          "baseSuccessChance": 41,
+          "stat": "Stamina",
+          "statWeight": 7.1,
+          "success": {
+            "resultText": "You recover rare volcanic metal deposits.",
+            "goldChange": 22,
+            "nextNodeId": "eruption_zone"
+          },
+          "failure": {
+            "resultText": "A cave-in crushes part of your haul.",
+            "goldChange": -9,
+            "staminaChange": -1.0,
+            "nextNodeId": "eruption_zone"
+          }
+        }
+      ]
+    },
+    {
+      "id": "eruption_zone",
+      "text": "The volcano begins erupting beneath the seabed.",
+      "backgroundImage": "Images/eruption_zone.png",
+      "options": [
+        {
+          "id": "escape_current",
+          "text": "Ride the upward current to safety.",
+          "staminaCost": 1.0,
+          "nextNodeId": "lava_escape",
+          "baseSuccessChance": 35,
+          "stat": "Stamina",
+          "statWeight": 7.8,
+          "success": {
+            "resultText": "You escape the eruption carrying valuable ore.",
+            "goldChange": 20,
+            "nextNodeId": "lava_escape"
+          },
+          "failure": {
+            "resultText": "Explosive debris scatters your cargo.",
+            "goldChange": -11,
+            "staminaChange": -1.3,
+            "nextNodeId": "lava_escape"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lava_escape",
+      "text": "Ash clouds darken the water as you flee the volcanic zone.",
+      "backgroundImage": "Images/volcanic_escape.png",
+      "endExpedition": true,
+      "options": []
+    }
+  ]
+}

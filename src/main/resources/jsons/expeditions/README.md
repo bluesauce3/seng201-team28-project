@@ -17,6 +17,7 @@ Create one JSON file per expedition in this folder.
 Each node contains:
 - `id` (string)
 - `text` (string)
+- `backgroundImage` (string)
 - `endExpedition` (boolean, optional)
 - `options` (array)
 

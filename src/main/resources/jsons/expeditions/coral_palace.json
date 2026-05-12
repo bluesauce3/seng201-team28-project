@@ -1,0 +1,123 @@
+{
+  "id": "coral_palace",
+  "name": "Coral Palace",
+  "description": "A vibrant but unstable coral fortress filled with hidden treasure chambers.",
+  "introText": "Colorful reefs conceal the remains of an underwater palace abandoned centuries ago.",
+  "backgroundImage": "Images/coral_palace_intro.png",
+  "startNodeId": "reef_gate",
+  "minimumEvents": 5,
+  "payMultiplier": 1.15,
+  "nodes": [
+    {
+      "id": "reef_gate",
+      "text": "Towering coral arches mark the palace entrance.",
+      "backgroundImage": "Images/coral_gate.png",
+      "options": [
+        {
+          "id": "main_courtyard",
+          "text": "Enter through the open courtyard.",
+          "staminaCost": 0.8,
+          "nextNodeId": "garden_maze",
+          "baseSuccessChance": -1,
+          "success": {
+            "resultText": "You drift through schools of bright reef fish into the palace."
+          }
+        }
+      ]
+    },
+    {
+      "id": "garden_maze",
+      "text": "Overgrown coral gardens twist into a maze of narrow paths.",
+      "backgroundImage": "Images/coral_garden.png",
+      "options": [
+        {
+          "id": "navigate_maze",
+          "text": "Search for the hidden treasury route.",
+          "staminaCost": 0.9,
+          "nextNodeId": "royal_vault",
+          "baseSuccessChance": 44,
+          "stat": "Perception",
+          "statWeight": 6.9,
+          "minChance": 5,
+          "maxChance": 95,
+          "success": {
+            "resultText": "You uncover pearl caches hidden beneath coral roots.",
+            "goldChange": 13,
+            "nextNodeId": "royal_vault"
+          },
+          "failure": {
+            "resultText": "You become tangled in razor coral and lose supplies.",
+            "goldChange": -5,
+            "staminaChange": -0.7,
+            "nextNodeId": "royal_vault"
+          }
+        }
+      ]
+    },
+    {
+      "id": "royal_vault",
+      "text": "A sealed vault door rests behind statues coated in coral growth.",
+      "backgroundImage": "Images/royal_vault.png",
+      "options": [
+        {
+          "id": "force_vault",
+          "text": "Force the vault door open.",
+          "staminaCost": 1.1,
+          "nextNodeId": "throne_room",
+          "baseSuccessChance": 39,
+          "stat": "Stamina",
+          "statWeight": 7.4,
+          "minChance": 10,
+          "maxChance": 90,
+          "success": {
+            "resultText": "The vault opens and reveals ancient royal treasure.",
+            "goldChange": 22,
+            "nextNodeId": "throne_room"
+          },
+          "failure": {
+            "resultText": "The collapsing door crushes several valuable artifacts.",
+            "goldChange": -9,
+            "staminaChange": -1.1,
+            "nextNodeId": "throne_room"
+          }
+        }
+      ]
+    },
+    {
+      "id": "throne_room",
+      "text": "The palace throne room glows with bioluminescent coral.",
+      "backgroundImage": "Images/throne_room.png",
+      "options": [
+        {
+          "id": "claim_crown",
+          "text": "Take the jeweled crown from the throne.",
+          "staminaCost": 0.9,
+          "nextNodeId": "reef_collapse",
+          "baseSuccessChance": 35,
+          "stat": "Perception",
+          "statWeight": 7.6,
+          "minChance": 5,
+          "maxChance": 85,
+          "success": {
+            "resultText": "You secure the crown without disturbing the reef.",
+            "goldChange": 26,
+            "nextNodeId": "reef_collapse"
+          },
+          "failure": {
+            "resultText": "The coral structure cracks and begins collapsing around you.",
+            "goldChange": -10,
+            "staminaChange": -1.4,
+            "nextNodeId": "reef_collapse"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reef_collapse",
+      "text": "Fragments of coral rain down as currents pull you toward the exit.",
+      "backgroundImage": "Images/coral_escape.png",
+      "endExpedition": true,
+      "options": []
+    }
+  ]
+}

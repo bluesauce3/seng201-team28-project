@@ -1,0 +1,162 @@
+{
+  "id": "abyssal_trench",
+  "name": "Abyssal Trench",
+  "description": "A dangerous descent into crushing depths filled with rare minerals and strange creatures.",
+  "introText": "Your crew lowers into the black trench where ancient cargo and glowing lifeforms drift through the darkness.",
+  "backgroundImage": "Images/trench_intro.png",
+  "startNodeId": "descent",
+  "minimumEvents": 6,
+  "payMultiplier": 1.4,
+  "nodes": [
+    {
+      "id": "descent",
+      "text": "The trench wall drops endlessly below you while loose debris tumbles into the dark.",
+      "backgroundImage": "Images/trench_descent.png",
+      "options": [
+        {
+          "id": "follow_lights",
+          "text": "Follow the glowing creatures deeper.",
+          "staminaCost": 0.9,
+          "nextNodeId": "eel_nest",
+          "baseSuccessChance": -1,
+          "success": {
+            "resultText": "The glowing trail guides you into a hidden trench corridor."
+          }
+        },
+        {
+          "id": "scan_wreckage",
+          "text": "Investigate drifting wreckage nearby.",
+          "staminaCost": 0.8,
+          "nextNodeId": "cargo_hold",
+          "baseSuccessChance": -1,
+          "success": {
+            "resultText": "You drift toward shattered remains of an old cargo vessel."
+          }
+        }
+      ]
+    },
+    {
+      "id": "eel_nest",
+      "text": "Massive electric eels sleep tangled through metal ruins.",
+      "backgroundImage": "Images/eel_nest.png",
+      "options": [
+        {
+          "id": "sneak_through",
+          "text": "Quietly swim between the ruins.",
+          "staminaCost": 1.0,
+          "nextNodeId": "pressure_crack",
+          "baseSuccessChance": 41,
+          "stat": "Perception",
+          "statWeight": 7.0,
+          "minChance": 5,
+          "maxChance": 95,
+          "success": {
+            "resultText": "You avoid the eels and salvage rare batteries.",
+            "goldChange": 14,
+            "nextNodeId": "pressure_crack"
+          },
+          "failure": {
+            "resultText": "An eel lashes out and drains your equipment power.",
+            "goldChange": -7,
+            "staminaChange": -1.0,
+            "nextNodeId": "pressure_crack"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cargo_hold",
+      "text": "A cracked cargo hold contains sealed pressure crates.",
+      "backgroundImage": "Images/cargo_hold.png",
+      "options": [
+        {
+          "id": "open_crates",
+          "text": "Force open the crates.",
+          "staminaCost": 0.9,
+          "nextNodeId": "pressure_crack",
+          "baseSuccessChance": 46,
+          "stat": "Stamina",
+          "statWeight": 6.8,
+          "minChance": 10,
+          "maxChance": 90,
+          "success": {
+            "resultText": "You recover valuable deep-sea minerals.",
+            "goldChange": 16,
+            "nextNodeId": "pressure_crack"
+          },
+          "failure": {
+            "resultText": "One crate implodes violently and damages your tools.",
+            "goldChange": -6,
+            "staminaChange": -0.9,
+            "nextNodeId": "pressure_crack"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pressure_crack",
+      "text": "A giant crack in the trench wall releases bursts of superheated water.",
+      "backgroundImage": "Images/thermal_vents.png",
+      "options": [
+        {
+          "id": "cross_vents",
+          "text": "Time your movement between the bursts.",
+          "staminaCost": 1.1,
+          "nextNodeId": "ancient_machine",
+          "baseSuccessChance": 37,
+          "stat": "Perception",
+          "statWeight": 7.5,
+          "minChance": 5,
+          "maxChance": 90,
+          "success": {
+            "resultText": "You cross safely and collect crystallized vent fragments.",
+            "goldChange": 18,
+            "nextNodeId": "ancient_machine"
+          },
+          "failure": {
+            "resultText": "A vent eruption scorches your diving gear.",
+            "goldChange": -8,
+            "staminaChange": -1.3,
+            "nextNodeId": "ancient_machine"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ancient_machine",
+      "text": "An enormous machine sits embedded in the trench floor, still humming faintly.",
+      "backgroundImage": "Images/ancient_machine.png",
+      "options": [
+        {
+          "id": "activate_machine",
+          "text": "Attempt to activate the machine.",
+          "staminaCost": 1.0,
+          "nextNodeId": "escape_rise",
+          "baseSuccessChance": 34,
+          "stat": "Perception",
+          "statWeight": 8.0,
+          "minChance": 5,
+          "maxChance": 85,
+          "success": {
+            "resultText": "Hidden compartments open and reveal lost treasure.",
+            "goldChange": 25,
+            "nextNodeId": "escape_rise"
+          },
+          "failure": {
+            "resultText": "The machine shakes violently and releases dangerous debris.",
+            "goldChange": -10,
+            "staminaChange": -1.2,
+            "nextNodeId": "escape_rise"
+          }
+        }
+      ]
+    },
+    {
+      "id": "escape_rise",
+      "text": "The trench begins rumbling as unstable currents pull upward.",
+      "backgroundImage": "Images/trench_escape.png",
+      "endExpedition": true,
+      "options": []
+    }
+  ]
+}

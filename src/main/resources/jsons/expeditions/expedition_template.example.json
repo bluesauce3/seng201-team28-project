@@ -11,6 +11,7 @@
     {
       "id": "start",
       "text": "First decision point.",
+      "backgroundImage": "Images/your_background.png",
       "options": [
         {
           "id": "route_a",
@@ -29,6 +30,7 @@
     {
       "id": "second_node",
       "text": "Second decision point with a wheel roll.",
+      "backgroundImage": "Images/your_background.png",
       "options": [
         {
           "id": "skill_check_choice",
@@ -58,6 +60,7 @@
     {
       "id": "end_node",
       "text": "Expedition wraps up.",
+      "backgroundImage": "Images/your_background.png",
       "endExpedition": true,
       "options": []
     }
