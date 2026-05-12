@@ -7,6 +7,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -34,7 +35,7 @@ public class Adventurer {
     /**
      * Item currently attached to adventurer - if no item attached, return null
      */
-    private Item item;
+    private List<Item> items = new ArrayList<Item>();
 
     private final Map<String, Map<String, String>> typeMap = Map.of(
             "Fish", Map.of(
@@ -57,7 +58,10 @@ public class Adventurer {
         stats.put("Hiring Cost", hiringCost);
         stats.put("Pay", pay);
 
-        this.item = null;
+        //make items list of length 3
+        items.add(null);
+        items.add(null);
+        items.add(null);
     }
 
     public Adventurer(AdventurerStats adventurerStats) {
@@ -72,14 +76,26 @@ public class Adventurer {
     }
 
     public void setItem(Item item) {
-        removeItem();
-        this.item = item;
-        item.attach(this);
+        for (int i = 0; i < items.size(); i++) {
+            if (items.get(i) == null) {
+                items.set(i, item);
+                return;
+            }
+        }
+        System.err.println("ITEMS FULL");
     }
 
-    public void removeItem() {
-        if (item != null) {item.remove(this);}
-        item = null;
+    public void setItem(Item item, int index) {
+        if (items.get(index) != null) {
+            items.add(index, item);
+        }
+    }
+
+    public void removeItem(int index) {
+        if (items.get(index) != null) {
+            items.remove(index);
+            items.add(index, null);
+        }
     }
 
     public Number getStat(String stat) {
@@ -94,7 +110,7 @@ public class Adventurer {
     public void setAdventurerCard(VBox adventurer) {
         List<Node> children = adventurer.getChildren();
         ImageView adventurerImage = (ImageView) children.getFirst();
-        ImageView itemImage = (ImageView) children.get(1);
+        HBox itemImages = (HBox) children.get(1);
         //format the adventurer card
         String cardColor = typeMap.get(type).get("color");
         adventurer.setStyle(
@@ -103,7 +119,7 @@ public class Adventurer {
                         "-fx-padding: 18;"
         );
         resetBorder(adventurer);
-        setImagesAndStats(children, adventurerImage, itemImage);
+        setImagesAndStats(children, adventurerImage, itemImages);
     }
 
     public static void resetBorder(VBox adventurerBox) {
@@ -124,14 +140,17 @@ public class Adventurer {
         )));
     }
 
-    private void setImagesAndStats(List<Node> children, ImageView adventurerImage, ImageView itemImage) {
+    private void setImagesAndStats(List<Node> children, ImageView adventurerImage, HBox itemImages) {
         String adventurerFilename = name.toLowerCase().replaceAll(" ", "") + ".png";
-        String itemFilename;
-        if (item != null) {
-            itemFilename = item.getName().toLowerCase().replaceAll(" ", "") + ".png";
-        } else {itemFilename = "blank.png";}
         adventurerImage.setImage(new Image("file:src/main/resources/Images/" + adventurerFilename));
-        itemImage.setImage(new Image("file:src/main/resources/Images/" + itemFilename));
+        for (int i = 0; i < items.size(); i++) {
+            String itemFilename;
+            if (items.get(i) != null) {
+                itemFilename = items.get(i).getName().toLowerCase().replaceAll(" ", "") + ".png";
+            } else {itemFilename = "blank.png";}
+            ImageView itemImage = (ImageView) itemImages.getChildren().get(i);
+            itemImage.setImage(new Image("file:src/main/resources/Images/" + itemFilename));
+        }
         List<Node> statLabels = children.subList(2, 7);
         List<Object> statValues = List.of(
                 name,
@@ -148,12 +167,14 @@ public class Adventurer {
     public static void setBlankAdventurerCard(VBox adventurer) {
         List<Node> children = adventurer.getChildren();
         ImageView adventurerImage = (ImageView) children.getFirst();
-        ImageView itemImage = (ImageView) children.get(1);
+        HBox itemImages = (HBox) children.get(1);
         //format the adventurer card
         adventurer.setStyle("-fx-background-color: rgba(255,255,255,0.05)");
         Image blank = new Image("file:src/main/resources/Images/" + "blank.png");
         adventurerImage.setImage(blank);
-        itemImage.setImage(blank);
+        for (Node itemImage : itemImages.getChildren()) {
+            ((ImageView)itemImage).setImage(new Image("file:src/main/resources/Images/blank.png"));
+        }
         for (int j=2; j<children.size(); j++) {
             Node child = children.get(j);
             if (child instanceof Label) {

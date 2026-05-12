@@ -83,7 +83,22 @@
 
                  <!-- Image -->
                  <ImageView fx:id="adventurerImage1" fitHeight="140" fitWidth="140" preserveRatio="true" />
-               <ImageView fitHeight="1.0" fitWidth="1.0" />
+               <HBox alignment="CENTER" spacing="10.0" translateY="-20.0">
+                              <VBox.margin>
+                                 <Insets bottom="-40.0" left="-40.0" right="-40.0" top="-40.0" />
+                              </VBox.margin>
+                              <children>
+                                  <ImageView fitHeight="40.0" fitWidth="40.0" HBox.hgrow="ALWAYS">
+                                      
+                                  </ImageView>
+                                 <ImageView fitHeight="40.0" fitWidth="40.0" layoutX="10.0" layoutY="10.0" HBox.hgrow="ALWAYS">
+                                    
+                                 </ImageView>
+                                 <ImageView fitHeight="40.0" fitWidth="40.0" layoutX="50.0" layoutY="10.0" HBox.hgrow="ALWAYS">
+                                    
+                                 </ImageView>
+                              </children>
+                           </HBox>
 
                  <!-- Name -->
                  <Label style="-fx-font-size: 22;                   -fx-font-weight: bold;                   -fx-text-fill: white;" />
@@ -105,7 +120,22 @@
 
                  <!-- Image -->
                  <ImageView fx:id="adventurerImage2" fitHeight="140" fitWidth="140" preserveRatio="true" />
-               <ImageView fitHeight="1.0" fitWidth="1.0" />
+               <HBox alignment="CENTER" spacing="10.0" translateY="-20.0">
+                              <VBox.margin>
+                                 <Insets bottom="-40.0" left="-40.0" right="-40.0" top="-40.0" />
+                              </VBox.margin>
+                              <children>
+                                  <ImageView fitHeight="40.0" fitWidth="40.0" HBox.hgrow="ALWAYS">
+                                      
+                                  </ImageView>
+                                 <ImageView fitHeight="40.0" fitWidth="40.0" layoutX="10.0" layoutY="10.0" HBox.hgrow="ALWAYS">
+                                    
+                                 </ImageView>
+                                 <ImageView fitHeight="40.0" fitWidth="40.0" layoutX="50.0" layoutY="10.0" HBox.hgrow="ALWAYS">
+                                    
+                                 </ImageView>
+                              </children>
+                           </HBox>
 
                  <!-- Name -->
                  <Label style="-fx-font-size: 22;                   -fx-font-weight: bold;                   -fx-text-fill: white;" />
@@ -127,7 +157,22 @@
 
                  <!-- Image -->
                  <ImageView fx:id="adventurerImage3" fitHeight="140" fitWidth="140" preserveRatio="true" />
-               <ImageView fitHeight="1.0" fitWidth="1.0" />
+               <HBox alignment="CENTER" spacing="10.0" translateY="-20.0">
+                              <VBox.margin>
+                                 <Insets bottom="-40.0" left="-40.0" right="-40.0" top="-40.0" />
+                              </VBox.margin>
+                              <children>
+                                  <ImageView fitHeight="40.0" fitWidth="40.0" HBox.hgrow="ALWAYS">
+                                      
+                                  </ImageView>
+                                 <ImageView fitHeight="40.0" fitWidth="40.0" layoutX="10.0" layoutY="10.0" HBox.hgrow="ALWAYS">
+                                    
+                                 </ImageView>
+                                 <ImageView fitHeight="40.0" fitWidth="40.0" layoutX="50.0" layoutY="10.0" HBox.hgrow="ALWAYS">
+                                    
+                                 </ImageView>
+                              </children>
+                           </HBox>
 
                  <!-- Name -->
                  <Label style="-fx-font-size: 22;                   -fx-font-weight: bold;                   -fx-text-fill: white;" />
