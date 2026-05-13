@@ -6,7 +6,9 @@
   <component name="ChangeListManager">
     <list default="true" id="c2607788-73be-4732-884b-ee960fbeda4f" name="Changes" comment="more expeditions with node backgrounds">
       <change beforePath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/file-system.probe" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/file-system.probe" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/GameManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/GameManager.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/abyssal_trench.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/abyssal_trench.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/coral_palace.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/coral_palace.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/deep_migration_route.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/deep_migration_route.json" afterDir="false" />
@@ -232,6 +234,7 @@
       <workItem from="1778549718553" duration="33000" />
       <workItem from="1778553416369" duration="1726000" />
       <workItem from="1778560483150" duration="7008000" />
+      <workItem from="1778640774293" duration="3541000" />
     </task>
     <task id="LOCAL-00001" summary="Changed to Gradle, fully removed Maven">
       <option name="closed" value="true" />

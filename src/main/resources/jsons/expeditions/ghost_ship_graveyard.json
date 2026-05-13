@@ -3,9 +3,9 @@
   "name": "Ghost Ship Graveyard",
   "description": "A field of ruined ships haunted by dangerous currents and forgotten riches.",
   "introText": "Countless wrecks rest tangled together in a cursed underwater graveyard.",
-  "backgroundImage": "Images/ancient_hall.png",
+  "backgroundImage": "Images/shipwreck.png",
   "startNodeId": "wreck_field",
-  "minimumEvents": 5,
+  "minimumEvents": 8,
   "payMultiplier": 1.25,
   "nodes": [
     {
@@ -22,9 +22,20 @@
           "success": {
             "resultText": "You drift toward the shattered flagship."
           }
+        },
+        {
+          "id": "search_smaller_wrecks",
+          "text": "Search the smaller wrecks nearby.",
+          "staminaCost": 0.8,
+          "nextNodeId": "captains_quarters",
+          "baseSuccessChance": -1,
+          "success": {
+            "resultText": "You find scattered coins leading toward the flagship."
+          }
         }
       ]
     },
+
     {
       "id": "captains_quarters",
       "text": "The captain's cabin still contains sealed lockers.",
@@ -52,64 +63,171 @@
         }
       ]
     },
+
     {
       "id": "chain_maze",
       "text": "Massive anchor chains create a tangled maze between wrecks.",
-      "backgroundImage": "Images/kelp_forest.png",
+      "backgroundImage": "Images/dark_cavern.png",
       "options": [
         {
           "id": "navigate_chains",
           "text": "Swim through the chains carefully.",
           "staminaCost": 1.0,
-          "nextNodeId": "treasure_hold",
+          "nextNodeId": "sunken_gallery",
           "baseSuccessChance": 40,
           "stat": "Perception",
           "statWeight": 7.3,
           "success": {
             "resultText": "You discover hidden cargo untouched for decades.",
             "goldChange": 19,
-            "nextNodeId": "treasure_hold"
+            "nextNodeId": "sunken_gallery"
           },
           "failure": {
             "resultText": "Your gear snags on the chains and tears apart.",
             "goldChange": -7,
             "staminaChange": -1.1,
+            "nextNodeId": "sunken_gallery"
+          }
+        }
+      ]
+    },
+
+    {
+      "id": "sunken_gallery",
+      "text": "A shattered gallery of ship parts and relics lies scattered across the seabed.",
+      "backgroundImage": "Images/shipwreck.png",
+      "options": [
+        {
+          "id": "salvage_gallery",
+          "text": "Search the gallery for valuable relics.",
+          "staminaCost": 0.9,
+          "nextNodeId": "treasure_hold",
+          "baseSuccessChance": 38,
+          "stat": "Perception",
+          "statWeight": 7.1,
+          "minChance": 5,
+          "maxChance": 90,
+          "success": {
+            "resultText": "You recover ornate relics preserved in the wreckage.",
+            "goldChange": 14,
+            "nextNodeId": "treasure_hold"
+          },
+          "failure": {
+            "resultText": "Loose debris collapses and scatters your finds.",
+            "goldChange": -6,
+            "staminaChange": -0.9,
+            "nextNodeId": "treasure_hold"
+          }
+        },
+        {
+          "id": "inspect_cannon",
+          "text": "Inspect a half‑buried cannon for hidden compartments.",
+          "staminaCost": 0.8,
+          "nextNodeId": "treasure_hold",
+          "baseSuccessChance": 41,
+          "stat": "Perception",
+          "statWeight": 7.4,
+          "minChance": 5,
+          "maxChance": 95,
+          "success": {
+            "resultText": "You find a stash of coins hidden inside the cannon barrel.",
+            "goldChange": 16,
+            "nextNodeId": "treasure_hold"
+          },
+          "failure": {
+            "resultText": "The cannon shifts and crushes part of your gear.",
+            "goldChange": -7,
+            "staminaChange": -1.0,
             "nextNodeId": "treasure_hold"
           }
         }
       ]
     },
+
     {
       "id": "treasure_hold",
       "text": "A sealed treasure hold lies beneath the wreckage.",
-      "backgroundImage": "Images/treasure_trove.png",
+      "backgroundImage": "Images/dark_cavern.png",
       "options": [
         {
           "id": "claim_treasure",
           "text": "Recover the buried treasure chest.",
           "staminaCost": 1.1,
-          "nextNodeId": "graveyard_exit",
+          "nextNodeId": "graveyard_fissure",
           "baseSuccessChance": 37,
           "stat": "Stamina",
           "statWeight": 7.6,
           "success": {
             "resultText": "You haul up a legendary captain's fortune.",
             "goldChange": 28,
-            "nextNodeId": "graveyard_exit"
+            "nextNodeId": "graveyard_fissure"
           },
           "failure": {
             "resultText": "The wreck shifts and crushes part of the treasure.",
             "goldChange": -12,
             "staminaChange": -1.4,
+            "nextNodeId": "graveyard_fissure"
+          }
+        }
+      ]
+    },
+
+    {
+      "id": "graveyard_fissure",
+      "text": "A deep fissure splits the graveyard floor, glowing faintly with drifting coins.",
+      "backgroundImage": "Images/dark_cavern.png",
+      "options": [
+        {
+          "id": "descend_fissure",
+          "text": "Descend into the fissure to recover more treasure.",
+          "staminaCost": 1.0,
+          "nextNodeId": "graveyard_exit",
+          "baseSuccessChance": 39,
+          "stat": "Perception",
+          "statWeight": 7.2,
+          "minChance": 5,
+          "maxChance": 90,
+          "success": {
+            "resultText": "You gather rare coins trapped in the fissure currents.",
+            "goldChange": 17,
+            "nextNodeId": "graveyard_exit"
+          },
+          "failure": {
+            "resultText": "A sudden current forces you to abandon valuables.",
+            "goldChange": -8,
+            "staminaChange": -1.1,
+            "nextNodeId": "graveyard_exit"
+          }
+        },
+        {
+          "id": "cross_fissure",
+          "text": "Leap across the fissure to reach safer ground.",
+          "staminaCost": 0.9,
+          "nextNodeId": "graveyard_exit",
+          "baseSuccessChance": 40,
+          "stat": "Stamina",
+          "statWeight": 7.0,
+          "minChance": 10,
+          "maxChance": 90,
+          "success": {
+            "resultText": "You cross safely and avoid the unstable depths.",
+            "goldChange": 10,
+            "nextNodeId": "graveyard_exit"
+          },
+          "failure": {
+            "resultText": "You slip and lose part of your haul.",
+            "goldChange": -6,
+            "staminaChange": -0.9,
             "nextNodeId": "graveyard_exit"
           }
         }
       ]
     },
+
     {
       "id": "graveyard_exit",
       "text": "Dark currents guide you out of the ship graveyard.",
-      "backgroundImage": "Images/dark_cavern.png",
+      "backgroundImage": "Images/shipwreck.png",
       "endExpedition": true,
       "options": []
     }

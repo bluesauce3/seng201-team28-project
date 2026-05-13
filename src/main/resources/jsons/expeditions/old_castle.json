@@ -5,7 +5,7 @@
   "introText": "Your guild enters the Old Castle where nobles once hid artifacts. This route is dangerous but rewards can be excellent.",
   "backgroundImage": "Images/ruins.png",
   "startNodeId": "castle_gate",
-  "minimumEvents": 6,
+  "minimumEvents": 10,
   "payMultiplier": 1.5,
   "nodes": [
     {
@@ -53,6 +53,7 @@
         }
       ]
     },
+
     {
       "id": "gallery",
       "text": "The grand gallery holds trapped displays and silverware.",
@@ -79,6 +80,7 @@
         }
       ]
     },
+
     {
       "id": "library",
       "text": "In the library, a rotating shelf hides either a vault or a prison cell.",
@@ -105,6 +107,7 @@
         }
       ]
     },
+
     {
       "id": "vault_corridor",
       "text": "Stone guardians activate as you near the final vault.",
@@ -120,17 +123,118 @@
           "success": {
             "resultText": "The guardians fall and the path is clear.",
             "goldChange": 11,
-            "nextNodeId": "final_vault"
+            "nextNodeId": "antechamber"
           },
           "failure": {
             "resultText": "One guardian lands a crushing strike.",
             "goldChange": -9,
             "staminaChange": -1.2,
+            "nextNodeId": "antechamber"
+          }
+        }
+      ]
+    },
+
+    {
+      "id": "antechamber",
+      "text": "A flooded antechamber holds floating debris and cracked noble murals.",
+      "backgroundImage": "Images/ruins.png",
+      "options": [
+        {
+          "id": "search_antechamber",
+          "text": "Search the floating debris for valuables.",
+          "staminaCost": 0.9,
+          "baseSuccessChance": 39,
+          "stat": "Perception",
+          "statWeight": 7.1,
+          "minChance": 5,
+          "maxChance": 95,
+          "success": {
+            "resultText": "You find coins trapped in drifting silt.",
+            "goldChange": 14,
+            "nextNodeId": "collapsed_hall"
+          },
+          "failure": {
+            "resultText": "A loose beam knocks supplies from your pack.",
+            "goldChange": -6,
+            "staminaChange": -0.8,
+            "nextNodeId": "collapsed_hall"
+          }
+        },
+        {
+          "id": "inspect_murals",
+          "text": "Inspect the murals for hidden compartments.",
+          "staminaCost": 0.8,
+          "baseSuccessChance": 41,
+          "stat": "Perception",
+          "statWeight": 7.3,
+          "minChance": 5,
+          "maxChance": 90,
+          "success": {
+            "resultText": "You uncover a hidden noble seal worth a tidy sum.",
+            "goldChange": 16,
+            "nextNodeId": "collapsed_hall"
+          },
+          "failure": {
+            "resultText": "A mural panel collapses and startles the team.",
+            "goldChange": -5,
+            "staminaChange": -0.7,
+            "nextNodeId": "collapsed_hall"
+          }
+        }
+      ]
+    },
+
+    {
+      "id": "collapsed_hall",
+      "text": "A collapsed hallway blocks the route, with rubble floating in the water.",
+      "backgroundImage": "Images/ruins.png",
+      "options": [
+        {
+          "id": "clear_rubble",
+          "text": "Clear the rubble manually.",
+          "staminaCost": 1.1,
+          "baseSuccessChance": 36,
+          "stat": "Stamina",
+          "statWeight": 7.4,
+          "minChance": 10,
+          "maxChance": 90,
+          "success": {
+            "resultText": "You clear a path and uncover hidden trinkets.",
+            "goldChange": 12,
+            "nextNodeId": "final_vault"
+          },
+          "failure": {
+            "resultText": "The rubble shifts and drains your stamina.",
+            "goldChange": -7,
+            "staminaChange": -1.1,
+            "nextNodeId": "final_vault"
+          }
+        },
+        {
+          "id": "crawl_gap",
+          "text": "Crawl through a narrow gap in the debris.",
+          "staminaCost": 0.9,
+          "baseSuccessChance": 38,
+          "stat": "Perception",
+          "statWeight": 7.0,
+          "minChance": 5,
+          "maxChance": 95,
+          "success": {
+            "resultText": "You slip through and find a small coin purse.",
+            "goldChange": 10,
+            "nextNodeId": "final_vault"
+          },
+          "failure": {
+            "resultText": "You get stuck briefly and drop valuables.",
+            "goldChange": -6,
+            "staminaChange": -0.9,
             "nextNodeId": "final_vault"
           }
         }
       ]
     },
+
     {
       "id": "final_vault",
       "text": "You reach the final vault door with one chance to open it before reinforcements arrive.",

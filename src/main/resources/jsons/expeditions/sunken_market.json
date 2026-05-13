@@ -5,7 +5,7 @@
   "introText": "Beneath layers of coral and debris lies an ancient underwater marketplace abandoned after a catastrophic flood.",
   "backgroundImage": "Images/coral_reef.png",
   "startNodeId": "market_entrance",
-  "minimumEvents": 8,
+  "minimumEvents": 11,
   "payMultiplier": 1.35,
   "nodes": [
     {
@@ -87,7 +87,7 @@
     {
       "id": "canal_crossing",
       "text": "The canals twist through narrow stone tunnels.",
-      "backgroundImage": "Images/kelp_forest.png",
+      "backgroundImage": "Images/coral_reef.png",
       "options": [
         {
           "id": "follow_current",
@@ -135,7 +135,7 @@
     {
       "id": "watchtower",
       "text": "A ruined watchtower overlooks the flooded city.",
-      "backgroundImage": "Images/ancient_hall.png",
+      "backgroundImage": "Images/ruins.png",
       "options": [
         {
           "id": "scan_city",
@@ -191,7 +191,7 @@
     {
       "id": "forgotten_shrine",
       "text": "Ancient statues surround a glowing underwater shrine.",
-      "backgroundImage": "Images/ancient_hall.png",
+      "backgroundImage": "Images/ruins.png",
       "options": [
         {
           "id": "take_offerings",
@@ -240,6 +240,58 @@
             "staminaChange": -1.3,
             "nextNodeId": "market_exit"
           }
+        },
+        {
+          "id": "dive_side_alley",
+          "text": "Dive into a narrow side alley to avoid the collapse.",
+          "staminaCost": 0.9,
+          "nextNodeId": "alley_ruins",
+          "baseSuccessChance": 42,
+          "stat": "Perception",
+          "statWeight": 7.2,
+          "minChance": 5,
+          "maxChance": 95,
+          "success": {
+            "resultText": "You slip into the alley and find scattered relics.",
+            "goldChange": 14,
+            "nextNodeId": "alley_ruins"
+          },
+          "failure": {
+            "resultText": "The alley collapses behind you, trapping some supplies.",
+            "goldChange": -7,
+            "staminaChange": -1.0,
+            "nextNodeId": "alley_ruins"
+          }
+        }
+      ]
+    },
+
+    {
+      "id": "alley_ruins",
+      "text": "A cramped alley filled with broken pottery and coral‑covered statues.",
+      "backgroundImage": "Images/ruins.png",
+      "options": [
+        {
+          "id": "search_alley",
+          "text": "Search the rubble for valuables.",
+          "staminaCost": 0.9,
+          "nextNodeId": "market_exit",
+          "baseSuccessChance": 39,
+          "stat": "Perception",
+          "statWeight": 7.3,
+          "minChance": 5,
+          "maxChance": 90,
+          "success": {
+            "resultText": "You uncover a stash of coins hidden in a cracked urn.",
+            "goldChange": 16,
+            "nextNodeId": "market_exit"
+          },
+          "failure": {
+            "resultText": "A falling coral chunk forces you to retreat.",
+            "goldChange": -6,
+            "staminaChange": -0.9,
+            "nextNodeId": "market_exit"
+          }
         }
       ]
     },
@@ -247,7 +299,7 @@
     {
       "id": "market_exit",
       "text": "You rise toward the surface as the ruined city disappears into darkness.",
-      "backgroundImage": "Images/frozen_cave.png",
+      "backgroundImage": "Images/coral_reef.png",
       "endExpedition": true,
       "options": []
     }

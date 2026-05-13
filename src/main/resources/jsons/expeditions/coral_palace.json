@@ -5,7 +5,7 @@
   "introText": "Colorful reefs conceal the remains of an underwater palace abandoned centuries ago.",
   "backgroundImage": "Images/coral_reef.png",
   "startNodeId": "reef_gate",
-  "minimumEvents": 5,
+  "minimumEvents": 8,
   "payMultiplier": 1.15,
   "nodes": [
     {
@@ -22,9 +22,20 @@
           "success": {
             "resultText": "You drift through schools of bright reef fish into the palace."
           }
+        },
+        {
+          "id": "side_passage",
+          "text": "Slip through a narrow coral passage.",
+          "staminaCost": 0.9,
+          "nextNodeId": "garden_maze",
+          "baseSuccessChance": -1,
+          "success": {
+            "resultText": "You squeeze through twisting coral tunnels toward the inner palace."
+          }
         }
       ]
     },
+
     {
       "id": "garden_maze",
       "text": "Overgrown coral gardens twist into a maze of narrow paths.",
@@ -54,6 +65,7 @@
         }
       ]
     },
+
     {
       "id": "royal_vault",
       "text": "A sealed vault door rests behind statues coated in coral growth.",
@@ -83,6 +95,7 @@
         }
       ]
     },
+
     {
       "id": "throne_room",
       "text": "The palace throne room glows with bioluminescent coral.",
@@ -109,12 +122,95 @@
             "staminaChange": -1.4,
             "nextNodeId": "reef_collapse"
           }
+        },
+        {
+          "id": "inspect_throne",
+          "text": "Inspect the coral throne for hidden compartments.",
+          "staminaCost": 0.8,
+          "nextNodeId": "hidden_gallery",
+          "baseSuccessChance": 40,
+          "stat": "Perception",
+          "statWeight": 7.2,
+          "minChance": 5,
+          "maxChance": 90,
+          "success": {
+            "resultText": "You find a concealed passage leading deeper into the palace.",
+            "goldChange": 10,
+            "nextNodeId": "hidden_gallery"
+          },
+          "failure": {
+            "resultText": "A brittle coral panel snaps and cuts your gloves.",
+            "goldChange": -4,
+            "staminaChange": -0.7,
+            "nextNodeId": "hidden_gallery"
+          }
         }
       ]
     },
+
+    {
+      "id": "hidden_gallery",
+      "text": "A forgotten gallery displays coral‑encrusted relics and murals of ancient nobles.",
+      "backgroundImage": "Images/ancient_hall.png",
+      "options": [
+        {
+          "id": "salvage_relics",
+          "text": "Carefully remove relics from the coral.",
+          "staminaCost": 0.9,
+          "nextNodeId": "reef_collapse",
+          "baseSuccessChance": 37,
+          "stat": "Perception",
+          "statWeight": 7.3,
+          "minChance": 5,
+          "maxChance": 90,
+          "success": {
+            "resultText": "You salvage ornate relics preserved by coral.",
+            "goldChange": 18,
+            "nextNodeId": "reef_collapse"
+          },
+          "failure": {
+            "resultText": "A coral shelf collapses and scatters valuables.",
+            "goldChange": -8,
+            "staminaChange": -1.0,
+            "nextNodeId": "reef_collapse"
+          }
+        }
+      ]
+    },
+
     {
       "id": "reef_collapse",
       "text": "Fragments of coral rain down as currents pull you toward the exit.",
+      "backgroundImage": "Images/coral_reef.png",
+      "options": [
+        {
+          "id": "escape_corridor",
+          "text": "Swim through the collapsing corridor.",
+          "staminaCost": 1.0,
+          "nextNodeId": "palace_exit",
+          "baseSuccessChance": 38,
+          "stat": "Stamina",
+          "statWeight": 7.5,
+          "minChance": 10,
+          "maxChance": 90,
+          "success": {
+            "resultText": "You escape with your treasures intact.",
+            "goldChange": 14,
+            "nextNodeId": "palace_exit"
+          },
+          "failure": {
+            "resultText": "Debris forces you to abandon part of your haul.",
+            "goldChange": -7,
+            "staminaChange": -1.1,
+            "nextNodeId": "palace_exit"
+          }
+        }
+      ]
+    },
+
+    {
+      "id": "palace_exit",
+      "text": "The palace crumbles behind you as you rise toward open water.",
       "backgroundImage": "Images/coral_reef.png",
       "endExpedition": true,
       "options": []

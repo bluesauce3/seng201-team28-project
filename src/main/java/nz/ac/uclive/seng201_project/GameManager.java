@@ -10,6 +10,7 @@ import nz.ac.uclive.seng201_project.enums.GameState;
 public class GameManager {
     private static Difficulty difficulty = null;
     private static int numExpeditions;
+    private static int currExpedition = 0;
     private static int currency;
     private static GameState gameState;
     private static String guildName;
@@ -111,6 +112,10 @@ public class GameManager {
 
     public static void clearSelectedExpedition() {
         selectedExpedition = null;
+    }
+
+    public static void incrementNumExpeditions() {
+        GameManager.numExpeditions++;
     }
 
 }

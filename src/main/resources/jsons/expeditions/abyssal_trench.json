@@ -5,7 +5,7 @@
   "introText": "Your crew lowers into the black trench where ancient cargo and glowing lifeforms drift through the darkness.",
   "backgroundImage": "Images/deep_ravine.png",
   "startNodeId": "descent",
-  "minimumEvents": 6,
+  "minimumEvents": 9,
   "payMultiplier": 1.4,
   "nodes": [
     {
@@ -35,10 +35,11 @@
         }
       ]
     },
+
     {
       "id": "eel_nest",
       "text": "Massive electric eels sleep tangled through metal ruins.",
-      "backgroundImage": "Images/eel_nest.png",
+      "backgroundImage": "Images/dark_cavern.png",
       "options": [
         {
           "id": "sneak_through",
@@ -64,10 +65,11 @@
         }
       ]
     },
+
     {
       "id": "cargo_hold",
       "text": "A cracked cargo hold contains sealed pressure crates.",
-      "backgroundImage": "Images/ruins.png",
+      "backgroundImage": "Images/dark_cavern.png",
       "options": [
         {
           "id": "open_crates",
@@ -93,6 +95,7 @@
         }
       ]
     },
+
     {
       "id": "pressure_crack",
       "text": "A giant crack in the trench wall releases bursts of superheated water.",
@@ -122,16 +125,17 @@
         }
       ]
     },
+
     {
       "id": "ancient_machine",
       "text": "An enormous machine sits embedded in the trench floor, still humming faintly.",
-      "backgroundImage": "Images/ancient_hall.png",
+      "backgroundImage": "Images/deep_ravine.png",
       "options": [
         {
           "id": "activate_machine",
           "text": "Attempt to activate the machine.",
           "staminaCost": 1.0,
-          "nextNodeId": "escape_rise",
+          "nextNodeId": "collapsed_spire",
           "baseSuccessChance": 34,
           "stat": "Perception",
           "statWeight": 8.0,
@@ -140,17 +144,100 @@
           "success": {
             "resultText": "Hidden compartments open and reveal lost treasure.",
             "goldChange": 25,
-            "nextNodeId": "escape_rise"
+            "nextNodeId": "collapsed_spire"
           },
           "failure": {
             "resultText": "The machine shakes violently and releases dangerous debris.",
             "goldChange": -10,
             "staminaChange": -1.2,
+            "nextNodeId": "collapsed_spire"
+          }
+        }
+      ]
+    },
+
+    {
+      "id": "collapsed_spire",
+      "text": "A fallen stone spire blocks the trench path, covered in strange barnacle‑runes.",
+      "backgroundImage": "Images/deep_ravine.png",
+      "options": [
+        {
+          "id": "climb_spire",
+          "text": "Climb over the unstable spire.",
+          "staminaCost": 1.0,
+          "nextNodeId": "abyssal_chasm",
+          "baseSuccessChance": 38,
+          "stat": "Stamina",
+          "statWeight": 7.2,
+          "minChance": 10,
+          "maxChance": 90,
+          "success": {
+            "resultText": "You scale the spire and find embedded relic shards.",
+            "goldChange": 14,
+            "nextNodeId": "abyssal_chasm"
+          },
+          "failure": {
+            "resultText": "The spire shifts and scrapes away your gear.",
+            "goldChange": -6,
+            "staminaChange": -1.0,
+            "nextNodeId": "abyssal_chasm"
+          }
+        },
+        {
+          "id": "crawl_under",
+          "text": "Squeeze beneath the fallen structure.",
+          "staminaCost": 0.9,
+          "nextNodeId": "abyssal_chasm",
+          "baseSuccessChance": 40,
+          "stat": "Perception",
+          "statWeight": 7.0,
+          "minChance": 5,
+          "maxChance": 95,
+          "success": {
+            "resultText": "You slip through and uncover a hidden coin cache.",
+            "goldChange": 12,
+            "nextNodeId": "abyssal_chasm"
+          },
+          "failure": {
+            "resultText": "You get stuck briefly and drop supplies.",
+            "goldChange": -5,
+            "staminaChange": -0.8,
+            "nextNodeId": "abyssal_chasm"
+          }
+        }
+      ]
+    },
+
+    {
+      "id": "abyssal_chasm",
+      "text": "A vast chasm opens below, filled with drifting relics and swirling currents.",
+      "backgroundImage": "Images/dark_cavern.png",
+      "options": [
+        {
+          "id": "dive_chasm",
+          "text": "Dive deeper to collect drifting relics.",
+          "staminaCost": 1.1,
+          "nextNodeId": "escape_rise",
+          "baseSuccessChance": 36,
+          "stat": "Perception",
+          "statWeight": 7.4,
+          "minChance": 5,
+          "maxChance": 90,
+          "success": {
+            "resultText": "You gather rare abyssal artifacts.",
+            "goldChange": 20,
+            "nextNodeId": "escape_rise"
+          },
+          "failure": {
+            "resultText": "A sudden current scatters your haul.",
+            "goldChange": -9,
+            "staminaChange": -1.1,
             "nextNodeId": "escape_rise"
           }
         }
       ]
     },
+
     {
       "id": "escape_rise",
       "text": "The trench begins rumbling as unstable currents pull upward.",

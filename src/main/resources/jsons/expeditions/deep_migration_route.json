@@ -5,7 +5,7 @@
   "introText": "Your crew tracks an ancient migration route where giant sea creatures travel through the abyss each season.",
   "backgroundImage": "Images/deep_ravine.png",
   "startNodeId": "migration_edge",
-  "minimumEvents": 7,
+  "minimumEvents": 10,
   "payMultiplier": 1.3,
   "nodes": [
     {
@@ -22,9 +22,20 @@
           "success": {
             "resultText": "You move alongside the migrating creatures."
           }
+        },
+        {
+          "id": "scan_currents",
+          "text": "Scan the currents for drifting salvage.",
+          "staminaCost": 0.8,
+          "nextNodeId": "feeding_ground",
+          "baseSuccessChance": -1,
+          "success": {
+            "resultText": "You spot glints of metal drifting toward the feeding grounds."
+          }
         }
       ]
     },
+
     {
       "id": "feeding_ground",
       "text": "The seafloor is littered with shells and drifting debris.",
@@ -52,10 +63,11 @@
         }
       ]
     },
+
     {
       "id": "predator_pass",
       "text": "Predators circle the migration route waiting for weak prey.",
-      "backgroundImage": "Images/eel_nest.png",
+      "backgroundImage": "Images/deep_ravine.png",
       "options": [
         {
           "id": "sneak_past",
@@ -79,37 +91,139 @@
         }
       ]
     },
+
     {
       "id": "ancient_bones",
       "text": "Enormous skeletal remains rest across the seabed.",
-      "backgroundImage": "Images/shipwreck.png",
+      "backgroundImage": "Images/coral_reef.png",
       "options": [
         {
           "id": "search_skeleton",
           "text": "Search beneath the giant skeleton.",
           "staminaCost": 0.9,
-          "nextNodeId": "migration_exit",
+          "nextNodeId": "migration_fork",
           "baseSuccessChance": 36,
           "stat": "Stamina",
           "statWeight": 7.6,
           "success": {
             "resultText": "You uncover rare pearls trapped beneath the bones.",
             "goldChange": 24,
-            "nextNodeId": "migration_exit"
+            "nextNodeId": "migration_fork"
           },
           "failure": {
             "resultText": "The skeleton collapses and crushes part of your haul.",
             "goldChange": -10,
             "staminaChange": -1.2,
+            "nextNodeId": "migration_fork"
+          }
+        }
+      ]
+    },
+
+    {
+      "id": "migration_fork",
+      "text": "The migration route splits around a massive coral ridge.",
+      "backgroundImage": "Images/coral_reef.png",
+      "options": [
+        {
+          "id": "ridge_climb",
+          "text": "Climb over the coral ridge for a better vantage.",
+          "staminaCost": 1.0,
+          "nextNodeId": "ridge_overlook",
+          "baseSuccessChance": 40,
+          "stat": "Stamina",
+          "statWeight": 7.0,
+          "minChance": 10,
+          "maxChance": 90,
+          "success": {
+            "resultText": "You reach the top and spot drifting treasure clusters.",
+            "goldChange": 12,
+            "nextNodeId": "ridge_overlook"
+          },
+          "failure": {
+            "resultText": "Loose coral scrapes your gear as you climb.",
+            "goldChange": -5,
+            "staminaChange": -0.8,
+            "nextNodeId": "ridge_overlook"
+          }
+        },
+        {
+          "id": "deep_channel",
+          "text": "Follow the deeper channel beneath the ridge.",
+          "staminaCost": 0.9,
+          "nextNodeId": "deep_channel_run",
+          "baseSuccessChance": 42,
+          "stat": "Perception",
+          "statWeight": 7.2,
+          "minChance": 5,
+          "maxChance": 95,
+          "success": {
+            "resultText": "You find a hidden migration pocket filled with relics.",
+            "goldChange": 15,
+            "nextNodeId": "deep_channel_run"
+          },
+          "failure": {
+            "resultText": "A sudden current knocks you into the coral wall.",
+            "goldChange": -6,
+            "staminaChange": -0.9,
+            "nextNodeId": "deep_channel_run"
+          }
+        }
+      ]
+    },
+
+    {
+      "id": "ridge_overlook",
+      "text": "From atop the ridge, you see the migration path stretching into the abyss.",
+      "backgroundImage": "Images/deep_ravine.png",
+      "options": [
+        {
+          "id": "descend_path",
+          "text": "Descend toward the main route.",
+          "staminaCost": 0.8,
+          "nextNodeId": "migration_exit",
+          "baseSuccessChance": -1,
+          "success": {
+            "resultText": "You rejoin the migration route as it rises toward calmer waters."
+          }
+        }
+      ]
+    },
+
+    {
+      "id": "deep_channel_run",
+      "text": "The deeper channel narrows as the migration creatures surge overhead.",
+      "backgroundImage": "Images/deep_ravine.png",
+      "options": [
+        {
+          "id": "push_forward",
+          "text": "Push forward through the tight channel.",
+          "staminaCost": 1.0,
+          "nextNodeId": "migration_exit",
+          "baseSuccessChance": 37,
+          "stat": "Stamina",
+          "statWeight": 7.3,
+          "minChance": 10,
+          "maxChance": 90,
+          "success": {
+            "resultText": "You slip through and catch up with the migration.",
+            "goldChange": 11,
+            "nextNodeId": "migration_exit"
+          },
+          "failure": {
+            "resultText": "You scrape against jagged coral and lose supplies.",
+            "goldChange": -7,
+            "staminaChange": -1.0,
             "nextNodeId": "migration_exit"
           }
         }
       ]
     },
+
     {
       "id": "migration_exit",
       "text": "The migration path rises toward calmer waters.",
-      "backgroundImage": "Images/frozen_cave.png",
+      "backgroundImage": "Images/deep_ravine.png",
       "endExpedition": true,
       "options": []
     }

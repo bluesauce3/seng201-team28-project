@@ -1,115 +1,145 @@
 {
   "id": "volcanic_depths",
   "name": "Volcanic Depths",
-  "description": "A hazardous volcanic seabed overflowing with magma vents and rare ore.",
-  "introText": "Your expedition ventures into boiling waters where volcanic eruptions constantly reshape the ocean floor.",
-  "backgroundImage": "Images/volcano.png",
-  "startNodeId": "magma_entry",
-  "minimumEvents": 6,
-  "payMultiplier": 1.5,
+  "description": "A hazardous route through unstable volcanic vents rich with rare minerals.",
+  "introText": "Your crew descends into a region of boiling vents and molten rock formations. The heat is intense, but so are the rewards.",
+  "backgroundImage": "Images/volcanic_vents.png",
+  "startNodeId": "vent_field",
+  "minimumEvents": 7,
+  "payMultiplier": 1.45,
   "nodes": [
     {
-      "id": "magma_entry",
-      "text": "Glowing cracks split the seabed ahead.",
-      "backgroundImage": "Images/volcano.png",
+      "id": "vent_field",
+      "text": "Columns of superheated water erupt around you, lighting the depths with red glow.",
+      "backgroundImage": "Images/volcanic_vents.png",
       "options": [
         {
-          "id": "cross_lava_field",
-          "text": "Swim across the volcanic field.",
+          "id": "navigate_vents",
+          "text": "Navigate between the vents carefully.",
           "staminaCost": 1.0,
-          "nextNodeId": "vent_cluster",
+          "nextNodeId": "lava_chasm",
           "baseSuccessChance": -1,
           "success": {
-            "resultText": "Heat waves distort the water around you."
+            "resultText": "You slip through the vents without taking damage."
+          }
+        },
+        {
+          "id": "scan_minerals",
+          "text": "Scan the vent walls for rare minerals.",
+          "staminaCost": 0.9,
+          "nextNodeId": "lava_chasm",
+          "baseSuccessChance": -1,
+          "success": {
+            "resultText": "You detect pockets of valuable ore deeper ahead."
           }
         }
       ]
     },
+
     {
-      "id": "vent_cluster",
-      "text": "Explosive thermal vents erupt unpredictably.",
+      "id": "lava_chasm",
+      "text": "A molten chasm splits the seafloor, glowing with volcanic light.",
       "backgroundImage": "Images/dark_cavern.png",
       "options": [
         {
-          "id": "time_bursts",
-          "text": "Move between vent eruptions.",
+          "id": "cross_bridge",
+          "text": "Cross a fragile basalt bridge.",
+          "staminaCost": 1.1,
+          "baseSuccessChance": 38,
+          "stat": "Stamina",
+          "statWeight": 7.0,
+          "success": {
+            "resultText": "You cross safely and spot mineral clusters.",
+            "goldChange": 14,
+            "nextNodeId": "obsidian_garden"
+          },
+          "failure": {
+            "resultText": "The bridge cracks and you lose supplies.",
+            "goldChange": -7,
+            "staminaChange": -1.0,
+            "nextNodeId": "obsidian_garden"
+          }
+        }
+      ]
+    },
+
+    {
+      "id": "obsidian_garden",
+      "text": "Fields of obsidian shards jut from the ground like black coral.",
+      "backgroundImage": "Images/volcanic_vents.png",
+      "options": [
+        {
+          "id": "harvest_obsidian",
+          "text": "Harvest the sharp obsidian clusters.",
+          "staminaCost": 0.9,
+          "baseSuccessChance": 40,
+          "stat": "Perception",
+          "statWeight": 7.2,
+          "success": {
+            "resultText": "You gather valuable volcanic glass.",
+            "goldChange": 16,
+            "nextNodeId": "magma_tunnel"
+          },
+          "failure": {
+            "resultText": "A shard slices your gear open.",
+            "goldChange": -6,
+            "staminaChange": -0.8,
+            "nextNodeId": "magma_tunnel"
+          }
+        }
+      ]
+    },
+
+    {
+      "id": "magma_tunnel",
+      "text": "A narrow tunnel glows with magma light. Heat pulses through the stone.",
+      "backgroundImage": "Images/dark_cavern.png",
+      "options": [
+        {
+          "id": "rush_through",
+          "text": "Rush through before the heat spikes.",
           "staminaCost": 1.0,
-          "nextNodeId": "ore_chamber",
+          "baseSuccessChance": 42,
+          "stat": "Stamina",
+          "statWeight": 7.4,
+          "success": {
+            "resultText": "You make it through and find a rare ore pocket.",
+            "goldChange": 18,
+            "nextNodeId": "eruption_rise"
+          },
+          "failure": {
+            "resultText": "A heat surge forces you to drop valuables.",
+            "goldChange": -9,
+            "staminaChange": -1.1,
+            "nextNodeId": "eruption_rise"
+          }
+        },
+        {
+          "id": "slow_crawl",
+          "text": "Move slowly along the cooler edges.",
+          "staminaCost": 0.8,
           "baseSuccessChance": 39,
           "stat": "Perception",
-          "statWeight": 7.5,
+          "statWeight": 7.0,
           "success": {
-            "resultText": "You pass safely and collect volcanic minerals.",
-            "goldChange": 18,
-            "nextNodeId": "ore_chamber"
+            "resultText": "You avoid the worst heat and find a small mineral cache.",
+            "goldChange": 10,
+            "nextNodeId": "eruption_rise"
           },
           "failure": {
-            "resultText": "Scalding water damages your diving gear.",
-            "goldChange": -8,
-            "staminaChange": -1.2,
-            "nextNodeId": "ore_chamber"
+            "resultText": "A sudden tremor knocks debris onto your pack.",
+            "goldChange": -5,
+            "staminaChange": -0.7,
+            "nextNodeId": "eruption_rise"
           }
         }
       ]
     },
+
     {
-      "id": "ore_chamber",
-      "text": "Molten ore veins glow within a cavern wall.",
-      "backgroundImage": "Images/dark_cavern.png",
-      "options": [
-        {
-          "id": "mine_ore",
-          "text": "Extract the glowing ore.",
-          "staminaCost": 1.1,
-          "nextNodeId": "eruption_zone",
-          "baseSuccessChance": 41,
-          "stat": "Stamina",
-          "statWeight": 7.1,
-          "success": {
-            "resultText": "You recover rare volcanic metal deposits.",
-            "goldChange": 22,
-            "nextNodeId": "eruption_zone"
-          },
-          "failure": {
-            "resultText": "A cave-in crushes part of your haul.",
-            "goldChange": -9,
-            "staminaChange": -1.0,
-            "nextNodeId": "eruption_zone"
-          }
-        }
-      ]
-    },
-    {
-      "id": "eruption_zone",
-      "text": "The volcano begins erupting beneath the seabed.",
-      "backgroundImage": "Images/volcano.png",
-      "options": [
-        {
-          "id": "escape_current",
-          "text": "Ride the upward current to safety.",
-          "staminaCost": 1.0,
-          "nextNodeId": "lava_escape",
-          "baseSuccessChance": 35,
-          "stat": "Stamina",
-          "statWeight": 7.8,
-          "success": {
-            "resultText": "You escape the eruption carrying valuable ore.",
-            "goldChange": 20,
-            "nextNodeId": "lava_escape"
-          },
-          "failure": {
-            "resultText": "Explosive debris scatters your cargo.",
-            "goldChange": -11,
-            "staminaChange": -1.3,
-            "nextNodeId": "lava_escape"
-          }
-        }
-      ]
-    },
-    {
-      "id": "lava_escape",
-      "text": "Ash clouds darken the water as you flee the volcanic zone.",
-      "backgroundImage": "Images/volcano.png",
+      "id": "eruption_rise",
+      "text": "The vents rumble violently — an eruption is imminent.",
+      "backgroundImage": "Images/volcanic_vents.png",
       "endExpedition": true,
       "options": []
     }

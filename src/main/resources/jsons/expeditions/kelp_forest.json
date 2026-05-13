@@ -5,7 +5,7 @@
   "introText": "Your crew enters dense kelp mazes where smugglers hide chests. The route is long, with many decision points and shifting currents.",
   "backgroundImage": "Images/kelp_forest.png",
   "startNodeId": "forest_entry",
-  "minimumEvents": 5,
+  "minimumEvents": 8,
   "payMultiplier": 1.1,
   "nodes": [
     {
@@ -35,10 +35,11 @@
         }
       ]
     },
+
     {
       "id": "smuggler_cache",
       "text": "You find sealed crates and suspicious tripwire shells.",
-      "backgroundImage": "Images/shipwreck.png",
+      "backgroundImage": "Images/kelp_forest.png",
       "options": [
         {
           "id": "careful_open",
@@ -61,10 +62,11 @@
         }
       ]
     },
+
     {
       "id": "reef_edge",
       "text": "A reef predator circles your group near a sunken canoe.",
-      "backgroundImage": "Images/coral_reef.png",
+      "backgroundImage": "Images/kelp_forest.png",
       "options": [
         {
           "id": "evade_predator",
@@ -87,6 +89,7 @@
         }
       ]
     },
+
     {
       "id": "whirlpool",
       "text": "A whirlpool forms suddenly near the central basin.",
@@ -113,10 +116,11 @@
         }
       ]
     },
+
     {
       "id": "deep_grove",
       "text": "The deepest grove hides a final chest wrapped in chain-kelp.",
-      "backgroundImage": "Images/ancient_hall.png",
+      "backgroundImage": "Images/kelp_forest.png",
       "options": [
         {
           "id": "cut_kelp",
@@ -128,15 +132,105 @@
           "success": {
             "resultText": "You free the chest and claim the haul.",
             "goldChange": 18,
-            "endExpedition": true
+            "nextNodeId": "kelp_fork"
           },
           "failure": {
             "resultText": "The chest sinks deeper before you can secure it.",
             "goldChange": -9,
-            "endExpedition": true
+            "nextNodeId": "kelp_fork"
           }
         }
       ]
+    },
+
+    {
+      "id": "kelp_fork",
+      "text": "Two narrow kelp corridors split ahead, both swaying with heavy currents.",
+      "backgroundImage": "Images/kelp_forest.png",
+      "options": [
+        {
+          "id": "left_corridor",
+          "text": "Take the left corridor wrapped in thick kelp ropes.",
+          "staminaCost": 0.9,
+          "nextNodeId": "kelp_ruins",
+          "baseSuccessChance": 41,
+          "stat": "Perception",
+          "statWeight": 7.1,
+          "minChance": 5,
+          "maxChance": 95,
+          "success": {
+            "resultText": "You slip through and find scattered relics caught in the kelp.",
+            "goldChange": 12,
+            "nextNodeId": "kelp_ruins"
+          },
+          "failure": {
+            "resultText": "You get tangled and lose supplies.",
+            "goldChange": -6,
+            "staminaChange": -0.8,
+            "nextNodeId": "kelp_ruins"
+          }
+        },
+        {
+          "id": "right_corridor",
+          "text": "Take the right corridor where currents flow faster.",
+          "staminaCost": 1.0,
+          "nextNodeId": "kelp_ruins",
+          "baseSuccessChance": 38,
+          "stat": "Stamina",
+          "statWeight": 7.0,
+          "minChance": 10,
+          "maxChance": 90,
+          "success": {
+            "resultText": "You ride the current and spot a hidden stash wedged in roots.",
+            "goldChange": 14,
+            "nextNodeId": "kelp_ruins"
+          },
+          "failure": {
+            "resultText": "The current slams you into a kelp wall.",
+            "goldChange": -7,
+            "staminaChange": -1.0,
+            "nextNodeId": "kelp_ruins"
+          }
+        }
+      ]
+    },
+
+    {
+      "id": "kelp_ruins",
+      "text": "Ancient stone fragments lie half‑buried beneath the kelp, glowing faintly.",
+      "backgroundImage": "Images/dark_cavern.png",
+      "options": [
+        {
+          "id": "search_ruins",
+          "text": "Search the ruins for hidden relics.",
+          "staminaCost": 1.0,
+          "nextNodeId": "forest_exit",
+          "baseSuccessChance": 37,
+          "stat": "Perception",
+          "statWeight": 7.4,
+          "minChance": 5,
+          "maxChance": 90,
+          "success": {
+            "resultText": "You uncover ancient tokens preserved in the silt.",
+            "goldChange": 16,
+            "nextNodeId": "forest_exit"
+          },
+          "failure": {
+            "resultText": "A collapsing stone slab forces you to retreat.",
+            "goldChange": -8,
+            "staminaChange": -1.1,
+            "nextNodeId": "forest_exit"
+          }
+        }
+      ]
+    },
+
+    {
+      "id": "forest_exit",
+      "text": "The kelp thins as you rise toward open water.",
+      "backgroundImage": "Images/kelp_forest.png",
+      "endExpedition": true,
+      "options": []
     }
   ]
 }

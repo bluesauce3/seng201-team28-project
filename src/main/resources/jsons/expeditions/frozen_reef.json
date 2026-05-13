@@ -3,9 +3,9 @@
   "name": "Frozen Reef",
   "description": "An icy underwater reef where frozen wrecks hide preserved treasure.",
   "introText": "Far beneath drifting ice sheets, an abandoned trade route lies perfectly preserved in freezing waters.",
-  "backgroundImage": "Images/frozen_cave.png",
+  "backgroundImage": "Images/dark_cavern.png",
   "startNodeId": "ice_drop",
-  "minimumEvents": 6,
+  "minimumEvents": 9,
   "payMultiplier": 1.35,
   "nodes": [
     {
@@ -22,9 +22,20 @@
           "success": {
             "resultText": "You descend beside a frozen merchant vessel."
           }
+        },
+        {
+          "id": "scan_ice",
+          "text": "Inspect the drifting ice for embedded relics.",
+          "staminaCost": 0.9,
+          "nextNodeId": "frozen_wreck",
+          "baseSuccessChance": -1,
+          "success": {
+            "resultText": "You spot glimmers of metal trapped in the ice sheets."
+          }
         }
       ]
     },
+
     {
       "id": "frozen_wreck",
       "text": "The wreck is sealed in thick ice with cargo visible inside.",
@@ -54,6 +65,7 @@
         }
       ]
     },
+
     {
       "id": "ice_tunnel",
       "text": "A narrow tunnel snakes beneath massive frozen shelves.",
@@ -81,6 +93,7 @@
         }
       ]
     },
+
     {
       "id": "crystal_cavern",
       "text": "An enormous cavern sparkles with frozen mineral formations.",
@@ -90,28 +103,111 @@
           "id": "harvest_crystals",
           "text": "Harvest the rare frozen crystals.",
           "staminaCost": 1.1,
-          "nextNodeId": "surface_escape",
+          "nextNodeId": "ice_bridge",
           "baseSuccessChance": 36,
           "stat": "Perception",
           "statWeight": 7.8,
           "success": {
             "resultText": "You secure highly valuable crystal clusters.",
             "goldChange": 24,
-            "nextNodeId": "surface_escape"
+            "nextNodeId": "ice_bridge"
           },
           "failure": {
             "resultText": "The cavern trembles and crystals shatter around you.",
             "goldChange": -10,
             "staminaChange": -1.2,
+            "nextNodeId": "ice_bridge"
+          }
+        }
+      ]
+    },
+
+    {
+      "id": "ice_bridge",
+      "text": "A fragile ice bridge spans a deep crevasse filled with drifting relics.",
+      "backgroundImage": "Images/dark_cavern.png",
+      "options": [
+        {
+          "id": "cross_bridge",
+          "text": "Cross the brittle ice bridge.",
+          "staminaCost": 1.0,
+          "nextNodeId": "frozen_garden",
+          "baseSuccessChance": 39,
+          "stat": "Stamina",
+          "statWeight": 7.1,
+          "minChance": 10,
+          "maxChance": 90,
+          "success": {
+            "resultText": "You cross safely and spot relics embedded in the ice below.",
+            "goldChange": 12,
+            "nextNodeId": "frozen_garden"
+          },
+          "failure": {
+            "resultText": "The bridge cracks and you drop part of your haul.",
+            "goldChange": -6,
+            "staminaChange": -1.0,
+            "nextNodeId": "frozen_garden"
+          }
+        },
+        {
+          "id": "climb_wall",
+          "text": "Climb along the cavern wall instead.",
+          "staminaCost": 0.9,
+          "nextNodeId": "frozen_garden",
+          "baseSuccessChance": 41,
+          "stat": "Perception",
+          "statWeight": 7.3,
+          "minChance": 5,
+          "maxChance": 95,
+          "success": {
+            "resultText": "You find a hidden stash of preserved coins wedged in the ice.",
+            "goldChange": 15,
+            "nextNodeId": "frozen_garden"
+          },
+          "failure": {
+            "resultText": "Loose frost sends you sliding and you lose supplies.",
+            "goldChange": -7,
+            "staminaChange": -0.9,
+            "nextNodeId": "frozen_garden"
+          }
+        }
+      ]
+    },
+
+    {
+      "id": "frozen_garden",
+      "text": "A field of ice‑covered coral stretches ahead, shimmering with trapped artifacts.",
+      "backgroundImage": "Images/shipwreck.png",
+      "options": [
+        {
+          "id": "chip_artifacts",
+          "text": "Chip artifacts free from the frozen coral.",
+          "staminaCost": 1.0,
+          "nextNodeId": "surface_escape",
+          "baseSuccessChance": 38,
+          "stat": "Perception",
+          "statWeight": 7.4,
+          "minChance": 5,
+          "maxChance": 90,
+          "success": {
+            "resultText": "You recover several well‑preserved relics.",
+            "goldChange": 18,
+            "nextNodeId": "surface_escape"
+          },
+          "failure": {
+            "resultText": "The coral fractures and sends shards scattering.",
+            "goldChange": -8,
+            "staminaChange": -1.1,
             "nextNodeId": "surface_escape"
           }
         }
       ]
     },
+
     {
       "id": "surface_escape",
       "text": "The ice above cracks as your crew rises toward the surface.",
-      "backgroundImage": "Images/frozen_cave.png",
+      "backgroundImage": "Images/dark_cavern.png",
       "endExpedition": true,
       "options": []
     }
