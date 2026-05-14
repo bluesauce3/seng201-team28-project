@@ -194,12 +194,16 @@ public class ExpeditionGameplayController {
         }
 
         double currentStamina = getCurrentStamina(actingAdventurer);
-        if (currentStamina < option.staminaCost) {
+        if (currentStamina == 0) {
             resultLabel.setText(actingAdventurer.getName() + " does not have enough stamina for that action.");
             return;
         }
 
-        setCurrentStamina(actingAdventurer, currentStamina - option.staminaCost);
+        if (currentStamina < option.staminaCost) {
+            setCurrentStamina(actingAdventurer, 0);
+        }else{
+            setCurrentStamina(actingAdventurer, currentStamina - option.staminaCost);
+        }
         refreshAdventurerCards();
 
         if (!hasUsableAdventurer()) {
