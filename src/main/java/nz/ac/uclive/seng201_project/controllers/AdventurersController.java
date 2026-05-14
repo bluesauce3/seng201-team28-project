@@ -8,10 +8,13 @@ import javafx.fxml.FXML;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.effect.BlurType;
+import javafx.scene.effect.DropShadow;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
 import nz.ac.uclive.seng201_project.*;
 
 public class AdventurersController {
@@ -28,7 +31,7 @@ public class AdventurersController {
     }
 
     @FXML void loadAdventurerCards() {
-        boolean hideButtons = ShopManager.getLastScreen().equals("fromInventory");
+        boolean hideButtons = HomeScreenManager.getLastScreen().equals("fromInventory");
         List<Node> activeAdventurerCardNodes = active.getChildren();
         List<Adventurer> activeAdventurers = GameManager.getActiveAdventurers();
         for (int i = 0; i < activeAdventurerCardNodes.size(); i++) {
@@ -64,13 +67,13 @@ public class AdventurersController {
         if (selectedAdventurer == null) {
             return;
         }
-        ShopManager.setSelectedAdventurer(selectedAdventurer);
-        ShopManager.setLastScreen("fromAdventurers");
+        HomeScreenManager.setSelectedAdventurer(selectedAdventurer);
+        HomeScreenManager.setLastScreen("fromAdventurers");
         SceneManager.showOverlay("inventory.fxml");
     }
     @FXML
     public void onAttachedItemClick(MouseEvent event) {
-        ShopManager.setLastScreen("fromAdventurers");
+        HomeScreenManager.setLastScreen("fromAdventurers");
         itemClicked = true;
         ImageView itemImage =  (ImageView) event.getSource();
         String url = itemImage.getImage().getUrl();
@@ -86,39 +89,53 @@ public class AdventurersController {
         if (name.getText().isEmpty()) {return;}
         Adventurer selectedAdventurer = findGuildAdventurerByName(name.getText().replace("Name: ", ""));
 
-        // if item clicked, figure out which of the adventurers items it was, then open overlay
+        // if item clicked, figure out which of the adventurers items it was
         // doesn't swap the adventurer like it normally does
         if (itemClicked) {
-            System.out.println(selectedAdventurer);
-            System.out.println(selectedAdventurer.getItems());
-            for (Item attachedItem : selectedAdventurer.getItems()) {
-                if (attachedItem == null) {
+            Item clickedItem = null;
+            List<Item> thisCardItems = selectedAdventurer.getItems();
+            int itemIndex = 505;
+            for (int i = 0; i < thisCardItems.size(); i++) {
+                if (thisCardItems.get(i) == null) {
                     continue;
-                }
-                if (attachedItem.getName().replace(" ", "").toLowerCase().equals(itemClickedName)) {
-                    ShopManager.setSelectedItem(attachedItem);
+                } else if (thisCardItems.get(i).getName().replace(" ", "").toLowerCase().equals(itemClickedName)) {
+                    clickedItem = thisCardItems.get(i);
+                    itemIndex = i;
                 }
             }
-            System.out.println(ShopManager.getLastScreen());
-            if (ShopManager.getLastScreen().equals("fromAdventurers")) {
-                ShopManager.setLastScreen("fromAdventurers");
-                SceneManager.showOverlay("attachedItemSelection.fxml", false);
-            } else if (ShopManager.getLastScreen().equals("fromAttachedItem")) {
-                //swap the items G
+            System.out.println(HomeScreenManager.getSelectedAttachedItemIndex());
+            if (HomeScreenManager.getSelectedAttachedItemIndex() == 404) { // 404 denotes error i.e. no index
+                HomeScreenManager.setSelectedAttachedItemIndex(itemIndex);
+                HomeScreenManager.setSelectedAttachedItemAdventurer(selectedAdventurer);
+                Adventurer.setSelectedEffect(adventurerVbox, itemIndex);
+            } else {
+                Adventurer.resetEffects(adventurerVbox);
+                Item temp_item = HomeScreenManager
+                        .getSelectedAttachedItemAdventurer()
+                        .getItems()
+                        .get(HomeScreenManager.getSelectedAttachedItemIndex());
+                System.out.println(temp_item.getName());
+                System.out.println(selectedAdventurer.getItems().get(itemIndex).getName());
+                HomeScreenManager.getSelectedAttachedItemAdventurer()
+                        .setItem(clickedItem, HomeScreenManager.getSelectedAttachedItemIndex());
+                selectedAdventurer
+                        .setItem(temp_item, itemIndex);
+                HomeScreenManager.setSelectedAttachedItemIndex(404);
+                loadAdventurerCards();
             }
             itemClicked = false;
             return;
         }
 
-        if (Objects.equals(ShopManager.getLastScreen(), "fromInventory")) {
+        if (Objects.equals(HomeScreenManager.getLastScreen(), "fromInventory")) {
             if (selectedAdventurer == null) {
                 return;
             }
-            selectedAdventurer.setItem(ShopManager.getSelectedItem());
-            GameManager.removeFromInventory(ShopManager.getSelectedItem());
+            selectedAdventurer.setItem(HomeScreenManager.getSelectedItem());
+            GameManager.removeFromInventory(HomeScreenManager.getSelectedItem());
             SceneManager.hideAllOverlays();
             SceneManager.showOverlay("inventory.fxml");
-        } else if (Objects.equals(ShopManager.getLastScreen(), "fromHomeScreen")) {
+        } else if (Objects.equals(HomeScreenManager.getLastScreen(), "fromHomeScreen")) {
             GameManager.swapAdventurer(selectedAdventurer);
             loadAdventurerCards();
         }
@@ -127,7 +144,7 @@ public class AdventurersController {
     @FXML
     public void onClose() {
         SceneManager.hideAllOverlays();
-        if  (ShopManager.getLastScreen().equals("fromInventory")) {
+        if  (HomeScreenManager.getLastScreen().equals("fromInventory")) {
             SceneManager.showOverlay("inventory.fxml");
         }
     }

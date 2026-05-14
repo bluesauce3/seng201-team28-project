@@ -11,7 +11,7 @@ import javafx.scene.image.ImageView;
 import nz.ac.uclive.seng201_project.GameManager;
 import nz.ac.uclive.seng201_project.Item;
 import nz.ac.uclive.seng201_project.SceneManager;
-import nz.ac.uclive.seng201_project.ShopManager;
+import nz.ac.uclive.seng201_project.HomeScreenManager;
 
 public class InventoryController {
 
@@ -27,15 +27,15 @@ public class InventoryController {
     @FXML
     public void initialize() {
         loadInventoryItems();
-        if (Objects.equals(ShopManager.getLastScreen(), "fromHomeScreen")) {
+        if (Objects.equals(HomeScreenManager.getLastScreen(), "fromHomeScreen")) {
             sellButton.setVisible(true);
             title.setText("\uD83C\uDF92 INVENTORY");
             adventurerImage.setImage(new Image("file:src/main/resources/Images/blank.png"));
-        } else if (Objects.equals(ShopManager.getLastScreen(), "fromAdventurers")) {
+        } else if (Objects.equals(HomeScreenManager.getLastScreen(), "fromAdventurers")) {
             attachButton.setVisible(true);
             sellButton.setVisible(false);
-            title.setText("SELECT ITEM FOR " + ShopManager.getSelectedAdventurer().getName().toUpperCase());
-            adventurerImage.setImage(new Image("file:src/main/resources/Images/" + ShopManager.getSelectedAdventurer().getName().toLowerCase().replaceAll(" ", "") + ".png"));
+            title.setText("SELECT ITEM FOR " + HomeScreenManager.getSelectedAdventurer().getName().toUpperCase());
+            adventurerImage.setImage(new Image("file:src/main/resources/Images/" + HomeScreenManager.getSelectedAdventurer().getName().toLowerCase().replaceAll(" ", "") + ".png"));
         } else {
             System.err.println("no inventory state!!!");
         }
@@ -85,13 +85,13 @@ public class InventoryController {
     public void onAttach() {
         Item selected = inventoryListView.getSelectionModel().getSelectedItem();
         if (selected == null) return;
-        if (ShopManager.getLastScreen().equals("fromAdventurers")) {
-            ShopManager.getSelectedAdventurer().setItem(selected);
+        if (HomeScreenManager.getLastScreen().equals("fromAdventurers")) {
+            HomeScreenManager.getSelectedAdventurer().setItem(selected);
             GameManager.removeFromInventory(selected);
             onClose();
-        } else if (ShopManager.getLastScreen().equals("fromHomeScreen")) {
-            ShopManager.setLastScreen("fromInventory");
-            ShopManager.setSelectedItem(selected);
+        } else if (HomeScreenManager.getLastScreen().equals("fromHomeScreen")) {
+            HomeScreenManager.setLastScreen("fromInventory");
+            HomeScreenManager.setSelectedItem(selected);
             SceneManager.showOverlay("adventurers.fxml");
         }
 
@@ -111,8 +111,8 @@ public class InventoryController {
     @FXML
     public void onClose() {
         SceneManager.hideAllOverlays();
-        if (ShopManager.getLastScreen().equals("fromAdventurers")) {
-            ShopManager.setLastScreen("fromHomeScreen");
+        if (HomeScreenManager.getLastScreen().equals("fromAdventurers")) {
+            HomeScreenManager.setLastScreen("fromHomeScreen");
             SceneManager.showOverlay("adventurers.fxml");
         }
     }

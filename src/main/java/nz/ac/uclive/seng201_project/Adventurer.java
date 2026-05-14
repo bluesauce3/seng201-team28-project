@@ -2,6 +2,8 @@ package nz.ac.uclive.seng201_project;
 
 import javafx.scene.Node;
 import javafx.scene.control.Label;
+import javafx.scene.effect.BlurType;
+import javafx.scene.effect.DropShadow;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
@@ -247,5 +249,19 @@ public class Adventurer {
 
     public String getName() {
         return name;
+    }
+
+    public static void resetEffects(VBox adventurerVbox) {
+        HBox items = (HBox) adventurerVbox.getChildren().get(1);
+        for (Node item : items.getChildren()) {
+            item.setEffect(null);
+        }
+    }
+
+    public static void setSelectedEffect(VBox adventurerVbox, int selectedItemIndex) {
+        HBox items = (HBox) adventurerVbox.getChildren().get(1);
+        items.getChildren()
+                .get(selectedItemIndex)
+                .setEffect(new DropShadow(BlurType.ONE_PASS_BOX, Color.BLACK, 2, 10, 0, 0));
     }
 }

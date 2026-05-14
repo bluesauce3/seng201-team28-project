@@ -9,7 +9,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class ShopManager {
+public class HomeScreenManager {
 
     private static final List<Integer> shopItemIndexes = new ArrayList<Integer>();
     private static final List<Integer> shopAdventurerIndexes = new ArrayList<Integer>();
@@ -26,7 +26,8 @@ public class ShopManager {
 
     private static Adventurer adventurerToAttachTo;
 
-    private static Item selectedAttachedItem;
+    private static Adventurer selectedAttachedItemAdventurer = null;
+    private static int selectedAttachedItemIndex = 404;
 
     static {
         try {
@@ -66,34 +67,42 @@ public class ShopManager {
     }
 
     public static void setInventoryState(String inventoryState) {
-        ShopManager.inventoryState = inventoryState;
+        HomeScreenManager.inventoryState = inventoryState;
     }
 
     public static void setLastScreen(String lastScreen) {
-        ShopManager.lastScreen = lastScreen;
+        HomeScreenManager.lastScreen = lastScreen;
     }
     public static String getLastScreen() {
         return lastScreen;
     }
     public static void setSelectedAdventurer(Adventurer selectedAdventurer) {
-        ShopManager.selectedAdventurer = selectedAdventurer;
+        HomeScreenManager.selectedAdventurer = selectedAdventurer;
     }
     public static Adventurer getSelectedAdventurer() {
         return selectedAdventurer;
     }
     public static Item getSelectedItem() {return selectedItem;}
     public static void setSelectedItem(Item selectedItem) {
-        ShopManager.selectedItem = selectedItem;}
+        HomeScreenManager.selectedItem = selectedItem;}
 
     public static void setAdventurerToAttachTo(Adventurer adventurerToAttachTo) {
-        ShopManager.adventurerToAttachTo = adventurerToAttachTo;
+        HomeScreenManager.adventurerToAttachTo = adventurerToAttachTo;
     }
 
-    public static Item getSelectedAttachedItem() {
-        return selectedAttachedItem;
+    public static Adventurer getSelectedAttachedItemAdventurer() {
+        return selectedAttachedItemAdventurer;
     }
 
-    public static void setSelectedAttachedItem(Item selectedAttachedItem) {
-        ShopManager.selectedAttachedItem = selectedAttachedItem;
+    public static void setSelectedAttachedItemAdventurer(Adventurer selectedAttachedItemAdventurer) {
+        HomeScreenManager.selectedAttachedItemAdventurer = selectedAttachedItemAdventurer;
+    }
+
+    public static int getSelectedAttachedItemIndex() {
+        return selectedAttachedItemIndex;
+    }
+
+    public static void setSelectedAttachedItemIndex(int selectedAttachedItemIndex) {
+        HomeScreenManager.selectedAttachedItemIndex = selectedAttachedItemIndex;
     }
 }

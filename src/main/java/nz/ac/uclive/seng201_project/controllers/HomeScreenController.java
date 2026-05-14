@@ -4,7 +4,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import nz.ac.uclive.seng201_project.GameManager;
 import nz.ac.uclive.seng201_project.SceneManager;
-import nz.ac.uclive.seng201_project.ShopManager;
+import nz.ac.uclive.seng201_project.HomeScreenManager;
 import nz.ac.uclive.seng201_project.enums.Difficulty;
 
 public class HomeScreenController {
@@ -39,7 +39,7 @@ public class HomeScreenController {
 
     @FXML
     public void onInventory() {
-        ShopManager.setLastScreen("fromHomeScreen");
+        HomeScreenManager.setLastScreen("fromHomeScreen");
         SceneManager.showOverlay("inventory.fxml");
     }
 
@@ -49,7 +49,7 @@ public class HomeScreenController {
     }
 
     public void onAdventurers() {
-        ShopManager.setLastScreen("fromHomeScreen");
+        HomeScreenManager.setLastScreen("fromHomeScreen");
         SceneManager.showOverlay("adventurers.fxml");
     }
 }

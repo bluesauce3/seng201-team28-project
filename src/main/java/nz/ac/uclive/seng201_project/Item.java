@@ -25,6 +25,7 @@ public class Item {
         this.stat = stat;
         this.operation = operation;
         this.effect = effect;
+
     }
 
     public String getName() {

@@ -60,27 +60,27 @@ public class ShopController {
         updateGoldLabel();
         boolean shouldReplenish = GameManager.shopNeedsReplenishing();
         if (GameManager.shopNeedsReplenishing()) {
-            ShopManager.clearShopStock();
+            HomeScreenManager.clearShopStock();
         }
 
-        if (ShopManager.getShopItemIndexes().isEmpty()) {
-            while (ShopManager.getShopItemIndexes().size() < 3) {
-                int randInt = rand.nextInt(ShopManager.allItems.size());
-                if (!ShopManager.getShopItemIndexes().contains(randInt)) {
-                    ShopManager.addShopItemIndex(randInt);
+        if (HomeScreenManager.getShopItemIndexes().isEmpty()) {
+            while (HomeScreenManager.getShopItemIndexes().size() < 3) {
+                int randInt = rand.nextInt(HomeScreenManager.allItems.size());
+                if (!HomeScreenManager.getShopItemIndexes().contains(randInt)) {
+                    HomeScreenManager.addShopItemIndex(randInt);
                 }
             }
         }
 
-        loadItem(ShopManager.getShopItemIndexes().get(0), itemImage1, itemName1, itemStats1, itemCost1, buyButton1);
-        loadItem(ShopManager.getShopItemIndexes().get(1), itemImage2, itemName2, itemStats2, itemCost2, buyButton2);
-        loadItem(ShopManager.getShopItemIndexes().get(2), itemImage3, itemName3, itemStats3, itemCost3, buyButton3);
+        loadItem(HomeScreenManager.getShopItemIndexes().get(0), itemImage1, itemName1, itemStats1, itemCost1, buyButton1);
+        loadItem(HomeScreenManager.getShopItemIndexes().get(1), itemImage2, itemName2, itemStats2, itemCost2, buyButton2);
+        loadItem(HomeScreenManager.getShopItemIndexes().get(2), itemImage3, itemName3, itemStats3, itemCost3, buyButton3);
 
-        if (ShopManager.getShopAdventurerIndexes().isEmpty()) {
-            while (ShopManager.getShopAdventurerIndexes().size() < 3) {
+        if (HomeScreenManager.getShopAdventurerIndexes().isEmpty()) {
+            while (HomeScreenManager.getShopAdventurerIndexes().size() < 3) {
                 int randInt = rand.nextInt(AdventurerTypes.types.size());
-                if (!ShopManager.getShopAdventurerIndexes().contains(randInt)) {
-                    ShopManager.addShopAdventurerIndex(randInt);
+                if (!HomeScreenManager.getShopAdventurerIndexes().contains(randInt)) {
+                    HomeScreenManager.addShopAdventurerIndex(randInt);
                 }
             }
         }
@@ -92,11 +92,11 @@ public class ShopController {
         List<VBox> adventurerCards = List.of(adventurer1, adventurer2, adventurer3);
 
         for (int i = 0; i < adventurerCards.size(); i++) {
-            Adventurer adventurer = AdventurerTypes.types.get(ShopManager
+            Adventurer adventurer = AdventurerTypes.types.get(HomeScreenManager
                     .getShopAdventurerIndexes()
                     .get(i));
             adventurer.setAdventurerCard(adventurerCards.get(i));
-            if (ShopManager.getPurchased(adventurer.getName()) > 0) {
+            if (HomeScreenManager.getPurchased(adventurer.getName()) > 0) {
                 adventurerCards.get(i).getChildren().getLast().setDisable(true);
             }
         }
@@ -110,11 +110,11 @@ public class ShopController {
             Label costLabel,
             Button buyButton
     ) {
-        if (index >= ShopManager.allItems.size()) {
+        if (index >= HomeScreenManager.allItems.size()) {
             return;
         }
 
-        Item item = ShopManager.allItems.get(index);
+        Item item = HomeScreenManager.allItems.get(index);
 
         nameLabel.setText(item.name);
 
@@ -154,7 +154,7 @@ public class ShopController {
         } catch (Exception e) {
             System.err.println("Missing image for " + item.name);
         }
-        buyButton.setDisable(ShopManager.getPurchased(item.name) > 0);
+        buyButton.setDisable(HomeScreenManager.getPurchased(item.name) > 0);
     }
 
     @FXML
@@ -173,13 +173,13 @@ public class ShopController {
     }
 
     private void buyItem(int index, ActionEvent actionEvent) {
-        int itemIndex = ShopManager.getShopItemIndexes().get(index);
+        int itemIndex = HomeScreenManager.getShopItemIndexes().get(index);
         Button button = (Button) actionEvent.getSource();
-        if (itemIndex >= ShopManager.allItems.size()) {
+        if (itemIndex >= HomeScreenManager.allItems.size()) {
             return;
         }
 
-        Item item = ShopManager.allItems.get(itemIndex);
+        Item item = HomeScreenManager.allItems.get(itemIndex);
 
         int cost = item.getCostAsInt();
 
@@ -193,7 +193,7 @@ public class ShopController {
 
         button.setDisable(true);
         GameManager.addItemToInventory(item);
-        ShopManager.addPurchase(item.name);
+        HomeScreenManager.addPurchase(item.name);
     }
 
     @FXML
@@ -212,7 +212,7 @@ public class ShopController {
     }
 
     private void hireAdventurer(int index, ActionEvent actionEvent) {
-        int adventurerIndex = ShopManager.getShopAdventurerIndexes().get(index);
+        int adventurerIndex = HomeScreenManager.getShopAdventurerIndexes().get(index);
         Button button = (Button) actionEvent.getSource();
         if (adventurerIndex >= AdventurerTypes.types.size()) {
             return;
@@ -239,7 +239,7 @@ public class ShopController {
 
         button.setDisable(true);
         GameManager.addAdventurerToGuild(adventurer);
-        ShopManager.addPurchase(adventurer.getName());
+        HomeScreenManager.addPurchase(adventurer.getName());
     }
 
     @FXML

@@ -539,7 +539,7 @@ public class ExpeditionGameplayController {
     }
 
     private String cardStyle(boolean selected, boolean exhausted) {
-        String borderColor = selected ? "#ffd700" : "#4fc2f7";
+        String borderColor = selected ? "#ffd700" : exhausted ? "#ff3d3d" : "#4fc2f7";
         String background = exhausted ? "rgba(120,120,120,0.35)" : "rgba(255,255,255,0.08)";
         return "-fx-background-color: " + background + ";"
                 + " -fx-border-color: " + borderColor + ";"
