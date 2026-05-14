@@ -14,6 +14,7 @@ public class GameManager {
     private static int currency;
     private static GameState gameState;
     private static String guildName;
+    private static boolean shopNeedsReplenishing = true;
     private static ExpeditionDefinition selectedExpedition;
     private static final List<Adventurer> adventurers = new ArrayList<>();
     private static final List<Adventurer> activeAdventurers = new ArrayList<>();
@@ -116,6 +117,14 @@ public class GameManager {
 
     public static void incrementNumExpeditions() {
         GameManager.numExpeditions++;
+    }
+    
+    public static boolean shopNeedsReplenishing() {
+        return shopNeedsReplenishing;
+    }
+
+    public static void setShopNeedsReplenishing(boolean value) {
+        shopNeedsReplenishing = value;
     }
 
 }

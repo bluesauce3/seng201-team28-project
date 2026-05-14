@@ -56,6 +56,14 @@ public class ShopManager {
 
     public static void addShopAdventurerIndex(int adventurerIndex) {shopAdventurerIndexes.add(adventurerIndex);}
 
+    public static void clearShopStock() {
+        shopItemIndexes.clear();
+        shopAdventurerIndexes.clear();
+    }
+
+    public static void setInventoryState(String inventoryState) {
+        ShopManager.inventoryState = inventoryState;
+
     public static void setLastScreen(String lastScreen) {
         ShopManager.lastScreen = lastScreen;
     }

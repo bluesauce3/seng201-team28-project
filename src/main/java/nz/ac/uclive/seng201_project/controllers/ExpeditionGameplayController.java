@@ -350,6 +350,7 @@ public class ExpeditionGameplayController {
         promptLabel.setAlignment(Pos.CENTER);
         promptLabel.setText("Expedition Complete");
         GameManager.clearSelectedExpedition();
+        GameManager.setShopNeedsReplenishing(true);
         refreshAdventurerCards();
     }
 

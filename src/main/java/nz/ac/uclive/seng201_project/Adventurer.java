@@ -76,9 +76,13 @@ public class Adventurer {
     }
 
     public void setItem(Item item) {
+        if (item == null) {
+            return;
+        }
         for (int i = 0; i < items.size(); i++) {
             if (items.get(i) == null) {
                 items.set(i, item);
+                item.attach(this);
                 return;
             }
         }
@@ -86,16 +90,25 @@ public class Adventurer {
     }
 
     public void setItem(Item item, int index) {
-        if (items.get(index) != null) {
-            items.add(index, item);
+        if (item == null || index < 0 || index >= items.size()) {
+            return;
         }
+        Item currentItem = items.get(index);
+        if (currentItem != null) {
+            currentItem.remove(this);
+        }
+        items.set(index, item);
+        item.attach(this);
     }
 
     public Item removeItem(int index) {
+        if (index < 0 || index >= items.size()) {
+            return null;
+        }
         Item item = items.get(index);
         if (item != null) {
-            items.remove(index);
-            items.add(index, null);
+            item.remove(this);
+            items.set(index, null);
         }
         return item;
     }

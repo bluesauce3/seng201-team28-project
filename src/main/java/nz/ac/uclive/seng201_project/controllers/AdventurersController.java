@@ -12,7 +12,6 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import nz.ac.uclive.seng201_project.Adventurer;
-import nz.ac.uclive.seng201_project.AdventurerTypes;
 import nz.ac.uclive.seng201_project.GameManager;
 import nz.ac.uclive.seng201_project.SceneManager;
 import nz.ac.uclive.seng201_project.ShopManager;
@@ -57,7 +56,10 @@ public class AdventurersController {
         Button button = (Button) event.getSource();
         VBox adventurer = (VBox) button.getParent().getParent();
         Label name = (Label) adventurer.getChildren().get(2);
-        Adventurer selectedAdventurer = AdventurerTypes.getAdventurerByName(name.getText().replace("Name: ", ""));
+        Adventurer selectedAdventurer = findGuildAdventurerByName(name.getText().replace("Name: ", ""));
+        if (selectedAdventurer == null) {
+            return;
+        }
         ShopManager.setSelectedAdventurer(selectedAdventurer);
         ShopManager.setLastScreen("fromAdventurers");
         SceneManager.showOverlay("inventory.fxml");
@@ -66,7 +68,10 @@ public class AdventurersController {
         if (!Objects.equals(ShopManager.getLastScreen(), "fromInventory")) {return;}
         VBox adventurerVbox = (VBox) event.getSource();
         Label name = (Label) adventurerVbox.getChildren().get(2);
-        Adventurer selectedAdventurer = AdventurerTypes.getAdventurerByName(name.getText().replace("Name: ", ""));
+        Adventurer selectedAdventurer = findGuildAdventurerByName(name.getText().replace("Name: ", ""));
+        if (selectedAdventurer == null) {
+            return;
+        }
         selectedAdventurer.setItem(ShopManager.getSelectedItem());
         GameManager.removeFromInventory(ShopManager.getSelectedItem());
         SceneManager.hideOverlay();
@@ -86,9 +91,19 @@ public class AdventurersController {
         Button sellButton = (Button) event.getSource();
         VBox adventurerVbox = (VBox) sellButton.getParent().getParent();
         Label name = (Label) adventurerVbox.getChildren().get(2);
-        Adventurer adventurer = AdventurerTypes.getAdventurerByName(name.getText().replace("Name: ", ""));
+        Adventurer adventurer = findGuildAdventurerByName(name.getText().replace("Name: ", ""));
+        if (adventurer == null) {
+            return;
+        }
         GameManager.sellAdventurerFromGuild(adventurer);
         Adventurer.setBlankAdventurerCard(adventurerVbox);
+    }
+
+    private Adventurer findGuildAdventurerByName(String name) {
+        return GameManager.getAdventurers().stream()
+                .filter(adventurer -> Objects.equals(adventurer.getName(), name))
+                .findFirst()
+                .orElse(null);
     }
 
 }
