@@ -110,8 +110,9 @@ public class InventoryController {
 
     @FXML
     public void onClose() {
-        SceneManager.hideOverlay();
+        SceneManager.hideAllOverlays();
         if (ShopManager.getLastScreen().equals("fromAdventurers")) {
+            ShopManager.setLastScreen("fromHomeScreen");
             SceneManager.showOverlay("adventurers.fxml");
         }
     }

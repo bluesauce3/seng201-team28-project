@@ -101,6 +101,10 @@ public class Adventurer {
         item.attach(this);
     }
 
+    public List<Item> getItems() {
+        return items;
+    }
+
     public Item removeItem(int index) {
         if (index < 0 || index >= items.size()) {
             return null;
@@ -114,7 +118,6 @@ public class Adventurer {
     }
 
     public Number getStat(String stat) {
-        System.err.println(stat);
         return stats.get(stat);
     }
 
@@ -167,13 +170,26 @@ public class Adventurer {
     private void setImagesAndStats(List<Node> children, ImageView adventurerImage, HBox itemImages) {
         String adventurerFilename = name.toLowerCase().replaceAll(" ", "") + ".png";
         adventurerImage.setImage(new Image("file:src/main/resources/Images/" + adventurerFilename));
+        boolean noItems = true;
         for (int i = 0; i < items.size(); i++) {
             String itemFilename;
             if (items.get(i) != null) {
                 itemFilename = items.get(i).getName().toLowerCase().replaceAll(" ", "") + ".png";
-            } else {itemFilename = "blank.png";}
+                noItems = false;
+            } else {
+                itemFilename = "blank.png";
+            }
+
             ImageView itemImage = (ImageView) itemImages.getChildren().get(i);
             itemImage.setImage(new Image("file:src/main/resources/Images/" + itemFilename));
+        }
+        if (noItems) {
+            itemImages.setStyle("-fx-background-color: transparent;");
+        } else {
+            itemImages.setStyle(
+                    "-fx-background-color: #ffffff49; " +
+                            "-fx-background-radius: 8;");
+            itemImages.setMaxWidth(100);
         }
         List<Node> statLabels = children.subList(2, 7);
         List<Object> statValues = List.of(
@@ -201,6 +217,7 @@ public class Adventurer {
         HBox itemImages = (HBox) children.get(1);
         //format the adventurer card
         adventurer.setStyle("-fx-background-color: rgba(255,255,255,0.05)");
+        itemImages.setStyle("-fx-background-color: transparent;");
         Image blank = new Image("file:src/main/resources/Images/" + "blank.png");
         adventurerImage.setImage(blank);
         for (Node itemImage : itemImages.getChildren()) {

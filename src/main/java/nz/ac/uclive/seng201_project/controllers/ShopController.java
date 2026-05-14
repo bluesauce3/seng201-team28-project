@@ -152,7 +152,7 @@ public class ShopController {
             ));
 
         } catch (Exception e) {
-            System.out.println("Missing image for " + item.name);
+            System.err.println("Missing image for " + item.name);
         }
         buyButton.setDisable(ShopManager.getPurchased(item.name) > 0);
     }
@@ -194,7 +194,6 @@ public class ShopController {
         button.setDisable(true);
         GameManager.addItemToInventory(item);
         ShopManager.addPurchase(item.name);
-        System.out.println(item.name + ": " + ShopManager.getPurchased(item.name) + " - on buySlot");
     }
 
     @FXML

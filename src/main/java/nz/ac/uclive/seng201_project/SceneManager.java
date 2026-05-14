@@ -22,7 +22,7 @@ public class SceneManager {
      * Switch the base view layer (index 0). Closes any open overlay first.
      */
     public static void switchView(String fxml) {
-        hideOverlay();
+        hideAllOverlays();
         try {
             URL resource = SceneManager.class.getResource(path + fxml);
             FXMLLoader loader = new FXMLLoader(resource);
@@ -36,14 +36,16 @@ public class SceneManager {
             e.printStackTrace();
         }
     }
-
     /**
      * Add an overlay on top of the current scene
      */
     public static void showOverlay(String fxml) {
-        if (mainContainer.getChildren().size() > 1) {
-            // replace existing overlay rather than stack multiple
-            hideOverlay();
+        showOverlay(fxml, true);
+    }
+
+    public static void showOverlay(String fxml, boolean maximumOneOverlay) {
+        if (maximumOneOverlay) {
+            hideAllOverlays();
         }
         try {
             URL resource = SceneManager.class.getResource(path + fxml);
@@ -58,10 +60,15 @@ public class SceneManager {
     /**
      * Remove the overlay layer, returning to the scene underneath.
      */
+    public static void hideAllOverlays() {
+        while (mainContainer.getChildren().size() > 1) {
+            mainContainer.getChildren().remove(mainContainer.getChildren().size() - 1);
+        }
+    }
+
     public static void hideOverlay() {
         if (mainContainer.getChildren().size() > 1) {
             mainContainer.getChildren().remove(mainContainer.getChildren().size() - 1);
         }
     }
-
 }

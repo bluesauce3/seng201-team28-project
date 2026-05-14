@@ -43,7 +43,6 @@ public class Item {
         for (int i = 0; i < stat.size(); i++) {
 
             String currentStat = formatStatForAdventurer(stat.get(i));
-            System.out.println(currentStat);
             String currentOperation = operation.get(i);
             double currentEffect = effect.get(i);
 

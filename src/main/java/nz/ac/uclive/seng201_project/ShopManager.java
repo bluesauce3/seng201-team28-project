@@ -26,6 +26,8 @@ public class ShopManager {
 
     private static Adventurer adventurerToAttachTo;
 
+    private static Item selectedAttachedItem;
+
     static {
         try {
             allItems = mapper.readValue(
@@ -85,5 +87,13 @@ public class ShopManager {
 
     public static void setAdventurerToAttachTo(Adventurer adventurerToAttachTo) {
         ShopManager.adventurerToAttachTo = adventurerToAttachTo;
+    }
+
+    public static Item getSelectedAttachedItem() {
+        return selectedAttachedItem;
+    }
+
+    public static void setSelectedAttachedItem(Item selectedAttachedItem) {
+        ShopManager.selectedAttachedItem = selectedAttachedItem;
     }
 }

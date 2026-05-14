@@ -15,7 +15,7 @@
 <StackPane maxHeight="400.0" style="-fx-background-color: rgba(0,0,0,0.65);" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.uclive.seng201_project.controllers.AdventurersController">
 
     <!-- Main Panel -->
-    <VBox alignment="TOP_CENTER" maxHeight="600.0" maxWidth="800" spacing="5.0" style="-fx-background-color: #1a1a2e; -fx-border-color: #ffd700; -fx-border-width: 2; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 30;">
+    <VBox alignment="TOP_CENTER" maxHeight="800.0" maxWidth="800" spacing="5.0" style="-fx-background-color: #1a1a2e; -fx-border-color: #ffd700; -fx-border-width: 2; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 30;">
 
         <!-- Header -->
         <HBox alignment="CENTER_LEFT" spacing="10.0">
@@ -34,7 +34,7 @@
                       <Label style="-fx-font-size: 16; -fx-font-weight: bold; -fx-text-fill: #2e7d32;" text="Active Party" />
                <HBox fx:id="active" spacing="10.0">
                   <children>
-                     <VBox fx:id="adventurer1" alignment="TOP_CENTER" maxWidth="-Infinity" minHeight="240.0" minWidth="-Infinity" onMouseClicked="#onCardClick" prefWidth="160.0" spacing="5.0" style="-fx-background-color: rgba(255,255,255,0.05); -fx-border-color: white; -fx-border-radius: 8; -fx-padding: 15;">
+                     <VBox fx:id="adventurer1" alignment="TOP_CENTER" maxWidth="-Infinity" minHeight="260.0" minWidth="-Infinity" onMouseClicked="#onCardClick" prefWidth="160.0" spacing="5.0" style="-fx-background-color: rgba(255,255,255,0.05); -fx-border-color: white; -fx-border-radius: 8; -fx-padding: 15;">
                         <children>
                            <ImageView fx:id="image1" fitHeight="100.0" fitWidth="100.0" VBox.vgrow="NEVER">
                               <image>
@@ -43,27 +43,27 @@
                            </ImageView>
                            <HBox alignment="CENTER" maxWidth="100.0" spacing="10.0" style="-fx-background-color: #ffffff49; -fx-background-radius: 8;" translateY="-10.0">
                               <VBox.margin>
-                                 <Insets bottom="-40.0" left="-40.0" right="-40.0" top="-40.0" />
+                                 <Insets bottom="-20.0" left="-20.0" right="-20.0" top="-32.0" />
                               </VBox.margin>
                               <children>
-                                  <ImageView fitHeight="30.0" fitWidth="30.0" HBox.hgrow="ALWAYS">
+                                  <ImageView fitHeight="30.0" fitWidth="30.0" onMouseClicked="#onAttachedItemClick" HBox.hgrow="ALWAYS">
                                       <image>
                                           <Image url="@../../../../Images/fish.png" />
                                       </image>
                                   </ImageView>
-                                 <ImageView fitHeight="30.0" fitWidth="30.0" layoutX="10.0" layoutY="10.0" HBox.hgrow="ALWAYS">
+                                 <ImageView fitHeight="30.0" fitWidth="30.0" layoutX="10.0" layoutY="10.0" onMouseClicked="#onAttachedItemClick" HBox.hgrow="ALWAYS">
                                     <image>
                                        <Image url="@../../../../Images/fish.png" />
                                     </image>
                                  </ImageView>
-                                 <ImageView fitHeight="30.0" fitWidth="30.0" layoutX="50.0" layoutY="10.0" HBox.hgrow="ALWAYS">
+                                 <ImageView fitHeight="30.0" fitWidth="30.0" layoutX="50.0" layoutY="10.0" onMouseClicked="#onAttachedItemClick" HBox.hgrow="ALWAYS">
                                     <image>
                                        <Image url="@../../../../Images/fish.png" />
                                     </image>
                                  </ImageView>
                               </children>
                            </HBox>
-                           <Label style="-fx-font-size: 18; -fx-font-weight: bold; -fx-underline: true;" textFill="WHITE" />
+                           <Label style="-fx-font-size: 18; -fx-font-weight: bold; -fx-underline: true;" text="NAME" textFill="WHITE" />
                            <Label text="Stamina:" textFill="WHITE" />
                            <Label text="Perception:" textFill="WHITE" />
                            <Label text="Hiring Cost:" textFill="WHITE" />
@@ -84,7 +84,7 @@
                            </HBox>
                         </children>
                      </VBox>
-                     <VBox fx:id="adventurer11" alignment="TOP_CENTER" layoutX="10.0" layoutY="10.0" maxWidth="-Infinity" minHeight="240.0" minWidth="-Infinity" onMouseClicked="#onCardClick" prefWidth="160.0" spacing="5.0" style="-fx-background-color: rgba(255,255,255,0.05); -fx-border-color: white; -fx-border-radius: 8; -fx-padding: 15;">
+                     <VBox fx:id="adventurer11" alignment="TOP_CENTER" layoutX="10.0" layoutY="10.0" maxWidth="-Infinity" minHeight="260.0" minWidth="-Infinity" onMouseClicked="#onCardClick" prefWidth="160.0" spacing="5.0" style="-fx-background-color: rgba(255,255,255,0.05); -fx-border-color: white; -fx-border-radius: 8; -fx-padding: 15;">
                         <children>
                            <ImageView fx:id="image11" fitHeight="100.0" fitWidth="100.0">
                               <image>
@@ -93,27 +93,27 @@
                            </ImageView>
                             <HBox alignment="CENTER" maxWidth="100.0" spacing="10.0" style="-fx-background-color: #ffffff49; -fx-background-radius: 8;" translateY="-10.0">
                               <VBox.margin>
-                                 <Insets bottom="-40.0" left="-40.0" right="-40.0" top="-40.0" />
+                                 <Insets bottom="-20.0" left="-20.0" right="-20.0" top="-32.0" />
                               </VBox.margin>
                               <children>
-                                  <ImageView fitHeight="30.0" fitWidth="30.0" HBox.hgrow="ALWAYS">
+                                  <ImageView fitHeight="30.0" fitWidth="30.0" onMouseClicked="#onAttachedItemClick" HBox.hgrow="ALWAYS">
                                       <image>
                                           <Image url="@../../../../Images/fish.png" />
                                       </image>
                                   </ImageView>
-                                 <ImageView fitHeight="30.0" fitWidth="30.0" layoutX="10.0" layoutY="10.0" HBox.hgrow="ALWAYS">
+                                 <ImageView fitHeight="30.0" fitWidth="30.0" layoutX="10.0" layoutY="10.0" onMouseClicked="#onAttachedItemClick" HBox.hgrow="ALWAYS">
                                     <image>
                                        <Image url="@../../../../Images/fish.png" />
                                     </image>
                                  </ImageView>
-                                 <ImageView fitHeight="30.0" fitWidth="30.0" layoutX="50.0" layoutY="10.0" HBox.hgrow="ALWAYS">
+                                 <ImageView fitHeight="30.0" fitWidth="30.0" layoutX="50.0" layoutY="10.0" onMouseClicked="#onAttachedItemClick" HBox.hgrow="ALWAYS">
                                     <image>
                                        <Image url="@../../../../Images/fish.png" />
                                     </image>
                                  </ImageView>
                               </children>
                            </HBox>
-                           <Label style="-fx-font-size: 18; -fx-font-weight: bold; -fx-underline: true;" textFill="WHITE" />
+                           <Label style="-fx-font-size: 18; -fx-font-weight: bold; -fx-underline: true;" text="NAME" textFill="WHITE" />
                            <Label text="Stamina:" textFill="WHITE" />
                            <Label text="Perception:" textFill="WHITE" />
                            <Label text="Hiring Cost:" textFill="WHITE" />
@@ -134,7 +134,7 @@
                             </HBox>
                         </children>
                      </VBox>
-                     <VBox fx:id="adventurer111" alignment="TOP_CENTER" layoutX="190.0" layoutY="10.0" maxWidth="-Infinity" minHeight="240.0" minWidth="-Infinity" onMouseClicked="#onCardClick" prefWidth="160.0" spacing="5.0" style="-fx-background-color: rgba(255,255,255,0.05); -fx-border-color: white; -fx-border-radius: 8; -fx-padding: 15;">
+                     <VBox fx:id="adventurer111" alignment="TOP_CENTER" layoutX="190.0" layoutY="10.0" maxWidth="-Infinity" minHeight="260.0" minWidth="-Infinity" onMouseClicked="#onCardClick" prefWidth="160.0" spacing="5.0" style="-fx-background-color: rgba(255,255,255,0.05); -fx-border-color: white; -fx-border-radius: 8; -fx-padding: 15;">
                         <children>
                            <ImageView fx:id="image111" fitHeight="100.0" fitWidth="100.0">
                               <image>
@@ -143,27 +143,27 @@
                            </ImageView>
                             <HBox alignment="CENTER" maxWidth="100.0" spacing="10.0" style="-fx-background-color: #ffffff49; -fx-background-radius: 8;" translateY="-10.0">
                               <VBox.margin>
-                                 <Insets bottom="-40.0" left="-40.0" right="-40.0" top="-40.0" />
+                                 <Insets bottom="-20.0" left="-20.0" right="-20.0" top="-32.0" />
                               </VBox.margin>
                               <children>
-                                  <ImageView fitHeight="30.0" fitWidth="30.0" HBox.hgrow="ALWAYS">
+                                  <ImageView fitHeight="30.0" fitWidth="30.0" onMouseClicked="#onAttachedItemClick" HBox.hgrow="ALWAYS">
                                       <image>
                                           <Image url="@../../../../Images/fish.png" />
                                       </image>
                                   </ImageView>
-                                 <ImageView fitHeight="30.0" fitWidth="30.0" layoutX="10.0" layoutY="10.0" HBox.hgrow="ALWAYS">
+                                 <ImageView fitHeight="30.0" fitWidth="30.0" layoutX="10.0" layoutY="10.0" onMouseClicked="#onAttachedItemClick" HBox.hgrow="ALWAYS">
                                     <image>
                                        <Image url="@../../../../Images/fish.png" />
                                     </image>
                                  </ImageView>
-                                 <ImageView fitHeight="30.0" fitWidth="30.0" layoutX="50.0" layoutY="10.0" HBox.hgrow="ALWAYS">
+                                 <ImageView fitHeight="30.0" fitWidth="30.0" layoutX="50.0" layoutY="10.0" onMouseClicked="#onAttachedItemClick" HBox.hgrow="ALWAYS">
                                     <image>
                                        <Image url="@../../../../Images/fish.png" />
                                     </image>
                                  </ImageView>
                               </children>
                            </HBox>
-                           <Label style="-fx-font-size: 18; -fx-font-weight: bold; -fx-underline: true;" textFill="WHITE" />
+                           <Label style="-fx-font-size: 18; -fx-font-weight: bold; -fx-underline: true;" text="NAME" textFill="WHITE" />
                            <Label text="Stamina:" textFill="WHITE" />
                            <Label text="Perception:" textFill="WHITE" />
                            <Label text="Hiring Cost:" textFill="WHITE" />
@@ -184,7 +184,7 @@
                             </HBox>
                         </children>
                      </VBox>
-                     <VBox fx:id="adventurer1111" alignment="TOP_CENTER" layoutX="370.0" layoutY="10.0" maxWidth="-Infinity" minHeight="240.0" minWidth="-Infinity" onMouseClicked="#onCardClick" prefWidth="160.0" spacing="5.0" style="-fx-background-color: rgba(255,255,255,0.05); -fx-border-color: white; -fx-border-radius: 8; -fx-padding: 15;">
+                     <VBox fx:id="adventurer1111" alignment="TOP_CENTER" layoutX="370.0" layoutY="10.0" maxWidth="-Infinity" minHeight="260.0" minWidth="-Infinity" onMouseClicked="#onCardClick" prefWidth="160.0" spacing="5.0" style="-fx-background-color: rgba(255,255,255,0.05); -fx-border-color: white; -fx-border-radius: 8; -fx-padding: 15;">
                         <children>
                            <ImageView fx:id="image1111" fitHeight="100.0" fitWidth="100.0">
                               <image>
@@ -193,27 +193,27 @@
                            </ImageView>
                             <HBox alignment="CENTER" maxWidth="100.0" spacing="10.0" style="-fx-background-color: #ffffff49; -fx-background-radius: 8;" translateY="-10.0">
                               <VBox.margin>
-                                 <Insets bottom="-40.0" left="-40.0" right="-40.0" top="-40.0" />
+                                 <Insets bottom="-20.0" left="-20.0" right="-20.0" top="-32.0" />
                               </VBox.margin>
                               <children>
-                                  <ImageView fitHeight="30.0" fitWidth="30.0" HBox.hgrow="ALWAYS">
+                                  <ImageView fitHeight="30.0" fitWidth="30.0" onMouseClicked="#onAttachedItemClick" HBox.hgrow="ALWAYS">
                                       <image>
                                           <Image url="@../../../../Images/fish.png" />
                                       </image>
                                   </ImageView>
-                                 <ImageView fitHeight="30.0" fitWidth="30.0" layoutX="10.0" layoutY="10.0" HBox.hgrow="ALWAYS">
+                                 <ImageView fitHeight="30.0" fitWidth="30.0" layoutX="10.0" layoutY="10.0" onMouseClicked="#onAttachedItemClick" HBox.hgrow="ALWAYS">
                                     <image>
                                        <Image url="@../../../../Images/fish.png" />
                                     </image>
                                  </ImageView>
-                                 <ImageView fitHeight="30.0" fitWidth="30.0" layoutX="50.0" layoutY="10.0" HBox.hgrow="ALWAYS">
+                                 <ImageView fitHeight="30.0" fitWidth="30.0" layoutX="50.0" layoutY="10.0" onMouseClicked="#onAttachedItemClick" HBox.hgrow="ALWAYS">
                                     <image>
                                        <Image url="@../../../../Images/fish.png" />
                                     </image>
                                  </ImageView>
                               </children>
                            </HBox>
-                           <Label style="-fx-font-size: 18; -fx-font-weight: bold; -fx-underline: true;" textFill="WHITE" />
+                           <Label style="-fx-font-size: 18; -fx-font-weight: bold; -fx-underline: true;" text="NAME" textFill="WHITE" />
                            <Label text="Stamina:" textFill="WHITE" />
                            <Label text="Perception:" textFill="WHITE" />
                            <Label text="Hiring Cost:" textFill="WHITE" />
@@ -234,7 +234,7 @@
                             </HBox>
                         </children>
                      </VBox>
-                     <VBox fx:id="adventurer11111" alignment="TOP_CENTER" layoutX="536.0" layoutY="10.0" maxWidth="-Infinity" minHeight="240.0" minWidth="-Infinity" onMouseClicked="#onCardClick" prefWidth="160.0" spacing="5.0" style="-fx-background-color: rgba(255,255,255,0.05); -fx-border-color: white; -fx-border-radius: 8; -fx-padding: 15;">
+                     <VBox fx:id="adventurer11111" alignment="TOP_CENTER" layoutX="536.0" layoutY="10.0" maxWidth="-Infinity" minHeight="260.0" minWidth="-Infinity" onMouseClicked="#onCardClick" prefWidth="160.0" spacing="5.0" style="-fx-background-color: rgba(255,255,255,0.05); -fx-border-color: white; -fx-border-radius: 8; -fx-padding: 15;">
                         <children>
                            <ImageView fx:id="image11111" fitHeight="100.0" fitWidth="100.0">
                               <image>
@@ -243,27 +243,27 @@
                            </ImageView>
                             <HBox alignment="CENTER" maxWidth="100.0" spacing="10.0" style="-fx-background-color: #ffffff49; -fx-background-radius: 8;" translateY="-10.0">
                               <VBox.margin>
-                                 <Insets bottom="-40.0" left="-40.0" right="-40.0" top="-40.0" />
+                                 <Insets bottom="-20.0" left="-20.0" right="-20.0" top="-32.0" />
                               </VBox.margin>
                               <children>
-                                  <ImageView fitHeight="30.0" fitWidth="30.0" HBox.hgrow="ALWAYS">
+                                  <ImageView fitHeight="30.0" fitWidth="30.0" onMouseClicked="#onAttachedItemClick" HBox.hgrow="ALWAYS">
                                       <image>
                                           <Image url="@../../../../Images/fish.png" />
                                       </image>
                                   </ImageView>
-                                 <ImageView fitHeight="30.0" fitWidth="30.0" layoutX="10.0" layoutY="10.0" HBox.hgrow="ALWAYS">
+                                 <ImageView fitHeight="30.0" fitWidth="30.0" layoutX="10.0" layoutY="10.0" onMouseClicked="#onAttachedItemClick" HBox.hgrow="ALWAYS">
                                     <image>
                                        <Image url="@../../../../Images/fish.png" />
                                     </image>
                                  </ImageView>
-                                 <ImageView fitHeight="30.0" fitWidth="30.0" layoutX="50.0" layoutY="10.0" HBox.hgrow="ALWAYS">
+                                 <ImageView fitHeight="30.0" fitWidth="30.0" layoutX="50.0" layoutY="10.0" onMouseClicked="#onAttachedItemClick" HBox.hgrow="ALWAYS">
                                     <image>
                                        <Image url="@../../../../Images/fish.png" />
                                     </image>
                                  </ImageView>
                               </children>
                            </HBox>
-                           <Label style="-fx-font-size: 18; -fx-font-weight: bold; -fx-underline: true;" textFill="WHITE" />
+                           <Label style="-fx-font-size: 18; -fx-font-weight: bold; -fx-underline: true;" text="NAME" textFill="WHITE" />
                            <Label text="Stamina:" textFill="WHITE" />
                            <Label text="Perception:" textFill="WHITE" />
                            <Label text="Hiring Cost:" textFill="WHITE" />
@@ -294,7 +294,7 @@
                       <Label style="-fx-font-size: 16; -fx-font-weight: bold; -fx-text-fill: #1565c0;" text="Bench" />
                <HBox fx:id="bench" prefHeight="100.0" prefWidth="200.0" spacing="10.0">
                   <children>
-                     <VBox fx:id="adventurer12" alignment="TOP_CENTER" minHeight="240.0" onMouseClicked="#onCardClick" prefWidth="180" spacing="5.0" style="-fx-background-color: rgba(255,255,255,0.05); -fx-border-color: white; -fx-border-radius: 8; -fx-padding: 15;">
+                     <VBox fx:id="adventurer12" alignment="TOP_CENTER" maxWidth="-Infinity" minHeight="260.0" minWidth="-Infinity" onMouseClicked="#onCardClick" prefWidth="160.0" spacing="5.0" style="-fx-background-color: rgba(255,255,255,0.05); -fx-border-color: white; -fx-border-radius: 8; -fx-padding: 15;">
                         <children>
                            <ImageView fx:id="image12" fitHeight="100.0" fitWidth="100.0">
                               <image>
@@ -303,27 +303,27 @@
                            </ImageView>
                             <HBox alignment="CENTER" maxWidth="100.0" spacing="10.0" style="-fx-background-color: #ffffff49; -fx-background-radius: 8;" translateY="-10.0">
                               <VBox.margin>
-                                 <Insets bottom="-40.0" left="-40.0" right="-40.0" top="-40.0" />
+                                 <Insets bottom="-20.0" left="-20.0" right="-20.0" top="-32.0" />
                               </VBox.margin>
                               <children>
-                                  <ImageView fitHeight="30.0" fitWidth="30.0" HBox.hgrow="ALWAYS">
+                                  <ImageView fitHeight="30.0" fitWidth="30.0" onMouseClicked="#onAttachedItemClick" HBox.hgrow="ALWAYS">
                                       <image>
                                           <Image url="@../../../../Images/fish.png" />
                                       </image>
                                   </ImageView>
-                                 <ImageView fitHeight="30.0" fitWidth="30.0" layoutX="10.0" layoutY="10.0" HBox.hgrow="ALWAYS">
+                                 <ImageView fitHeight="30.0" fitWidth="30.0" layoutX="10.0" layoutY="10.0" onMouseClicked="#onAttachedItemClick" HBox.hgrow="ALWAYS">
                                     <image>
                                        <Image url="@../../../../Images/fish.png" />
                                     </image>
                                  </ImageView>
-                                 <ImageView fitHeight="30.0" fitWidth="30.0" layoutX="50.0" layoutY="10.0" HBox.hgrow="ALWAYS">
+                                 <ImageView fitHeight="30.0" fitWidth="30.0" layoutX="50.0" layoutY="10.0" onMouseClicked="#onAttachedItemClick" HBox.hgrow="ALWAYS">
                                     <image>
                                        <Image url="@../../../../Images/fish.png" />
                                     </image>
                                  </ImageView>
                               </children>
                            </HBox>
-                           <Label style="-fx-font-size: 18; -fx-font-weight: bold; -fx-underline: true;" textFill="WHITE" />
+                           <Label style="-fx-font-size: 18; -fx-font-weight: bold; -fx-underline: true;" text="NAME" textFill="WHITE" />
                            <Label text="Stamina:" textFill="WHITE" />
                            <Label text="Perception:" textFill="WHITE" />
                            <Label text="Hiring Cost:" textFill="WHITE" />
@@ -344,7 +344,7 @@
                             </HBox>
                         </children>
                      </VBox>
-                     <VBox fx:id="adventurer112" alignment="TOP_CENTER" minHeight="240.0" onMouseClicked="#onCardClick" prefWidth="180" spacing="5.0" style="-fx-background-color: rgba(255,255,255,0.05); -fx-border-color: white; -fx-border-radius: 8; -fx-padding: 15;">
+                     <VBox fx:id="adventurer112" alignment="TOP_CENTER" maxWidth="-Infinity" minHeight="260.0" minWidth="-Infinity" onMouseClicked="#onCardClick" prefWidth="160.0" spacing="5.0" style="-fx-background-color: rgba(255,255,255,0.05); -fx-border-color: white; -fx-border-radius: 8; -fx-padding: 15;">
                         <children>
                            <ImageView fx:id="image112" fitHeight="100.0" fitWidth="100.0">
                               <image>
@@ -353,27 +353,27 @@
                            </ImageView>
                             <HBox alignment="CENTER" maxWidth="100.0" spacing="10.0" style="-fx-background-color: #ffffff49; -fx-background-radius: 8;" translateY="-10.0">
                               <VBox.margin>
-                                 <Insets bottom="-40.0" left="-40.0" right="-40.0" top="-40.0" />
+                                 <Insets bottom="-20.0" left="-20.0" right="-20.0" top="-32.0" />
                               </VBox.margin>
                               <children>
-                                  <ImageView fitHeight="30.0" fitWidth="30.0" HBox.hgrow="ALWAYS">
+                                  <ImageView fitHeight="30.0" fitWidth="30.0" onMouseClicked="#onAttachedItemClick" HBox.hgrow="ALWAYS">
                                       <image>
                                           <Image url="@../../../../Images/fish.png" />
                                       </image>
                                   </ImageView>
-                                 <ImageView fitHeight="30.0" fitWidth="30.0" layoutX="10.0" layoutY="10.0" HBox.hgrow="ALWAYS">
+                                 <ImageView fitHeight="30.0" fitWidth="30.0" layoutX="10.0" layoutY="10.0" onMouseClicked="#onAttachedItemClick" HBox.hgrow="ALWAYS">
                                     <image>
                                        <Image url="@../../../../Images/fish.png" />
                                     </image>
                                  </ImageView>
-                                 <ImageView fitHeight="30.0" fitWidth="30.0" layoutX="50.0" layoutY="10.0" HBox.hgrow="ALWAYS">
+                                 <ImageView fitHeight="30.0" fitWidth="30.0" layoutX="50.0" layoutY="10.0" onMouseClicked="#onAttachedItemClick" HBox.hgrow="ALWAYS">
                                     <image>
                                        <Image url="@../../../../Images/fish.png" />
                                     </image>
                                  </ImageView>
                               </children>
                            </HBox>
-                           <Label style="-fx-font-size: 18; -fx-font-weight: bold; -fx-underline: true;" textFill="WHITE" />
+                           <Label style="-fx-font-size: 18; -fx-font-weight: bold; -fx-underline: true;" text="NAME" textFill="WHITE" />
                            <Label text="Stamina:" textFill="WHITE" />
                            <Label text="Perception:" textFill="WHITE" />
                            <Label text="Hiring Cost:" textFill="WHITE" />
@@ -394,7 +394,7 @@
                             </HBox>
                         </children>
                      </VBox>
-                     <VBox fx:id="adventurer1112" alignment="TOP_CENTER" minHeight="240.0" onMouseClicked="#onCardClick" prefWidth="180" spacing="5.0" style="-fx-background-color: rgba(255,255,255,0.05); -fx-border-color: white; -fx-border-radius: 8; -fx-padding: 15;">
+                     <VBox fx:id="adventurer1112" alignment="TOP_CENTER" maxWidth="-Infinity" minHeight="260.0" minWidth="-Infinity" onMouseClicked="#onCardClick" prefWidth="160.0" spacing="5.0" style="-fx-background-color: rgba(255,255,255,0.05); -fx-border-color: white; -fx-border-radius: 8; -fx-padding: 15;">
                         <children>
                            <ImageView fx:id="image1112" fitHeight="100.0" fitWidth="100.0">
                               <image>
@@ -403,27 +403,27 @@
                            </ImageView>
                             <HBox alignment="CENTER" maxWidth="100.0" spacing="10.0" style="-fx-background-color: #ffffff49; -fx-background-radius: 8;" translateY="-10.0">
                               <VBox.margin>
-                                 <Insets bottom="-40.0" left="-40.0" right="-40.0" top="-40.0" />
+                                 <Insets bottom="-20.0" left="-20.0" right="-20.0" top="-32.0" />
                               </VBox.margin>
                               <children>
-                                  <ImageView fitHeight="30.0" fitWidth="30.0" HBox.hgrow="ALWAYS">
+                                  <ImageView fitHeight="30.0" fitWidth="30.0" onMouseClicked="#onAttachedItemClick" HBox.hgrow="ALWAYS">
                                       <image>
                                           <Image url="@../../../../Images/fish.png" />
                                       </image>
                                   </ImageView>
-                                 <ImageView fitHeight="30.0" fitWidth="30.0" layoutX="10.0" layoutY="10.0" HBox.hgrow="ALWAYS">
+                                 <ImageView fitHeight="30.0" fitWidth="30.0" layoutX="10.0" layoutY="10.0" onMouseClicked="#onAttachedItemClick" HBox.hgrow="ALWAYS">
                                     <image>
                                        <Image url="@../../../../Images/fish.png" />
                                     </image>
                                  </ImageView>
-                                 <ImageView fitHeight="30.0" fitWidth="30.0" layoutX="50.0" layoutY="10.0" HBox.hgrow="ALWAYS">
+                                 <ImageView fitHeight="30.0" fitWidth="30.0" layoutX="50.0" layoutY="10.0" onMouseClicked="#onAttachedItemClick" HBox.hgrow="ALWAYS">
                                     <image>
                                        <Image url="@../../../../Images/fish.png" />
                                     </image>
                                  </ImageView>
                               </children>
                            </HBox>
-                           <Label style="-fx-font-size: 18; -fx-font-weight: bold; -fx-underline: true;" textFill="WHITE" />
+                           <Label style="-fx-font-size: 18; -fx-font-weight: bold; -fx-underline: true;" text="NAME" textFill="WHITE" />
                            <Label text="Stamina:" textFill="WHITE" />
                            <Label text="Perception:" textFill="WHITE" />
                            <Label text="Hiring Cost:" textFill="WHITE" />
@@ -444,7 +444,7 @@
                             </HBox>
                         </children>
                      </VBox>
-                     <VBox fx:id="adventurer11112" alignment="TOP_CENTER" minHeight="240.0" onMouseClicked="#onCardClick" prefWidth="180" spacing="5.0" style="-fx-background-color: rgba(255,255,255,0.05); -fx-border-color: white; -fx-border-radius: 8; -fx-padding: 15;">
+                     <VBox fx:id="adventurer11112" alignment="TOP_CENTER" maxWidth="-Infinity" minHeight="260.0" minWidth="-Infinity" onMouseClicked="#onCardClick" prefWidth="160.0" spacing="5.0" style="-fx-background-color: rgba(255,255,255,0.05); -fx-border-color: white; -fx-border-radius: 8; -fx-padding: 15;">
                         <children>
                            <ImageView fx:id="image11112" fitHeight="100.0" fitWidth="100.0">
                               <image>
@@ -453,27 +453,27 @@
                            </ImageView>
                             <HBox alignment="CENTER" maxWidth="100.0" spacing="10.0" style="-fx-background-color: #ffffff49; -fx-background-radius: 8;" translateY="-10.0">
                               <VBox.margin>
-                                 <Insets bottom="-40.0" left="-40.0" right="-40.0" top="-40.0" />
+                                 <Insets bottom="-20.0" left="-20.0" right="-20.0" top="-32.0" />
                               </VBox.margin>
                               <children>
-                                  <ImageView fitHeight="30.0" fitWidth="30.0" HBox.hgrow="ALWAYS">
+                                  <ImageView fitHeight="30.0" fitWidth="30.0" onMouseClicked="#onAttachedItemClick" HBox.hgrow="ALWAYS">
                                       <image>
                                           <Image url="@../../../../Images/fish.png" />
                                       </image>
                                   </ImageView>
-                                 <ImageView fitHeight="30.0" fitWidth="30.0" layoutX="10.0" layoutY="10.0" HBox.hgrow="ALWAYS">
+                                 <ImageView fitHeight="30.0" fitWidth="30.0" layoutX="10.0" layoutY="10.0" onMouseClicked="#onAttachedItemClick" HBox.hgrow="ALWAYS">
                                     <image>
                                        <Image url="@../../../../Images/fish.png" />
                                     </image>
                                  </ImageView>
-                                 <ImageView fitHeight="30.0" fitWidth="30.0" layoutX="50.0" layoutY="10.0" HBox.hgrow="ALWAYS">
+                                 <ImageView fitHeight="30.0" fitWidth="30.0" layoutX="50.0" layoutY="10.0" onMouseClicked="#onAttachedItemClick" HBox.hgrow="ALWAYS">
                                     <image>
                                        <Image url="@../../../../Images/fish.png" />
                                     </image>
                                  </ImageView>
                               </children>
                            </HBox>
-                           <Label style="-fx-font-size: 18; -fx-font-weight: bold; -fx-underline: true;" textFill="WHITE" />
+                           <Label style="-fx-font-size: 18; -fx-font-weight: bold; -fx-underline: true;" text="NAME" textFill="WHITE" />
                            <Label text="Stamina:" textFill="WHITE" />
                            <Label text="Perception:" textFill="WHITE" />
                            <Label text="Hiring Cost:" textFill="WHITE" />
@@ -494,7 +494,7 @@
                             </HBox>
                         </children>
                      </VBox>
-                     <VBox fx:id="adventurer111111" alignment="TOP_CENTER" minHeight="240.0" onMouseClicked="#onCardClick" prefWidth="180" spacing="5.0" style="-fx-background-color: rgba(255,255,255,0.05); -fx-border-color: white; -fx-border-radius: 8; -fx-padding: 15;">
+                     <VBox fx:id="adventurer111111" alignment="TOP_CENTER" maxWidth="-Infinity" minHeight="260.0" minWidth="-Infinity" onMouseClicked="#onCardClick" prefWidth="160.0" spacing="5.0" style="-fx-background-color: rgba(255,255,255,0.05); -fx-border-color: white; -fx-border-radius: 8; -fx-padding: 15;">
                         <children>
                            <ImageView fx:id="image111111" fitHeight="100.0" fitWidth="100.0">
                               <image>
@@ -503,27 +503,27 @@
                            </ImageView>
                             <HBox alignment="CENTER" maxWidth="100.0" spacing="10.0" style="-fx-background-color: #ffffff49; -fx-background-radius: 8;" translateY="-10.0">
                               <VBox.margin>
-                                 <Insets bottom="-40.0" left="-40.0" right="-40.0" top="-40.0" />
+                                 <Insets bottom="-20.0" left="-20.0" right="-20.0" top="-32.0" />
                               </VBox.margin>
                               <children>
-                                  <ImageView fitHeight="30.0" fitWidth="30.0" HBox.hgrow="ALWAYS">
+                                  <ImageView fitHeight="30.0" fitWidth="30.0" onMouseClicked="#onAttachedItemClick" HBox.hgrow="ALWAYS">
                                       <image>
                                           <Image url="@../../../../Images/fish.png" />
                                       </image>
                                   </ImageView>
-                                 <ImageView fitHeight="30.0" fitWidth="30.0" layoutX="10.0" layoutY="10.0" HBox.hgrow="ALWAYS">
+                                 <ImageView fitHeight="30.0" fitWidth="30.0" layoutX="10.0" layoutY="10.0" onMouseClicked="#onAttachedItemClick" HBox.hgrow="ALWAYS">
                                     <image>
                                        <Image url="@../../../../Images/fish.png" />
                                     </image>
                                  </ImageView>
-                                 <ImageView fitHeight="30.0" fitWidth="30.0" layoutX="50.0" layoutY="10.0" HBox.hgrow="ALWAYS">
+                                 <ImageView fitHeight="30.0" fitWidth="30.0" layoutX="50.0" layoutY="10.0" onMouseClicked="#onAttachedItemClick" HBox.hgrow="ALWAYS">
                                     <image>
                                        <Image url="@../../../../Images/fish.png" />
                                     </image>
                                  </ImageView>
                               </children>
                            </HBox>
-                           <Label style="-fx-font-size: 18; -fx-font-weight: bold; -fx-underline: true;" textFill="WHITE" />
+                           <Label style="-fx-font-size: 18; -fx-font-weight: bold; -fx-underline: true;" text="NAME" textFill="WHITE" />
                            <Label text="Stamina:" textFill="WHITE" />
                            <Label text="Perception:" textFill="WHITE" />
                            <Label text="Hiring Cost:" textFill="WHITE" />

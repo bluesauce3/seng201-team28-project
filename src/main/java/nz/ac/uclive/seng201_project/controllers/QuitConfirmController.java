@@ -10,6 +10,6 @@ public class QuitConfirmController {
     }
     @FXML
     public void removeQuitConfirm() {
-        SceneManager.hideOverlay();
+        SceneManager.hideAllOverlays();
     }
 }
