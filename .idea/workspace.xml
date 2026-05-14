@@ -4,21 +4,17 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="c2607788-73be-4732-884b-ee960fbeda4f" name="Changes" comment="more expeditions with node backgrounds">
+    <list default="true" id="c2607788-73be-4732-884b-ee960fbeda4f" name="Changes" comment="backgrounds">
       <change beforePath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/file-system.probe" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/file-system.probe" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/GameManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/GameManager.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/abyssal_trench.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/abyssal_trench.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/coral_palace.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/coral_palace.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/deep_migration_route.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/deep_migration_route.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/frozen_reef.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/frozen_reef.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/ghost_ship_graveyard.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/ghost_ship_graveyard.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/kelp_forest.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/kelp_forest.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/old_castle.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/old_castle.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/sunken_market.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/sunken_market.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/sunken_ruins.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/sunken_ruins.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/volcanic_depths.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/volcanic_depths.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/ShopManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/ShopManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/controllers/AdventurersController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/controllers/AdventurersController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/controllers/ExpeditionGameplayController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/controllers/ExpeditionGameplayController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/controllers/HomeScreenController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/controllers/HomeScreenController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/controllers/InventoryController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/controllers/InventoryController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/nz/ac/uclive/seng201_project/adventurers.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/nz/ac/uclive/seng201_project/adventurers.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/nz/ac/uclive/seng201_project/expeditionGameplay.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/nz/ac/uclive/seng201_project/expeditionGameplay.fxml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -234,7 +230,8 @@
       <workItem from="1778549718553" duration="33000" />
       <workItem from="1778553416369" duration="1726000" />
       <workItem from="1778560483150" duration="7008000" />
-      <workItem from="1778640774293" duration="3541000" />
+      <workItem from="1778640774293" duration="4556000" />
+      <workItem from="1778723810360" duration="2248000" />
     </task>
     <task id="LOCAL-00001" summary="Changed to Gradle, fully removed Maven">
       <option name="closed" value="true" />
@@ -436,15 +433,40 @@
       <option name="project" value="LOCAL" />
       <updated>1778563850673</updated>
     </task>
-    <option name="localTasksCounter" value="26" />
+    <task id="LOCAL-00026" summary="better expeditions">
+      <option name="closed" value="true" />
+      <created>1778645717709</created>
+      <option name="number" value="00026" />
+      <option name="presentableId" value="LOCAL-00026" />
+      <option name="project" value="LOCAL" />
+      <updated>1778645717710</updated>
+    </task>
+    <task id="LOCAL-00027" summary="backgrounds">
+      <option name="closed" value="true" />
+      <created>1778646718248</created>
+      <option name="number" value="00027" />
+      <option name="presentableId" value="LOCAL-00027" />
+      <option name="project" value="LOCAL" />
+      <updated>1778646718248</updated>
+    </task>
+    <option name="localTasksCounter" value="28" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Changed to Gradle, fully removed Maven" />
-    <MESSAGE value="Jsons loading properly now" />
     <MESSAGE value="made stuff bigger" />
     <MESSAGE value="made home screen, adventurers all have images" />
     <MESSAGE value="can fully select starting adventurer" />
@@ -468,7 +490,9 @@
     <MESSAGE value="can attach multiple items to an adventurer" />
     <MESSAGE value="can sell adventurers" />
     <MESSAGE value="more expeditions with node backgrounds" />
-    <option name="LAST_COMMIT_MESSAGE" value="more expeditions with node backgrounds" />
+    <MESSAGE value="better expeditions" />
+    <MESSAGE value="backgrounds" />
+    <option name="LAST_COMMIT_MESSAGE" value="backgrounds" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

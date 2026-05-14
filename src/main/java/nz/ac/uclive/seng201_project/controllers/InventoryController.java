@@ -27,11 +27,11 @@ public class InventoryController {
     @FXML
     public void initialize() {
         loadInventoryItems();
-        if (Objects.equals(ShopManager.getInventoryState(), "fromHomeScreen")) {
+        if (Objects.equals(ShopManager.getLastScreen(), "fromHomeScreen")) {
             sellButton.setVisible(true);
             title.setText("\uD83C\uDF92 INVENTORY");
             adventurerImage.setImage(new Image("file:src/main/resources/Images/blank.png"));
-        } else if (Objects.equals(ShopManager.getInventoryState(), "fromAdventurers")) {
+        } else if (Objects.equals(ShopManager.getLastScreen(), "fromAdventurers")) {
             attachButton.setVisible(true);
             sellButton.setVisible(false);
             title.setText("SELECT ITEM FOR " + ShopManager.getSelectedAdventurer().getName().toUpperCase());
@@ -85,25 +85,33 @@ public class InventoryController {
     public void onAttach() {
         Item selected = inventoryListView.getSelectionModel().getSelectedItem();
         if (selected == null) return;
-        if (ShopManager.getInventoryState().equals("fromAdventurers")) {
+        if (ShopManager.getLastScreen().equals("fromAdventurers")) {
             ShopManager.getSelectedAdventurer().setItem(selected);
             GameManager.removeFromInventory(selected);
             onClose();
-        } else if (ShopManager.getInventoryState().equals("fromHomeScreen")) {
+        } else if (ShopManager.getLastScreen().equals("fromHomeScreen")) {
+            ShopManager.setLastScreen("fromInventory");
             ShopManager.setSelectedItem(selected);
             SceneManager.showOverlay("adventurers.fxml");
         }
 
     }
+
     @FXML
     public void onSell() {
         Item selected = inventoryListView.getSelectionModel().getSelectedItem();
+        GameManager.changeCurrency(selected.getCost() / 2);
+        GameManager.removeFromInventory(selected);
+        loadInventoryItems();
+        itemNameLabel.setText("Select an item");
+        itemTypeLabel.setText("");
+        itemImage.setImage(new Image("file:src/main/resources/Images/blank.png"));
     }
 
     @FXML
     public void onClose() {
         SceneManager.hideOverlay();
-        if (ShopManager.getInventoryState().equals("attach")) {
+        if (ShopManager.getLastScreen().equals("fromAdventurers")) {
             SceneManager.showOverlay("adventurers.fxml");
         }
     }

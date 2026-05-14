@@ -1,6 +1,5 @@
 package nz.ac.uclive.seng201_project.controllers;
 
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import nz.ac.uclive.seng201_project.GameManager;
@@ -40,7 +39,7 @@ public class HomeScreenController {
 
     @FXML
     public void onInventory() {
-        ShopManager.setInventoryState("fromHomeScreen");
+        ShopManager.setLastScreen("fromHomeScreen");
         SceneManager.showOverlay("inventory.fxml");
     }
 
@@ -50,7 +49,7 @@ public class HomeScreenController {
     }
 
     public void onAdventurers() {
-        ShopManager.setInventoryState("fromAdventurers");
+        ShopManager.setLastScreen("fromHomeScreen");
         SceneManager.showOverlay("adventurers.fxml");
     }
 }

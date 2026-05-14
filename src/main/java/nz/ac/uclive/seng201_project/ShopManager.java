@@ -18,7 +18,7 @@ public class ShopManager {
     private static ObjectMapper mapper = new ObjectMapper();
     public static final List<Item> allItems;
 
-    private static String inventoryState = null;
+    private static String lastScreen = null;
     private static Adventurer selectedAdventurer;
     private static Item selectedItem;
 
@@ -56,11 +56,11 @@ public class ShopManager {
 
     public static void addShopAdventurerIndex(int adventurerIndex) {shopAdventurerIndexes.add(adventurerIndex);}
 
-    public static void setInventoryState(String inventoryState) {
-        ShopManager.inventoryState = inventoryState;
+    public static void setLastScreen(String lastScreen) {
+        ShopManager.lastScreen = lastScreen;
     }
-    public static String getInventoryState() {
-        return inventoryState;
+    public static String getLastScreen() {
+        return lastScreen;
     }
     public static void setSelectedAdventurer(Adventurer selectedAdventurer) {
         ShopManager.selectedAdventurer = selectedAdventurer;

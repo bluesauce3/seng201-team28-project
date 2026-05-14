@@ -25,7 +25,7 @@ public class AdventurersController {
 
     @FXML
     public void initialize() {
-        boolean hideButtons = ShopManager.getInventoryState().equals("fromHomeScreen");
+        boolean hideButtons = ShopManager.getLastScreen().equals("fromInventory");
         List<Node> activeAdventurerCardNodes = active.getChildren();
         List<Adventurer> activeAdventurers = GameManager.getActiveAdventurers();
         for (int i = 0; i < activeAdventurerCardNodes.size(); i++) {
@@ -54,28 +54,29 @@ public class AdventurersController {
 
     @FXML
     public void onAttach(ActionEvent event) {
-        ShopManager.setInventoryState("fromAdventurers");
         Button button = (Button) event.getSource();
         VBox adventurer = (VBox) button.getParent().getParent();
         Label name = (Label) adventurer.getChildren().get(2);
         Adventurer selectedAdventurer = AdventurerTypes.getAdventurerByName(name.getText().replace("Name: ", ""));
         ShopManager.setSelectedAdventurer(selectedAdventurer);
+        ShopManager.setLastScreen("fromAdventurers");
         SceneManager.showOverlay("inventory.fxml");
     }
     public void onCardClick(MouseEvent event) {
-        if (!Objects.equals(ShopManager.getInventoryState(), "fromHomeScreen")) {return;}
+        if (!Objects.equals(ShopManager.getLastScreen(), "fromInventory")) {return;}
         VBox adventurerVbox = (VBox) event.getSource();
         Label name = (Label) adventurerVbox.getChildren().get(2);
         Adventurer selectedAdventurer = AdventurerTypes.getAdventurerByName(name.getText().replace("Name: ", ""));
         selectedAdventurer.setItem(ShopManager.getSelectedItem());
         GameManager.removeFromInventory(ShopManager.getSelectedItem());
         SceneManager.hideOverlay();
+        SceneManager.showOverlay("inventory.fxml");
     }
 
     @FXML
     public void onClose() {
         SceneManager.hideOverlay();
-        if  (ShopManager.getInventoryState().equals("fromHomeScreen")) {
+        if  (ShopManager.getLastScreen().equals("fromInventory")) {
             SceneManager.showOverlay("inventory.fxml");
         }
     }

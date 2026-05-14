@@ -22,6 +22,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 import javafx.scene.shape.Arc;
+import javafx.scene.text.Font;
 import javafx.scene.transform.Rotate;
 import javafx.util.Duration;
 import nz.ac.uclive.seng201_project.Adventurer;
@@ -163,7 +164,6 @@ public class ExpeditionGameplayController {
 
     private void renderNode(ExpeditionDefinition.ExpeditionNode node) {
         optionsBox.getChildren().clear();
-        System.out.println(node.backgroundImage);
         setBackgroundImage(node.backgroundImage);
         promptLabel.setText(node.text == null ? "" : node.text);
 
@@ -346,6 +346,8 @@ public class ExpeditionGameplayController {
         returnHomeButton.setVisible(true);
         returnHomeButton.setManaged(true);
         resultLabel.setText(summary + " You can now return to the guild.");
+        promptLabel.setFont(new Font(48));
+        promptLabel.setAlignment(Pos.CENTER);
         promptLabel.setText("Expedition Complete");
         GameManager.clearSelectedExpedition();
         refreshAdventurerCards();
