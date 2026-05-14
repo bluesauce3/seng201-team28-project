@@ -59,6 +59,11 @@ public class ShopController {
     public void initialize() {
         updateGoldLabel();
 
+        boolean shouldReplenish = GameManager.shopNeedsReplenishing();
+        if (shouldReplenish) {
+            ShopManager.clearShopStock();
+        }
+
         if (ShopManager.getShopItemIndexes().isEmpty()) {
             while (ShopManager.getShopItemIndexes().size() < 3) {
                 int randInt = rand.nextInt(ShopManager.allItems.size());
@@ -79,6 +84,10 @@ public class ShopController {
                     ShopManager.addShopAdventurerIndex(randInt);
                 }
             }
+        }
+
+        if (shouldReplenish) {
+            GameManager.setShopNeedsReplenishing(false);
         }
 
         List<VBox> adventurerCards = List.of(adventurer1, adventurer2, adventurer3);

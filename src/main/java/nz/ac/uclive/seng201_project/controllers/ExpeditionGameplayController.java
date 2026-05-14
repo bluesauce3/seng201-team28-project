@@ -348,6 +348,7 @@ public class ExpeditionGameplayController {
         resultLabel.setText(summary + " You can now return to the guild.");
         promptLabel.setText("Expedition Complete");
         GameManager.clearSelectedExpedition();
+        GameManager.setShopNeedsReplenishing(true);
         refreshAdventurerCards();
     }
 
