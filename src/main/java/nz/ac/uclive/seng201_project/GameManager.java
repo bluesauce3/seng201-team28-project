@@ -81,9 +81,16 @@ public class GameManager {
     public static List<Adventurer> getActiveAdventurers() {
         return activeAdventurers;
     }
-
     public static List<Adventurer> getAdventurers() {
         return adventurers;
+    }
+
+    public static void swapAdventurer(Adventurer adventurer) {
+        if (getActiveAdventurers().contains(adventurer)) {
+            activeAdventurers.remove(adventurer);
+        }  else {
+            activeAdventurers.add(adventurer);
+        }
     }
 
     public static void addToInventory(Item item) {
@@ -91,10 +98,8 @@ public class GameManager {
     }
 
     public static void removeFromInventory(Item item) {
-        System.out.println("item");
         inventory.remove(item);
     }
-
     public static List<Item> getInventory() {
         return inventory;
     }
@@ -106,7 +111,6 @@ public class GameManager {
     public static void setSelectedExpedition(ExpeditionDefinition expedition) {
         selectedExpedition = expedition;
     }
-
     public static ExpeditionDefinition getSelectedExpedition() {
         return selectedExpedition;
     }
@@ -118,7 +122,6 @@ public class GameManager {
     public static void incrementNumExpeditions() {
         GameManager.numExpeditions++;
     }
-    
     public static boolean shopNeedsReplenishing() {
         return shopNeedsReplenishing;
     }

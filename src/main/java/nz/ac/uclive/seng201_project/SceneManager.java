@@ -38,7 +38,7 @@ public class SceneManager {
     }
 
     /**
-     * Push an overlay on top of the current base view. Safe to call mid-expedition.
+     * Add an overlay on top of the current scene
      */
     public static void showOverlay(String fxml) {
         if (mainContainer.getChildren().size() > 1) {
@@ -56,7 +56,7 @@ public class SceneManager {
     }
 
     /**
-     * Remove the overlay layer, returning to the base view underneath.
+     * Remove the overlay layer, returning to the scene underneath.
      */
     public static void hideOverlay() {
         if (mainContainer.getChildren().size() > 1) {

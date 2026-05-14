@@ -24,7 +24,12 @@ public class AdventurersController {
 
     @FXML
     public void initialize() {
+        loadAdventurerCards();
+    }
+
+    @FXML void loadAdventurerCards() {
         boolean hideButtons = ShopManager.getLastScreen().equals("fromInventory");
+        System.out.println(hideButtons);
         List<Node> activeAdventurerCardNodes = active.getChildren();
         List<Adventurer> activeAdventurers = GameManager.getActiveAdventurers();
         for (int i = 0; i < activeAdventurerCardNodes.size(); i++) {
@@ -65,17 +70,22 @@ public class AdventurersController {
         SceneManager.showOverlay("inventory.fxml");
     }
     public void onCardClick(MouseEvent event) {
-        if (!Objects.equals(ShopManager.getLastScreen(), "fromInventory")) {return;}
         VBox adventurerVbox = (VBox) event.getSource();
         Label name = (Label) adventurerVbox.getChildren().get(2);
+        if (name.getText().isEmpty()) {return;}
         Adventurer selectedAdventurer = findGuildAdventurerByName(name.getText().replace("Name: ", ""));
-        if (selectedAdventurer == null) {
-            return;
+        if (Objects.equals(ShopManager.getLastScreen(), "fromInventory")) {
+            if (selectedAdventurer == null) {
+                return;
+            }
+            selectedAdventurer.setItem(ShopManager.getSelectedItem());
+            GameManager.removeFromInventory(ShopManager.getSelectedItem());
+            SceneManager.hideOverlay();
+            SceneManager.showOverlay("inventory.fxml");
+        } else if (Objects.equals(ShopManager.getLastScreen(), "fromHomeScreen")) {
+            GameManager.swapAdventurer(selectedAdventurer);
+            loadAdventurerCards();
         }
-        selectedAdventurer.setItem(ShopManager.getSelectedItem());
-        GameManager.removeFromInventory(ShopManager.getSelectedItem());
-        SceneManager.hideOverlay();
-        SceneManager.showOverlay("inventory.fxml");
     }
 
     @FXML

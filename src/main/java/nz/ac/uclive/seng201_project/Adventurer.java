@@ -126,6 +126,7 @@ public class Adventurer {
         List<Node> children = adventurer.getChildren();
         ImageView adventurerImage = (ImageView) children.getFirst();
         HBox itemImages = (HBox) children.get(1);
+        children.getLast().setVisible(true);
         //format the adventurer card
         String cardColor = typeMap.get(type).get("color");
         adventurer.setStyle(
@@ -181,9 +182,16 @@ public class Adventurer {
                 stats.get("Perception"),
                 stats.get("Hiring Cost"),
                 stats.get("Pay"));
+        List<String> statNames = List.of(
+                "",
+                "Stamina: ",
+                "Perception: ",
+                "Hiring Cost: ",
+                "Pay: "
+        );
         for (int j=0; j<statLabels.size(); j++) {
             Label stat = (Label) statLabels.get(j);
-            stat.setText(stat.getText() + statValues.get(j).toString());
+            stat.setText(statNames.get(j) + statValues.get(j).toString());
         }
     }
 
