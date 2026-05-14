@@ -58,9 +58,8 @@ public class ShopController {
     @FXML
     public void initialize() {
         updateGoldLabel();
-
         boolean shouldReplenish = GameManager.shopNeedsReplenishing();
-        if (shouldReplenish) {
+        if (GameManager.shopNeedsReplenishing()) {
             ShopManager.clearShopStock();
         }
 
@@ -86,7 +85,7 @@ public class ShopController {
             }
         }
 
-        if (shouldReplenish) {
+        if (GameManager.shopNeedsReplenishing()) {
             GameManager.setShopNeedsReplenishing(false);
         }
 
@@ -219,7 +218,15 @@ public class ShopController {
         if (adventurerIndex >= AdventurerTypes.types.size()) {
             return;
         }
-        Adventurer adventurer = AdventurerTypes.types.get(adventurerIndex);
+        Adventurer template = AdventurerTypes.types.get(adventurerIndex);
+        Adventurer adventurer = new Adventurer(
+                template.getName(),
+                template.getType(),
+                template.getStat("Stamina").doubleValue(),
+                template.getStat("Perception").doubleValue(),
+                template.getStat("Hiring Cost").intValue(),
+                template.getStat("Pay").intValue()
+        );
 
         int cost = (int) adventurer.getStat("Hiring Cost");
 
