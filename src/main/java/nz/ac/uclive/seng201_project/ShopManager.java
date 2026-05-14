@@ -22,6 +22,8 @@ public class ShopManager {
     private static Adventurer selectedAdventurer;
     private static Item selectedItem;
 
+    private static String inventoryState;
+
     private static Adventurer adventurerToAttachTo;
 
     static {
@@ -63,6 +65,7 @@ public class ShopManager {
 
     public static void setInventoryState(String inventoryState) {
         ShopManager.inventoryState = inventoryState;
+    }
 
     public static void setLastScreen(String lastScreen) {
         ShopManager.lastScreen = lastScreen;
