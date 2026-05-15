@@ -147,10 +147,28 @@ public class ExpeditionSelectionController {
         if (selectedExpedition == null) {
             statusLabel.setText("Select a contract first.");
             return;
+        }else if (!applyExpeditionPay(selectedExpedition)){
+            statusLabel.setText("Not enough currency to start this expedition. Try selling some items/adventurers, transferring adventurers to the bench, or picking a different expedition.");
+            return;
         }
-
         GameManager.setSelectedExpedition(selectedExpedition);
         SceneManager.switchView("expeditionGameplay.fxml");
+    }
+
+    private boolean applyExpeditionPay(ExpeditionDefinition currentExpedition) {
+        if (currentExpedition == null) {
+            return false;
+        }
+        double payMultiplier = currentExpedition.payMultiplier <= 0 ? 1.0 : currentExpedition.payMultiplier;
+        int basePay = GameManager.getActiveAdventurers().stream()
+                .mapToInt(a -> a.getStat("Pay").intValue())
+                .sum();
+        int totalPay = (int) Math.ceil(basePay * payMultiplier);
+        if (GameManager.getCurrency() < totalPay) {
+            return false;
+        }
+        GameManager.changeCurrency(-totalPay);
+        return true;
     }
 
     @FXML
