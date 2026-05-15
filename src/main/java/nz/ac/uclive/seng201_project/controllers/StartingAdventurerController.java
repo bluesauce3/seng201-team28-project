@@ -47,7 +47,11 @@ public class StartingAdventurerController {
 
     @FXML
     private void selectClicked() {
-        GameManager.addAdventurerToGuild(selectedAdventurer);
+        if (selectedAdventurer == null) {
+            return;
+        }
+        GameManager.addAdventurerToGuild(new Adventurer(selectedAdventurer));
+        HomeScreenManager.addPurchase(selectedAdventurer.getName());
         SceneManager.switchView("homeScreen.fxml");
     }
 

@@ -1,7 +1,5 @@
 package nz.ac.uclive.seng201_project.controllers;
 
-import java.util.Objects;
-
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -29,19 +27,20 @@ public class DiffSelectionController {
      * Swap between selected difficulty based on toggleButton presses
      * @param event event.getSource().getId() used to id button which was pressed
      */
+    @FXML
     public void selectDifficulty(ActionEvent event) {
-        String buttonID = ((Button) event.getSource()).getId();
-        if (Objects.equals(buttonID, "easyButton")) {
+        Button clickedButton = (Button) event.getSource();
+        if (clickedButton == easyButton) {
             GameManager.setDifficulty(Difficulty.EASY);
             easyButton.setStyle("-fx-background-color: DarkGray");
             normalButton.setStyle("-fx-background-color: LightGray");
             hardButton.setStyle("-fx-background-color: LightGray");
-        } else if (Objects.equals(buttonID, "normalButton")) {
+        } else if (clickedButton == normalButton) {
             GameManager.setDifficulty(Difficulty.MEDIUM);
             easyButton.setStyle("-fx-background-color: LightGray");
             normalButton.setStyle("-fx-background-color: DarkGray");
             hardButton.setStyle("-fx-background-color: LightGray");
-        } else if (Objects.equals(buttonID, "hardButton")) {
+        } else if (clickedButton == hardButton) {
             GameManager.setDifficulty(Difficulty.HARD);
             easyButton.setStyle("-fx-background-color: LightGray");
             normalButton.setStyle("-fx-background-color: LightGray");
@@ -49,31 +48,48 @@ public class DiffSelectionController {
         }
     }
 
+    @FXML
     public void initialize() {
+        // Default to Medium so the user can always continue even without an explicit click.
+        GameManager.setDifficulty(Difficulty.MEDIUM);
+        easyButton.setStyle("-fx-background-color: LightGray");
+        normalButton.setStyle("-fx-background-color: DarkGray");
+        hardButton.setStyle("-fx-background-color: LightGray");
+        errorText.setVisible(false);
+
         numExpeditionsSlider.skinProperty().addListener((obs, oldSkin, newSkin) -> {
             if (newSkin != null) {
                 StackPane thumb = (StackPane) numExpeditionsSlider.lookup(".thumb");
+                if (thumb == null) {
+                    return;
+                }
                 Label valueLabel = new Label();
                 valueLabel.setStyle("-fx-text-fill: midnightblue; -fx-font-size: 24px; -fx-font-weight: bold;");
                 thumb.setMinWidth(55);
                 thumb.setPrefWidth(55);
                 thumb.setMinHeight(35);
                 valueLabel.textProperty().bind(numExpeditionsSlider.valueProperty().asString("%.0f"));
-                thumb.getChildren().add(valueLabel); // Add label to thumb
+                thumb.getChildren().add(valueLabel);
             }
         });
     }
 
+    @FXML
     public void proceed() {
-        if (GameManager.getDifficulty() != null) {
-            switch (GameManager.getDifficulty()) {
-                case EASY -> GameManager.setCurrency(EASYSTARTINGCURRENCY);
-                case MEDIUM -> GameManager.setCurrency(MEDIUMSTARTINGCURRENCY);
-                case HARD -> GameManager.setCurrency(HARDSTARTINGCURRENCY);
-            }
-            SceneManager.switchView("startingAdventurer.fxml");
-        } else {
-            errorText.setVisible(true);
+        // Persist expedition count selected on this screen.
+        GameManager.setNumExpeditions((int) Math.round(numExpeditionsSlider.getValue()));
+
+        Difficulty difficulty = GameManager.getDifficulty();
+        if (difficulty == null) {
+            difficulty = Difficulty.MEDIUM;
+            GameManager.setDifficulty(difficulty);
         }
+
+        switch (difficulty) {
+            case EASY -> GameManager.setCurrency(EASYSTARTINGCURRENCY);
+            case MEDIUM -> GameManager.setCurrency(MEDIUMSTARTINGCURRENCY);
+            case HARD -> GameManager.setCurrency(HARDSTARTINGCURRENCY);
+        }
+        SceneManager.switchView("startingAdventurer.fxml");
     }
 }

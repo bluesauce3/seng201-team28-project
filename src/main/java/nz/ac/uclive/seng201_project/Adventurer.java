@@ -77,6 +77,17 @@ public class Adventurer {
         );
     }
 
+    public Adventurer(Adventurer other) {
+        this(
+                other.name,
+                other.type,
+                other.stats.get("Stamina").doubleValue(),
+                other.stats.get("Perception").doubleValue(),
+                other.stats.get("Hiring Cost").intValue(),
+                other.stats.get("Pay").intValue()
+        );
+    }
+
     public void setItem(Item item) {
         if (item == null) {
             return;
