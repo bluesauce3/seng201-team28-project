@@ -8,16 +8,19 @@ import javafx.fxml.FXML;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.effect.BlurType;
-import javafx.scene.effect.DropShadow;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
-import javafx.scene.paint.Color;
-import nz.ac.uclive.seng201_project.*;
+import nz.ac.uclive.seng201_project.Adventurer;
+import nz.ac.uclive.seng201_project.GameManager;
+import nz.ac.uclive.seng201_project.HomeScreenManager;
+import nz.ac.uclive.seng201_project.Item;
+import nz.ac.uclive.seng201_project.SceneManager;
 
 public class AdventurersController {
+    @FXML
+    private Label goldLabel;
     @FXML
     private HBox active;
     @FXML
@@ -27,7 +30,12 @@ public class AdventurersController {
 
     @FXML
     public void initialize() {
+        refreshGoldLabel();
         loadAdventurerCards();
+    }
+
+    private void refreshGoldLabel() {
+        goldLabel.setText("Gold: " + GameManager.getCurrency());
     }
 
     @FXML void loadAdventurerCards() {
@@ -159,6 +167,7 @@ public class AdventurersController {
             return;
         }
         GameManager.sellAdventurerFromGuild(adventurer);
+        refreshGoldLabel();
         Adventurer.setBlankAdventurerCard(adventurerVbox);
     }
 

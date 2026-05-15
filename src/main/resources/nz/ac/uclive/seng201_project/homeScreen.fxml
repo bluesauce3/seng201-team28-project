@@ -16,6 +16,7 @@
             <Label fx:id="guildTitleLabel" alignment="CENTER" style="-fx-font-size: 36; -fx-font-weight: bold; -fx-text-fill: #ffd700;" text="⚔ ADVENTURE GUILD ⚔" />
             <Separator prefWidth="300" style="-fx-border-color: #ffd700; -fx-border-width: 2;" />
             <Label alignment="CENTER" style="-fx-font-size: 14; -fx-text-fill: #e0e0e0;" text="Welcome back, adventurer!" />
+            <Label fx:id="goldLabel" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #ffd700;" text="Gold: 0" />
         </VBox>
 
         <!-- Spacer -->
@@ -32,7 +33,7 @@
         <!-- Spacer -->
         <Region VBox.vgrow="ALWAYS" />
 
-    </VBox>
+     </VBox>
    <Button mnemonicParsing="false" onAction="#quitConfirm" style="-fx-background-color: linear-gradient(to bottom, brown, darkred); -fx-cursor: hand;" text="EXIT" textFill="WHITE" translateX="-10.0" translateY="10.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
       <font>
          <Font name="System Bold" size="12.0" />

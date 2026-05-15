@@ -62,6 +62,7 @@ public class ExpeditionGameplayController {
 
     private ExpeditionDefinition.ExpeditionOption pendingOption;
     private ExpeditionDefinition.ExpeditionOutcome pendingOutcome;
+    private Adventurer pendingActingAdventurer;
     private double pendingChance;
     private int pendingRoll;
 
@@ -212,7 +213,7 @@ public class ExpeditionGameplayController {
         }
 
         if (option.baseSuccessChance < 0) {
-            applyOutcome(option, option.success, false, 0, 0);
+            applyOutcome(option, option.success, actingAdventurer, false, 0, 0);
             return;
         }
 
@@ -227,6 +228,7 @@ public class ExpeditionGameplayController {
 
         pendingOption = option;
         pendingOutcome = outcome;
+        pendingActingAdventurer = actingAdventurer;
         pendingChance = chance;
         pendingRoll = roll;
 
@@ -279,11 +281,11 @@ public class ExpeditionGameplayController {
     private void applyOutcome(
             ExpeditionDefinition.ExpeditionOption option,
             ExpeditionDefinition.ExpeditionOutcome outcome,
+            Adventurer actingAdventurer,
             boolean rolled,
             double chance,
             int roll
     ) {
-        Adventurer actingAdventurer = selectedAdventurer;
         if (outcome == null) {
             outcome = new ExpeditionDefinition.ExpeditionOutcome();
         }
@@ -470,6 +472,7 @@ public class ExpeditionGameplayController {
         awaitingContinue = false;
         pendingOption = null;
         pendingOutcome = null;
+        pendingActingAdventurer = null;
         pendingChance = 0;
         pendingRoll = 0;
     }
@@ -604,10 +607,18 @@ public class ExpeditionGameplayController {
         continueRollButton.setVisible(false);
         continueRollButton.setManaged(false);
 
-        applyOutcome(pendingOption, pendingOutcome, true, pendingChance, pendingRoll);
+        applyOutcome(
+            pendingOption,
+            pendingOutcome,
+            pendingActingAdventurer,
+            true,
+            pendingChance,
+            pendingRoll
+        );
 
         pendingOption = null;
         pendingOutcome = null;
+        pendingActingAdventurer = null;
         pendingChance = 0;
         pendingRoll = 0;
     }

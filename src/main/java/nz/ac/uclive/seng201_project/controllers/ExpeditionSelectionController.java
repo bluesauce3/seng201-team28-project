@@ -20,6 +20,7 @@ public class ExpeditionSelectionController {
     @FXML private VBox expeditionCard1;
     @FXML private VBox expeditionCard2;
     @FXML private VBox expeditionCard3;
+    @FXML private Label goldLabel;
     @FXML private Label statusLabel;
     @FXML private Button startButton;
 
@@ -31,11 +32,16 @@ public class ExpeditionSelectionController {
     @FXML
     public void initialize() {
         expeditionCards = List.of(expeditionCard1, expeditionCard2, expeditionCard3);
+        refreshCurrencyLabel();
         loadExpeditionOffers();
         resetCardBorders();
         if (selectedExpedition == null) {
             statusLabel.setText("Pick one contract. You cannot leave until it ends.");
         }
+    }
+
+    private void refreshCurrencyLabel() {
+        goldLabel.setText("Gold: " + GameManager.getCurrency());
     }
 
     private void loadExpeditionOffers() {
@@ -151,6 +157,7 @@ public class ExpeditionSelectionController {
             statusLabel.setText("Not enough currency to start this expedition. Try selling some items/adventurers, transferring adventurers to the bench, or picking a different expedition.");
             return;
         }
+        refreshCurrencyLabel();
         GameManager.setSelectedExpedition(selectedExpedition);
         SceneManager.switchView("expeditionGameplay.fxml");
     }

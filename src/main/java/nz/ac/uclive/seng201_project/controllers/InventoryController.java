@@ -9,15 +9,16 @@ import javafx.scene.control.ListView;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import nz.ac.uclive.seng201_project.GameManager;
+import nz.ac.uclive.seng201_project.HomeScreenManager;
 import nz.ac.uclive.seng201_project.Item;
 import nz.ac.uclive.seng201_project.SceneManager;
-import nz.ac.uclive.seng201_project.HomeScreenManager;
 
 public class InventoryController {
 
     @FXML private ListView<Item> inventoryListView;
     @FXML private Label itemNameLabel;
     @FXML private Label itemTypeLabel;
+    @FXML private Label goldLabel;
     @FXML private Button attachButton;
     @FXML private Button sellButton;
     @FXML private Label title;
@@ -26,6 +27,7 @@ public class InventoryController {
 
     @FXML
     public void initialize() {
+        refreshGoldLabel();
         loadInventoryItems();
         if (Objects.equals(HomeScreenManager.getLastScreen(), "fromHomeScreen")) {
             sellButton.setVisible(true);
@@ -39,6 +41,10 @@ public class InventoryController {
         } else {
             System.err.println("no inventory state!!!");
         }
+    }
+
+    private void refreshGoldLabel() {
+        goldLabel.setText("Gold: " + GameManager.getCurrency());
     }
 
     private void loadInventoryItems() {
@@ -100,9 +106,13 @@ public class InventoryController {
     @FXML
     public void onSell() {
         Item selected = inventoryListView.getSelectionModel().getSelectedItem();
+        if (selected == null) {
+            return;
+        }
         GameManager.changeCurrency(selected.getCost() / 2);
         GameManager.removeFromInventory(selected);
         loadInventoryItems();
+        refreshGoldLabel();
         itemNameLabel.setText("Select an item");
         itemTypeLabel.setText("");
         itemImage.setImage(new Image("file:src/main/resources/Images/blank.png"));
