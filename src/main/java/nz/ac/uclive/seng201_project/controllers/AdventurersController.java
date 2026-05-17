@@ -25,7 +25,8 @@ public class AdventurersController {
     private HBox active;
     @FXML
     private HBox bench;
-    private boolean itemClicked;
+    private boolean itemAlreadyClicked = false;
+    private boolean itemJustClicked = false;
     private String itemClickedName;
 
     @FXML
@@ -81,8 +82,7 @@ public class AdventurersController {
     }
     @FXML
     public void onAttachedItemClick(MouseEvent event) {
-        HomeScreenManager.setLastScreen("fromAdventurers");
-        itemClicked = true;
+        itemJustClicked = true;
         ImageView itemImage =  (ImageView) event.getSource();
         String url = itemImage.getImage().getUrl();
         if (url.equals("file:src/main/resources/Images/blank.png")) {return;}
@@ -92,6 +92,8 @@ public class AdventurersController {
     }
 
     public void onCardClick(MouseEvent event) {
+        System.out.println("item just clicked: " + itemJustClicked);
+        System.out.println("item already clicked: " + itemAlreadyClicked);
         VBox adventurerVbox = (VBox) event.getSource();
         Label name = (Label) adventurerVbox.getChildren().get(2);
         if (name.getText().isEmpty()) {return;}
@@ -99,7 +101,7 @@ public class AdventurersController {
 
         // if item clicked, figure out which of the adventurers items it was
         // doesn't swap the adventurer like it normally does
-        if (itemClicked) {
+        if (itemJustClicked) {
             Item clickedItem = null;
             List<Item> thisCardItems = selectedAdventurer.getItems();
             int itemIndex = 505;
@@ -111,42 +113,56 @@ public class AdventurersController {
                     itemIndex = i;
                 }
             }
-            System.out.println(HomeScreenManager.getSelectedAttachedItemIndex());
-            if (HomeScreenManager.getSelectedAttachedItemIndex() == 404) { // 404 denotes error i.e. no index
-                HomeScreenManager.setSelectedAttachedItemIndex(itemIndex);
-                HomeScreenManager.setSelectedAttachedItemAdventurer(selectedAdventurer);
-                Adventurer.setSelectedEffect(adventurerVbox, itemIndex);
-            } else {
+            if (itemAlreadyClicked) {
+                // swap items between adventurers
                 Adventurer.resetEffects(adventurerVbox);
                 Item temp_item = HomeScreenManager
                         .getSelectedAttachedItemAdventurer()
                         .getItems()
                         .get(HomeScreenManager.getSelectedAttachedItemIndex());
-                System.out.println(temp_item.getName());
-                System.out.println(selectedAdventurer.getItems().get(itemIndex).getName());
                 HomeScreenManager.getSelectedAttachedItemAdventurer()
                         .setItem(clickedItem, HomeScreenManager.getSelectedAttachedItemIndex());
                 selectedAdventurer
                         .setItem(temp_item, itemIndex);
                 HomeScreenManager.setSelectedAttachedItemIndex(404);
                 loadAdventurerCards();
+                itemAlreadyClicked = false;
+            } else if (!itemAlreadyClicked) {
+                // select item
+                HomeScreenManager.setSelectedAttachedItemIndex(itemIndex);
+                HomeScreenManager.setSelectedAttachedItemAdventurer(selectedAdventurer);
+                Adventurer.setSelectedEffect(adventurerVbox, itemIndex);
+                itemAlreadyClicked = true;
             }
-            itemClicked = false;
+            itemJustClicked = false;
+        } else if (!itemJustClicked) {
+            if (itemAlreadyClicked) {
+                // swap that item to this adventurer
+                Item removedItem = HomeScreenManager.getSelectedAttachedItemAdventurer().removeItem(HomeScreenManager.getSelectedAttachedItemIndex());
+                selectedAdventurer.setItem(removedItem);
+                itemAlreadyClicked = false;
+            } else if (!itemAlreadyClicked) {
+                // toggle/select adventurer based on screen use
+                if (Objects.equals(HomeScreenManager.getLastScreen(), "fromInventory")) {
+                    if (selectedAdventurer == null) {
+                        return;
+                    }
+                    selectedAdventurer.setItem(HomeScreenManager.getSelectedItem());
+                    GameManager.removeFromInventory(HomeScreenManager.getSelectedItem());
+                    SceneManager.hideAllOverlays();
+                    SceneManager.showOverlay("inventory.fxml");
+                    HomeScreenManager.setLastScreen("fromHomeScreen");
+                } else if (Objects.equals(HomeScreenManager.getLastScreen(), "fromHomeScreen")) {
+                    GameManager.swapAdventurer(selectedAdventurer);
+                    loadAdventurerCards();
+                }
+            }
+            Adventurer.resetEffects(adventurerVbox);
+            HomeScreenManager.setSelectedAttachedItemIndex(404);
+            loadAdventurerCards();
             return;
         }
 
-        if (Objects.equals(HomeScreenManager.getLastScreen(), "fromInventory")) {
-            if (selectedAdventurer == null) {
-                return;
-            }
-            selectedAdventurer.setItem(HomeScreenManager.getSelectedItem());
-            GameManager.removeFromInventory(HomeScreenManager.getSelectedItem());
-            SceneManager.hideAllOverlays();
-            SceneManager.showOverlay("inventory.fxml");
-        } else if (Objects.equals(HomeScreenManager.getLastScreen(), "fromHomeScreen")) {
-            GameManager.swapAdventurer(selectedAdventurer);
-            loadAdventurerCards();
-        }
     }
 
     @FXML

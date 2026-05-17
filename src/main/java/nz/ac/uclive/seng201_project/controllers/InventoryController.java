@@ -29,6 +29,7 @@ public class InventoryController {
     public void initialize() {
         refreshGoldLabel();
         loadInventoryItems();
+        System.out.println(HomeScreenManager.getLastScreen());
         if (Objects.equals(HomeScreenManager.getLastScreen(), "fromHomeScreen")) {
             sellButton.setVisible(true);
             title.setText("\uD83C\uDF92 INVENTORY");
