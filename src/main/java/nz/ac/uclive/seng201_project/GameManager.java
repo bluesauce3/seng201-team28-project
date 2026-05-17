@@ -67,7 +67,7 @@ public class GameManager {
         if (!getAdventurers().contains(adventurer)) {
             throw new Error("Adventurer isnt in guild G");
         }
-        changeCurrency((int) Math.floor(adventurer.getStat("Hiring Cost").doubleValue() * 0.5));
+        changeCurrency((int) Math.floor(adventurer.getStat("Hiring Cost") * 0.5));
         for (int i=0; i<3; i++) {
             Item item = adventurer.removeItem(i) ;
             if (item != null) {

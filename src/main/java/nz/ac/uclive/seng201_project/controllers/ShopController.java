@@ -221,10 +221,10 @@ public class ShopController {
         Adventurer adventurer = new Adventurer(
                 template.getName(),
                 template.getType(),
-                template.getStat("Stamina").doubleValue(),
-                template.getStat("Perception").doubleValue(),
-                template.getStat("Hiring Cost").intValue(),
-                template.getStat("Pay").intValue()
+                template.getStat("Stamina"),
+                template.getStat("Perception"),
+                template.getStat("Hiring Cost"),
+                template.getStat("Pay")
         );
 
         int cost = (int) adventurer.getStat("Hiring Cost");

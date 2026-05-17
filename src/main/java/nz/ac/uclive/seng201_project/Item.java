@@ -51,21 +51,21 @@ public class Item {
 
                 adventurer.setStat(
                         currentStat,
-                        adventurer.getStat(currentStat).doubleValue() + currentEffect
+                        adventurer.getStat(currentStat) + currentEffect
                 );
 
             } else if (Objects.equals(currentOperation, "-")) {
 
                 adventurer.setStat(
                         currentStat,
-                        adventurer.getStat(currentStat).doubleValue() - currentEffect
+                        adventurer.getStat(currentStat) - currentEffect
                 );
 
             } else if (Objects.equals(currentOperation, "*")) {
 
                 adventurer.setStat(
                         currentStat,
-                        adventurer.getStat(currentStat).doubleValue() * currentEffect
+                        adventurer.getStat(currentStat) * currentEffect
                 );
             }
         }
@@ -86,21 +86,21 @@ public class Item {
 
                 adventurer.setStat(
                         currentStat,
-                        adventurer.getStat(currentStat).doubleValue() - currentEffect
+                        adventurer.getStat(currentStat) - currentEffect
                 );
 
             } else if (Objects.equals(currentOperation, "-")) {
 
                 adventurer.setStat(
                         currentStat,
-                        adventurer.getStat(currentStat).doubleValue() + currentEffect
+                        adventurer.getStat(currentStat) + currentEffect
                 );
 
             } else if (Objects.equals(currentOperation, "*")) {
 
                 adventurer.setStat(
                         currentStat,
-                        adventurer.getStat(currentStat).doubleValue() / currentEffect
+                        adventurer.getStat(currentStat) / currentEffect
                 );
             }
         }

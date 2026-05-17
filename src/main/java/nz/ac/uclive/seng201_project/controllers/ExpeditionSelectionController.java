@@ -11,10 +11,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.VBox;
-import nz.ac.uclive.seng201_project.ExpeditionDefinition;
-import nz.ac.uclive.seng201_project.ExpeditionLoader;
-import nz.ac.uclive.seng201_project.GameManager;
-import nz.ac.uclive.seng201_project.SceneManager;
+import nz.ac.uclive.seng201_project.*;
 
 public class ExpeditionSelectionController {
     @FXML private VBox expeditionCard1;
@@ -154,7 +151,9 @@ public class ExpeditionSelectionController {
             statusLabel.setText("Select a contract first.");
             return;
         }else if (!applyExpeditionPay(selectedExpedition)){
-            statusLabel.setText("Not enough currency to start this expedition. Try selling some items/adventurers, transferring adventurers to the bench, or picking a different expedition.");
+            double requiredGold = GameManager.getActiveAdventurers()
+                            .stream().mapToDouble(adventurer -> (double) adventurer.getStat("Pay")).sum();
+            statusLabel.setText("Not enough currency to start this expedition. (Require " + String.format("%.0f", requiredGold) + " gold) Try selling some items/adventurers, transferring adventurers to the bench, or picking a different expedition.");
             return;
         }
         refreshCurrencyLabel();
@@ -167,9 +166,9 @@ public class ExpeditionSelectionController {
             return false;
         }
         double payMultiplier = currentExpedition.payMultiplier <= 0 ? 1.0 : currentExpedition.payMultiplier;
-        int basePay = GameManager.getActiveAdventurers().stream()
-                .mapToInt(a -> a.getStat("Pay").intValue())
-                .sum();
+        int basePay = Math.round((float) GameManager.getActiveAdventurers().stream()
+                .mapToDouble(a -> a.getStat("Pay"))
+                .sum());
         int totalPay = (int) Math.ceil(basePay * payMultiplier);
         if (GameManager.getCurrency() < totalPay) {
             return false;

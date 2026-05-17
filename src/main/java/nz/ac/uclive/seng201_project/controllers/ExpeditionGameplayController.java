@@ -108,7 +108,7 @@ public class ExpeditionGameplayController {
         adventurerStamina.clear();
         for (Adventurer adventurer : GameManager.getActiveAdventurers()) {
             party.add(adventurer);
-            adventurerStamina.put(adventurer, adventurer.getStat("Stamina").doubleValue());
+            adventurerStamina.put(adventurer, adventurer.getStat("Stamina"));
         }
         selectedAdventurer = party.stream().filter(this::isUsable).findFirst().orElse(null);
         refreshAdventurerCards();
@@ -155,9 +155,9 @@ public class ExpeditionGameplayController {
             return;
         }
         double payMultiplier = currentExpedition.payMultiplier <= 0 ? 1.0 : currentExpedition.payMultiplier;
-        int basePay = GameManager.getActiveAdventurers().stream()
-                .mapToInt(a -> a.getStat("Pay").intValue())
-                .sum();
+        int basePay = Math.round((float) GameManager.getActiveAdventurers().stream()
+                .mapToDouble(a -> a.getStat("Pay"))
+                .sum());
         int totalPay = (int) Math.ceil(basePay * payMultiplier);
         GameManager.changeCurrency(-totalPay);
         resultLabel.setText("Expedition wages paid: -" + totalPay + " gold.");
@@ -242,7 +242,7 @@ public class ExpeditionGameplayController {
     }
 
     private double calculateChance(ExpeditionDefinition.ExpeditionOption option, Adventurer adventurer) {
-        double statValue = adventurer.getStat(option.stat).doubleValue();
+        double statValue = adventurer.getStat(option.stat);
         double chance = option.baseSuccessChance + (statValue * option.statWeight);
         chance = Math.max(option.minChance, chance);
         chance = Math.min(option.maxChance, chance);

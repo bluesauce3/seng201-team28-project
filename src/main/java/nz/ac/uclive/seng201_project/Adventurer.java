@@ -33,7 +33,7 @@ public class Adventurer {
      * time they join the 'team', this cost is waived for the starting adventurers).
      * @Pay How much an adventurer must be paid per expedition.
      */
-    private final Map<String, Number> stats = new HashMap<String, Number>();
+    private final Map<String, Double> stats = new HashMap<String, Double>();
     /**
      * Item currently attached to adventurer - if no item attached, return null
      */
@@ -51,7 +51,7 @@ public class Adventurer {
             )
     );
 
-    public Adventurer(String name, String type, double stamina, double perception, int hiringCost, int pay) {
+    public Adventurer(String name, String type, double stamina, double perception, double hiringCost, double pay) {
         this.name = name;
         this.type = type;
 
@@ -81,10 +81,10 @@ public class Adventurer {
         this(
                 other.name,
                 other.type,
-                other.stats.get("Stamina").doubleValue(),
-                other.stats.get("Perception").doubleValue(),
-                other.stats.get("Hiring Cost").intValue(),
-                other.stats.get("Pay").intValue()
+                other.stats.get("Stamina"),
+                other.stats.get("Perception"),
+                other.stats.get("Hiring Cost"),
+                other.stats.get("Pay")
         );
     }
 
@@ -130,12 +130,12 @@ public class Adventurer {
         return item;
     }
 
-    public Number getStat(String stat) {
+    public double getStat(String stat) {
         return stats.get(stat);
     }
 
-    public void setStat(String stat, Number newValue) {
-        stats.replace(stat, newValue);
+    public void setStat(String stat, double newValue) {
+        stats.replace(stat, (double) newValue);
     }
 
     public void setAdventurerCard(VBox adventurer) {
