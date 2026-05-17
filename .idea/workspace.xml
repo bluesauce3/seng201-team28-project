@@ -4,16 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="c2607788-73be-4732-884b-ee960fbeda4f" name="Changes" comment="can swap items on adventurer and between adventurers">
-      <change beforePath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gradle/file-system.probe" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/file-system.probe" afterDir="false" />
+    <list default="true" id="c2607788-73be-4732-884b-ee960fbeda4f" name="Changes" comment="can swap items good now">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/GameManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/GameManager.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/controllers/AdventurersController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/controllers/AdventurersController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/controllers/AttachedItemSelectionController.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/controllers/InventoryController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/controllers/InventoryController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/controllers/MainController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/controllers/MainController.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/resources/nz/ac/uclive/seng201_project/adventurers.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/nz/ac/uclive/seng201_project/adventurers.fxml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/nz/ac/uclive/seng201_project/attachedItemSelection.fxml" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -233,7 +228,7 @@
       <workItem from="1778723810360" duration="2684000" />
       <workItem from="1778726806090" duration="10392000" />
       <workItem from="1778742585679" duration="11781000" />
-      <workItem from="1778890838715" duration="10848000" />
+      <workItem from="1778890838715" duration="11403000" />
     </task>
     <task id="LOCAL-00001" summary="Changed to Gradle, fully removed Maven">
       <option name="closed" value="true" />
@@ -491,7 +486,15 @@
       <option name="project" value="LOCAL" />
       <updated>1778757424475</updated>
     </task>
-    <option name="localTasksCounter" value="33" />
+    <task id="LOCAL-00033" summary="can swap items good now">
+      <option name="closed" value="true" />
+      <created>1778988862098</created>
+      <option name="number" value="00033" />
+      <option name="presentableId" value="LOCAL-00033" />
+      <option name="project" value="LOCAL" />
+      <updated>1778988862098</updated>
+    </task>
+    <option name="localTasksCounter" value="34" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -509,7 +512,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="neptune fixed" />
     <MESSAGE value="diffselection working good now, and looks good" />
     <MESSAGE value="images have smaller size, load faster" />
     <MESSAGE value="selected adventurers go to guild and display in active and bench" />
@@ -534,7 +536,8 @@
     <MESSAGE value="can swap adventurers between active and bench" />
     <MESSAGE value="item popup implemented" />
     <MESSAGE value="can swap items on adventurer and between adventurers" />
-    <option name="LAST_COMMIT_MESSAGE" value="can swap items on adventurer and between adventurers" />
+    <MESSAGE value="can swap items good now" />
+    <option name="LAST_COMMIT_MESSAGE" value="can swap items good now" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

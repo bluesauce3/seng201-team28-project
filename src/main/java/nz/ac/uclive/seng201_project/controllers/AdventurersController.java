@@ -25,6 +25,10 @@ public class AdventurersController {
     private HBox active;
     @FXML
     private HBox bench;
+
+    @FXML
+    private Button removeItemButton;
+
     private boolean itemAlreadyClicked = false;
     private boolean itemJustClicked = false;
     private String itemClickedName;
@@ -83,6 +87,7 @@ public class AdventurersController {
     @FXML
     public void onAttachedItemClick(MouseEvent event) {
         itemJustClicked = true;
+        removeItemButton.setVisible(true);
         ImageView itemImage =  (ImageView) event.getSource();
         String url = itemImage.getImage().getUrl();
         if (url.equals("file:src/main/resources/Images/blank.png")) {return;}
@@ -126,12 +131,14 @@ public class AdventurersController {
                         .setItem(temp_item, itemIndex);
                 HomeScreenManager.setSelectedAttachedItemIndex(404);
                 loadAdventurerCards();
+                removeItemButton.setVisible(false);
                 itemAlreadyClicked = false;
             } else if (!itemAlreadyClicked) {
                 // select item
                 HomeScreenManager.setSelectedAttachedItemIndex(itemIndex);
                 HomeScreenManager.setSelectedAttachedItemAdventurer(selectedAdventurer);
                 Adventurer.setSelectedEffect(adventurerVbox, itemIndex);
+                removeItemButton.setVisible(true);
                 itemAlreadyClicked = true;
             }
             itemJustClicked = false;
@@ -140,6 +147,7 @@ public class AdventurersController {
                 // swap that item to this adventurer
                 Item removedItem = HomeScreenManager.getSelectedAttachedItemAdventurer().removeItem(HomeScreenManager.getSelectedAttachedItemIndex());
                 selectedAdventurer.setItem(removedItem);
+                removeItemButton.setVisible(false);
                 itemAlreadyClicked = false;
             } else if (!itemAlreadyClicked) {
                 // toggle/select adventurer based on screen use
@@ -194,4 +202,13 @@ public class AdventurersController {
                 .orElse(null);
     }
 
+    @FXML
+    public void onRemoveItem(ActionEvent event) {
+        Item removedItem = HomeScreenManager.getSelectedAttachedItemAdventurer().removeItem(HomeScreenManager.getSelectedAttachedItemIndex());
+        GameManager.addItemToInventory(removedItem);
+        loadAdventurerCards();
+        removeItemButton.setVisible(false);
+        itemAlreadyClicked = false;
+        itemJustClicked = false;
+    }
 }

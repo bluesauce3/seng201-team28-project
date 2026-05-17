@@ -93,10 +93,6 @@ public class GameManager {
         }
     }
 
-    public static void addToInventory(Item item) {
-        inventory.add(item);
-    }
-
     public static void removeFromInventory(Item item) {
         inventory.remove(item);
     }
