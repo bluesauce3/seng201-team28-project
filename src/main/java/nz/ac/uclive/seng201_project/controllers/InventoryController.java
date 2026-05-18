@@ -29,7 +29,6 @@ public class InventoryController {
     public void initialize() {
         refreshGoldLabel();
         loadInventoryItems();
-        System.out.println(HomeScreenManager.getLastScreen());
         if (Objects.equals(HomeScreenManager.getLastScreen(), "fromHomeScreen")) {
             sellButton.setVisible(true);
             title.setText("\uD83C\uDF92 INVENTORY");
@@ -72,6 +71,12 @@ public class InventoryController {
         itemImage.setImage(new Image("file:src/main/resources/Images/" + selected.getName().toLowerCase().replaceAll(" ", "") + ".png"));
     }
 
+    private void setBlankItemDetails() {
+        itemNameLabel.setText("Select an item");
+        itemTypeLabel.setText("");
+        itemImage.setImage(new Image("file:src/main/resources/Images/blank.png"));
+    }
+
     @FXML
     public void onUse() {
         Item selected = inventoryListView.getSelectionModel().getSelectedItem();
@@ -95,7 +100,13 @@ public class InventoryController {
         if (HomeScreenManager.getLastScreen().equals("fromAdventurers")) {
             HomeScreenManager.getSelectedAdventurer().setItem(selected);
             GameManager.removeFromInventory(selected);
-            onClose();
+            if (GameManager.getInventory().isEmpty()) {
+                HomeScreenManager.setLastScreen("fromHomeScreen");
+                SceneManager.showOverlay("adventurers.fxml");
+            } else {
+                loadInventoryItems();
+                setBlankItemDetails();
+            }
         } else if (HomeScreenManager.getLastScreen().equals("fromHomeScreen")) {
             HomeScreenManager.setLastScreen("fromInventory");
             HomeScreenManager.setSelectedItem(selected);

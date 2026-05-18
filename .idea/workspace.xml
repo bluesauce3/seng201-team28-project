@@ -4,15 +4,13 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="c2607788-73be-4732-884b-ee960fbeda4f" name="Changes" comment="can swap items good now">
+    <list default="true" id="c2607788-73be-4732-884b-ee960fbeda4f" name="Changes" comment="adventurer stats are all double now">
       <change beforePath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/Adventurer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/Adventurer.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/GameManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/GameManager.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/Item.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/Item.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/controllers/ExpeditionGameplayController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/controllers/ExpeditionGameplayController.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/controllers/ExpeditionSelectionController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/controllers/ExpeditionSelectionController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/controllers/ShopController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/controllers/ShopController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/controllers/InventoryController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/controllers/InventoryController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/nz/ac/uclive/seng201_project/expeditionSelection.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/nz/ac/uclive/seng201_project/expeditionSelection.fxml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -498,7 +496,15 @@
       <option name="project" value="LOCAL" />
       <updated>1778988862098</updated>
     </task>
-    <option name="localTasksCounter" value="34" />
+    <task id="LOCAL-00034" summary="adventurer stats are all double now">
+      <option name="closed" value="true" />
+      <created>1779061298255</created>
+      <option name="number" value="00034" />
+      <option name="presentableId" value="LOCAL-00034" />
+      <option name="project" value="LOCAL" />
+      <updated>1779061298255</updated>
+    </task>
+    <option name="localTasksCounter" value="35" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -516,7 +522,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="diffselection working good now, and looks good" />
     <MESSAGE value="images have smaller size, load faster" />
     <MESSAGE value="selected adventurers go to guild and display in active and bench" />
     <MESSAGE value="can buy items in shop now with visuals" />
@@ -541,7 +546,8 @@
     <MESSAGE value="item popup implemented" />
     <MESSAGE value="can swap items on adventurer and between adventurers" />
     <MESSAGE value="can swap items good now" />
-    <option name="LAST_COMMIT_MESSAGE" value="can swap items good now" />
+    <MESSAGE value="adventurer stats are all double now" />
+    <option name="LAST_COMMIT_MESSAGE" value="adventurer stats are all double now" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

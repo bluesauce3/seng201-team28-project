@@ -130,7 +130,6 @@ public class ExpeditionGameplayController {
         currentExpedition = expedition;
         expeditionLocked = true;
         expeditionEnded = false;
-        applyExpeditionPay();
         setBackgroundImage(expedition.backgroundImage);
 
         expeditionNameLabel.setText(expedition.name);

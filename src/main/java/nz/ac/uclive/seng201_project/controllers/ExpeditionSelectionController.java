@@ -18,6 +18,7 @@ public class ExpeditionSelectionController {
     @FXML private VBox expeditionCard2;
     @FXML private VBox expeditionCard3;
     @FXML private Label goldLabel;
+    @FXML private Label adventurerPayLabel;
     @FXML private Label statusLabel;
     @FXML private Button startButton;
 
@@ -32,6 +33,7 @@ public class ExpeditionSelectionController {
         refreshCurrencyLabel();
         loadExpeditionOffers();
         resetCardBorders();
+        adventurerPayLabel.setText("Base Adventurer Pay: " + getBaseAdventurerPay());
         if (selectedExpedition == null) {
             statusLabel.setText("Pick one contract. You cannot leave until it ends.");
         }
@@ -151,9 +153,7 @@ public class ExpeditionSelectionController {
             statusLabel.setText("Select a contract first.");
             return;
         }else if (!applyExpeditionPay(selectedExpedition)){
-            double requiredGold = GameManager.getActiveAdventurers()
-                            .stream().mapToDouble(adventurer -> (double) adventurer.getStat("Pay")).sum();
-            statusLabel.setText("Not enough currency to start this expedition. (Require " + String.format("%.0f", requiredGold) + " gold) Try selling some items/adventurers, transferring adventurers to the bench, or picking a different expedition.");
+            statusLabel.setText("Not enough currency to start this expedition. Try selling some items/adventurers, transferring adventurers to the bench, or picking a different expedition.");
             return;
         }
         refreshCurrencyLabel();
@@ -166,15 +166,20 @@ public class ExpeditionSelectionController {
             return false;
         }
         double payMultiplier = currentExpedition.payMultiplier <= 0 ? 1.0 : currentExpedition.payMultiplier;
-        int basePay = Math.round((float) GameManager.getActiveAdventurers().stream()
-                .mapToDouble(a -> a.getStat("Pay"))
-                .sum());
+        int basePay = getBaseAdventurerPay();
         int totalPay = (int) Math.ceil(basePay * payMultiplier);
         if (GameManager.getCurrency() < totalPay) {
             return false;
         }
         GameManager.changeCurrency(-totalPay);
         return true;
+    }
+
+    public int getBaseAdventurerPay() {
+        System.out.println(GameManager.getActiveAdventurers());
+        return Math.round((float) GameManager.getActiveAdventurers().stream()
+                .mapToDouble(a -> a.getStat("Pay"))
+                .sum());
     }
 
     @FXML
