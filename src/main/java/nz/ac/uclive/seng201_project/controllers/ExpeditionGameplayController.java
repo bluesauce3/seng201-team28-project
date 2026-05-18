@@ -374,6 +374,7 @@ public class ExpeditionGameplayController {
         promptLabel.setText("Expedition Complete");
         GameManager.clearSelectedExpedition();
         GameManager.setShopNeedsReplenishing(true);
+        GameManager.setExpeditionOffersNeedRefresh(true);
         HomeScreenManager.addRemovedBackToPurchasable();
         refreshAdventurerCards();
     }

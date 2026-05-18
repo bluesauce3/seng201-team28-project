@@ -11,7 +11,10 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.VBox;
-import nz.ac.uclive.seng201_project.*;
+import nz.ac.uclive.seng201_project.ExpeditionDefinition;
+import nz.ac.uclive.seng201_project.ExpeditionLoader;
+import nz.ac.uclive.seng201_project.GameManager;
+import nz.ac.uclive.seng201_project.SceneManager;
 
 public class ExpeditionSelectionController {
     @FXML private VBox expeditionCard1;
@@ -31,12 +34,21 @@ public class ExpeditionSelectionController {
     public void initialize() {
         expeditionCards = List.of(expeditionCard1, expeditionCard2, expeditionCard3);
         refreshCurrencyLabel();
-        loadExpeditionOffers();
-        resetCardBorders();
+        loadOrReuseExpeditionOffers();
         adventurerPayLabel.setText("Base Adventurer Pay: " + getBaseAdventurerPay());
         if (selectedExpedition == null) {
             statusLabel.setText("Pick one contract. You cannot leave until it ends.");
         }
+    }
+
+    private void loadOrReuseExpeditionOffers() {
+        List<ExpeditionDefinition> cachedOffers = GameManager.getCachedExpeditionOffers();
+        if (!GameManager.expeditionOffersNeedRefresh() && !cachedOffers.isEmpty()) {
+            offeredExpeditions = cachedOffers;
+            showOfferedExpeditions();
+            return;
+        }
+        loadExpeditionOffers();
     }
 
     private void refreshCurrencyLabel() {
@@ -53,8 +65,13 @@ public class ExpeditionSelectionController {
 
         List<ExpeditionDefinition> pool = new ArrayList<>(allExpeditions);
         Collections.shuffle(pool, random);
-        offeredExpeditions = pool.subList(0, Math.min(3, pool.size()));
+        offeredExpeditions = new ArrayList<>(pool.subList(0, Math.min(3, pool.size())));
+        GameManager.setCachedExpeditionOffers(offeredExpeditions);
+        GameManager.setExpeditionOffersNeedRefresh(false);
+        showOfferedExpeditions();
+    }
 
+    private void showOfferedExpeditions() {
         for (int i = 0; i < expeditionCards.size(); i++) {
             VBox card = expeditionCards.get(i);
             if (i < offeredExpeditions.size()) {

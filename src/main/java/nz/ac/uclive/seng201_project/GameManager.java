@@ -15,7 +15,9 @@ public class GameManager {
     private static GameState gameState;
     private static String guildName;
     private static boolean shopNeedsReplenishing = true;
+    private static boolean expeditionOffersNeedRefresh = true;
     private static ExpeditionDefinition selectedExpedition;
+    private static List<ExpeditionDefinition> cachedExpeditionOffers = new ArrayList<>();
     private static final List<Adventurer> adventurers = new ArrayList<>();
     private static final List<Adventurer> activeAdventurers = new ArrayList<>();
     private static final List<Item> inventory = new ArrayList<>();
@@ -128,6 +130,22 @@ public class GameManager {
 
     public static void setShopNeedsReplenishing(boolean value) {
         shopNeedsReplenishing = value;
+    }
+
+    public static boolean expeditionOffersNeedRefresh() {
+        return expeditionOffersNeedRefresh;
+    }
+
+    public static void setExpeditionOffersNeedRefresh(boolean value) {
+        expeditionOffersNeedRefresh = value;
+    }
+
+    public static List<ExpeditionDefinition> getCachedExpeditionOffers() {
+        return new ArrayList<>(cachedExpeditionOffers);
+    }
+
+    public static void setCachedExpeditionOffers(List<ExpeditionDefinition> offers) {
+        cachedExpeditionOffers = offers == null ? new ArrayList<>() : new ArrayList<>(offers);
     }
 
 }
