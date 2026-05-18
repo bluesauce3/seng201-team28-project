@@ -9,8 +9,8 @@
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.TilePane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Arc?>
 <?import javafx.scene.shape.Circle?>
@@ -25,84 +25,74 @@
             </image>
         </ImageView>
 
-        <VBox spacing="12.0" style="-fx-background-color: rgba(0, 0, 0, 0.50); -fx-background-radius: 12; -fx-padding: 14; -fx-border-color: #6ec6ff; -fx-border-radius: 12;" AnchorPane.bottomAnchor="12.0" AnchorPane.leftAnchor="12.0" AnchorPane.rightAnchor="12.0" AnchorPane.topAnchor="12.0">
+        <VBox maxHeight="350.0" minHeight="350.0" prefHeight="350.0" spacing="10.0" style="-fx-background-color: rgb(32, 32, 32); -fx-background-radius: 12; -fx-padding: 12; -fx-border-color: #6ec6ff; -fx-border-radius: 12;" AnchorPane.bottomAnchor="12.0" AnchorPane.leftAnchor="12.0" AnchorPane.rightAnchor="12.0">
             <children>
-                <HBox alignment="CENTER_LEFT" spacing="16.0">
+                <HBox prefHeight="190.0" spacing="16.0" VBox.vgrow="ALWAYS">
                     <children>
-                        <Label fx:id="expeditionNameLabel" text="Expedition" textFill="WHITE">
-                            <font>
-                                <Font name="System Bold" size="24.0" />
-                            </font>
-                        </Label>
-                        <Region HBox.hgrow="ALWAYS" />
-                        <Button fx:id="returnHomeButton" managed="false" mnemonicParsing="false" onAction="#onReturnHome" prefHeight="36.0" text="Return to Guild" visible="false" />
-                        <Label fx:id="goldLabel" text="Gold: 0" textFill="#ffd166">
-                     <font>
-                        <Font name="System Bold" size="24.0" />
-                     </font></Label>
-                    </children>
-                </HBox>
+                        <VBox prefWidth="300.0" spacing="8.0">
+                            <children>
+                                <Label text="Adventurers" textFill="WHITE">
+                                    <font>
+                                        <Font name="System Bold" size="16.0" />
+                                    </font>
+                                </Label>
+                                <ScrollPane fitToWidth="true" prefHeight="250.0" style="-fx-background: #163247; -fx-background-color: #163247; -fx-background-radius: 8; -fx-border-color: #2f5b7a; -fx-border-radius: 8;" VBox.vgrow="ALWAYS">
+                                    <content>
+                                        <VBox fx:id="adventurerCardsBox" spacing="6.0" style="-fx-padding: 6; -fx-background-color: #163247;" />
+                                    </content>
+                                </ScrollPane>
+                            </children>
+                        </VBox>
 
-                <Label fx:id="expeditionDescLabel" text="Expedition details." textFill="#d4e6f8" wrapText="true" />
-
-                <Label fx:id="promptLabel" text="Prompt" textFill="WHITE" wrapText="true" VBox.vgrow="ALWAYS">
-                    <font>
-                        <Font size="18.0" />
-                    </font>
-                    <padding>
-                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
-                    </padding>
-                </Label>
-
-                <HBox spacing="16.0" VBox.vgrow="ALWAYS">
-                    <children>
                         <VBox spacing="10.0" HBox.hgrow="ALWAYS">
                             <children>
-                                <Label text="Choices" textFill="WHITE">
+                                <Label fx:id="promptLabel" text="Prompt" textFill="WHITE" wrapText="true">
                                     <font>
                                         <Font name="System Bold" size="18.0" />
                                     </font>
+                                    <padding>
+                                        <Insets bottom="6.0" left="4.0" right="4.0" top="2.0" />
+                                    </padding>
                                 </Label>
-                                <ScrollPane fitToWidth="true" prefHeight="240.0" VBox.vgrow="ALWAYS">
-                                    <content>
-                                        <VBox fx:id="optionsBox" spacing="8.0" style="-fx-padding: 6;" />
-                                    </content>
-                                </ScrollPane>
+                                <TilePane fx:id="optionsGrid" hgap="10.0" prefColumns="2" prefHeight="210.0" prefTileHeight="95.0" prefTileWidth="360.0" style="-fx-padding: 4;" vgap="10.0" VBox.vgrow="ALWAYS" />
                                 <Label fx:id="resultLabel" text="Results appear here." textFill="#fff2a8" wrapText="true" />
-                            </children>
-                        </VBox>
-
-                        <VBox fx:id="wheelPanel" alignment="TOP_CENTER" managed="false" prefWidth="220.0" spacing="8.0" style="-fx-background-color: rgba(255,255,255,0.08); -fx-padding: 10; -fx-background-radius: 8; -fx-border-color: #d8f3dc; -fx-border-radius: 8;" visible="false">
-                            <children>
-                                <Label text="Success Wheel" textFill="WHITE" />
-                                <StackPane alignment="CENTER" prefHeight="180.0" prefWidth="180.0">
-                                    <children>
-                                        <Group fx:id="chanceRingGroup">
-                                            <children>
-                                                <Arc fx:id="successArc" fill="TRANSPARENT" length="-180.0" radiusX="62.0" radiusY="62.0" startAngle="90.0" stroke="#00d24a" strokeLineCap="BUTT" strokeWidth="18.0" />
-                                                <Arc fx:id="failureArc" fill="TRANSPARENT" length="-180.0" radiusX="62.0" radiusY="62.0" startAngle="-90.0" stroke="#ff0000" strokeLineCap="BUTT" strokeWidth="18.0" />
-                                            </children>
-                                        </Group>
-                                        <Circle fill="TRANSPARENT" radius="62.0" stroke="#dff3ff00" strokeWidth="2.0" />
-                                        <Polygon fill="#ffd166" points="0,-75,-12,-60,12,-60" stroke="#fff3c9" strokeWidth="1.0" />
-                                    </children>
-                                </StackPane>
-                                <Label fx:id="chanceLabel" text="Chance: -" textFill="#dff3ff" />
-                                <Label fx:id="rollLabel" text="Roll: -" textFill="#ffd166" />
-                                <Button fx:id="continueRollButton" managed="false" mnemonicParsing="false" onAction="#onContinueAfterRoll" text="Continue" visible="false" />
+                                <Button fx:id="returnHomeButton" managed="false" mnemonicParsing="false" onAction="#onReturnHome" prefHeight="36.0" text="Return to Guild" visible="false" />
                             </children>
                         </VBox>
                     </children>
                 </HBox>
-
-                <Label text="Adventurers" textFill="WHITE">
-                    <font>
-                        <Font name="System Bold" size="16.0" />
-                    </font>
-                </Label>
-
-                <HBox fx:id="adventurerCardsBox" alignment="CENTER_LEFT" prefHeight="190.0" spacing="10.0" style="-fx-padding: 6; -fx-background-color: rgba(255,255,255,0.04); -fx-background-radius: 8;" />
             </children>
         </VBox>
+
+        <StackPane fx:id="wheelOverlay" managed="false" style="-fx-background-color: rgba(0,0,0,0.35);" visible="false" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+            <children>
+                <VBox fx:id="wheelPanel" alignment="TOP_CENTER" maxHeight="360.0" maxWidth="210.0" minHeight="360.0" minWidth="210.0" prefHeight="360.0" prefWidth="210.0" spacing="8.0" style="-fx-background-color: rgba(0,0,0,0.85); -fx-padding: 14; -fx-background-radius: 12; -fx-border-color: #d8f3dc; -fx-border-radius: 12;">
+                    <children>
+                        <Label text="Success Wheel" textFill="WHITE" />
+                        <StackPane alignment="CENTER" prefHeight="150.0" prefWidth="150.0">
+                            <children>
+                                <Group fx:id="chanceRingGroup">
+                                    <children>
+                                        <Arc fx:id="successArc" fill="TRANSPARENT" length="-180.0" radiusX="62.0" radiusY="62.0" startAngle="90.0" stroke="#00d24a" strokeLineCap="BUTT" strokeWidth="18.0" />
+                                        <Arc fx:id="failureArc" fill="TRANSPARENT" length="-180.0" radiusX="62.0" radiusY="62.0" startAngle="-90.0" stroke="#ff0000" strokeLineCap="BUTT" strokeWidth="18.0" />
+                                    </children>
+                                </Group>
+                                <Circle fill="TRANSPARENT" radius="62.0" stroke="#dff3ff00" strokeWidth="2.0" />
+                                <Polygon fill="#ffd166" points="0,-75,-12,-60,12,-60" stroke="#fff3c9" strokeWidth="1.0" />
+                            </children>
+                        </StackPane>
+                        <Label fx:id="chanceLabel" text="Chance: -" textFill="#dff3ff" />
+                        <Label fx:id="rollLabel" text="Roll: -" textFill="#ffd166" />
+                        <Button fx:id="continueRollButton" mnemonicParsing="false" onAction="#onContinueAfterRoll" text="Continue" visible="false" />
+                    </children>
+                </VBox>
+            </children>
+        </StackPane>
+
+                <Label fx:id="goldLabel" text="Gold: 0" textFill="#ffd166" AnchorPane.rightAnchor="20.0" AnchorPane.topAnchor="20.0">
+         <font>
+            <Font name="System Bold" size="24.0" />
+         </font>
+      </Label>
     </children>
 </AnchorPane>

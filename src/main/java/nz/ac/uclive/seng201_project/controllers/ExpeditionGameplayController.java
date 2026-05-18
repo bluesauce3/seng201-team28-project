@@ -20,25 +20,29 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
+import javafx.scene.layout.StackPane;
+import javafx.scene.layout.TilePane;
 import javafx.scene.layout.VBox;
 import javafx.scene.shape.Arc;
 import javafx.scene.text.Font;
 import javafx.scene.transform.Rotate;
 import javafx.util.Duration;
-import nz.ac.uclive.seng201_project.*;
+import nz.ac.uclive.seng201_project.Adventurer;
+import nz.ac.uclive.seng201_project.ExpeditionDefinition;
+import nz.ac.uclive.seng201_project.GameManager;
+import nz.ac.uclive.seng201_project.HomeScreenManager;
+import nz.ac.uclive.seng201_project.SceneManager;
 
 public class ExpeditionGameplayController {
     @FXML private ImageView backgroundImageView;
-    @FXML private Label expeditionNameLabel;
-    @FXML private Label expeditionDescLabel;
     @FXML private Label goldLabel;
     @FXML private Label chanceLabel;
     @FXML private Label rollLabel;
     @FXML private Label promptLabel;
     @FXML private Label resultLabel;
-    @FXML private VBox optionsBox;
-    @FXML private HBox adventurerCardsBox;
-    @FXML private VBox wheelPanel;
+    @FXML private TilePane optionsGrid;
+    @FXML private VBox adventurerCardsBox;
+    @FXML private StackPane wheelOverlay;
     @FXML private Button continueRollButton;
     @FXML private Button returnHomeButton;
     @FXML private Group chanceRingGroup;
@@ -66,18 +70,18 @@ public class ExpeditionGameplayController {
     @FXML
     public void initialize() {
         bindBackgroundToParent();
+        configureOptionsGridSizing();
         loadParty();
         refreshCurrencyLabel();
 
-        expeditionNameLabel.setText("Expedition");
-        expeditionDescLabel.setText("Preparing contract details...");
         promptLabel.setText("Preparing expedition...");
         resultLabel.setText("Your whole active party goes on the expedition.");
         resetSpinUi();
         continueRollButton.setVisible(false);
-        continueRollButton.setManaged(false);
         returnHomeButton.setVisible(false);
         returnHomeButton.setManaged(false);
+        wheelOverlay.setVisible(false);
+        wheelOverlay.setManaged(false);
 
         ExpeditionDefinition selectedExpedition = GameManager.getSelectedExpedition();
         if (selectedExpedition == null) {
@@ -90,6 +94,25 @@ public class ExpeditionGameplayController {
         }
 
         startExpedition(selectedExpedition);
+    }
+
+    private void configureOptionsGridSizing() {
+        optionsGrid.widthProperty().addListener((obs, oldWidth, newWidth) -> updateOptionTileWidth());
+        updateOptionTileWidth();
+    }
+
+    private void updateOptionTileWidth() {
+        double contentWidth = optionsGrid.getWidth() - 8;
+        if (contentWidth <= 0) {
+            return;
+        }
+
+        int columns = Math.max(1, optionsGrid.getPrefColumns());
+        double totalGap = optionsGrid.getHgap() * (columns - 1);
+        double tileWidth = (contentWidth - totalGap) / columns;
+        if (tileWidth > 0) {
+            optionsGrid.setPrefTileWidth(tileWidth);
+        }
     }
 
     private void bindBackgroundToParent() {
@@ -129,8 +152,6 @@ public class ExpeditionGameplayController {
         expeditionEnded = false;
         setBackgroundImage(expedition.backgroundImage);
 
-        expeditionNameLabel.setText(expedition.name);
-        expeditionDescLabel.setText(expedition.description == null ? "" : expedition.description);
         promptLabel.setText(expedition.introText == null ? "" : expedition.introText);
         resultLabel.setText("Contract accepted. You are committed until this expedition ends.");
 
@@ -139,7 +160,7 @@ public class ExpeditionGameplayController {
 
         currentNode = expedition.getNode(expedition.startNodeId);
         if (currentNode == null) {
-            optionsBox.getChildren().clear();
+            optionsGrid.getChildren().clear();
             resultLabel.setText("Expedition data error: start node not found.");
             return;
         }
@@ -160,7 +181,7 @@ public class ExpeditionGameplayController {
     }
 
     private void renderNode(ExpeditionDefinition.ExpeditionNode node) {
-        optionsBox.getChildren().clear();
+        optionsGrid.getChildren().clear();
         setBackgroundImage(node.backgroundImage);
         promptLabel.setText(node.text == null ? "" : node.text);
 
@@ -174,7 +195,7 @@ public class ExpeditionGameplayController {
         resultLabel.setText("Choose an option and click an adventurer card below to set who acts.");
 
         for (ExpeditionDefinition.ExpeditionOption option : node.options) {
-            optionsBox.getChildren().add(buildOptionRow(option));
+            optionsGrid.getChildren().add(buildOptionRow(option));
         }
     }
 
@@ -218,8 +239,8 @@ public class ExpeditionGameplayController {
         boolean success = roll <= chance;
         ExpeditionDefinition.ExpeditionOutcome outcome = success ? option.success : option.failure;
 
-        wheelPanel.setVisible(true);
-        wheelPanel.setManaged(true);
+        wheelOverlay.setVisible(true);
+        wheelOverlay.setManaged(true);
         updateChanceRing(chance);
 
         pendingOption = option;
@@ -268,7 +289,7 @@ public class ExpeditionGameplayController {
         chanceRingGroup.getTransforms().clear();
         chanceRingGroup.getTransforms().add(rotationPivot);
         
-        RotateTransition rotateTransition = new RotateTransition(Duration.seconds(1.6), chanceRingGroup);
+        RotateTransition rotateTransition = new RotateTransition(Duration.seconds(3.2), chanceRingGroup);
         rotateTransition.setByAngle(spinRotation);
         rotateTransition.setOnFinished(event -> onComplete.run());
         rotateTransition.play();
@@ -343,7 +364,7 @@ public class ExpeditionGameplayController {
 
     private void endExpedition(String summary) {
         expeditionEnded = true;
-        optionsBox.getChildren().clear();
+        optionsGrid.getChildren().clear();
         resetSpinUi();
         returnHomeButton.setVisible(true);
         returnHomeButton.setManaged(true);
@@ -378,6 +399,8 @@ public class ExpeditionGameplayController {
     private HBox buildOptionRow(ExpeditionDefinition.ExpeditionOption option) {
         HBox row = new HBox(10);
         row.setAlignment(Pos.CENTER_LEFT);
+        row.setMinHeight(95);
+        row.setPrefHeight(95);
         row.setMaxWidth(Double.MAX_VALUE);
         row.setStyle("-fx-background-color: linear-gradient(to bottom, #8b4513, #5b2c0d);"
                 + "-fx-background-radius: 8;"
@@ -391,8 +414,8 @@ public class ExpeditionGameplayController {
         HBox.setHgrow(optionText, Priority.ALWAYS);
 
         VBox detailsBox = new VBox(4);
-        detailsBox.setPrefWidth(225);
-        detailsBox.setMaxWidth(225);
+        detailsBox.setPrefWidth(210);
+        detailsBox.setMaxWidth(210);
         detailsBox.setStyle("-fx-background-color: rgba(255,255,255,0.12); -fx-background-radius: 8; -fx-padding: 6;");
 
         String chanceText;
@@ -460,10 +483,9 @@ public class ExpeditionGameplayController {
     }
 
     private void resetSpinUi() {
-        wheelPanel.setVisible(false);
-        wheelPanel.setManaged(false);
+        wheelOverlay.setVisible(false);
+        wheelOverlay.setManaged(false);
         continueRollButton.setVisible(false);
-        continueRollButton.setManaged(false);
         chanceLabel.setText("Chance: -");
         rollLabel.setText("Roll: -");
         awaitingContinue = false;
@@ -489,33 +511,34 @@ public class ExpeditionGameplayController {
             boolean exhausted = currentStamina <= 0.0001;
             boolean selected = adventurer == selectedAdventurer;
 
-            VBox card = new VBox(4);
-            card.setPrefWidth(170);
+                HBox card = new HBox(10);
+                card.setAlignment(Pos.CENTER_LEFT);
+                card.setPrefWidth(280);
             card.setStyle(cardStyle(selected, exhausted));
 
             ImageView portrait = new ImageView(loadAdventurerImage(adventurer));
-            portrait.setFitHeight(70);
-            portrait.setFitWidth(70);
+                portrait.setFitHeight(52);
+                portrait.setFitWidth(52);
             portrait.setPreserveRatio(true);
 
+                VBox textColumn = new VBox(3);
+
             Label name = new Label(adventurer.getName());
-            name.setStyle("-fx-text-fill: white; -fx-font-size: 14; -fx-font-weight: bold;");
+                name.setStyle("-fx-text-fill: white; -fx-font-size: 13; -fx-font-weight: bold;");
 
-            Label type = new Label("Type: " + adventurer.getType());
-            type.setStyle("-fx-text-fill: #d6e5fa; -fx-font-size: 12;");
+                Label typeAndPerception = new Label("Type: " + adventurer.getType()
+                    + "  |  Perception: " + adventurer.getStat("Perception"));
+                typeAndPerception.setStyle("-fx-text-fill: #d6e5fa; -fx-font-size: 11;");
 
-            Label perception = new Label("Perception: " + adventurer.getStat("Perception"));
-            perception.setStyle("-fx-text-fill: #d6e5fa; -fx-font-size: 12;");
-
-            Label baseStamina = new Label("Base Stamina: " + adventurer.getStat("Stamina"));
-            baseStamina.setStyle("-fx-text-fill: #d6e5fa; -fx-font-size: 12;");
-
-            Label stamina = new Label("Current Stamina: " + String.format("%.1f", currentStamina));
+                Label stamina = new Label("Stamina: " + String.format("%.1f", currentStamina)
+                    + " / " + String.format("%.1f", adventurer.getStat("Stamina")));
             stamina.setStyle(exhausted
-                    ? "-fx-text-fill: #ff8f8f; -fx-font-size: 12; -fx-font-weight: bold;"
-                    : "-fx-text-fill: #9effa1; -fx-font-size: 12; -fx-font-weight: bold;");
+                    ? "-fx-text-fill: #ff8f8f; -fx-font-size: 11; -fx-font-weight: bold;"
+                    : "-fx-text-fill: #9effa1; -fx-font-size: 11; -fx-font-weight: bold;");
 
-            card.getChildren().addAll(portrait, name, type, perception, baseStamina, stamina);
+                textColumn.getChildren().addAll(name, typeAndPerception, stamina);
+
+                card.getChildren().addAll(portrait, textColumn);
             card.setOpacity(exhausted ? 0.55 : 1.0);
 
             card.setOnMouseClicked(event -> {
@@ -602,7 +625,6 @@ public class ExpeditionGameplayController {
 
         awaitingContinue = false;
         continueRollButton.setVisible(false);
-        continueRollButton.setManaged(false);
 
         applyOutcome(
             pendingOption,
