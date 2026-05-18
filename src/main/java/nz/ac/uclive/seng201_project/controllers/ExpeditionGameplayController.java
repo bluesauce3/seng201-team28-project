@@ -224,11 +224,6 @@ public class ExpeditionGameplayController {
         }
         refreshAdventurerCards();
 
-        if (!hasUsableAdventurer()) {
-            endExpedition("All adventurers are exhausted and must retreat.");
-            return;
-        }
-
         if (option.baseSuccessChance < 0) {
             applyOutcome(option, option.success, actingAdventurer, false, 0, 0);
             return;

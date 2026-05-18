@@ -44,13 +44,13 @@ public class GameManager {
                 "\nActive Adventurers: " + activeAdventurers.toString();
     }
     public static void setCurrency(int newCurrency) {
-        currency = newCurrency;
+        currency = Math.max(0, newCurrency);
     }
     public static int getCurrency() {
         return currency;
     }
     public static int changeCurrency(int change) {
-        currency += change;
+        currency = Math.max(0, currency + change);
         return currency;
     }
     public static void setNumExpeditions(int numExpeditions) { GameManager.numExpeditions = numExpeditions;
