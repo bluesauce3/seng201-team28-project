@@ -168,7 +168,6 @@ public class AdventurersController {
             Adventurer.resetEffects(adventurerVbox);
             HomeScreenManager.setSelectedAttachedItemIndex(404);
             loadAdventurerCards();
-            return;
         }
 
     }
@@ -176,6 +175,7 @@ public class AdventurersController {
     @FXML
     public void onClose() {
         SceneManager.hideAllOverlays();
+
         if  (HomeScreenManager.getLastScreen().equals("fromInventory")) {
             SceneManager.showOverlay("inventory.fxml");
         }
@@ -190,6 +190,7 @@ public class AdventurersController {
         if (adventurer == null) {
             return;
         }
+        HomeScreenManager.removePurchase(adventurer.getName());
         GameManager.sellAdventurerFromGuild(adventurer);
         refreshGoldLabel();
         Adventurer.setBlankAdventurerCard(adventurerVbox);

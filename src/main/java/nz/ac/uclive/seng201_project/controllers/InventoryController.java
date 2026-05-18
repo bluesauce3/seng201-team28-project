@@ -123,6 +123,7 @@ public class InventoryController {
         }
         GameManager.changeCurrency(selected.getCost() / 2);
         GameManager.removeFromInventory(selected);
+        HomeScreenManager.removePurchase(selected.getName());
         loadInventoryItems();
         refreshGoldLabel();
         itemNameLabel.setText("Select an item");

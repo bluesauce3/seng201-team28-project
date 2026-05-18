@@ -50,7 +50,7 @@
                               <children>
                                   <ImageView fitHeight="30.0" fitWidth="30.0" onMouseClicked="#onAttachedItemClick" HBox.hgrow="ALWAYS">
                                       <image>
-                                          <Image url="@../../../../Images/fish.png" />
+                                          <Image url="@../../../../Images/necklace.png" />
                                       </image>
                                   </ImageView>
                                  <ImageView fitHeight="30.0" fitWidth="30.0" layoutX="10.0" layoutY="10.0" onMouseClicked="#onAttachedItemClick" HBox.hgrow="ALWAYS">

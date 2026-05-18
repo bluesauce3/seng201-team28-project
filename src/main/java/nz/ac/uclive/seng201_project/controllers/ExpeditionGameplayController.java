@@ -25,10 +25,7 @@ import javafx.scene.shape.Arc;
 import javafx.scene.text.Font;
 import javafx.scene.transform.Rotate;
 import javafx.util.Duration;
-import nz.ac.uclive.seng201_project.Adventurer;
-import nz.ac.uclive.seng201_project.ExpeditionDefinition;
-import nz.ac.uclive.seng201_project.GameManager;
-import nz.ac.uclive.seng201_project.SceneManager;
+import nz.ac.uclive.seng201_project.*;
 
 public class ExpeditionGameplayController {
     @FXML private ImageView backgroundImageView;
@@ -356,6 +353,7 @@ public class ExpeditionGameplayController {
         promptLabel.setText("Expedition Complete");
         GameManager.clearSelectedExpedition();
         GameManager.setShopNeedsReplenishing(true);
+        HomeScreenManager.addRemovedBackToPurchasable();
         refreshAdventurerCards();
     }
 

@@ -87,9 +87,13 @@ public class GameManager {
 
     public static void swapAdventurer(Adventurer adventurer) {
         if (getActiveAdventurers().contains(adventurer)) {
-            activeAdventurers.remove(adventurer);
+            if (adventurers.size() - activeAdventurers.size() < 5) {
+                activeAdventurers.remove(adventurer);
+            }
         }  else {
-            activeAdventurers.add(adventurer);
+            if (activeAdventurers.size() < 5) {
+                activeAdventurers.add(adventurer);
+            }
         }
     }
 

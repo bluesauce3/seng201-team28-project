@@ -30,7 +30,8 @@ public class HomeScreenController {
         guildTitleLabel.setText(guildName + " Guild Hall");
     }
 
-    private void refreshGoldLabel() {
+    @FXML
+    public void refreshGoldLabel() {
         goldLabel.setText("Gold: " + GameManager.getCurrency());
     }
 

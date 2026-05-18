@@ -13,7 +13,7 @@ public class HomeScreenManager {
 
     private static final List<Integer> shopItemIndexes = new ArrayList<Integer>();
     private static final List<Integer> shopAdventurerIndexes = new ArrayList<Integer>();
-    private static final Map<String, Integer> purchasedItemsAndAdventurers = new HashMap<>();
+    public static final Map<String, Integer> purchasedItemsAndAdventurers = new HashMap<>();
 
     private static ObjectMapper mapper = new ObjectMapper();
     public static final List<Item> allItems;
@@ -28,6 +28,8 @@ public class HomeScreenManager {
 
     private static Adventurer selectedAttachedItemAdventurer = null;
     private static int selectedAttachedItemIndex = 404;
+
+    private static List<String> addBackToUnpurchased =  new ArrayList<>();
 
     static {
         try {
@@ -46,6 +48,14 @@ public class HomeScreenManager {
 
     public static void addPurchase(String name) {
         purchasedItemsAndAdventurers.put(name, getPurchased(name) + 1);
+    }
+    public static void removePurchase(String name) {
+        addBackToUnpurchased.add(name);
+    }
+    public static void addRemovedBackToPurchasable() {
+        for (String name : addBackToUnpurchased) {
+            purchasedItemsAndAdventurers.remove(name);
+        }
     }
 
     public static List<Integer> getShopItemIndexes() {

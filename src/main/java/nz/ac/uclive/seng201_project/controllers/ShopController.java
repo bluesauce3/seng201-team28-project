@@ -58,11 +58,10 @@ public class ShopController {
     @FXML
     public void initialize() {
         updateGoldLabel();
-        boolean shouldReplenish = GameManager.shopNeedsReplenishing();
+
         if (GameManager.shopNeedsReplenishing()) {
             HomeScreenManager.clearShopStock();
         }
-
         if (HomeScreenManager.getShopItemIndexes().isEmpty()) {
             while (HomeScreenManager.getShopItemIndexes().size() < 3) {
                 int randInt = rand.nextInt(HomeScreenManager.allItems.size());

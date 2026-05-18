@@ -113,10 +113,10 @@
   },
   {
     "name": "Anchor Charm",
-    "cost": 6.0,
+    "cost": 9.0,
     "stat": ["pay"],
-    "operation": ["*"],
-    "effect": [0.9]
+    "operation": ["-"],
+    "effect": [3]
   },
   {
     "name": "Jandals",
