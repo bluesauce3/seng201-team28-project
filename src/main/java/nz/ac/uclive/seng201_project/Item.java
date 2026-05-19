@@ -1,9 +1,7 @@
 package nz.ac.uclive.seng201_project;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import javafx.scene.image.Image;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
@@ -16,7 +14,7 @@ public class Item {
     public List<Double> effect;
 
     @JsonIgnore
-    private Image image;
+    private String imagePath;
 
     public static final Item BLANK = new Item("Blank", 0.0,null, null, null);
 
@@ -34,7 +32,16 @@ public class Item {
         this.stat = stat;
         this.operation = operation;
         this.effect = effect;
-        image = new Image("file:src/main/resources/Images/" + name.toLowerCase().replaceAll(" ", "") + ".png");
+        imagePath = "file:src/main/resources/Images/" + name.toLowerCase().replaceAll(" ", "") + ".png";
+    }
+
+    public Item(Item other) {
+        this.name = other.name;
+        this.cost = other.cost;
+        this.stat = other.stat;
+        this.operation = other.operation;
+        this.effect = other.effect;
+        this.imagePath = other.imagePath;
     }
 
     public String getName() {
@@ -52,7 +59,7 @@ public class Item {
 
         for (int i = 0; i < stat.size(); i++) {
 
-            String currentStat = formatStatForAdventurer(stat.get(i));
+            String currentStat = stat.get(i);
             String currentOperation = operation.get(i);
             double currentEffect = effect.get(i);
 
@@ -87,7 +94,7 @@ public class Item {
 
         for (int i = 0; i < stat.size(); i++) {
 
-            String currentStat = formatStatForAdventurer(stat.get(i));
+            String currentStat = stat.get(i);
             String currentOperation = operation.get(i);
             double currentEffect = effect.get(i);
 
@@ -115,15 +122,7 @@ public class Item {
         }
     }
 
-    public int getCostAsInt() {
-        return (int) cost;
-    }
-
-    public String formatStatForAdventurer(String stat) {
-        return Character.toUpperCase(stat.charAt(0)) + stat.substring(1);
-    }
-
-    public Image getImage() {
-        return image;
+    public String getImagePath() {
+        return imagePath;
     }
 }

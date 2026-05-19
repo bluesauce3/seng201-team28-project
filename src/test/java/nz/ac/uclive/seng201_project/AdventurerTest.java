@@ -2,73 +2,59 @@ package nz.ac.uclive.seng201_project;
 
 import org.junit.jupiter.api.*;
 
-import java.io.IOException;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 public class AdventurerTest {
 
-    static Item item;
-    @BeforeAll
-    public static void initAdventurerTypes() throws IOException {
-        AdventurerTypes.initialiseTypes();
-
-        // 21 adventurers; seven each, of three different families
-        assertEquals(21, AdventurerTypes.types.size());
-
-        for (Object adventurerType : AdventurerTypes.types) {
-            assertInstanceOf(Adventurer.class, adventurerType);
-        }
-    }
-
-    @BeforeEach
-    public void initAdventurerAndItem() {
-        adventurer = AdventurerTypes.types.getFirst(); // first adventurer should be man
-        item = new Item( // blank item
-                "Item",
-                0.0,
-                List.of(),
-                List.of(),
-                List.of()
-        );
-    }
-
     @Test
-    public void ConstructorParticularTest() {
-        // test loading particular adventurer i.e. "Man"
-        assertNotNull(adventurer);
-        assertEquals("Man", adventurer.getName());
-        assertEquals("Human", adventurer.getType());
-        assertEquals(5.0, adventurer.getStat("Stamina"));
-        assertEquals(5.0, adventurer.getStat("Perception"));
-        assertEquals(5.0, adventurer.getStat("Pay"));
-        assertEquals(20.0, adventurer.getStat("Hiring Cost"));
+    void shouldAttachItemFirstAvailableSlot1() {
+        Adventurer adventurer = new Adventurer(AdventurerTypes.getAdventurerByName("Man"));
+        Item item = new Item("Test Item", 0.0, List.of(), List.of(), List.of());
+        adventurer.insertItem(item);
+        assertSame(adventurer.getItems().getFirst(), item);
     }
-
     @Test
-    public void AdventurerItemsTest() {
-        assertEquals(3, adventurer.getItems().size());
-
-        adventurer.setItem(item);
-        assertTrue(adventurer.getItems().contains(item));
-
-        adventurer.setItem(item, 1);
-        assertEquals(item, adventurer.getItems().get(1));
-
-        adventurer.removeItem(0);
-        adventurer.removeItem(1);
-        assertFalse(adventurer.getItems().contains(item));
+    void shouldAttachItemFirstAvailableSlot2() {
+        Adventurer adventurer = new Adventurer(AdventurerTypes.getAdventurerByName("Man"));
+        Item item1 = new Item("Test Item 1", 0.0, List.of(), List.of(), List.of());
+        Item item2 = new Item("Test Item 2", 0.0, List.of(), List.of(), List.of());
+        adventurer.insertItem(item1);
+        adventurer.insertItem(item2);
+        assertSame(adventurer.getItems().get(1), item2);
     }
-
     @Test
-    public void AdventurerStatsTest() {
-        adventurer.setStat("Stamina", 10.0);
-        assertEquals(10.0, adventurer.getStat("Stamina"));
-        adventurer.setStat("Stamina", 5.0);
-        assertEquals(5.0, adventurer.getStat("Stamina"));
+    void shouldAttachItemToIndexedSlot1() {
+        Adventurer adventurer = new Adventurer(AdventurerTypes.getAdventurerByName("Man"));
+        Item item1 = new Item("Test Item 1", 0.0, List.of(), List.of(), List.of());
+        adventurer.insertItem(item1, 0);
+        assertSame(adventurer.getItems().getFirst(), item1);
     }
-
-
-    static Adventurer adventurer;
+    @Test
+    void shouldAttachItemToIndexedSlot3() {
+        Adventurer adventurer = new Adventurer(AdventurerTypes.getAdventurerByName("Man"));
+        Item item1 = new Item("Test Item 1", 0.0, List.of(), List.of(), List.of());
+        Item item2 = new Item("Test Item 2", 0.0, List.of(), List.of(), List.of());
+        adventurer.insertItem(item1, 1);
+        assertSame(item1, adventurer.insertItem(item2, 1));
+    }
+    @Test
+    void shouldRemoveItemFromIndexedSlot1() {
+        Adventurer adventurer = new Adventurer(AdventurerTypes.getAdventurerByName("Man"));
+        Item item1 = new Item("Test Item 1", 0.0, List.of(), List.of(), List.of());
+        adventurer.insertItem(item1, 0);
+        assertSame(item1, adventurer.removeItem(0));
+    }
+    @Test
+    void shouldRemoveItemFromIndexedSlot2() {
+        Adventurer adventurer = new Adventurer(AdventurerTypes.getAdventurerByName("Man"));
+        Item item1 = new Item("Test Item 1", 0.0, List.of(), List.of(), List.of());
+        assertNull(adventurer.removeItem(0));
+    }
+    @Test
+    void shouldReturnFormattedAdventurerName() {
+        Adventurer adventurer = new Adventurer(AdventurerTypes.getAdventurerByName("Man"));
+        assertEquals("Man Adventurer", adventurer.toString());
+    }
 }

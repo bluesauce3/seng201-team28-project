@@ -24,7 +24,6 @@ public class MainApplication extends Application {
      */
     @Override
     public void start(Stage stage) throws IOException {
-        GameManager.initialise();
         SceneManager.stage = stage;
         stage.setTitle(TITLE);
         stage.setFullScreen(true);

@@ -12,11 +12,16 @@ import java.util.Random;
 public class AdventurerTypes {
     public static List<Adventurer> types = new ArrayList<Adventurer>();
 
-    public static void initialiseTypes() throws IOException {
-        types.addAll(loadAdventurerType("fishes"));
-        types.addAll(loadAdventurerType("humans"));
-        types.addAll(loadAdventurerType("mythicals"));
+    static {
+        try {
+            types.addAll(loadAdventurerType("humans"));
+            types.addAll(loadAdventurerType("fishes"));
+            types.addAll(loadAdventurerType("mythicals"));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
+
     public static List<Adventurer> loadAdventurerType(String json) throws IOException {
         ObjectMapper mapper = new ObjectMapper();
 

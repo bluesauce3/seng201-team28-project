@@ -98,7 +98,7 @@ public class InventoryController {
         Item selected = inventoryListView.getSelectionModel().getSelectedItem();
         if (selected == null) return;
         if (HomeScreenManager.getLastScreen().equals("fromAdventurers")) {
-            HomeScreenManager.getSelectedAdventurer().setItem(selected);
+            HomeScreenManager.getSelectedAdventurer().insertItem(selected);
             GameManager.removeFromInventory(selected);
             if (GameManager.getInventory().isEmpty()) {
                 HomeScreenManager.setLastScreen("fromHomeScreen");

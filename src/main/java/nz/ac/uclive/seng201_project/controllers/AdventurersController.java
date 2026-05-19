@@ -126,9 +126,9 @@ public class AdventurersController {
                         .getItems()
                         .get(HomeScreenManager.getSelectedAttachedItemIndex());
                 HomeScreenManager.getSelectedAttachedItemAdventurer()
-                        .setItem(clickedItem, HomeScreenManager.getSelectedAttachedItemIndex());
+                        .insertItem(clickedItem, HomeScreenManager.getSelectedAttachedItemIndex());
                 selectedAdventurer
-                        .setItem(temp_item, itemIndex);
+                        .insertItem(temp_item, itemIndex);
                 HomeScreenManager.setSelectedAttachedItemIndex(404);
                 loadAdventurerCards();
                 removeItemButton.setVisible(false);
@@ -146,7 +146,7 @@ public class AdventurersController {
             if (itemAlreadyClicked) {
                 // swap that item to this adventurer
                 Item removedItem = HomeScreenManager.getSelectedAttachedItemAdventurer().removeItem(HomeScreenManager.getSelectedAttachedItemIndex());
-                selectedAdventurer.setItem(removedItem);
+                selectedAdventurer.insertItem(removedItem);
                 removeItemButton.setVisible(false);
                 itemAlreadyClicked = false;
             } else if (!itemAlreadyClicked) {
@@ -155,7 +155,7 @@ public class AdventurersController {
                     if (selectedAdventurer == null) {
                         return;
                     }
-                    selectedAdventurer.setItem(HomeScreenManager.getSelectedItem());
+                    selectedAdventurer.insertItem(HomeScreenManager.getSelectedItem());
                     GameManager.removeFromInventory(HomeScreenManager.getSelectedItem());
                     SceneManager.hideAllOverlays();
                     SceneManager.showOverlay("inventory.fxml");

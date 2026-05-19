@@ -1,9 +1,7 @@
 package nz.ac.uclive.seng201_project;
 
-import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -14,9 +12,6 @@ public class HomeScreenManager {
     private static final List<Integer> shopItemIndexes = new ArrayList<Integer>();
     private static final List<Integer> shopAdventurerIndexes = new ArrayList<Integer>();
     public static final Map<String, Integer> purchasedItemsAndAdventurers = new HashMap<>();
-
-    private static ObjectMapper mapper = new ObjectMapper();
-    public static final List<Item> allItems;
 
     private static String lastScreen = null;
     private static Adventurer selectedAdventurer;
@@ -30,17 +25,6 @@ public class HomeScreenManager {
     private static int selectedAttachedItemIndex = 404;
 
     private static List<String> addBackToUnpurchased =  new ArrayList<>();
-
-    static {
-        try {
-            allItems = mapper.readValue(
-            GameManager.class.getResourceAsStream("/jsons/items.json"),
-                                new TypeReference<List<Item>>() {}
-                        );
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-    }
 
     public static int getPurchased(String itemName) {
         return purchasedItemsAndAdventurers.getOrDefault(itemName, 0);

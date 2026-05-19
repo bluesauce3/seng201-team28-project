@@ -38,7 +38,7 @@ public class Adventurer {
      * Item currently attached to adventurer - if no item attached, return null
      */
     private final List<Item> items = new ArrayList<Item>();
-    private Image image;
+    private String imagePath;
 
     private final Map<String, Map<String, String>> typeMap = Map.of(
             "Fish", Map.of(
@@ -66,7 +66,7 @@ public class Adventurer {
         items.add(null);
         items.add(null);
 
-        this.image = new Image("file:src/main/resources/Images/" + name.toLowerCase().replaceAll(" ", "") + ".png");
+        imagePath = "file:src/main/resources/Images/" + name.toLowerCase().replaceAll(" ", "") + ".png";
     }
 
     public Adventurer(AdventurerStats adventurerStats) {
@@ -91,7 +91,7 @@ public class Adventurer {
         );
     }
 
-    public void setItem(Item item) {
+    public void insertItem(Item item) {
         if (item == null) {
             return;
         }
@@ -105,9 +105,9 @@ public class Adventurer {
         System.err.println("ITEMS FULL");
     }
 
-    public void setItem(Item item, int index) {
+    public Item insertItem(Item item, int index) {
         if (item == null || index < 0 || index >= items.size()) {
-            return;
+            return null;
         }
         Item currentItem = items.get(index);
         if (currentItem != null) {
@@ -115,6 +115,7 @@ public class Adventurer {
         }
         items.set(index, item);
         item.attach(this);
+        return currentItem;
     }
 
     public List<Item> getItems() {
@@ -185,12 +186,12 @@ public class Adventurer {
     }
 
     private void setImagesAndStats(List<Node> children, ImageView adventurerImageView, HBox itemImageViews) {
-        adventurerImageView.setImage(this.image);
+        adventurerImageView.setImage(new Image(imagePath));
         boolean noItems = true;
         for (int i = 0; i < items.size(); i++) {
-            Image itemImage = Item.BLANK.getImage();
+            Image itemImage = new Image(Item.BLANK.getImagePath());
             if (items.get(i) != null) {
-                itemImage = items.get(i).getImage();
+                itemImage = new Image(items.get(i).getImagePath());
                 noItems = false;
             }
             ImageView itemImageView = (ImageView) itemImageViews.getChildren().get(i);
@@ -231,9 +232,9 @@ public class Adventurer {
         //format the adventurer card
         adventurer.setStyle("-fx-background-color: rgba(255,255,255,0.05)");
         itemImages.setStyle("-fx-background-color: transparent;");
-        adventurerImage.setImage(Item.BLANK.getImage());
+        adventurerImage.setImage(new Image(Item.BLANK.getImagePath()));
         for (Node itemImage : itemImages.getChildren()) {
-            ((ImageView)itemImage).setImage(Item.BLANK.getImage());
+            ((ImageView)itemImage).setImage(new Image(Item.BLANK.getImagePath()));
         }
         for (int j=2; j<children.size(); j++) {
             Node child = children.get(j);

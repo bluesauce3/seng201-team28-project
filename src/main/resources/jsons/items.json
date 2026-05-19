@@ -2,133 +2,133 @@
   {
     "name": "Necklace",
     "cost": 4.0,
-    "stat": ["perception"],
+    "stat": ["Perception"],
     "operation": ["+"],
     "effect": [1]
   },
   {
     "name": "Seaweed Wrap",
     "cost": 3.0,
-    "stat": ["stamina"],
+    "stat": ["Stamina"],
     "operation": ["+"],
     "effect": [1]
   },
   {
     "name": "Goggles",
     "cost": 8.0,
-    "stat": ["perception", "stamina"],
+    "stat": ["Perception", "Stamina"],
     "operation": ["+", "+"],
     "effect": [2, 1]
   },
   {
     "name": "Lucky Starfish",
     "cost": 5.0,
-    "stat": ["pay"],
+    "stat": ["Pay"],
     "operation": ["-"],
     "effect": [1]
   },
   {
     "name": "Barnacle Boots",
     "cost": 6.0,
-    "stat": ["stamina"],
+    "stat": ["Stamina"],
     "operation": ["+"],
     "effect": [2]
   },
   {
     "name": "Driftwood Charm",
     "cost": 5.0,
-    "stat": ["perception"],
+    "stat": ["Perception"],
     "operation": ["*"],
     "effect": [1.1]
   },
   {
     "name": "Turtle Shell",
     "cost": 7.0,
-    "stat": ["stamina", "pay"],
+    "stat": ["Stamina", "Pay"],
     "operation": ["+", "-"],
     "effect": [2, 1]
   },
   {
     "name": "Pearl Earrings",
     "cost": 9.0,
-    "stat": ["perception"],
+    "stat": ["Perception"],
     "operation": ["+"],
     "effect": [3]
   },
   {
     "name": "Freshwater Flask",
     "cost": 3.0,
-    "stat": ["stamina"],
+    "stat": ["Stamina"],
     "operation": ["*"],
     "effect": [1.1]
   },
   {
     "name": "Gold Ring",
     "cost": 6.0,
-    "stat": ["perception", "pay"],
+    "stat": ["Perception", "Pay"],
     "operation": ["+", "-"],
     "effect": [2, 1]
   },
   {
     "name": "Kelp Cape",
     "cost": 5.0,
-    "stat": ["stamina"],
+    "stat": ["Stamina"],
     "operation": ["+"],
     "effect": [1]
   },
   {
     "name": "Conch Horn",
     "cost": 8.0,
-    "stat": ["perception"],
+    "stat": ["Perception"],
     "operation": ["*"],
     "effect": [1.2]
   },
   {
     "name": "Satchel",
     "cost": 6.0,
-    "stat": ["pay"],
+    "stat": ["Pay"],
     "operation": ["-"],
     "effect": [1]
   },
   {
     "name": "Brass Compass",
     "cost": 10.0,
-    "stat": ["perception", "stamina"],
+    "stat": ["Perception", "Stamina"],
     "operation": ["+", "*"],
     "effect": [2, 1.1]
   },
   {
     "name": "Rope Harness",
     "cost": 5.0,
-    "stat": ["stamina"],
+    "stat": ["Stamina"],
     "operation": ["+"],
     "effect": [2]
   },
   {
     "name": "Moon Shell",
     "cost": 7.0,
-    "stat": ["perception"],
+    "stat": ["Perception"],
     "operation": ["+"],
     "effect": [2]
   },
   {
     "name": "Anchor Charm",
     "cost": 9.0,
-    "stat": ["pay"],
+    "stat": ["Pay"],
     "operation": ["-"],
     "effect": [3]
   },
   {
     "name": "Jandals",
     "cost": 4.0,
-    "stat": ["stamina", "perception"],
+    "stat": ["Stamina", "Perception"],
     "operation": ["+", "+"],
     "effect": [1, 1]
   },
   {
     "name": "Divers Charm",
     "cost": 9.0,
-    "stat": ["stamina", "perception", "pay"],
+    "stat": ["Stamina", "Perception", "Pay"],
     "operation": ["+", "+", "-"],
     "effect": [1, 2, 1]
   }

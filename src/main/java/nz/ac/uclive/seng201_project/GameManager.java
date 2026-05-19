@@ -22,11 +22,6 @@ public class GameManager {
     private static final List<Adventurer> activeAdventurers = new ArrayList<>();
     private static final List<Item> inventory = new ArrayList<>();
 
-
-    public static void initialise() throws IOException {
-        AdventurerTypes.initialiseTypes();
-    }
-
     public static void setDifficulty(Difficulty newDifficulty) {
         difficulty = newDifficulty;
     }

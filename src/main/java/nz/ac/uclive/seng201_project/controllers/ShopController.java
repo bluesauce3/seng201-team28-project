@@ -64,7 +64,7 @@ public class ShopController {
         }
         if (HomeScreenManager.getShopItemIndexes().isEmpty()) {
             while (HomeScreenManager.getShopItemIndexes().size() < 3) {
-                int randInt = rand.nextInt(HomeScreenManager.allItems.size());
+                int randInt = rand.nextInt(ItemTypes.types.size());
                 if (!HomeScreenManager.getShopItemIndexes().contains(randInt)) {
                     HomeScreenManager.addShopItemIndex(randInt);
                 }
@@ -109,11 +109,11 @@ public class ShopController {
             Label costLabel,
             Button buyButton
     ) {
-        if (index >= HomeScreenManager.allItems.size()) {
+        if (index >= ItemTypes.types.size()) {
             return;
         }
 
-        Item item = HomeScreenManager.allItems.get(index);
+        Item item = ItemTypes.types.get(index);
 
         nameLabel.setText(item.name);
 
@@ -137,7 +137,7 @@ public class ShopController {
         statsLabel.setText(statsText.toString());
 
         costLabel.setText(
-                "Cost: " + item.getCostAsInt() +
+                "Cost: " + item.getCost() +
                         "g"
         );
 
@@ -174,13 +174,13 @@ public class ShopController {
     private void buyItem(int index, ActionEvent actionEvent) {
         int itemIndex = HomeScreenManager.getShopItemIndexes().get(index);
         Button button = (Button) actionEvent.getSource();
-        if (itemIndex >= HomeScreenManager.allItems.size()) {
+        if (itemIndex >= ItemTypes.types.size()) {
             return;
         }
 
-        Item item = HomeScreenManager.allItems.get(itemIndex);
+        Item item = ItemTypes.types.get(itemIndex);
 
-        int cost = item.getCostAsInt();
+        int cost = item.getCost();
 
         if (GameManager.getCurrency() < cost) {
             return;
