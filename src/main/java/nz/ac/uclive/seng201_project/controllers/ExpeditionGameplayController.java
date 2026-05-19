@@ -261,6 +261,12 @@ public class ExpeditionGameplayController {
     private double calculateChance(ExpeditionDefinition.ExpeditionOption option, Adventurer adventurer) {
         double statValue = adventurer.getStat(option.stat);
         double chance = option.baseSuccessChance + (statValue * option.statWeight);
+        int completed = GameManager.getCompletedExpeditions();
+        switch (GameManager.getDifficulty()) {
+            case EASY -> chance = chance * (1.0 - (0.0075 * completed));
+            case MEDIUM -> chance = chance * (1.0 - (0.015 * completed));
+            case HARD -> chance = chance * (1.0 - (0.0225 * completed));
+        }
         chance = Math.max(option.minChance, chance);
         chance = Math.min(option.maxChance, chance);
         return chance;

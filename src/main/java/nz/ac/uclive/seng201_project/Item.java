@@ -123,6 +123,9 @@ public class Item {
     }
 
     public String getImagePath() {
+        if (imagePath == null) {
+            imagePath = "file:src/main/resources/Images/" + name.toLowerCase().replaceAll(" ", "") + ".png";
+        }
         return imagePath;
     }
 }

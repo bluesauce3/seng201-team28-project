@@ -181,6 +181,7 @@ public class AdventurersController {
         SceneManager.hideAllOverlays();
 
         if  (HomeScreenManager.getLastScreen().equals("fromInventory")) {
+            HomeScreenManager.setLastScreen("fromHomeScreen");
             SceneManager.showOverlay("inventory.fxml");
         }
     }

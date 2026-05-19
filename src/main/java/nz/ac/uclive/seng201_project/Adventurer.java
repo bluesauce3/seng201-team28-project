@@ -34,6 +34,7 @@ public class Adventurer {
      * @Pay How much an adventurer must be paid per expedition.
      */
     private final Map<String, Double> stats = new HashMap<String, Double>();
+    private final Map<String, Double> baseStats = new HashMap<>();
     /**
      * Item currently attached to adventurer - if no item attached, return null
      */
@@ -60,6 +61,8 @@ public class Adventurer {
         stats.put("Perception", perception);
         stats.put("Hiring Cost", hiringCost);
         stats.put("Pay", pay);
+
+        baseStats.putAll(stats);
 
         //make items list of length 3
         items.add(null);
@@ -98,7 +101,7 @@ public class Adventurer {
         for (int i = 0; i < items.size(); i++) {
             if (items.get(i) == null) {
                 items.set(i, item);
-                item.attach(this);
+                recalculateStats();
                 return;
             }
         }
@@ -110,11 +113,8 @@ public class Adventurer {
             return null;
         }
         Item currentItem = items.get(index);
-        if (currentItem != null) {
-            currentItem.remove(this);
-        }
         items.set(index, item);
-        item.attach(this);
+        recalculateStats();
         return currentItem;
     }
 
@@ -128,10 +128,20 @@ public class Adventurer {
         }
         Item item = items.get(index);
         if (item != null) {
-            item.remove(this);
             items.set(index, null);
+            recalculateStats();
         }
         return item;
+    }
+
+    private void recalculateStats() {
+        stats.clear();
+        stats.putAll(baseStats);
+        for (Item item : items) {
+            if (item != null) {
+                item.attach(this);
+            }
+        }
     }
 
     public double getStat(String stat) {
@@ -196,6 +206,7 @@ public class Adventurer {
             }
             ImageView itemImageView = (ImageView) itemImageViews.getChildren().get(i);
             itemImageView.setImage(itemImage);
+            itemImageView.setPickOnBounds(true);
         }
         if (noItems) {
             itemImageViews.setStyle("-fx-background-color: transparent;");
@@ -221,7 +232,11 @@ public class Adventurer {
         );
         for (int j=0; j<statLabels.size(); j++) {
             Label stat = (Label) statLabels.get(j);
-            stat.setText(statNames.get(j) + statValues.get(j).toString());
+            Object value = statValues.get(j);
+            String formatted = (value instanceof Double d)
+                    ? String.format("%.1f", d)
+                    : value.toString();
+            stat.setText(statNames.get(j) + formatted);
         }
     }
 
