@@ -21,7 +21,7 @@ public class StartingAdventurerController {
     @FXML private Button selectButton;
     private Adventurer selectedAdventurer;
 
-    private final List<Adventurer> usedAdventurers = new ArrayList<Adventurer>();
+    private final List<String> usedAdventurerNames = new ArrayList<String>();
     private final Random rand = new Random();
 
     @FXML
@@ -37,11 +37,11 @@ public class StartingAdventurerController {
 
     private Adventurer getUnusedAdventurer() {
         int len = AdventurerTypes.types.size();
-        Adventurer adventurer = AdventurerTypes.types.get(rand.nextInt(len));
-        while (usedAdventurers.contains(adventurer)) {
-            adventurer = AdventurerTypes.types.get(rand.nextInt(len));
+        Adventurer adventurer = AdventurerTypes.getRandomAdventurer();
+        while (usedAdventurerNames.contains(adventurer.getName())) {
+            adventurer = AdventurerTypes.getRandomAdventurer();
         }
-        usedAdventurers.add(adventurer);
+        usedAdventurerNames.add(adventurer.getName());
         return adventurer;
     }
 
@@ -50,7 +50,7 @@ public class StartingAdventurerController {
         if (selectedAdventurer == null) {
             return;
         }
-        GameManager.addAdventurerToGuild(new Adventurer(selectedAdventurer));
+        GameManager.addAdventurerToGuild(selectedAdventurer);
         HomeScreenManager.addPurchase(selectedAdventurer.getName());
         SceneManager.switchView("homeScreen.fxml");
     }

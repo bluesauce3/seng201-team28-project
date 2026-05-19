@@ -1,5 +1,9 @@
 package nz.ac.uclive.seng201_project;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import javafx.scene.image.Image;
+
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
@@ -10,6 +14,11 @@ public class Item {
     public List<String> stat;
     public List<String> operation;
     public List<Double> effect;
+
+    @JsonIgnore
+    private Image image;
+
+    public static final Item BLANK = new Item("Blank", 0.0,null, null, null);
 
     public Item() {}
 
@@ -25,7 +34,7 @@ public class Item {
         this.stat = stat;
         this.operation = operation;
         this.effect = effect;
-
+        image = new Image("file:src/main/resources/Images/" + name.toLowerCase().replaceAll(" ", "") + ".png");
     }
 
     public String getName() {
@@ -112,5 +121,9 @@ public class Item {
 
     public String formatStatForAdventurer(String stat) {
         return Character.toUpperCase(stat.charAt(0)) + stat.substring(1);
+    }
+
+    public Image getImage() {
+        return image;
     }
 }

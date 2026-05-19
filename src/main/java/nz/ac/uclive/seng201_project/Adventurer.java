@@ -23,8 +23,8 @@ public class Adventurer {
     /**
      * A name so adventurers can easily be told apart.
      */
-    private String name;
-    private String type;
+    private final String name;
+    private final String type;
     /**
      * Adventurer stats and costs are stored in this map
      * @Stamina How far an adventurer can explore during an expedition.
@@ -37,7 +37,8 @@ public class Adventurer {
     /**
      * Item currently attached to adventurer - if no item attached, return null
      */
-    private List<Item> items = new ArrayList<Item>();
+    private final List<Item> items = new ArrayList<Item>();
+    private Image image;
 
     private final Map<String, Map<String, String>> typeMap = Map.of(
             "Fish", Map.of(
@@ -64,6 +65,8 @@ public class Adventurer {
         items.add(null);
         items.add(null);
         items.add(null);
+
+        this.image = new Image("file:src/main/resources/Images/" + name.toLowerCase().replaceAll(" ", "") + ".png");
     }
 
     public Adventurer(AdventurerStats adventurerStats) {
@@ -140,8 +143,8 @@ public class Adventurer {
 
     public void setAdventurerCard(VBox adventurer) {
         List<Node> children = adventurer.getChildren();
-        ImageView adventurerImage = (ImageView) children.getFirst();
-        HBox itemImages = (HBox) children.get(1);
+        ImageView adventurerImageView = (ImageView) children.getFirst();
+        HBox itemImagesHBox = (HBox) children.get(1);
         children.getLast().setVisible(true);
         //format the adventurer card
         String cardColor = typeMap.get(type).get("color");
@@ -151,7 +154,7 @@ public class Adventurer {
                         "-fx-padding: 18;"
         );
         resetBorder(adventurer);
-        setImagesAndStats(children, adventurerImage, itemImages);
+        setImagesAndStats(children, adventurerImageView, itemImagesHBox);
     }
 
     public static void resetBorder(VBox adventurerBox) {
@@ -171,6 +174,7 @@ public class Adventurer {
                 new BorderWidths(3)
         )));
     }
+
     public static void setBlankBorder(VBox adventurerBox) {
         adventurerBox.setBorder(new Border(new BorderStroke(
                 Color.TRANSPARENT,
@@ -180,29 +184,25 @@ public class Adventurer {
         )));
     }
 
-    private void setImagesAndStats(List<Node> children, ImageView adventurerImage, HBox itemImages) {
-        String adventurerFilename = name.toLowerCase().replaceAll(" ", "") + ".png";
-        adventurerImage.setImage(new Image("file:src/main/resources/Images/" + adventurerFilename));
+    private void setImagesAndStats(List<Node> children, ImageView adventurerImageView, HBox itemImageViews) {
+        adventurerImageView.setImage(this.image);
         boolean noItems = true;
         for (int i = 0; i < items.size(); i++) {
-            String itemFilename;
+            Image itemImage = Item.BLANK.getImage();
             if (items.get(i) != null) {
-                itemFilename = items.get(i).getName().toLowerCase().replaceAll(" ", "") + ".png";
+                itemImage = items.get(i).getImage();
                 noItems = false;
-            } else {
-                itemFilename = "blank.png";
             }
-
-            ImageView itemImage = (ImageView) itemImages.getChildren().get(i);
-            itemImage.setImage(new Image("file:src/main/resources/Images/" + itemFilename));
+            ImageView itemImageView = (ImageView) itemImageViews.getChildren().get(i);
+            itemImageView.setImage(itemImage);
         }
         if (noItems) {
-            itemImages.setStyle("-fx-background-color: transparent;");
+            itemImageViews.setStyle("-fx-background-color: transparent;");
         } else {
-            itemImages.setStyle(
+            itemImageViews.setStyle(
                     "-fx-background-color: #ffffff49; " +
                             "-fx-background-radius: 8;");
-            itemImages.setMaxWidth(100);
+            itemImageViews.setMaxWidth(100);
         }
         List<Node> statLabels = children.subList(2, 7);
         List<Object> statValues = List.of(
@@ -231,10 +231,9 @@ public class Adventurer {
         //format the adventurer card
         adventurer.setStyle("-fx-background-color: rgba(255,255,255,0.05)");
         itemImages.setStyle("-fx-background-color: transparent;");
-        Image blank = new Image("file:src/main/resources/Images/" + "blank.png");
-        adventurerImage.setImage(blank);
+        adventurerImage.setImage(Item.BLANK.getImage());
         for (Node itemImage : itemImages.getChildren()) {
-            ((ImageView)itemImage).setImage(new Image("file:src/main/resources/Images/blank.png"));
+            ((ImageView)itemImage).setImage(Item.BLANK.getImage());
         }
         for (int j=2; j<children.size(); j++) {
             Node child = children.get(j);

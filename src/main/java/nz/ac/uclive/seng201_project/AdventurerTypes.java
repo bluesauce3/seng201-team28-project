@@ -7,6 +7,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import java.util.Random;
 
 public class AdventurerTypes {
     public static List<Adventurer> types = new ArrayList<Adventurer>();
@@ -34,9 +35,14 @@ public class AdventurerTypes {
     public static Adventurer getAdventurerByName(String name) {
         for (Adventurer adventurer : types) {
             if (Objects.equals(adventurer.getName(), name)) {
-                return adventurer;
+                return new Adventurer(adventurer);
             }
         }
         throw new Error("Adventurer not found by name!!!");
+    }
+
+    public static Adventurer getRandomAdventurer() {
+        Random rand = new Random();
+        return new Adventurer(types.get(rand.nextInt(types.size())));
     }
 }
