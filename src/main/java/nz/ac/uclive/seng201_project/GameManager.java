@@ -201,6 +201,7 @@ public class GameManager {
         adventurers.clear();
         activeAdventurers.clear();
         inventory.clear();
+        HomeScreenManager.resetSessionState();
     }
 
     public static boolean shopNeedsReplenishing() {

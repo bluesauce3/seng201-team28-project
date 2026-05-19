@@ -99,4 +99,17 @@ public class HomeScreenManager {
     public static void setSelectedAttachedItemIndex(int selectedAttachedItemIndex) {
         HomeScreenManager.selectedAttachedItemIndex = selectedAttachedItemIndex;
     }
+
+    public static void resetSessionState() {
+        lastScreen = null;
+        selectedAdventurer = null;
+        selectedItem = null;
+        adventurerToAttachTo = null;
+        selectedAttachedItemAdventurer = null;
+        selectedAttachedItemIndex = 404;
+        purchasedItemsAndAdventurers.clear();
+        shopItemIndexes.clear();
+        shopAdventurerIndexes.clear();
+        addBackToUnpurchased.clear();
+    }
 }

@@ -20,9 +20,9 @@ public class AdventurerStats {
     public void setType(String json) {
         if (json.equals("fishes")) {
             this.type = "Fish";
-        } if (json.equals("humans")) {
+        } else if (json.equals("humans")) {
             this.type = "Human";
-        } if (json.equals("mythicals")) {
+        } else if (json.equals("mythicals")) {
             this.type = "Mythical";
         }
     }
