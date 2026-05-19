@@ -3,6 +3,7 @@ package nz.ac.uclive.seng201_project.controllers;
 import java.util.List;
 import java.util.Objects;
 
+import javafx.animation.PauseTransition;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
@@ -12,6 +13,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import javafx.util.Duration;
 import nz.ac.uclive.seng201_project.Adventurer;
 import nz.ac.uclive.seng201_project.GameManager;
 import nz.ac.uclive.seng201_project.HomeScreenManager;
@@ -28,6 +30,8 @@ public class AdventurersController {
 
     @FXML
     private Button removeItemButton;
+    @FXML
+    private Label sellErrorLabel;
 
     private boolean itemAlreadyClicked = false;
     private boolean itemJustClicked = false;
@@ -191,7 +195,18 @@ public class AdventurersController {
             return;
         }
         HomeScreenManager.removePurchase(adventurer.getName());
-        GameManager.sellAdventurerFromGuild(adventurer);
+        boolean sold = GameManager.sellAdventurerFromGuild(adventurer);
+        if (!sold) {
+            sellErrorLabel.setVisible(true);
+            sellErrorLabel.setManaged(true);
+            PauseTransition pause = new PauseTransition(Duration.seconds(3));
+            pause.setOnFinished(e -> {
+                sellErrorLabel.setVisible(false);
+                sellErrorLabel.setManaged(false);
+            });
+            pause.play();
+            return;
+        }
         refreshGoldLabel();
         Adventurer.setBlankAdventurerCard(adventurerVbox);
     }

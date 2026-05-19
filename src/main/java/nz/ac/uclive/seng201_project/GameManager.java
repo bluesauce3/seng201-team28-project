@@ -92,9 +92,12 @@ public class GameManager {
         }
     }
 
-    public static void sellAdventurerFromGuild(Adventurer adventurer) {
+    public static boolean sellAdventurerFromGuild(Adventurer adventurer) {
         if (!getAdventurers().contains(adventurer)) {
             throw new Error("Adventurer isnt in guild G");
+        }
+        if (activeAdventurers.contains(adventurer) && activeAdventurers.size() <= 1) {
+            return false;
         }
         changeCurrency((int) Math.floor(adventurer.getStat("Hiring Cost") * 0.5));
         for (int i=0; i<3; i++) {
@@ -105,6 +108,7 @@ public class GameManager {
         }
         adventurers.remove(adventurer);
         activeAdventurers.remove(adventurer);
+        return true;
     }
 
     public static List<Adventurer> getActiveAdventurers() {
@@ -116,7 +120,7 @@ public class GameManager {
 
     public static void swapAdventurer(Adventurer adventurer) {
         if (getActiveAdventurers().contains(adventurer)) {
-            if (adventurers.size() - activeAdventurers.size() < 5) {
+            if (activeAdventurers.size() > 1 && adventurers.size() - activeAdventurers.size() < 5) {
                 activeAdventurers.remove(adventurer);
             }
         }  else {
