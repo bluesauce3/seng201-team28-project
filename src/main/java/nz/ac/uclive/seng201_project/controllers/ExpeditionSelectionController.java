@@ -22,6 +22,7 @@ public class ExpeditionSelectionController {
     @FXML private VBox expeditionCard3;
     @FXML private Label goldLabel;
     @FXML private Label adventurerPayLabel;
+    @FXML private Label expeditionProgressLabel;
     @FXML private Label statusLabel;
     @FXML private Button startButton;
 
@@ -34,6 +35,7 @@ public class ExpeditionSelectionController {
     public void initialize() {
         expeditionCards = List.of(expeditionCard1, expeditionCard2, expeditionCard3);
         refreshCurrencyLabel();
+        refreshProgressLabel();
         loadOrReuseExpeditionOffers();
         adventurerPayLabel.setText("Base Adventurer Pay: " + getBaseAdventurerPay());
         if (selectedExpedition == null) {
@@ -53,6 +55,10 @@ public class ExpeditionSelectionController {
 
     private void refreshCurrencyLabel() {
         goldLabel.setText("Gold: " + GameManager.getCurrency());
+    }
+
+    private void refreshProgressLabel() {
+        expeditionProgressLabel.setText("Expedition: " + GameManager.getCurrentExpeditionProgressText());
     }
 
     private void loadExpeditionOffers() {

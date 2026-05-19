@@ -17,6 +17,7 @@
             <Separator prefWidth="300" style="-fx-border-color: #ffd700; -fx-border-width: 2;" />
             <Label alignment="CENTER" style="-fx-font-size: 14; -fx-text-fill: #e0e0e0;" text="Welcome back, adventurer!" />
             <Label fx:id="goldLabel" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #ffd700;" text="Gold: 0" />
+            <Label fx:id="expeditionProgressLabel" style="-fx-font-size: 16; -fx-font-weight: bold; -fx-text-fill: #9effa1;" text="Expeditions Completed: 0/0" />
         </VBox>
 
         <!-- Spacer -->
@@ -28,6 +29,7 @@
             <Button onAction="#onShop" prefWidth="280" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-padding: 20; -fx-text-fill: white; -fx-background-color: linear-gradient(to bottom, #2e7d32, #1b5e20); -fx-border-radius: 8; -fx-background-radius: 8; -fx-cursor: hand;" text="🛍 SHOP" />
             <Button onAction="#onInventory" prefWidth="280" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-padding: 20; -fx-text-fill: white; -fx-background-color: linear-gradient(to bottom, #1565c0, #0d47a1); -fx-border-radius: 8; -fx-background-radius: 8; -fx-cursor: hand;" text="🎒 INVENTORY" />
             <Button onAction="#onAdventurers" prefWidth="280" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-padding: 20; -fx-text-fill: white; -fx-background-color: linear-gradient(to bottom, #7315c0, #440b6e); -fx-border-radius: 8; -fx-background-radius: 8; -fx-cursor: hand;" text="🚶 ADVENTURERS" />
+            <Button onAction="#onForfeit" prefWidth="280" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-padding: 20; -fx-text-fill: white; -fx-background-color: linear-gradient(to bottom, #9b2226, #6a040f); -fx-border-radius: 8; -fx-background-radius: 8; -fx-cursor: hand;" text="🏳 FORFEIT" />
         </VBox>
 
         <!-- Spacer -->

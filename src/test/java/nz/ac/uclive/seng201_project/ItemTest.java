@@ -23,7 +23,6 @@ public class ItemTest {
         assertEquals(adventurer.getStat("Perception"), initialPerception);
         assertEquals(adventurer.getStat("Hiring Cost"), initialHiringCost);
         assertEquals(adventurer.getStat("Pay"), initialPay);
-        assertEquals("hi", "bye");
     }
     @Test
     void shouldAttachToAdventurer2() {

@@ -24,6 +24,7 @@
                <children>
       
                       <Label fx:id="goldLabel" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #ffd700; -fx-background-color: rgba(0,0,0,0.25); -fx-background-radius: 8; -fx-padding: 6 10 6 10;" text="Gold: 0" />
+                        <Label fx:id="expeditionProgressLabel" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #9effa1; -fx-background-color: rgba(0,0,0,0.25); -fx-background-radius: 8; -fx-padding: 6 10 6 10;" text="Expedition: 0/0" />
                   <Label fx:id="adventurerPayLabel" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #ffd700; -fx-background-color: rgba(0,0,0,0.25); -fx-background-radius: 8; -fx-padding: 6 10 6 10;" text="Base Adventurer Pay: 0" />
                </children>
             </HBox>

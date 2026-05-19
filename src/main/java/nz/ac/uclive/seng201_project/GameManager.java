@@ -1,6 +1,5 @@
 package nz.ac.uclive.seng201_project;
 
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -8,6 +7,11 @@ import nz.ac.uclive.seng201_project.enums.Difficulty;
 import nz.ac.uclive.seng201_project.enums.GameState;
 
 public class GameManager {
+    public enum GameOverType {
+        VICTORY,
+        FORFEIT
+    }
+
     private static Difficulty difficulty = null;
     private static int numExpeditions;
     private static int currExpedition = 0;
@@ -18,6 +22,9 @@ public class GameManager {
     private static boolean expeditionOffersNeedRefresh = true;
     private static ExpeditionDefinition selectedExpedition;
     private static List<ExpeditionDefinition> cachedExpeditionOffers = new ArrayList<>();
+    private static GameOverType gameOverType;
+    private static String gameOverTitle = "Game Over";
+    private static String gameOverMessage = "Your run has ended.";
     private static final List<Adventurer> adventurers = new ArrayList<>();
     private static final List<Adventurer> activeAdventurers = new ArrayList<>();
     private static final List<Item> inventory = new ArrayList<>();
@@ -48,7 +55,32 @@ public class GameManager {
         currency = Math.max(0, currency + change);
         return currency;
     }
-    public static void setNumExpeditions(int numExpeditions) { GameManager.numExpeditions = numExpeditions;
+    public static void setNumExpeditions(int numExpeditions) {
+        GameManager.numExpeditions = Math.max(0, numExpeditions);
+        currExpedition = 0;
+    }
+
+    public static int getNumExpeditions() {
+        return numExpeditions;
+    }
+
+    public static int getCompletedExpeditions() {
+        return currExpedition;
+    }
+
+    public static int getUpcomingExpeditionNumber() {
+        if (numExpeditions <= 0) {
+            return 0;
+        }
+        return Math.min(currExpedition + 1, numExpeditions);
+    }
+
+    public static String getCompletedExpeditionProgressText() {
+        return currExpedition + "/" + numExpeditions;
+    }
+
+    public static String getCurrentExpeditionProgressText() {
+        return getUpcomingExpeditionNumber() + "/" + numExpeditions;
     }
 
     public static void addAdventurerToGuild(Adventurer adventurer) {
@@ -116,9 +148,57 @@ public class GameManager {
         selectedExpedition = null;
     }
 
-    public static void incrementNumExpeditions() {
-        GameManager.numExpeditions++;
+    public static void markExpeditionCompleted() {
+        if (currExpedition < numExpeditions) {
+            currExpedition++;
+        }
     }
+
+    public static boolean hasCompletedAllExpeditions() {
+        return numExpeditions > 0 && currExpedition >= numExpeditions;
+    }
+
+    public static void setGameOver(GameOverType type, String title, String message) {
+        gameOverType = type;
+        gameOverTitle = title == null || title.isBlank() ? "Game Over" : title;
+        gameOverMessage = message == null || message.isBlank() ? "Your run has ended." : message;
+    }
+
+    public static GameOverType getGameOverType() {
+        return gameOverType;
+    }
+
+    public static String getGameOverTitle() {
+        return gameOverTitle;
+    }
+
+    public static String getGameOverMessage() {
+        return gameOverMessage;
+    }
+
+    public static void clearGameOver() {
+        gameOverType = null;
+        gameOverTitle = "Game Over";
+        gameOverMessage = "Your run has ended.";
+    }
+
+    public static void resetGameSession() {
+        difficulty = null;
+        numExpeditions = 0;
+        currExpedition = 0;
+        currency = 0;
+        gameState = null;
+        guildName = null;
+        shopNeedsReplenishing = true;
+        expeditionOffersNeedRefresh = true;
+        selectedExpedition = null;
+        cachedExpeditionOffers = new ArrayList<>();
+        clearGameOver();
+        adventurers.clear();
+        activeAdventurers.clear();
+        inventory.clear();
+    }
+
     public static boolean shopNeedsReplenishing() {
         return shopNeedsReplenishing;
     }

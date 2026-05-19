@@ -30,11 +30,13 @@ import javafx.util.Duration;
 import nz.ac.uclive.seng201_project.Adventurer;
 import nz.ac.uclive.seng201_project.ExpeditionDefinition;
 import nz.ac.uclive.seng201_project.GameManager;
+import nz.ac.uclive.seng201_project.GameManager.GameOverType;
 import nz.ac.uclive.seng201_project.HomeScreenManager;
 import nz.ac.uclive.seng201_project.SceneManager;
 
 public class ExpeditionGameplayController {
     @FXML private ImageView backgroundImageView;
+    @FXML private Label expeditionProgressLabel;
     @FXML private Label goldLabel;
     @FXML private Label chanceLabel;
     @FXML private Label rollLabel;
@@ -66,6 +68,7 @@ public class ExpeditionGameplayController {
     private Adventurer pendingActingAdventurer;
     private double pendingChance;
     private int pendingRoll;
+    private String expeditionProgressText;
 
     @FXML
     public void initialize() {
@@ -73,6 +76,8 @@ public class ExpeditionGameplayController {
         configureOptionsGridSizing();
         loadParty();
         refreshCurrencyLabel();
+        expeditionProgressText = GameManager.getCurrentExpeditionProgressText();
+        refreshProgressLabel();
 
         promptLabel.setText("Preparing expedition...");
         resultLabel.setText("Your whole active party goes on the expedition.");
@@ -358,6 +363,9 @@ public class ExpeditionGameplayController {
     }
 
     private void endExpedition(String summary) {
+        if (expeditionEnded) {
+            return;
+        }
         expeditionEnded = true;
         optionsGrid.getChildren().clear();
         resetSpinUi();
@@ -367,11 +375,21 @@ public class ExpeditionGameplayController {
         promptLabel.setFont(new Font(48));
         promptLabel.setAlignment(Pos.CENTER);
         promptLabel.setText("Expedition Complete");
+        GameManager.markExpeditionCompleted();
         GameManager.clearSelectedExpedition();
         GameManager.setShopNeedsReplenishing(true);
         GameManager.setExpeditionOffersNeedRefresh(true);
         HomeScreenManager.addRemovedBackToPurchasable();
         refreshAdventurerCards();
+
+        if (GameManager.hasCompletedAllExpeditions()) {
+            GameManager.setGameOver(
+                    GameOverType.VICTORY,
+                    "Victory",
+                    "You completed all " + GameManager.getNumExpeditions() + " expeditions and led the guild to victory."
+            );
+            SceneManager.switchView("gameOver.fxml");
+        }
     }
 
     private void setBackgroundImage(String backgroundImage) {
@@ -390,6 +408,10 @@ public class ExpeditionGameplayController {
 
     private void refreshCurrencyLabel() {
         goldLabel.setText("Gold: " + GameManager.getCurrency());
+    }
+
+    private void refreshProgressLabel() {
+        expeditionProgressLabel.setText("Expedition " + expeditionProgressText);
     }
 
     private HBox buildOptionRow(ExpeditionDefinition.ExpeditionOption option) {

@@ -94,5 +94,10 @@
             <Font name="System Bold" size="24.0" />
          </font>
       </Label>
+        <Label fx:id="expeditionProgressLabel" text="Expedition 0/0" textFill="#9effa1" AnchorPane.leftAnchor="20.0" AnchorPane.topAnchor="20.0">
+            <font>
+                <Font name="System Bold" size="24.0" />
+            </font>
+        </Label>
     </children>
 </AnchorPane>

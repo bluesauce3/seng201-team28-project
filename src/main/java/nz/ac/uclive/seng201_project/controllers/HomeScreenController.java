@@ -12,6 +12,8 @@ public class HomeScreenController {
     private Label guildTitleLabel;
     @FXML
     private Label goldLabel;
+    @FXML
+    private Label expeditionProgressLabel;
 
     @FXML
     public void initialize() {
@@ -33,6 +35,10 @@ public class HomeScreenController {
     @FXML
     public void refreshGoldLabel() {
         goldLabel.setText("Gold: " + GameManager.getCurrency());
+        if (expeditionProgressLabel != null) {
+            expeditionProgressLabel.setText("Expeditions Completed: "
+                    + GameManager.getCompletedExpeditionProgressText());
+        }
     }
 
     @FXML
@@ -59,5 +65,10 @@ public class HomeScreenController {
     public void onAdventurers() {
         HomeScreenManager.setLastScreen("fromHomeScreen");
         SceneManager.showOverlay("adventurers.fxml");
+    }
+
+    @FXML
+    public void onForfeit() {
+        SceneManager.showOverlay("forfeitConfirm.fxml");
     }
 }
