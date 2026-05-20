@@ -122,7 +122,7 @@ public class GameManager {
      */
     public static boolean sellAdventurerFromGuild(Adventurer adventurer) {
         if (!getAdventurers().contains(adventurer)) {
-            throw new Error("Adventurer isnt in guild G");
+            throw new IllegalArgumentException("Adventurer is not in Guild");
         }
         if (activeAdventurers.contains(adventurer) && activeAdventurers.size() <= 1) {
             return false;
