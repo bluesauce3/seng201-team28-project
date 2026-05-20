@@ -18,6 +18,7 @@ public class InventoryController {
     @FXML private ListView<Item> inventoryListView;
     @FXML private Label itemNameLabel;
     @FXML private Label itemTypeLabel;
+    @FXML private Label itemStatsLabel;
     @FXML private Label goldLabel;
     @FXML private Button attachButton;
     @FXML private Button sellButton;
@@ -68,12 +69,25 @@ public class InventoryController {
     private void updateSelectedItemDetails(Item selected) {
         itemNameLabel.setText(selected.getName());
         itemTypeLabel.setText("Type: Attachable");
+        StringBuilder statsText = new StringBuilder();
+        if (selected.stat != null) {
+            for (int i = 0; i < selected.stat.size(); i++) {
+                String op = selected.operation.get(i);
+                double eff = selected.effect.get(i);
+                String stat = selected.stat.get(i);
+                String formatted = (eff == Math.floor(eff)) ? String.valueOf((int) eff) : String.valueOf(eff);
+                statsText.append(op).append(formatted).append(" ").append(stat);
+                if (i < selected.stat.size() - 1) statsText.append("  |  ");
+            }
+        }
+        itemStatsLabel.setText(statsText.toString());
         itemImage.setImage(new Image("file:src/main/resources/Images/" + selected.getName().toLowerCase().replaceAll(" ", "") + ".png"));
     }
 
     private void setBlankItemDetails() {
         itemNameLabel.setText("Select an item");
         itemTypeLabel.setText("");
+        itemStatsLabel.setText("");
         itemImage.setImage(new Image("file:src/main/resources/Images/blank.png"));
     }
 
@@ -128,6 +142,7 @@ public class InventoryController {
         refreshGoldLabel();
         itemNameLabel.setText("Select an item");
         itemTypeLabel.setText("");
+        itemStatsLabel.setText("");
         itemImage.setImage(new Image("file:src/main/resources/Images/blank.png"));
     }
 
