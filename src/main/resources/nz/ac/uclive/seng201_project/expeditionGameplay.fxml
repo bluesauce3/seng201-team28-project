@@ -81,7 +81,7 @@
                                 <Polygon fill="#ffd166" points="0,-75,-12,-60,12,-60" stroke="#fff3c9" strokeWidth="1.0" />
                             </children>
                         </StackPane>
-                        <Label fx:id="chanceLabel" text="Chance: -" textFill="#dff3ff" />
+                        <Label fx:id="chanceLabel" text="Success Chance: -" textFill="#dff3ff" />
                         <Label fx:id="rollLabel" text="Roll: -" textFill="#ffd166" />
                         <Button fx:id="continueRollButton" mnemonicParsing="false" onAction="#onContinueAfterRoll" text="Continue" visible="false" />
                     </children>

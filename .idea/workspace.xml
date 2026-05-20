@@ -4,22 +4,22 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="c2607788-73be-4732-884b-ee960fbeda4f" name="Changes" comment="added images to adventurer and item classes">
-      <change afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/ItemTypes.java" afterDir="false" />
+    <list default="true" id="c2607788-73be-4732-884b-ee960fbeda4f" name="Changes" comment="item and adventurer test classes done">
+      <change afterPath="$PROJECT_DIR$/src/test/java/nz/ac/uclive/seng201_project/AdventurerStatsTest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/java/nz/ac/uclive/seng201_project/AdventurerTypesTest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/java/nz/ac/uclive/seng201_project/ExpeditionDefinitionTest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/java/nz/ac/uclive/seng201_project/GameManagerTest.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/file-system.probe" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/file-system.probe" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/Adventurer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/Adventurer.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/AdventurerTypes.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/AdventurerTypes.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/GameManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/GameManager.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/HomeScreenManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/HomeScreenManager.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/Item.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/Item.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/MainApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/MainApplication.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/controllers/AdventurersController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/controllers/AdventurersController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/controllers/InventoryController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/controllers/InventoryController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/controllers/ExpeditionGameplayController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/controllers/ExpeditionGameplayController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/controllers/ExpeditionResultsController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/controllers/ExpeditionResultsController.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/controllers/ShopController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/controllers/ShopController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/jsons/items.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/jsons/items.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/nz/ac/uclive/seng201_project/expeditionGameplay.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/nz/ac/uclive/seng201_project/expeditionGameplay.fxml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/test/java/nz/ac/uclive/seng201_project/AdventurerTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/nz/ac/uclive/seng201_project/AdventurerTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/nz/ac/uclive/seng201_project/ItemTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/nz/ac/uclive/seng201_project/ItemTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -56,6 +56,7 @@
       <list>
         <option value="FxmlFile" />
         <option value="Class" />
+        <option value="JUnit5 Test Class" />
       </list>
     </option>
   </component>
@@ -89,10 +90,14 @@
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "Application.Launcher.executor": "Profiler#1",
+    "Gradle.AdventurerStatsTest.executor": "Run",
     "Gradle.AdventurerTest.executor": "Run",
+    "Gradle.AdventurerTypesTest.executor": "Run",
+    "Gradle.AdventurerTypesTest.shouldReturnAdventurerByName.executor": "Run",
     "Gradle.Build SENG201-Project.executor": "Run",
     "Gradle.C:/Users/theoc/Desktop/SENG201-Project.executor": "Run",
     "Gradle.Download Sources.executor": "Run",
+    "Gradle.GameManagerTest.executor": "Run",
     "Gradle.ItemTest.executor": "Run",
     "Gradle.SENG201-Project [:nz.ac.uclive.seng201_project.Launcher.main()].executor": "Run",
     "Gradle.SENG201-Project [:nz.ac.uclive.seng201_project.MainApplication.main()].executor": "Run",
@@ -152,21 +157,8 @@
       <command value="gradlew run" />
     </option>
   </component>
-  <component name="RunManager" selected="Application.Launcher">
-    <configuration name="Launcher" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
-      <option name="MAIN_CLASS_NAME" value="nz.ac.uclive.seng201_project.Launcher" />
-      <module name="SENG201_Project.main" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="nz.ac.uclive.seng201_project.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration name="AdventurerTest" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+  <component name="RunManager" selected="Gradle.GameManagerTest">
+    <configuration name="AdventurerStatsTest" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
         <option name="executionName" />
         <option name="externalProjectPath" value="$PROJECT_DIR$" />
@@ -179,7 +171,7 @@
           <list>
             <option value=":test" />
             <option value="--tests" />
-            <option value="&quot;nz.ac.uclive.seng201_project.AdventurerTest&quot;" />
+            <option value="&quot;nz.ac.uclive.seng201_project.AdventurerStatsTest&quot;" />
           </list>
         </option>
         <option name="vmOptions" />
@@ -193,7 +185,7 @@
       <GradleCoverageDisabled>false</GradleCoverageDisabled>
       <method v="2" />
     </configuration>
-    <configuration name="ItemTest" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+    <configuration name="AdventurerTypesTest" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
         <option name="executionName" />
         <option name="externalProjectPath" value="$PROJECT_DIR$" />
@@ -206,7 +198,7 @@
           <list>
             <option value=":test" />
             <option value="--tests" />
-            <option value="&quot;nz.ac.uclive.seng201_project.ItemTest&quot;" />
+            <option value="&quot;nz.ac.uclive.seng201_project.AdventurerTypesTest&quot;" />
           </list>
         </option>
         <option name="vmOptions" />
@@ -220,7 +212,7 @@
       <GradleCoverageDisabled>false</GradleCoverageDisabled>
       <method v="2" />
     </configuration>
-    <configuration name="SENG201-Project [build]" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+    <configuration name="AdventurerTypesTest.shouldReturnAdventurerByName" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
         <option name="executionName" />
         <option name="externalProjectPath" value="$PROJECT_DIR$" />
@@ -231,16 +223,45 @@
         </option>
         <option name="taskNames">
           <list>
-            <option value="build" />
+            <option value=":test" />
+            <option value="--tests" />
+            <option value="&quot;nz.ac.uclive.seng201_project.AdventurerTypesTest.shouldReturnAdventurerByName&quot;" />
           </list>
         </option>
         <option name="vmOptions" />
       </ExternalSystemSettings>
-      <ExternalSystemDebugServerProcess>true</ExternalSystemDebugServerProcess>
+      <ExternalSystemDebugServerProcess>false</ExternalSystemDebugServerProcess>
       <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
       <ExternalSystemDebugDisabled>false</ExternalSystemDebugDisabled>
       <DebugAllEnabled>false</DebugAllEnabled>
-      <RunAsTest>false</RunAsTest>
+      <RunAsTest>true</RunAsTest>
+      <GradleProfilingDisabled>false</GradleProfilingDisabled>
+      <GradleCoverageDisabled>false</GradleCoverageDisabled>
+      <method v="2" />
+    </configuration>
+    <configuration name="GameManagerTest" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+      <ExternalSystemSettings>
+        <option name="executionName" />
+        <option name="externalProjectPath" value="$PROJECT_DIR$" />
+        <option name="externalSystemIdString" value="GRADLE" />
+        <option name="scriptParameters" value="" />
+        <option name="taskDescriptions">
+          <list />
+        </option>
+        <option name="taskNames">
+          <list>
+            <option value=":test" />
+            <option value="--tests" />
+            <option value="&quot;nz.ac.uclive.seng201_project.GameManagerTest&quot;" />
+          </list>
+        </option>
+        <option name="vmOptions" />
+      </ExternalSystemSettings>
+      <ExternalSystemDebugServerProcess>false</ExternalSystemDebugServerProcess>
+      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
+      <ExternalSystemDebugDisabled>false</ExternalSystemDebugDisabled>
+      <DebugAllEnabled>false</DebugAllEnabled>
+      <RunAsTest>true</RunAsTest>
       <GradleProfilingDisabled>false</GradleProfilingDisabled>
       <GradleCoverageDisabled>false</GradleCoverageDisabled>
       <method v="2" />
@@ -272,11 +293,11 @@
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="Gradle.ItemTest" />
-        <item itemvalue="Gradle.AdventurerTest" />
+        <item itemvalue="Gradle.GameManagerTest" />
+        <item itemvalue="Gradle.AdventurerTypesTest" />
         <item itemvalue="Gradle.SENG201-Project [run]" />
-        <item itemvalue="Gradle.SENG201-Project [build]" />
-        <item itemvalue="Application.Launcher" />
+        <item itemvalue="Gradle.AdventurerTypesTest.shouldReturnAdventurerByName" />
+        <item itemvalue="Gradle.AdventurerStatsTest" />
       </list>
     </recent_temporary>
   </component>
@@ -321,6 +342,7 @@
       <workItem from="1778742585679" duration="11781000" />
       <workItem from="1778890838715" duration="11403000" />
       <workItem from="1779165224983" duration="915000" />
+      <workItem from="1779262344683" duration="16125000" />
     </task>
     <task id="LOCAL-00001" summary="Changed to Gradle, fully removed Maven">
       <option name="closed" value="true" />
@@ -610,7 +632,15 @@
       <option name="project" value="LOCAL" />
       <updated>1779171021255</updated>
     </task>
-    <option name="localTasksCounter" value="37" />
+    <task id="LOCAL-00037" summary="item and adventurer test classes done">
+      <option name="closed" value="true" />
+      <created>1779182518619</created>
+      <option name="number" value="00037" />
+      <option name="presentableId" value="LOCAL-00037" />
+      <option name="project" value="LOCAL" />
+      <updated>1779182518619</updated>
+    </task>
+    <option name="localTasksCounter" value="38" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -628,7 +658,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="can buy items in shop now with visuals" />
     <MESSAGE value="items have images now" />
     <MESSAGE value="added adventurers to shop, no funcitonality yet" />
     <MESSAGE value="shop adventurers load, cant be bought yet" />
@@ -653,7 +682,8 @@
     <MESSAGE value="adventurer stats are all double now" />
     <MESSAGE value="inventory better, not double paying adventurers" />
     <MESSAGE value="added images to adventurer and item classes" />
-    <option name="LAST_COMMIT_MESSAGE" value="added images to adventurer and item classes" />
+    <MESSAGE value="item and adventurer test classes done" />
+    <option name="LAST_COMMIT_MESSAGE" value="item and adventurer test classes done" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

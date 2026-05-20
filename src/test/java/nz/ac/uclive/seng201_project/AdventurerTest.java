@@ -1,10 +1,9 @@
 package nz.ac.uclive.seng201_project;
 
 import org.junit.jupiter.api.*;
+import static org.junit.jupiter.api.Assertions.*;
 
 import java.util.List;
-
-import static org.junit.jupiter.api.Assertions.*;
 
 public class AdventurerTest {
 

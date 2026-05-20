@@ -46,8 +46,12 @@ public class AdventurerTypes {
         throw new Error("Adventurer not found by name!!!");
     }
 
+    public static Adventurer getRandomAdventurer(Random rand) {
+        return new Adventurer(types.get(rand.nextInt(types.size())));
+    }
+
     public static Adventurer getRandomAdventurer() {
         Random rand = new Random();
-        return new Adventurer(types.get(rand.nextInt(types.size())));
+        return getRandomAdventurer(rand);
     }
 }

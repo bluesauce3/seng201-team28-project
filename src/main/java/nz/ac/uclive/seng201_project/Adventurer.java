@@ -279,19 +279,6 @@ public class Adventurer {
         setBlankBorder(adventurer);
     }
 
-    @Override
-    public String toString() {
-        return name + " Adventurer";
-    }
-
-    public String getType() {
-        return type;
-    }
-
-    public String getName() {
-        return name;
-    }
-
     public String getImagePath() {
         return imagePath;
     }
@@ -316,5 +303,18 @@ public class Adventurer {
         items.getChildren()
                 .get(selectedItemIndex)
                 .setEffect(new DropShadow(BlurType.ONE_PASS_BOX, Color.BLACK, 2, 10, 0, 0));
+    }
+
+    @Override
+    public String toString() {
+        return "Adventurer: " + name;
+    }
+
+    public String getType() {
+        return type;
+    }
+
+    public String getName() {
+        return name;
     }
 }

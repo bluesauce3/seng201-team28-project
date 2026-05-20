@@ -53,22 +53,33 @@ public class GameManager {
     public static String getGuildName() {
         return guildName;
     }
-    public static String viewGuild() {
-        return "All Adventurers: " + adventurers.toString() +
-                "\nActive Adventurers: " + activeAdventurers.toString();
+
+    public static String guildToString() {
+        return "Guild Name: " + guildName +
+               "\nAll Adventurers: " + adventurers +
+               "\nActive Adventurers: " + activeAdventurers;
     }
     public static void setCurrency(int newCurrency) {
-        currency = Math.max(0, newCurrency);
+        if (newCurrency < 0) {
+            throw new IllegalArgumentException("Currency cannot be negative! (" + newCurrency + ")");
+        }
+        currency = newCurrency;
     }
     public static int getCurrency() {
         return currency;
     }
     public static int changeCurrency(int change) {
-        currency = Math.max(0, currency + change);
+        if (currency + change < 0) {
+            throw new IllegalArgumentException("Currency cannot become negative! (" + (currency + change) + ")");
+        }
+        currency += change;
         return currency;
     }
     public static void setNumExpeditions(int numExpeditions) {
-        GameManager.numExpeditions = Math.max(0, numExpeditions);
+        if  (numExpeditions < 5) {
+            throw new IllegalArgumentException("Number of expeditions cannot be less than 5! (" + numExpeditions + ")");
+        }
+        GameManager.numExpeditions = numExpeditions;
         currExpedition = 0;
     }
 
@@ -76,14 +87,11 @@ public class GameManager {
         return numExpeditions;
     }
 
-    public static int getCompletedExpeditions() {
+    public static int getCurrExpedition() {
         return currExpedition;
     }
 
     public static int getUpcomingExpeditionNumber() {
-        if (numExpeditions <= 0) {
-            return 0;
-        }
         return Math.min(currExpedition + 1, numExpeditions);
     }
 
@@ -95,15 +103,23 @@ public class GameManager {
         return getUpcomingExpeditionNumber() + "/" + numExpeditions;
     }
 
-    public static void addAdventurerToGuild(Adventurer adventurer) {
+    public static boolean addAdventurerToGuild(Adventurer adventurer) {
         if (adventurers.size() < 10) {
             adventurers.add(adventurer);
             if (activeAdventurers.size() < 5) {
                 activeAdventurers.add(adventurer);
             }
+            return true;
         }
+        return false;
     }
-
+    /**
+     * Removes adventurer from guild and returns half {@code hiringCost} to player
+     * @param adventurer to sell from guild
+     * @return {@code true} if successfully sold,
+     *         {@code false} if only remaining active adventurer
+     * @throw {@code Error} if the adventurer is not currently in the guild
+     */
     public static boolean sellAdventurerFromGuild(Adventurer adventurer) {
         if (!getAdventurers().contains(adventurer)) {
             throw new Error("Adventurer isnt in guild G");

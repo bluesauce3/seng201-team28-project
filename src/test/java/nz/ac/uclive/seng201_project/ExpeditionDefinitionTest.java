@@ -1,0 +1,9 @@
+package nz.ac.uclive.seng201_project;
+
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+class ExpeditionDefinitionTest {
+
+}

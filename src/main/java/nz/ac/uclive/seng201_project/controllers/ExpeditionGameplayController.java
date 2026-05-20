@@ -271,7 +271,7 @@ public class ExpeditionGameplayController {
     private double calculateChance(ExpeditionDefinition.ExpeditionOption option, Adventurer adventurer) {
         double statValue = adventurer.getStat(option.stat);
         double chance = option.baseSuccessChance + (statValue * option.statWeight);
-        int completed = GameManager.getCompletedExpeditions();
+        int completed = GameManager.getCurrExpedition();
         switch (GameManager.getDifficulty()) {
             case EASY -> chance = chance * (1.0 - (0.0075 * completed));
             case MEDIUM -> chance = chance * (1.0 - (0.015 * completed));
@@ -283,7 +283,7 @@ public class ExpeditionGameplayController {
     }
 
     private void animateWheel(double chance, boolean success, Runnable onComplete) {
-        chanceLabel.setText("Chance: " + Math.round(chance) + "%");
+        chanceLabel.setText("Success Chance: " + Math.round(chance) + "%");
         rollLabel.setText("Roll: spinning...");
 
         double successSweep = chance * 3.6;
@@ -473,11 +473,11 @@ public class ExpeditionGameplayController {
 
         String chanceText;
         if (option.baseSuccessChance < 0) {
-            chanceText = "Chance: Guaranteed";
+            chanceText = "Success Chance: Guaranteed";
         } else if (selectedAdventurer == null) {
-            chanceText = "Chance: Select adventurer";
+            chanceText = "Success Chance: Select adventurer";
         } else {
-            chanceText = "Chance: " + Math.round(calculateChance(option, selectedAdventurer)) + "%";
+            chanceText = "Success Chance: " + Math.round(calculateChance(option, selectedAdventurer)) + "%";
         }
         Label chanceInfo = new Label(chanceText);
         chanceInfo.setWrapText(true);
@@ -539,7 +539,7 @@ public class ExpeditionGameplayController {
         wheelOverlay.setVisible(false);
         wheelOverlay.setManaged(false);
         continueRollButton.setVisible(false);
-        chanceLabel.setText("Chance: -");
+        chanceLabel.setText("Success Chance: -");
         rollLabel.setText("Roll: -");
         awaitingContinue = false;
         pendingOption = null;

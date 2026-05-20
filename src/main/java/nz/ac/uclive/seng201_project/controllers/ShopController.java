@@ -231,14 +231,13 @@ public class ShopController {
         if (GameManager.getCurrency() < cost) {
             return;
         }
+        if (GameManager.addAdventurerToGuild(adventurer)) {
+            GameManager.changeCurrency(-cost);
+            updateGoldLabel();
+            button.setDisable(true);
+            HomeScreenManager.addPurchase(adventurer.getName());
+        }
 
-        GameManager.changeCurrency(-cost);
-
-        updateGoldLabel();
-
-        button.setDisable(true);
-        GameManager.addAdventurerToGuild(adventurer);
-        HomeScreenManager.addPurchase(adventurer.getName());
     }
 
     @FXML

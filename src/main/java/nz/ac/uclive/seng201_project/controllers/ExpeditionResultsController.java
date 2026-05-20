@@ -73,7 +73,7 @@ public class ExpeditionResultsController {
 
     private void buildDifficultyPanel() {
         Difficulty diff = GameManager.getDifficulty();
-        int completed = GameManager.getCompletedExpeditions(); // already incremented
+        int completed = GameManager.getCurrExpedition(); // already incremented
 
         double ratePerRun;
         switch (diff) {
