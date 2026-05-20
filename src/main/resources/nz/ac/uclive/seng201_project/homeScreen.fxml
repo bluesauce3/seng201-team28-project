@@ -25,6 +25,7 @@
 
         <!-- Buttons Container -->
         <VBox alignment="CENTER" spacing="20" style="-fx-padding: 30; -fx-border-radius: 10; -fx-background-color: rgba(0, 0, 0, 0.3); -fx-border-color: #ffd700; -fx-border-width: 2;">
+            <Label fx:id="noPartyErrorLabel" managed="false" style="-fx-font-size: 13; -fx-text-fill: #ff6b6b; -fx-font-weight: bold;" text="⚠ No adventurers in your active party! Hire or move one before starting." visible="false" wrapText="true" />
             <Button onAction="#onStartAdventure" prefWidth="280" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-padding: 20; -fx-text-fill: white; -fx-background-color: linear-gradient(to bottom, #d4a574, #8b4513); -fx-border-radius: 8; -fx-background-radius: 8; -fx-cursor: hand;" text="⚡ START ADVENTURE" />
             <Button onAction="#onShop" prefWidth="280" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-padding: 20; -fx-text-fill: white; -fx-background-color: linear-gradient(to bottom, #2e7d32, #1b5e20); -fx-border-radius: 8; -fx-background-radius: 8; -fx-cursor: hand;" text="🛍 SHOP" />
             <Button onAction="#onInventory" prefWidth="280" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-padding: 20; -fx-text-fill: white; -fx-background-color: linear-gradient(to bottom, #1565c0, #0d47a1); -fx-border-radius: 8; -fx-background-radius: 8; -fx-cursor: hand;" text="🎒 INVENTORY" />

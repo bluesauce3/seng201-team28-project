@@ -382,6 +382,7 @@ public class ExpeditionGameplayController {
         promptLabel.setAlignment(Pos.CENTER);
         promptLabel.setText("Expedition Complete");
         GameManager.markExpeditionCompleted();
+        GameManager.lockPartyAfterExpedition();
         GameManager.clearSelectedExpedition();
         GameManager.setShopNeedsReplenishing(true);
         GameManager.setExpeditionOffersNeedRefresh(true);

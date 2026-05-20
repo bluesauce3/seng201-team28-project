@@ -80,7 +80,7 @@ public class AdventurersController {
         Button button = (Button) event.getSource();
         VBox adventurer = (VBox) button.getParent().getParent();
         Label name = (Label) adventurer.getChildren().get(2);
-        Adventurer selectedAdventurer = findGuildAdventurerByName(name.getText().replace("Name: ", ""));
+        Adventurer selectedAdventurer = findGuildAdventurerByName(name.getText().replace("\uD83D\uDD12 ", "").replace("Name: ", ""));
         if (selectedAdventurer == null) {
             return;
         }
@@ -106,7 +106,7 @@ public class AdventurersController {
         VBox adventurerVbox = (VBox) event.getSource();
         Label name = (Label) adventurerVbox.getChildren().get(2);
         if (name.getText().isEmpty()) {return;}
-        Adventurer selectedAdventurer = findGuildAdventurerByName(name.getText().replace("Name: ", ""));
+        Adventurer selectedAdventurer = findGuildAdventurerByName(name.getText().replace("\uD83D\uDD12 ", "").replace("Name: ", ""));
 
         // if item clicked, figure out which of the adventurers items it was
         // doesn't swap the adventurer like it normally does
@@ -165,7 +165,19 @@ public class AdventurersController {
                     SceneManager.showOverlay("inventory.fxml");
                     HomeScreenManager.setLastScreen("fromHomeScreen");
                 } else if (Objects.equals(HomeScreenManager.getLastScreen(), "fromHomeScreen")) {
-                    GameManager.swapAdventurer(selectedAdventurer);
+                    boolean swapped = GameManager.swapAdventurer(selectedAdventurer);
+                    if (!swapped && selectedAdventurer.isLocked()) {
+                        sellErrorLabel.setText("\u26A0 This adventurer is resting — they can't rejoin until after the next expedition.");
+                        sellErrorLabel.setVisible(true);
+                        sellErrorLabel.setManaged(true);
+                        PauseTransition pause = new PauseTransition(Duration.seconds(3));
+                        pause.setOnFinished(e -> {
+                            sellErrorLabel.setVisible(false);
+                            sellErrorLabel.setManaged(false);
+                            sellErrorLabel.setText("\u26A0 Can't sell \u2014 the active party must keep at least one adventurer.");
+                        });
+                        pause.play();
+                    }
                     loadAdventurerCards();
                 }
             }
@@ -191,7 +203,7 @@ public class AdventurersController {
         Button sellButton = (Button) event.getSource();
         VBox adventurerVbox = (VBox) sellButton.getParent().getParent();
         Label name = (Label) adventurerVbox.getChildren().get(2);
-        Adventurer adventurer = findGuildAdventurerByName(name.getText().replace("Name: ", ""));
+        Adventurer adventurer = findGuildAdventurerByName(name.getText().replace("\uD83D\uDD12 ", "").replace("Name: ", ""));
         if (adventurer == null) {
             return;
         }

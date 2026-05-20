@@ -118,14 +118,37 @@ public class GameManager {
         return adventurers;
     }
 
-    public static void swapAdventurer(Adventurer adventurer) {
+    public static boolean swapAdventurer(Adventurer adventurer) {
         if (getActiveAdventurers().contains(adventurer)) {
             if (activeAdventurers.size() > 1 && adventurers.size() - activeAdventurers.size() < 5) {
                 activeAdventurers.remove(adventurer);
+                return true;
             }
-        }  else {
-            if (activeAdventurers.size() < 5) {
+        } else {
+            if (activeAdventurers.size() < 5 && !adventurer.isLocked()) {
                 activeAdventurers.add(adventurer);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public static void lockPartyAfterExpedition() {
+        // Unlock adventurers who rested during the last expedition
+        for (Adventurer adv : adventurers) {
+            adv.setLocked(false);
+        }
+        // Lock all adventurers who just participated
+        List<Adventurer> justParticipated = new ArrayList<>(activeAdventurers);
+        for (Adventurer adv : justParticipated) {
+            adv.setLocked(true);
+        }
+        // Move them off the active party
+        activeAdventurers.removeAll(justParticipated);
+        // Move all available (unlocked) bench adventurers into active
+        for (Adventurer adv : adventurers) {
+            if (!adv.isLocked() && !activeAdventurers.contains(adv) && activeAdventurers.size() < 5) {
+                activeAdventurers.add(adv);
             }
         }
     }

@@ -40,6 +40,7 @@ public class Adventurer {
      */
     private final List<Item> items = new ArrayList<Item>();
     private String imagePath;
+    private boolean locked = false;
 
     private final Map<String, Map<String, String>> typeMap = Map.of(
             "Fish", Map.of(
@@ -166,6 +167,11 @@ public class Adventurer {
         );
         resetBorder(adventurer);
         setImagesAndStats(children, adventurerImageView, itemImagesHBox);
+        if (locked) {
+            setRestingBorder(adventurer);
+            Label nameLabel = (Label) children.get(2);
+            nameLabel.setText("\uD83D\uDD12 " + nameLabel.getText());
+        }
     }
 
     public static void resetBorder(VBox adventurerBox) {
@@ -181,6 +187,15 @@ public class Adventurer {
         adventurerBox.setBorder(new Border(new BorderStroke(
                 Color.YELLOW,
                 BorderStrokeStyle.SOLID,
+                new CornerRadii(14),
+                new BorderWidths(3)
+        )));
+    }
+
+    public static void setRestingBorder(VBox adventurerBox) {
+        adventurerBox.setBorder(new Border(new BorderStroke(
+                Color.ORANGE,
+                BorderStrokeStyle.DASHED,
                 new CornerRadii(14),
                 new BorderWidths(3)
         )));
@@ -275,6 +290,14 @@ public class Adventurer {
 
     public String getName() {
         return name;
+    }
+
+    public boolean isLocked() {
+        return locked;
+    }
+
+    public void setLocked(boolean locked) {
+        this.locked = locked;
     }
 
     public static void resetEffects(VBox adventurerVbox) {

@@ -1,7 +1,9 @@
 package nz.ac.uclive.seng201_project.controllers;
 
+import javafx.animation.PauseTransition;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
+import javafx.util.Duration;
 import nz.ac.uclive.seng201_project.GameManager;
 import nz.ac.uclive.seng201_project.HomeScreenManager;
 import nz.ac.uclive.seng201_project.SceneManager;
@@ -14,6 +16,8 @@ public class HomeScreenController {
     private Label goldLabel;
     @FXML
     private Label expeditionProgressLabel;
+    @FXML
+    private Label noPartyErrorLabel;
 
     @FXML
     public void initialize() {
@@ -43,6 +47,17 @@ public class HomeScreenController {
 
     @FXML
     public void onStartAdventure() {
+        if (GameManager.getActiveAdventurers().isEmpty()) {
+            noPartyErrorLabel.setVisible(true);
+            noPartyErrorLabel.setManaged(true);
+            PauseTransition pause = new PauseTransition(Duration.seconds(3));
+            pause.setOnFinished(e -> {
+                noPartyErrorLabel.setVisible(false);
+                noPartyErrorLabel.setManaged(false);
+            });
+            pause.play();
+            return;
+        }
         SceneManager.switchView("expeditionSelection.fxml");
     }
 
