@@ -1,7 +1,9 @@
 package nz.ac.uclive.seng201_project;
 
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 import nz.ac.uclive.seng201_project.enums.Difficulty;
 import nz.ac.uclive.seng201_project.enums.GameState;
@@ -28,6 +30,16 @@ public class GameManager {
     private static final List<Adventurer> adventurers = new ArrayList<>();
     private static final List<Adventurer> activeAdventurers = new ArrayList<>();
     private static final List<Item> inventory = new ArrayList<>();
+
+    // Last expedition result snapshot
+    private static String lastExpeditionName = "";
+    private static String lastExpeditionSummary = "";
+    private static int lastGoldChange = 0;
+    private static int lastTotalGold = 0;
+    private static int lastWonChoices = 0;
+    private static int lastTotalChoices = 0;
+    private static List<Adventurer> lastParty = new ArrayList<>();
+    private static Map<Adventurer, double[]> lastAdventurerStaminas = new LinkedHashMap<>();
 
     public static void setDifficulty(Difficulty newDifficulty) {
         difficulty = newDifficulty;
@@ -152,6 +164,29 @@ public class GameManager {
             }
         }
     }
+
+    public static void setLastExpeditionResult(
+            String name, String summary, int goldChange, int totalGold,
+            int wonChoices, int totalChoices,
+            List<Adventurer> party, Map<Adventurer, double[]> staminas) {
+        lastExpeditionName = name == null ? "" : name;
+        lastExpeditionSummary = summary == null ? "" : summary;
+        lastGoldChange = goldChange;
+        lastTotalGold = totalGold;
+        lastWonChoices = wonChoices;
+        lastTotalChoices = totalChoices;
+        lastParty = new ArrayList<>(party);
+        lastAdventurerStaminas = new LinkedHashMap<>(staminas);
+    }
+
+    public static String getLastExpeditionName() { return lastExpeditionName; }
+    public static String getLastExpeditionSummary() { return lastExpeditionSummary; }
+    public static int getLastGoldChange() { return lastGoldChange; }
+    public static int getLastTotalGold() { return lastTotalGold; }
+    public static int getLastWonChoices() { return lastWonChoices; }
+    public static int getLastTotalChoices() { return lastTotalChoices; }
+    public static List<Adventurer> getLastParty() { return lastParty; }
+    public static Map<Adventurer, double[]> getLastAdventurerStaminas() { return lastAdventurerStaminas; }
 
     public static void removeFromInventory(Item item) {
         inventory.remove(item);

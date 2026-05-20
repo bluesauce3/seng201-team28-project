@@ -292,6 +292,10 @@ public class Adventurer {
         return name;
     }
 
+    public String getImagePath() {
+        return imagePath;
+    }
+
     public boolean isLocked() {
         return locked;
     }

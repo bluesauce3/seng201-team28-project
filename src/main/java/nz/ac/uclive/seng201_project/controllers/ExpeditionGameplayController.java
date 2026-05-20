@@ -24,7 +24,6 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.layout.TilePane;
 import javafx.scene.layout.VBox;
 import javafx.scene.shape.Arc;
-import javafx.scene.text.Font;
 import javafx.scene.transform.Rotate;
 import javafx.util.Duration;
 import nz.ac.uclive.seng201_project.Adventurer;
@@ -58,6 +57,11 @@ public class ExpeditionGameplayController {
 
     private final List<Adventurer> party = new ArrayList<>();
     private final Map<Adventurer, Double> adventurerStamina = new LinkedHashMap<>();
+    private final Map<Adventurer, Double> initialAdventurerStamina = new LinkedHashMap<>();
+    private int startingGold;
+    private int totalChoices = 0;
+    private int wonChoices = 0;
+    private boolean pendingSuccess = false;
     private Adventurer selectedAdventurer;
     private boolean expeditionLocked;
     private boolean expeditionEnded;
@@ -131,9 +135,11 @@ public class ExpeditionGameplayController {
     private void loadParty() {
         party.clear();
         adventurerStamina.clear();
+        initialAdventurerStamina.clear();
         for (Adventurer adventurer : GameManager.getActiveAdventurers()) {
             party.add(adventurer);
             adventurerStamina.put(adventurer, adventurer.getStat("Stamina"));
+            initialAdventurerStamina.put(adventurer, adventurer.getStat("Stamina"));
         }
         selectedAdventurer = party.stream().filter(this::isUsable).findFirst().orElse(null);
         refreshAdventurerCards();
@@ -155,6 +161,9 @@ public class ExpeditionGameplayController {
         currentExpedition = expedition;
         expeditionLocked = true;
         expeditionEnded = false;
+        startingGold = GameManager.getCurrency();
+        totalChoices = 0;
+        wonChoices = 0;
         setBackgroundImage(expedition.backgroundImage);
 
         promptLabel.setText(expedition.introText == null ? "" : expedition.introText);
@@ -237,6 +246,7 @@ public class ExpeditionGameplayController {
         double chance = calculateChance(option, actingAdventurer);
         int roll = random.nextInt(100) + 1;
         boolean success = roll <= chance;
+        pendingSuccess = success;
         ExpeditionDefinition.ExpeditionOutcome outcome = success ? option.success : option.failure;
 
         wheelOverlay.setVisible(true);
@@ -313,6 +323,11 @@ public class ExpeditionGameplayController {
             outcome = new ExpeditionDefinition.ExpeditionOutcome();
         }
 
+        if (rolled) {
+            totalChoices++;
+            if (pendingSuccess) wonChoices++;
+        }
+
         GameManager.changeCurrency(outcome.goldChange);
         if (actingAdventurer != null && Math.abs(outcome.staminaChange) > 0.0001) {
             double newStamina = getCurrentStamina(actingAdventurer) + outcome.staminaChange;
@@ -373,21 +388,33 @@ public class ExpeditionGameplayController {
             return;
         }
         expeditionEnded = true;
-        optionsGrid.getChildren().clear();
         resetSpinUi();
-        returnHomeButton.setVisible(true);
-        returnHomeButton.setManaged(true);
-        resultLabel.setText(summary + " You can now return to the guild.");
-        promptLabel.setFont(new Font(48));
-        promptLabel.setAlignment(Pos.CENTER);
-        promptLabel.setText("Expedition Complete");
+
+        // Build stamina snapshot for results screen
+        String expName = (currentExpedition != null && currentExpedition.name != null)
+                ? currentExpedition.name : "Unknown Expedition";
+        int goldChange = GameManager.getCurrency() - startingGold;
+        int totalGold = GameManager.getCurrency();
+
+        java.util.Map<Adventurer, double[]> staminaSnapshot = new java.util.LinkedHashMap<>();
+        for (Adventurer adv : party) {
+            double initial = initialAdventurerStamina.getOrDefault(adv, adv.getStat("Stamina"));
+            double remaining = Math.max(0, adventurerStamina.getOrDefault(adv, 0.0));
+            staminaSnapshot.put(adv, new double[]{remaining, initial});
+        }
+
+        // Store result data before party is shuffled by lockPartyAfterExpedition
+        GameManager.setLastExpeditionResult(
+                expName, summary, goldChange, totalGold,
+                wonChoices, totalChoices,
+                party, staminaSnapshot);
+
         GameManager.markExpeditionCompleted();
         GameManager.lockPartyAfterExpedition();
         GameManager.clearSelectedExpedition();
         GameManager.setShopNeedsReplenishing(true);
         GameManager.setExpeditionOffersNeedRefresh(true);
         HomeScreenManager.addRemovedBackToPurchasable();
-        refreshAdventurerCards();
 
         if (GameManager.hasCompletedAllExpeditions()) {
             GameManager.setGameOver(
@@ -395,8 +422,9 @@ public class ExpeditionGameplayController {
                     "Victory",
                     "You completed all " + GameManager.getNumExpeditions() + " expeditions and led the guild to victory."
             );
-            SceneManager.switchView("gameOver.fxml");
         }
+
+        SceneManager.switchView("expeditionResults.fxml");
     }
 
     private void setBackgroundImage(String backgroundImage) {

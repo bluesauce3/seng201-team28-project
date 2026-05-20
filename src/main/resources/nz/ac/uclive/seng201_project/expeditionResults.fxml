@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="720.0" prefWidth="1200.0"
+    style="-fx-background-color: linear-gradient(to bottom, #040d18, #0b1a2e, #0d2640);"
+    xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="nz.ac.uclive.seng201_project.controllers.ExpeditionResultsController">
+    <children>
+
+        <!-- Main content column -->
+        <VBox alignment="TOP_CENTER" spacing="14.0"
+            AnchorPane.leftAnchor="60.0" AnchorPane.rightAnchor="60.0"
+            AnchorPane.topAnchor="32.0" AnchorPane.bottomAnchor="20.0">
+            <children>
+
+                <!-- Title -->
+                <Label text="⚓  EXPEDITION COMPLETE"
+                    style="-fx-font-size: 46; -fx-font-weight: bold; -fx-text-fill: #ffd166;" />
+
+                <!-- Expedition name -->
+                <Label fx:id="expeditionNameLabel" text="Unknown Expedition"
+                    style="-fx-font-size: 22; -fx-font-weight: bold; -fx-text-fill: #9effa1;" />
+
+                <!-- Summary / reason expedition ended -->
+                <Label fx:id="summaryLabel" text="" wrapText="true" alignment="CENTER"
+                    style="-fx-font-size: 13; -fx-text-fill: #b0b8c8; -fx-font-style: italic; -fx-alignment: center;" maxWidth="900.0" />
+
+                <HBox spacing="14.0" alignment="CENTER">
+                    <padding><Insets top="8.0" bottom="4.0" /></padding>
+                    <children>
+
+                        <!-- Gold panel -->
+                        <VBox alignment="CENTER" spacing="4.0" minWidth="205.0" maxWidth="205.0"
+                            style="-fx-background-color: rgba(255,209,102,0.10); -fx-background-radius: 16;
+                                   -fx-border-color: #ffd166; -fx-border-radius: 16; -fx-border-width: 2;
+                                   -fx-padding: 18 10 18 10;">
+                            <children>
+                                <Label text="💰  GOLD EARNED"
+                                    style="-fx-font-size: 12; -fx-text-fill: #aaaaaa; -fx-font-weight: bold;" />
+                                <Label fx:id="goldChangeLabel" text="+0g"
+                                    style="-fx-font-size: 42; -fx-font-weight: bold; -fx-text-fill: #9effa1;" />
+                                <Label fx:id="goldTotalLabel" text="Total: 0g"
+                                    style="-fx-font-size: 14; -fx-text-fill: #ffd166;" />
+                            </children>
+                        </VBox>
+
+                        <!-- Choices panel -->
+                        <VBox alignment="CENTER" spacing="4.0" minWidth="205.0" maxWidth="205.0"
+                            style="-fx-background-color: rgba(110,198,255,0.10); -fx-background-radius: 16;
+                                   -fx-border-color: #6ec6ff; -fx-border-radius: 16; -fx-border-width: 2;
+                                   -fx-padding: 18 10 18 10;">
+                            <children>
+                                <Label text="🎲  DICE CHOICES"
+                                    style="-fx-font-size: 12; -fx-text-fill: #aaaaaa; -fx-font-weight: bold;" />
+                                <Label fx:id="choicesWonLabel" text="0 / 0"
+                                    style="-fx-font-size: 42; -fx-font-weight: bold; -fx-text-fill: #6ec6ff;" />
+                                <Label fx:id="choicesPctLabel" text="— % success"
+                                    style="-fx-font-size: 14; -fx-text-fill: #6ec6ff;" />
+                            </children>
+                        </VBox>
+
+                        <!-- Expedition progress panel -->
+                        <VBox alignment="CENTER" spacing="4.0" minWidth="205.0" maxWidth="205.0"
+                            style="-fx-background-color: rgba(158,255,161,0.08); -fx-background-radius: 16;
+                                   -fx-border-color: #9effa1; -fx-border-radius: 16; -fx-border-width: 2;
+                                   -fx-padding: 18 10 18 10;">
+                            <children>
+                                <Label text="📋  EXPEDITION PROGRESS"
+                                    style="-fx-font-size: 12; -fx-text-fill: #aaaaaa; -fx-font-weight: bold;" />
+                                <Label fx:id="progressLabel" text="0 / 0"
+                                    style="-fx-font-size: 42; -fx-font-weight: bold; -fx-text-fill: #9effa1;" />
+                                <Label text="expeditions completed"
+                                    style="-fx-font-size: 14; -fx-text-fill: #9effa1;" />
+                            </children>
+                        </VBox>
+
+                        <!-- Difficulty scaling panel -->
+                        <VBox alignment="CENTER" spacing="4.0" minWidth="205.0" maxWidth="205.0"
+                            style="-fx-background-color: rgba(255,130,80,0.10); -fx-background-radius: 16;
+                                   -fx-border-color: #ff9966; -fx-border-radius: 16; -fx-border-width: 2;
+                                   -fx-padding: 18 10 18 10;">
+                            <children>
+                                <Label fx:id="difficultyTitleLabel" text="⚡  NEXT EXPEDITION"
+                                    style="-fx-font-size: 12; -fx-text-fill: #aaaaaa; -fx-font-weight: bold;" />
+                                <Label fx:id="difficultyChangeLabel" text="-0%"
+                                    style="-fx-font-size: 42; -fx-font-weight: bold; -fx-text-fill: #ff9966;" />
+                                <Label fx:id="difficultyRateLabel" text="roll chance penalty"
+                                    style="-fx-font-size: 13; -fx-text-fill: #ff9966;" />
+                            </children>
+                        </VBox>
+
+                    </children>
+                </HBox>
+
+                <!-- ═══ Adventurers section ═══ -->
+                <Label text="ADVENTURERS — NOW RESTING  💤"
+                    style="-fx-font-size: 15; -fx-font-weight: bold; -fx-text-fill: #ddbb66;
+                           -fx-padding: 4 0 0 0;" />
+
+                <ScrollPane fitToHeight="false" fitToWidth="true" prefHeight="0.0"
+                    style="-fx-background: transparent; -fx-background-color: transparent; -fx-border-color: transparent;"
+                    hbarPolicy="AS_NEEDED" vbarPolicy="NEVER" VBox.vgrow="ALWAYS">
+                    <content>
+                        <HBox fx:id="adventurerCardsBox" spacing="14.0" alignment="CENTER"
+                            style="-fx-padding: 6 4 6 4;" />
+                    </content>
+                </ScrollPane>
+
+                <!-- Return button -->
+                <Button mnemonicParsing="false" onAction="#onReturnHome"
+                    prefWidth="300.0" prefHeight="50.0"
+                    style="-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: white;
+                           -fx-background-color: linear-gradient(to bottom, #1a6b9e, #0d4a73);
+                           -fx-background-radius: 12; -fx-cursor: hand; -fx-border-radius: 12;"
+                    text="⚓  Return to Guild" />
+
+            </children>
+        </VBox>
+
+    </children>
+</AnchorPane>
