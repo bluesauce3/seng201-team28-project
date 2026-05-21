@@ -274,6 +274,8 @@ public class ShopController {
                 template.getType(),
                 template.getStat("Stamina"),
                 template.getStat("Perception"),
+                template.getStat("Strength"),
+                template.getStat("Agility"),
                 template.getStat("Hiring Cost"),
                 template.getStat("Pay")
         );

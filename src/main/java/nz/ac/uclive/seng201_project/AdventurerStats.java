@@ -5,6 +5,8 @@ public class AdventurerStats {
     public String type;
     public double stamina;
     public double perception;
+    public double strength;
+    public double agility;
     public int hiringCost;
     public int pay;
 
@@ -13,6 +15,8 @@ public class AdventurerStats {
         return name +
                 ": stamina=" + stamina +
                 ", perception=" + perception +
+                ", strength=" + strength +
+                ", agility=" + agility +
                 ", hiringCost=" + hiringCost +
                 ", pay=" + pay;
     }
