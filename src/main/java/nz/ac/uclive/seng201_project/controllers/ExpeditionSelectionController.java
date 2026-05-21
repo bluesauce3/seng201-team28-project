@@ -1,5 +1,6 @@
 package nz.ac.uclive.seng201_project.controllers;
 
+import java.nio.file.NoSuchFileException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -15,21 +16,36 @@ import nz.ac.uclive.seng201_project.ExpeditionDefinition;
 import nz.ac.uclive.seng201_project.ExpeditionLoader;
 import nz.ac.uclive.seng201_project.GameManager;
 import nz.ac.uclive.seng201_project.SceneManager;
+import nz.ac.uclive.seng201_project.ExpeditionSelectionManager;
+
+import static nz.ac.uclive.seng201_project.ExpeditionSelectionManager.*;
 
 public class ExpeditionSelectionController {
     @FXML private VBox expeditionCard1;
+    @FXML private Label expeditionName1;
+    @FXML private Label expeditionDesc1;
+    @FXML private Label expeditionEvents1;
+    @FXML private Label expeditionPay1;
+
     @FXML private VBox expeditionCard2;
+    @FXML private Label expeditionName2;
+    @FXML private Label expeditionDesc2;
+    @FXML private Label expeditionEvents2;
+    @FXML private Label expeditionPay2;
+
     @FXML private VBox expeditionCard3;
+    @FXML private Label expeditionName3;
+    @FXML private Label expeditionDesc3;
+    @FXML private Label expeditionEvents3;
+    @FXML private Label expeditionPay3;
+
     @FXML private Label goldLabel;
     @FXML private Label adventurerPayLabel;
     @FXML private Label expeditionProgressLabel;
     @FXML private Label statusLabel;
     @FXML private Button startButton;
 
-    private final Random random = new Random();
     private List<VBox> expeditionCards;
-    private List<ExpeditionDefinition> offeredExpeditions;
-    private ExpeditionDefinition selectedExpedition;
 
     @FXML
     public void initialize() {
@@ -38,7 +54,7 @@ public class ExpeditionSelectionController {
         refreshProgressLabel();
         loadOrReuseExpeditionOffers();
         adventurerPayLabel.setText("Base Adventurer Pay: " + getBaseAdventurerPay());
-        if (selectedExpedition == null) {
+        if (getSelectedExpedition() == null) {
             statusLabel.setText("Pick one contract. You cannot leave until it ends.");
         }
     }
@@ -46,7 +62,7 @@ public class ExpeditionSelectionController {
     private void loadOrReuseExpeditionOffers() {
         List<ExpeditionDefinition> cachedOffers = GameManager.getCachedExpeditionOffers();
         if (!GameManager.expeditionOffersNeedRefresh() && !cachedOffers.isEmpty()) {
-            offeredExpeditions = cachedOffers;
+            setOfferedExpeditions(cachedOffers);
             showOfferedExpeditions();
             return;
         }
@@ -62,26 +78,16 @@ public class ExpeditionSelectionController {
     }
 
     private void loadExpeditionOffers() {
-        List<ExpeditionDefinition> allExpeditions = ExpeditionLoader.loadAllExpeditions();
-        if (allExpeditions == null || allExpeditions.isEmpty()) {
-            statusLabel.setText("No expedition files found in /jsons/expeditions.");
-            startButton.setDisable(true);
-            return;
-        }
-
-        List<ExpeditionDefinition> pool = new ArrayList<>(allExpeditions);
-        Collections.shuffle(pool, random);
-        offeredExpeditions = new ArrayList<>(pool.subList(0, Math.min(3, pool.size())));
-        GameManager.setCachedExpeditionOffers(offeredExpeditions);
-        GameManager.setExpeditionOffersNeedRefresh(false);
+        loadThreeRandomExpeditions();
         showOfferedExpeditions();
     }
 
+    @FXML
     private void showOfferedExpeditions() {
         for (int i = 0; i < expeditionCards.size(); i++) {
             VBox card = expeditionCards.get(i);
-            if (i < offeredExpeditions.size()) {
-                populateCard(card, offeredExpeditions.get(i));
+            if (i < getOfferedExpeditions().size()) {
+                populateCard(card, getOfferedExpeditions().get(i));
                 card.setDisable(false);
                 card.setVisible(true);
                 card.setManaged(true);
@@ -91,46 +97,39 @@ public class ExpeditionSelectionController {
             }
         }
 
-        if (!offeredExpeditions.isEmpty()) {
-            selectedExpedition = offeredExpeditions.getFirst();
+        if (!getOfferedExpeditions().isEmpty()) {
+            setSelectedExpedition(getOfferedExpeditions().getFirst());
             resetCardBorders();
             expeditionCards.getFirst().setStyle(expeditionCards.getFirst().getStyle()
                     + "; -fx-border-color: #ffd700; -fx-border-width: 3;");
-            statusLabel.setText("Selected: " + selectedExpedition.name + ". Press Start Expedition.");
+            statusLabel.setText("Selected: " + getSelectedExpedition().name + ". Press Start Expedition.");
             startButton.setDisable(false);
         }
     }
 
+    @FXML
     private void populateCard(VBox card, ExpeditionDefinition expedition) {
-        card.getChildren().clear();
+        String name = expedition.name == null ? "Unnamed Expedition" : expedition.name;
+        String desc = expedition.description == null ? "" : expedition.description;
+        String events = "Min Events: " + Math.max(5, expedition.minimumEvents);
+        String payLabel = "Pay Multiplier: x" + String.format(
+                "%.2f", expedition.payMultiplier <= 0 ? 1.0 : expedition.payMultiplier);
 
-        Label name = new Label(expedition.name == null ? "Unnamed Expedition" : expedition.name);
-        name.setStyle("-fx-font-size: 20; -fx-font-weight: bold; -fx-text-fill: white;");
-        name.setWrapText(true);
+        List<String> labelData = List.of(name, desc, events, payLabel);
 
-        Label desc = new Label(expedition.description == null ? "" : expedition.description);
-        desc.setStyle("-fx-font-size: 14; -fx-text-fill: #d4e6f8;");
-        desc.setWrapText(true);
-
-        Label events = new Label("Min Events: " + Math.max(5, expedition.minimumEvents));
-        events.setStyle("-fx-font-size: 13; -fx-text-fill: #9effa1;");
-
-        double pay = expedition.payMultiplier <= 0 ? 1.0 : expedition.payMultiplier;
-        Label payLabel = new Label("Pay Multiplier: x" + String.format("%.2f", pay));
-        payLabel.setStyle("-fx-font-size: 13; -fx-text-fill: #ffd166;");
-
-        Label lockIn = new Label("Lock-in contract: no early return.");
-        lockIn.setStyle("-fx-font-size: 12; -fx-text-fill: #ffb3b3;");
-
-        card.getChildren().addAll(name, desc, events, payLabel, lockIn);
+        List<Node> labels = card.getChildren();
+        for (int i = 0; i < labelData.size(); i++) {
+            ((Label) labels.get(i)).setText(labelData.get(i));
+        }
     }
 
     @FXML
     @SuppressWarnings("unused")
     private void onExpeditionClicked(MouseEvent event) {
+        System.out.println("Clicked on " + getSelectedExpedition().name);
         VBox clickedCard = null;
         Object target = event.getTarget();
-        if (target instanceof VBox box && expeditionCards.contains(box)) {
+        if (target instanceof VBox box && expeditionCards.contains(box)) { // if label clicked, find parent VBox card
             clickedCard = box;
         } else if (target instanceof Node node) {
             Node current = node;
@@ -147,16 +146,22 @@ public class ExpeditionSelectionController {
         }
 
         int index = expeditionCards.indexOf(clickedCard);
-        if (index < 0 || offeredExpeditions == null || index >= offeredExpeditions.size()) {
+        if (index < 0 || getOfferedExpeditions() == null || index >= getOfferedExpeditions().size()) {
             return;
         }
 
-        selectedExpedition = offeredExpeditions.get(index);
+        setSelectedExpedition(getOfferedExpeditions().get(index));
         resetCardBorders();
-        clickedCard.setStyle(clickedCard.getStyle() + "; -fx-border-color: #ffd700; -fx-border-width: 3;");
-        statusLabel.setText("Selected: " + selectedExpedition.name + ". Press Start Expedition.");
+        setSelectedBorder(clickedCard);
+        statusLabel.setText("Selected: " + getSelectedExpedition().name + ". Press Start Expedition.");
     }
 
+    @FXML
+    private void setSelectedBorder(VBox clickedCard) {
+        clickedCard.setStyle(clickedCard.getStyle() + "; -fx-border-color: #ffd700; -fx-border-width: 3;");
+    }
+
+    @FXML
     private void resetCardBorders() {
         for (VBox card : expeditionCards) {
             card.setStyle("-fx-background-color: rgba(255,255,255,0.06);"
@@ -172,37 +177,16 @@ public class ExpeditionSelectionController {
     @FXML
     @SuppressWarnings("unused")
     private void onStartExpedition() {
-        if (selectedExpedition == null) {
+        if (getSelectedExpedition() == null) {
             statusLabel.setText("Select a contract first.");
             return;
-        }else if (!applyExpeditionPay(selectedExpedition)){
+        }else if (!applyExpeditionPay(getSelectedExpedition())){
             statusLabel.setText("Not enough currency to start this expedition. Try selling some items/adventurers, transferring adventurers to the bench, or picking a different expedition.");
             return;
         }
         refreshCurrencyLabel();
-        GameManager.setSelectedExpedition(selectedExpedition);
+        GameManager.setSelectedExpedition(getSelectedExpedition());
         SceneManager.switchView("expeditionGameplay.fxml");
-    }
-
-    private boolean applyExpeditionPay(ExpeditionDefinition currentExpedition) {
-        if (currentExpedition == null) {
-            return false;
-        }
-        double payMultiplier = currentExpedition.payMultiplier <= 0 ? 1.0 : currentExpedition.payMultiplier;
-        int basePay = getBaseAdventurerPay();
-        int totalPay = (int) Math.ceil(basePay * payMultiplier);
-        if (GameManager.getCurrency() < totalPay) {
-            return false;
-        }
-        GameManager.changeCurrency(-totalPay);
-        return true;
-    }
-
-    public int getBaseAdventurerPay() {
-        System.out.println(GameManager.getActiveAdventurers());
-        return Math.round((float) GameManager.getActiveAdventurers().stream()
-                .mapToDouble(a -> a.getStat("Pay"))
-                .sum());
     }
 
     @FXML
