@@ -9,7 +9,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1080.0" prefWidth="1920.0" style="-fx-background-color: linear-gradient(to bottom, #040d18, #0b1a2e, #0d2640);" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.uclive.seng201_project.controllers.ExpeditionResultsController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1080.0" prefWidth="1920.0" style="-fx-background-color: linear-gradient(to bottom, #040d18, #0b1a2e, #0d2640);" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.uclive.seng201_project.controllers.ExpeditionResultsController">
     <children>
 
         <!-- Main content column -->
@@ -69,9 +69,7 @@
                 </HBox>
 
                 <!-- ═══ Adventurers section ═══ -->
-                <Label text="ADVENTURERS - NOW RESTING  💤"
-                    style="-fx-font-size: 15; -fx-font-weight: bold; -fx-text-fill: #ddbb66;
-                           -fx-padding: 4 0 0 0;" />
+                <Label style="-fx-font-size: 15; -fx-font-weight: bold; -fx-text-fill: #ddbb66;                            -fx-padding: 4 0 0 0;" text="ADVENTURERS - NOW RESTING  💤" />
 
                 <ScrollPane fitToHeight="false" fitToWidth="true" hbarPolicy="AS_NEEDED" prefHeight="0.0" style="-fx-background: transparent; -fx-background-color: transparent; -fx-border-color: transparent;" vbarPolicy="NEVER" VBox.vgrow="ALWAYS">
                     <content>
@@ -80,17 +78,17 @@
                 </ScrollPane>
             <VBox alignment="TOP_CENTER" prefHeight="200.0" prefWidth="100.0" spacing="5.0">
                <children>
-                  <Label fx:id="randomEventTitle" style="-fx-font-weight: bold;" text="No Random Event Occured This Round" textFill="#ef8a07">
+                  <Label fx:id="randomEventTitle" style="-fx-font-weight: bold;" text="No Random Event Occured This Round" textAlignment="CENTER" textFill="#ef8a07">
                      <font>
                         <Font size="33.0" />
                      </font>
                   </Label>
-                  <Label fx:id="randomEventText" style="-fx-font-weight: bold;" text="Chance for one to occur next expedition: ??%" textFill="#a9a9a9">
+                  <Label fx:id="randomEventText" style="-fx-font-weight: bold;" text="Chance for one to occur next expedition: ??%" textAlignment="CENTER" textFill="#a9a9a9">
                      <font>
                         <Font name="System Bold" size="25.0" />
                      </font>
                   </Label>
-                  <Label fx:id="randomEventEffects" style="-fx-font-weight: bold;" text="Chance for one to occur next expedition: ??%" textFill="#a9a9a9">
+                  <Label fx:id="randomEventEffects" style="-fx-font-weight: bold;" text="Chance for one to occur next expedition: ??%" textAlignment="CENTER" textFill="#a9a9a9">
                      <font>
                         <Font name="System Bold" size="25.0" />
                      </font>
