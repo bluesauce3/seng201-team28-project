@@ -4,12 +4,14 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="c2607788-73be-4732-884b-ee960fbeda4f" name="Changes" comment="played wiht some buttons">
-      <change afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/ExpeditionSelectionManager.java" afterDir="false" />
+    <list default="true" id="c2607788-73be-4732-884b-ee960fbeda4f" name="Changes" comment="made expeditionselectionmannaegr">
+      <change afterPath="$PROJECT_DIR$/src/main/resources/sounds/background.mp3" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/sounds/buttonClick.mp3" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/controllers/ExpeditionSelectionController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/controllers/ExpeditionSelectionController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/nz/ac/uclive/seng201_project/expeditionSelection.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/nz/ac/uclive/seng201_project/expeditionSelection.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/build.gradle" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/module-info.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/module-info.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/controllers/MainController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/controllers/MainController.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -128,6 +130,7 @@
       <recent name="C:\Users\theoc\Desktop\SENG201-Project\src\main\resources\nz\ac\uclive\seng201_project" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\theoc\Desktop\SENG201-Project\src\main\resources\sounds" />
       <recent name="C:\Users\theoc\Desktop\SENG201-Project\src\test" />
       <recent name="C:\Users\theoc\Desktop\SENG201-Project\src\main\resources\jsons" />
       <recent name="C:\Users\theoc\Desktop\SENG201-Project\src\main\resources" />
@@ -337,7 +340,7 @@
       <workItem from="1778890838715" duration="11403000" />
       <workItem from="1779165224983" duration="915000" />
       <workItem from="1779262344683" duration="42106000" />
-      <workItem from="1779341609922" duration="17046000" />
+      <workItem from="1779341609922" duration="21201000" />
     </task>
     <task id="LOCAL-00001" summary="Changed to Gradle, fully removed Maven">
       <option name="closed" value="true" />
@@ -691,7 +694,15 @@
       <option name="project" value="LOCAL" />
       <updated>1779360931521</updated>
     </task>
-    <option name="localTasksCounter" value="45" />
+    <task id="LOCAL-00045" summary="made expeditionselectionmannaegr">
+      <option name="closed" value="true" />
+      <created>1779366862523</created>
+      <option name="number" value="00045" />
+      <option name="presentableId" value="LOCAL-00045" />
+      <option name="project" value="LOCAL" />
+      <updated>1779366862524</updated>
+    </task>
+    <option name="localTasksCounter" value="46" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -709,7 +720,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="test2" />
     <MESSAGE value="made borders thicker on cards" />
     <MESSAGE value="can attach items both from adventurers and inventory now" />
     <MESSAGE value="can attach multiple items to an adventurer" />
@@ -734,7 +744,8 @@
     <MESSAGE value="all junit tests done for now" />
     <MESSAGE value="all junit tests done for now again" />
     <MESSAGE value="played wiht some buttons" />
-    <option name="LAST_COMMIT_MESSAGE" value="played wiht some buttons" />
+    <MESSAGE value="made expeditionselectionmannaegr" />
+    <option name="LAST_COMMIT_MESSAGE" value="made expeditionselectionmannaegr" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

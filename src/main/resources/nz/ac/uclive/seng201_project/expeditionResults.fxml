@@ -69,7 +69,9 @@
                 </HBox>
 
                 <!-- ═══ Adventurers section ═══ -->
-                <Label style="-fx-font-size: 15; -fx-font-weight: bold; -fx-text-fill: #ddbb66;                            -fx-padding: 4 0 0 0;" text="ADVENTURERS — NOW RESTING  💤" />
+                <Label text="ADVENTURERS - NOW RESTING  💤"
+                    style="-fx-font-size: 15; -fx-font-weight: bold; -fx-text-fill: #ddbb66;
+                           -fx-padding: 4 0 0 0;" />
 
                 <ScrollPane fitToHeight="false" fitToWidth="true" hbarPolicy="AS_NEEDED" prefHeight="0.0" style="-fx-background: transparent; -fx-background-color: transparent; -fx-border-color: transparent;" vbarPolicy="NEVER" VBox.vgrow="ALWAYS">
                     <content>

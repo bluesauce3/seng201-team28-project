@@ -37,7 +37,7 @@
               </HBox>
       
               <Separator style="-fx-border-color: #ffd700;" />
-              <Label fx:id="sellErrorLabel" managed="false" style="-fx-font-size: 13; -fx-text-fill: #ff4444; -fx-font-weight: bold;" text="⚠ Can't sell — the active party must keep at least one adventurer." visible="false" />
+              <Label fx:id="sellErrorLabel" managed="false" style="-fx-font-size: 13; -fx-text-fill: #ff4444; -fx-font-weight: bold;" text="⚠ Can't sell - the active party must keep at least one adventurer." visible="false" />
             <VBox spacing="10.0" VBox.vgrow="ALWAYS">
                <children>
          
