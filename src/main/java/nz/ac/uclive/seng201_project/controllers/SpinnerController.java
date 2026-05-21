@@ -1,21 +1,24 @@
 package nz.ac.uclive.seng201_project.controllers;
 
+import java.util.Random;
+
 import javafx.animation.RotateTransition;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
+import javafx.scene.Group;
 import javafx.scene.control.Button;
 import javafx.scene.layout.StackPane;
-import javafx.scene.layout.Region;
+import javafx.scene.shape.Arc;
 import javafx.util.Duration;
 import nz.ac.uclive.seng201_project.ExpeditionGameplayManager;
 import nz.ac.uclive.seng201_project.SceneManager;
 
-import java.util.Random;
-
 public class SpinnerController {
 
     @FXML private StackPane root;
-    @FXML private Region wheel;
+    @FXML private Group wheel;
+    @FXML private Arc successArc;
+    @FXML private Arc failureArc;
     @FXML private Button continueRollButton;
 
     private final Random rand = new Random();
@@ -27,9 +30,20 @@ public class SpinnerController {
         Platform.runLater(this::spin);
     }
 
+    private void setupWheel(double chance) {
+        double clampedChance = Math.max(0, Math.min(100, chance));
+        double successSweep = clampedChance * 3.6;
+        successArc.setStartAngle(90);
+        successArc.setLength(360);
+        failureArc.setStartAngle(90 - successSweep);
+        System.out.println("Chance: " + chance + "%, Success Sweep: " + successSweep + " degrees");
+        failureArc.setLength((360 - successSweep));
+    }
+
     private void spin() {
 
         double chance = ExpeditionGameplayManager.pendingChance;
+        setupWheel(chance);
         boolean success = ExpeditionGameplayManager.pendingSuccess;
 
         double successAngle = chance * 3.6;
@@ -47,10 +61,13 @@ public class SpinnerController {
 
         rt.setOnFinished(e -> {
             continueRollButton.setVisible(true);
-            ExpeditionGameplayController.awaitingContinue = true;
         });
 
         rt.play();
+        continueRollButton.setOnAction(e -> {
+            SceneManager.hideOverlay();
+            ExpeditionGameplayManager.controller.onContinueAfterRoll();
+        });
     }
 
     @FXML

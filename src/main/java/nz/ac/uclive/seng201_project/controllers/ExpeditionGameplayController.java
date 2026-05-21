@@ -10,22 +10,21 @@ import java.util.Random;
 
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
-import javafx.scene.Group;
 import javafx.scene.Parent;
-import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
-import javafx.scene.layout.StackPane;
 import javafx.scene.layout.TilePane;
 import javafx.scene.layout.VBox;
-import javafx.scene.shape.Arc;
-import nz.ac.uclive.seng201_project.*;
+import nz.ac.uclive.seng201_project.Adventurer;
+import nz.ac.uclive.seng201_project.ExpeditionDefinition;
+import nz.ac.uclive.seng201_project.ExpeditionGameplayManager;
+import nz.ac.uclive.seng201_project.GameManager;
 import nz.ac.uclive.seng201_project.GameManager.GameOverType;
-
-import static nz.ac.uclive.seng201_project.ExpeditionGameplayManager.pendingSuccess;
+import nz.ac.uclive.seng201_project.HomeScreenManager;
+import nz.ac.uclive.seng201_project.SceneManager;
 
 public class ExpeditionGameplayController {
     @FXML private ImageView backgroundImageView;
@@ -228,6 +227,11 @@ public class ExpeditionGameplayController {
 
         refreshAdventurerCards();
 
+        if (option.baseSuccessChance < 0) {
+            applyOutcome(option, option.success, actingAdventurer, false, 0, 0);
+            return;
+        }
+
         double chance = calculateChance(option, actingAdventurer);
         int roll = random.nextInt(100) + 1;
 
@@ -238,13 +242,14 @@ public class ExpeditionGameplayController {
         ExpeditionGameplayManager.pendingChance = chance;
         ExpeditionGameplayManager.pendingRoll = roll;
         ExpeditionGameplayManager.pendingSuccess = success;
+        ExpeditionGameplayManager.controller = this;
 
         ExpeditionDefinition.ExpeditionOutcome outcome =
                 success ? option.success : option.failure;
 
         ExpeditionGameplayManager.pendingOutcome = outcome;
 
-        updateChanceRing(chance);
+        //updateChanceRing(chance);
 
         awaitingContinue = true;
 
@@ -659,17 +664,16 @@ public class ExpeditionGameplayController {
     private void updateChanceRing(double chance) {
         double clampedChance = Math.max(0, Math.min(100, chance));
         double successSweep = clampedChance * 3.6;
-        successArc.setStartAngle(90);
-        successArc.setLength(-successSweep);
-        failureArc.setStartAngle(90 - successSweep);
-        failureArc.setLength(-(360 - successSweep));
+        //successArc.setStartAngle(90);
+        //successArc.setLength(-successSweep);
+        //failureArc.setStartAngle(90 - successSweep);
+        //failureArc.setLength(-(360 - successSweep));
     }
 
     /**
      * When the continue button is pressed after the wheel is rolled,
      * applies the outcome and resets all nessesary variables.
      */
-    @FXML
     public void onContinueAfterRoll() {
 
         awaitingContinue = false;

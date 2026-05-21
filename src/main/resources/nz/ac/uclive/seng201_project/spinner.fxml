@@ -1,45 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.Group?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Arc?>
-<?import javafx.scene.Group?>
+<?import javafx.scene.shape.Polygon?>
 
-<StackPane xmlns="http://javafx.com/javafx/25"
-           xmlns:fx="http://javafx.com/fxml/1"
-           fx:controller="nz.ac.uclive.seng201_project.controllers.SpinnerController"
-           style="-fx-background-color: rgba(0,0,0,0.5);">
+<StackPane prefHeight="1080.0" prefWidth="1920.0" style="-fx-background-color: rgba(0,0,0,0.5);" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.uclive.seng201_project.controllers.SpinnerController">
 
     <children>
-        <VBox spacing="10"
-              alignment="CENTER"
-              style="-fx-background-color: #222; -fx-padding: 20; -fx-background-radius: 10;">
+        <VBox alignment="CENTER" maxHeight="300.0" maxWidth="200.0" prefWidth="200.0" spacing="10" style="-fx-background-color: #1a1a2e; -fx-padding: 30; -fx-border-color: #ffd700; -fx-border-width: 2; -fx-border-radius: 12; -fx-background-radius: 12;">
 
-            <Group fx:id="chanceRingGroup">
+            <Group fx:id="wheel">
 
-                <Arc fx:id="successArc"
-                     radiusX="60" radiusY="60"
-                     startAngle="90"
-                     length="-180"
-                     stroke="green"
-                     strokeWidth="15"
-                     fill="transparent"/>
+                <Arc fx:id="successArc" fill="transparent" length="360.0" radiusX="60" radiusY="60" startAngle="90" stroke="green" strokeLineCap="BUTT" strokeWidth="15.0" />
 
-                <Arc fx:id="failureArc"
-                     radiusX="60" radiusY="60"
-                     startAngle="-90"
-                     length="-180"
-                     stroke="red"
-                     strokeWidth="15"
-                     fill="transparent"/>
+                <Arc fx:id="failureArc" fill="transparent" length="200.0" radiusX="60" radiusY="60" startAngle="-90" stroke="red" strokeLineCap="BUTT" strokeWidth="15.0" />
 
             </Group>
+         <Polygon fill="#ff9d00" points="-10, 40, 10, 40, 0, 60" stroke="TRANSPARENT" strokeType="INSIDE" translateY="-160.0" />
 
-            <Button fx:id="continueRollButton"
-                    text="Continue"
-                    visible="false"
-                    onAction="#onContinue"/>
+            <Button fx:id="continueRollButton" onAction="#onContinue" style="-fx-font-size: 14; -fx-text-fill: white; -fx-background-color: transparent; -fx-border-color: #ffd700; -fx-border-radius: 6; -fx-cursor: hand;" text="Continue" />
 
         </VBox>
     </children>
