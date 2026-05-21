@@ -386,4 +386,8 @@ public class Adventurer extends Entity {
     public int getCost() {
         return (int) getStat("Hiring Cost");
     }
+
+    public void changeAdventurersBaseStats(String stat, double change) {
+        baseStats.replace(stat, baseStats.get(stat) + change);
+    }
 }

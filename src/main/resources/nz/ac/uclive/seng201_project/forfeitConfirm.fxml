@@ -7,7 +7,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<StackPane xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.uclive.seng201_project.controllers.ForfeitConfirmController">
+<StackPane xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.uclive.seng201_project.controllers.ForfeitConfirmController">
    <children>
       <VBox alignment="CENTER" maxHeight="520.0" maxWidth="800.0" spacing="14.0" style="-fx-background-color: linear-gradient(to bottom, #1a1a2e, #16213e); -fx-border-color: #ffd166; -fx-border-width: 2; -fx-border-radius: 8; -fx-background-radius: 8;">
          <children>

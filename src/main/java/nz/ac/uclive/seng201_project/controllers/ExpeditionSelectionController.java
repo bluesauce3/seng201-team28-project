@@ -1,10 +1,6 @@
 package nz.ac.uclive.seng201_project.controllers;
 
-import java.nio.file.NoSuchFileException;
-import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
-import java.util.Random;
 
 import javafx.fxml.FXML;
 import javafx.scene.Node;
@@ -13,12 +9,15 @@ import javafx.scene.control.Label;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.VBox;
 import nz.ac.uclive.seng201_project.ExpeditionDefinition;
-import nz.ac.uclive.seng201_project.ExpeditionLoader;
+import static nz.ac.uclive.seng201_project.ExpeditionSelectionManager.applyExpeditionPay;
+import static nz.ac.uclive.seng201_project.ExpeditionSelectionManager.getBaseAdventurerPay;
+import static nz.ac.uclive.seng201_project.ExpeditionSelectionManager.getOfferedExpeditions;
+import static nz.ac.uclive.seng201_project.ExpeditionSelectionManager.getSelectedExpedition;
+import static nz.ac.uclive.seng201_project.ExpeditionSelectionManager.loadThreeRandomExpeditions;
+import static nz.ac.uclive.seng201_project.ExpeditionSelectionManager.setOfferedExpeditions;
+import static nz.ac.uclive.seng201_project.ExpeditionSelectionManager.setSelectedExpedition;
 import nz.ac.uclive.seng201_project.GameManager;
 import nz.ac.uclive.seng201_project.SceneManager;
-import nz.ac.uclive.seng201_project.ExpeditionSelectionManager;
-
-import static nz.ac.uclive.seng201_project.ExpeditionSelectionManager.*;
 
 public class ExpeditionSelectionController {
     @FXML private VBox expeditionCard1;
@@ -112,8 +111,9 @@ public class ExpeditionSelectionController {
         String name = expedition.name == null ? "Unnamed Expedition" : expedition.name;
         String desc = expedition.description == null ? "" : expedition.description;
         String events = "Min Events: " + Math.max(5, expedition.minimumEvents);
-        String payLabel = "Pay Multiplier: x" + String.format(
-                "%.2f", expedition.payMultiplier <= 0 ? 1.0 : expedition.payMultiplier);
+        double payMultiplier = expedition.payMultiplier <= 0 ? 1.0 : expedition.payMultiplier;
+        String payLabel = "Cost to Start: " + String.format(
+                "%.0f", getBaseAdventurerPay() * payMultiplier) + "g";
 
         List<String> labelData = List.of(name, desc, events, payLabel);
 

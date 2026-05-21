@@ -1,5 +1,12 @@
 package nz.ac.uclive.seng201_project.controllers;
 
+import java.io.IOException;
+import java.util.List;
+import java.util.Random;
+
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectMapper;
+
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
@@ -31,6 +38,9 @@ public class ExpeditionResultsController {
     @FXML private Label difficultyChangeLabel;
     @FXML private Label difficultyRateLabel;
     @FXML private HBox adventurerCardsBox;
+    @FXML private Label randomEventTitle;
+    @FXML private Label randomEventText; 
+    @FXML private Label randomEventEffects;
 
     //TODO: move into fmxl
     /**
@@ -70,8 +80,53 @@ public class ExpeditionResultsController {
         buildDifficultyPanel();
 
         buildAdventurerCards();
+
+        rollForRandomEvent();
+
     }
 
+    private void rollForRandomEvent(){
+        final float BASE_CHANCE = 0.5f;
+        int completed = GameManager.getCurrExpedition();
+        float chance = BASE_CHANCE * (completed - GameManager.getLastExpeditionToHaveRandomEvent());
+        if (Math.random() < chance) {
+            GameManager.setLastExpeditionToHaveRandomEvent(completed);
+            applyRandomEvent();
+        } else {
+            randomEventText.setText("Chance for one to occur next expedition: " + (BASE_CHANCE * (completed - GameManager.getLastExpeditionToHaveRandomEvent() + 1) * 100) + "%");
+            randomEventEffects.setVisible(false);
+        }
+    }
+
+    private void applyRandomEvent() {
+        List<RandEvents> events;
+        ObjectMapper mapper = new ObjectMapper();
+        try {
+            events = mapper.readValue(
+            GameManager.class.getResourceAsStream("/jsons/random-events.json"),
+                                new TypeReference<List<RandEvents>>() {}
+                        );
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        Random rand = new Random();
+        RandEvents event = events.get(rand.nextInt(events.size()));
+        randomEventTitle.setText(event.title);
+        randomEventText.setText(event.text);
+        randomEventEffects.setText("");
+        if (event.currencyChange != 0) {
+            String sign = event.currencyChange > 0 ? "+" : "";
+            randomEventEffects.setText(sign + event.currencyChange + "g");
+            GameManager.changeCurrency((int) event.currencyChange);
+        }
+        if (event.statsChange != 0) {
+            String sign = event.statsChange > 0 ? "+" : "";
+            String randomStat = rand.nextInt(2) > 0 ? "Perception" : "Stamina";
+            GameManager.changeAllAdventurersBaseStats(randomStat, event.statsChange);
+            randomEventEffects.setText(randomEventEffects.getText() + "\n" + sign + (int)(event.statsChange) + " to " + randomStat + " for all adventurers");
+        }
+        randomEventEffects.setVisible(true);
+    }
     // TODO: move into fxml
     private void buildDifficultyPanel() {
         Difficulty diff = GameManager.getDifficulty();
@@ -144,5 +199,21 @@ public class ExpeditionResultsController {
         } else {
             SceneManager.switchView("homeScreen.fxml");
         }
+    }
+}
+
+class RandEvents {
+    public String title;
+    public String text;
+    public double currencyChange;
+    public double statsChange;
+
+    public RandEvents() {}
+
+    public RandEvents(String title, String text, double currencyChange, double statsChange) {
+        this.title = title;
+        this.text = text;
+        this.currencyChange = currencyChange;
+        this.statsChange = statsChange;
     }
 }

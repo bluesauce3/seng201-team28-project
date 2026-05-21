@@ -36,6 +36,8 @@ public class GameManager {
     private static int lastTotalChoices = 0;
     private static List<Adventurer> lastParty = new ArrayList<>();
 
+    private static int lastExpeditionToHaveRandomEvent = 0;
+
     public static void setDifficulty(Difficulty newDifficulty) {
         difficulty = newDifficulty;
     }
@@ -355,5 +357,17 @@ public class GameManager {
     public static void setCachedExpeditionOffers(List<ExpeditionDefinition> offers) {
         cachedExpeditionOffers = offers == null ? new ArrayList<>() : new ArrayList<>(offers);
     }
+    public static void setLastExpeditionToHaveRandomEvent(int expeditionNumber) {
+        lastExpeditionToHaveRandomEvent = expeditionNumber;
+    }
 
+    public static int getLastExpeditionToHaveRandomEvent() {
+        return lastExpeditionToHaveRandomEvent;
+    }
+
+    public static void changeAllAdventurersBaseStats(String stat, double change) {
+        for (Adventurer adv : adventurers) {
+             adv.changeAdventurersBaseStats(stat, change);
+        }
+    }
 }

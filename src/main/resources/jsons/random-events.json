@@ -1,0 +1,20 @@
+[
+  {
+    "title": "Bandit Ambush!",
+    "text": "Your party was ambushed by bandits on the way back, losing some gold but avoiding injury.",
+    "currencyChange": -20,
+    "statsChange": -1
+  },
+  {
+    "title": "Hidden Treasure!",
+    "text": "Your party stumbled upon a hidden treasure chest on the way back, gaining some extra gold.",
+    "currencyChange": 20,
+    "statsChange": 1
+  },
+  {
+    "title": "Strange Illness",
+    "text": "A strange illness has afflicted your party, reducing their stats for the next expedition.",
+    "currencyChange": 20,
+    "statsChange": -1
+  }
+]

@@ -10,5 +10,5 @@ module nz.ac.uclive.seng201_project {
     opens nz.ac.uclive.seng201_project to javafx.fxml;
     exports nz.ac.uclive.seng201_project;
     exports nz.ac.uclive.seng201_project.controllers;
-    opens nz.ac.uclive.seng201_project.controllers to javafx.fxml;
+    opens nz.ac.uclive.seng201_project.controllers to javafx.fxml, com.fasterxml.jackson.databind;
 }
