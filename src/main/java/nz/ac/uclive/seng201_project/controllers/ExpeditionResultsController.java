@@ -1,6 +1,7 @@
 package nz.ac.uclive.seng201_project.controllers;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
@@ -8,18 +9,11 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import javafx.fxml.FXML;
-import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.layout.Border;
-import javafx.scene.layout.BorderStroke;
-import javafx.scene.layout.BorderStrokeStyle;
-import javafx.scene.layout.BorderWidths;
-import javafx.scene.layout.CornerRadii;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
-import javafx.scene.paint.Color;
 import nz.ac.uclive.seng201_project.Adventurer;
 import nz.ac.uclive.seng201_project.GameManager;
 import nz.ac.uclive.seng201_project.SceneManager;
@@ -156,42 +150,33 @@ public class ExpeditionResultsController {
 
     //TODO: move into fxml
     private void buildAdventurerCards() {
-        for (Adventurer adv : GameManager.getLastParty()) {
+        List<VBox> adventurerVBoxes = adventurerCardsBox.getChildren()
+                .stream().map(node -> (VBox) node)
+                .toList();
 
-            VBox card = new VBox(7);
-            card.setAlignment(Pos.TOP_CENTER);
-            card.setPrefWidth(165);
-            card.setMaxWidth(165);
-            card.setStyle(
-                "-fx-background-color: #111d2b;" +
-                "-fx-background-radius: 14;" +
-                "-fx-padding: 12 10 12 10;"
-            );
-            card.setBorder(new Border(new BorderStroke(
-                Color.ORANGE,
-                BorderStrokeStyle.DASHED,
-                new CornerRadii(14),
-                new BorderWidths(3)
-            )));
-
-            // Portrait
-            try {
-                Image img = new Image(adv.getImagePath());
-                ImageView iv = new ImageView(img);
-                iv.setFitWidth(90);
-                iv.setFitHeight(90);
-                iv.setPreserveRatio(true);
-                card.getChildren().add(iv);
-            } catch (Exception ignored) {}
-
-            // Name with lock emoji
-            Label nameLabel = new Label("\uD83D\uDD12 " + adv.getName());
-            nameLabel.setWrapText(true);
-            nameLabel.setStyle("-fx-font-size: 13; -fx-font-weight: bold; -fx-text-fill: white;");
-            card.getChildren().add(nameLabel);
-            
-            adventurerCardsBox.getChildren().add(card);
+        hideAllAdventurers();
+        for (int i = 0; i < GameManager.getLastParty().size(); i++) {
+            buildAdventurerHBox(GameManager.getLastParty().get(i), adventurerVBoxes.get(i));
         }
+    }
+
+    private void buildAdventurerHBox(Adventurer adventurer, VBox adventurerVBox) {
+        showAdventurer(adventurerVBox);
+        ((ImageView) adventurerVBox.getChildren().getFirst()).setImage(new Image(adventurer.getImagePath()));
+        ((Label) adventurerVBox.getChildren().getLast()).setText("\uD83D\uDD12 " + adventurer.getName());
+    }
+
+    private void hideAllAdventurers() {
+        List<VBox> adventurerVBoxes = adventurerCardsBox.getChildren().stream().map(node -> (VBox) node).toList();
+        for (VBox adventurerVBox : adventurerVBoxes) {
+            adventurerVBox.setVisible(false);
+            adventurerVBox.setManaged(false);
+        }
+    }
+
+    private void showAdventurer(VBox adventurerVBox) {
+        adventurerVBox.setVisible(true);
+        adventurerVBox.setManaged(true);
     }
 
     @FXML
