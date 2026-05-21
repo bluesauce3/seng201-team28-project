@@ -37,7 +37,7 @@ public class ExpeditionSelectionManager {
         }
         List<ExpeditionDefinition> pool = new ArrayList<>(allExpeditions);
         Collections.shuffle(pool, random);
-        offeredExpeditions = new ArrayList<>(pool.subList(0, Math.min(3, pool.size())));
+        offeredExpeditions = new ArrayList<>(pool.subList(0, 3));
         GameManager.setCachedExpeditionOffers(offeredExpeditions);
         GameManager.setExpeditionOffersNeedRefresh(false);
     }
