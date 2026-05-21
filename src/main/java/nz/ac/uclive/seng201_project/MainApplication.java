@@ -15,7 +15,7 @@ public class MainApplication extends Application {
     /**
      * Title shown at top of minimized window
      */
-    private final String TITLE = "Amazon Adventure Guild Game Thats Cool in the Year 2024 in the Ocean with Fish and Stuff and also a really long title to test the window resizing and stuff like that";
+    private final String TITLE = "Amazing Adventure Guild Game Thats Cool in the Year 2026 in the Ocean with Fish and Stuff and also a really long title to test the window resizing and stuff like that";
     /**
      * Runs at the launch of the game; intializes stage in fullscreen, sets title to TITLE,
      * and opens main container

@@ -20,6 +20,7 @@ public class SceneManager {
 
     /**
      * Switch the base view layer (index 0). Closes any open overlay first.
+     * @param fxml the fxml file open, from {@code path}.
      */
     public static void switchView(String fxml) {
         hideAllOverlays();
@@ -37,12 +38,16 @@ public class SceneManager {
         }
     }
     /**
-     * Add an overlay on top of the current scene
+     * Add an overlay on top of current scene
      */
     public static void showOverlay(String fxml) {
         showOverlay(fxml, true);
     }
 
+    /**
+     * Add an overlay on top of current scene.
+     * @param maximumOneOverlay if {@code true}, will close other overlays first. If {@code false}, will overlay ontop.
+     */
     public static void showOverlay(String fxml, boolean maximumOneOverlay) {
         if (maximumOneOverlay) {
             hideAllOverlays();
@@ -58,7 +63,7 @@ public class SceneManager {
     }
 
     /**
-     * Remove the overlay layer, returning to the scene underneath.
+     * Remove all overlay layers, returning to the base scene.
      */
     public static void hideAllOverlays() {
         while (mainContainer.getChildren().size() > 1) {
@@ -66,6 +71,9 @@ public class SceneManager {
         }
     }
 
+    /**
+     * Remove the topmost overlay layer.
+     */
     public static void hideOverlay() {
         if (mainContainer.getChildren().size() > 1) {
             mainContainer.getChildren().remove(mainContainer.getChildren().size() - 1);
