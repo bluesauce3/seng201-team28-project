@@ -1,18 +1,24 @@
 package nz.ac.uclive.seng201_project;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 import javafx.scene.Node;
 import javafx.scene.control.Label;
 import javafx.scene.effect.BlurType;
 import javafx.scene.effect.DropShadow;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.layout.*;
+import javafx.scene.layout.Border;
+import javafx.scene.layout.BorderStroke;
+import javafx.scene.layout.BorderStrokeStyle;
+import javafx.scene.layout.BorderWidths;
+import javafx.scene.layout.CornerRadii;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
-
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
 
 /**
  * An adventurer the player can have in their <code>Guild</code> to go on expeditions.
@@ -26,20 +32,22 @@ public class Adventurer extends Entity {
      * Adventurer stats and costs are stored in this map
      * @Stamina How far an adventurer can explore during an expedition.
      * @Perception How likely an adventurer is to find certain items or gold during an expedition.
+     * @Strength How strong the adventurer is.
+     * @Agility How agile the adventurer is.
      * @HiringCost How much an adventurer costs to hire (paid the first
      * time they join the 'team', this cost is waived for the starting adventurers).
      * @Pay How much an adventurer must be paid per expedition.
      */
-    private final Map<String, Double> stats = new HashMap<String, Double>();
+    private final Map<String, Double> stats = new HashMap<>();
     private final Map<String, Double> baseStats = new HashMap<>();
     /**
      * Item currently attached to adventurer - if no item attached, return null
      */
-    private final List<Item> items = new ArrayList<Item>();
+    private final List<Item> items = new ArrayList<>();
     private String imagePath;
     private boolean locked = false;
 
-    public static Adventurer BLANK = new Adventurer("", "None", -1, -1, -1, -1);
+    public static Adventurer BLANK = new Adventurer("", "None", -1, -1, -1, -1, -1, -1);
 
     private final Map<String, Map<String, String>> typeMap = Map.of(
             "Fish", Map.of(
@@ -56,12 +64,14 @@ public class Adventurer extends Entity {
             )
     );
 
-    public Adventurer(String name, String type, double stamina, double perception, double hiringCost, double pay) {
+    public Adventurer(String name, String type, double stamina, double perception, double strength, double agility, double hiringCost, double pay) {
         this.setName(name);
         this.type = type;
 
         stats.put("Stamina", stamina);
         stats.put("Perception", perception);
+        stats.put("Strength", strength);
+        stats.put("Agility", agility);
         stats.put("Hiring Cost", hiringCost);
         stats.put("Pay", pay);
 
@@ -81,6 +91,8 @@ public class Adventurer extends Entity {
                 adventurerStats.type,
                 adventurerStats.stamina,
                 adventurerStats.perception,
+                adventurerStats.strength,
+                adventurerStats.agility,
                 adventurerStats.hiringCost,
                 adventurerStats.pay
         );
@@ -92,6 +104,8 @@ public class Adventurer extends Entity {
                 other.type,
                 other.stats.get("Stamina"),
                 other.stats.get("Perception"),
+                other.stats.get("Strength"),
+                other.stats.get("Agility"),
                 other.stats.get("Hiring Cost"),
                 other.stats.get("Pay")
         );
@@ -187,6 +201,7 @@ public class Adventurer extends Entity {
      * Sets the adventurer card in the shop.
      * @param adventurerVBox the VBox of the adventurer card.
      */
+    @Override
     public void setCard(Node adventurerVBox) {
         VBox adventurer = (VBox) adventurerVBox;
         List<Node> children = adventurer.getChildren();
@@ -289,27 +304,27 @@ public class Adventurer extends Entity {
                             "-fx-background-radius: 8;");
             itemImageViews.setMaxWidth(100);
         }
-        List<Node> statLabels = children.subList(2, 7);
-        List<Object> statValues = List.of(
-                getName(),
-                stats.get("Stamina"),
-                stats.get("Perception"),
-                stats.get("Hiring Cost"),
-                stats.get("Pay"));
-        List<String> statNames = List.of(
-                "",
-                "Stamina: ",
-                "Perception: ",
-                "Hiring Cost: ",
-                "Pay: "
-        );
-        for (int j=0; j<statLabels.size(); j++) {
-            Label stat = (Label) statLabels.get(j);
-            Object value = statValues.get(j);
-            String formatted = (value instanceof Double d)
-                    ? String.format("%.1f", d)
-                    : value.toString();
-            stat.setText(statNames.get(j) + formatted);
+        Label nameLabel = (Label) children.get(2);
+        nameLabel.setText(getName());
+
+        setStatLabel(children, "Stamina", stats.get("Stamina"));
+        setStatLabel(children, "Perception", stats.get("Perception"));
+        setStatLabel(children, "Strength", stats.get("Strength"));
+        setStatLabel(children, "Agility", stats.get("Agility"));
+        setStatLabel(children, "Hiring Cost", stats.get("Hiring Cost"));
+        setStatLabel(children, "Pay", stats.get("Pay"));
+    }
+
+    private void setStatLabel(List<Node> children, String statName, Double value) {
+        if (value == null) {
+            return;
+        }
+        String prefix = statName + ":";
+        for (Node child : children) {
+            if (child instanceof Label label && label.getText() != null && label.getText().startsWith(prefix)) {
+                label.setText(statName + ": " + String.format("%.1f", value));
+                return;
+            }
         }
     }
 

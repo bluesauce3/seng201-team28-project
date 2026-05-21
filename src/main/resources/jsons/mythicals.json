@@ -1,9 +1,9 @@
 [
-  {"name": "Mermaid", "stamina": 9.0, "perception": 6.0, "hiringCost": 31, "pay": 8},
-  {"name": "Siren", "stamina": 7.0, "perception": 9.0, "hiringCost": 36, "pay": 9},
-  {"name": "Kappa", "stamina": 10.0, "perception": 5.0, "hiringCost": 25, "pay": 9},
-  {"name": "Kraken", "stamina": 11.0, "perception": 4.0, "hiringCost": 23, "pay": 9},
-  {"name": "Sea Nymph", "stamina": 6.0, "perception": 6.0, "hiringCost": 25, "pay": 7},
-  {"name": "Neptune", "stamina": 10.0, "perception": 10.0, "hiringCost": 42, "pay": 11},
-  {"name": "FishMan", "stamina": 7.0, "perception": 3.0, "hiringCost": 17, "pay": 6}
+  {"name": "Mermaid", "stamina": 9.0, "perception": 6.0, "strength": 6.0, "agility": 9.0, "hiringCost": 31, "pay": 8},
+  {"name": "Siren", "stamina": 7.0, "perception": 9.0, "strength": 4.0, "agility": 8.0, "hiringCost": 36, "pay": 9},
+  {"name": "Kappa", "stamina": 10.0, "perception": 5.0, "strength": 9.0, "agility": 6.0, "hiringCost": 25, "pay": 9},
+  {"name": "Kraken", "stamina": 11.0, "perception": 4.0, "strength": 12.0, "agility": 3.0, "hiringCost": 23, "pay": 9},
+  {"name": "Sea Nymph", "stamina": 6.0, "perception": 6.0, "strength": 4.0, "agility": 8.0, "hiringCost": 25, "pay": 7},
+  {"name": "Neptune", "stamina": 10.0, "perception": 10.0, "strength": 11.0, "agility": 8.0, "hiringCost": 42, "pay": 11},
+  {"name": "FishMan", "stamina": 7.0, "perception": 3.0, "strength": 9.0, "agility": 4.0, "hiringCost": 17, "pay": 6}
 ]

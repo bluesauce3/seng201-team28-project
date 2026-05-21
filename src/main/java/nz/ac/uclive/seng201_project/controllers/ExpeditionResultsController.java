@@ -121,9 +121,11 @@ public class ExpeditionResultsController {
         }
         if (event.statsChange != 0) {
             String sign = event.statsChange > 0 ? "+" : "";
-            String randomStat = rand.nextInt(2) > 0 ? "Perception" : "Stamina";
-            GameManager.changeAllAdventurersBaseStats(randomStat, event.statsChange);
-            randomEventEffects.setText(randomEventEffects.getText() + "\n" + sign + (int)(event.statsChange) + " to " + randomStat + " for all adventurers");
+            String targetStat = (event.statToChange != null && !event.statToChange.isEmpty())
+                ? event.statToChange
+                : (rand.nextInt(2) > 0 ? "Perception" : "Stamina");
+            GameManager.changeAllAdventurersBaseStats(targetStat, event.statsChange);
+            randomEventEffects.setText(randomEventEffects.getText() + "\n" + sign + (int)(event.statsChange) + " to " + targetStat + " for all adventurers");
         }
         randomEventEffects.setVisible(true);
     }
@@ -207,13 +209,15 @@ class RandEvents {
     public String text;
     public double currencyChange;
     public double statsChange;
+    public String statToChange;
 
     public RandEvents() {}
 
-    public RandEvents(String title, String text, double currencyChange, double statsChange) {
+    public RandEvents(String title, String text, double currencyChange, double statsChange, String statToChange) {
         this.title = title;
         this.text = text;
         this.currencyChange = currencyChange;
         this.statsChange = statsChange;
+        this.statToChange = statToChange;
     }
 }
