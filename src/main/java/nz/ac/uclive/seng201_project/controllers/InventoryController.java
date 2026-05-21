@@ -26,6 +26,9 @@ public class InventoryController {
     @FXML private ImageView adventurerImage;
     @FXML private ImageView itemImage;
 
+    /**
+     * Depending on the last screen sets up the invemtory with nesessary information.
+     */
     @FXML
     public void initialize() {
         refreshGoldLabel();
@@ -44,10 +47,16 @@ public class InventoryController {
         }
     }
 
+    /**
+     * refereshes the gold label on screen
+     */
     private void refreshGoldLabel() {
         goldLabel.setText("Gold: " + GameManager.getCurrency());
     }
 
+    /**
+     * Loads the items in the inventory to display in list view
+     */
     private void loadInventoryItems() {
         inventoryListView.getItems().setAll(GameManager.getInventory());
         inventoryListView.setCellFactory(list -> new javafx.scene.control.ListCell<>() {
@@ -66,6 +75,10 @@ public class InventoryController {
         );
     }
 
+    /**
+     * Displays the selected item in the area on the right
+     * @param selected the item to display
+     */
     private void updateSelectedItemDetails(Item selected) {
         itemNameLabel.setText(selected.getName());
         itemTypeLabel.setText("Type: Attachable");
@@ -84,6 +97,9 @@ public class InventoryController {
         itemImage.setImage(new Image("file:src/main/resources/Images/" + selected.getName().toLowerCase().replaceAll(" ", "") + ".png"));
     }
 
+    /**
+     * Clear the selected item area
+     */
     private void setBlankItemDetails() {
         itemNameLabel.setText("Select an item");
         itemTypeLabel.setText("");
@@ -91,22 +107,9 @@ public class InventoryController {
         itemImage.setImage(new Image("file:src/main/resources/Images/blank.png"));
     }
 
-    @FXML
-    public void onUse() {
-        Item selected = inventoryListView.getSelectionModel().getSelectedItem();
-        if (selected == null) return;
-        GameManager.removeFromInventory(selected);
-        inventoryListView.getItems().remove(selected);
-    }
-
-    @FXML
-    public void onDrop() {
-        Item selected = inventoryListView.getSelectionModel().getSelectedItem();
-        if (selected == null) return;
-        GameManager.removeFromInventory(selected);
-        inventoryListView.getItems().remove(selected);
-    }
-
+    /**
+     * Attaches the selected item the selected adventurer or opens the adventurer screen.
+     */
     @FXML
     public void onAttach() {
         Item selected = inventoryListView.getSelectionModel().getSelectedItem();
@@ -129,6 +132,9 @@ public class InventoryController {
 
     }
 
+    /**
+     * Sells the selected item and returns half the amount of gold to the player.
+     */
     @FXML
     public void onSell() {
         Item selected = inventoryListView.getSelectionModel().getSelectedItem();
@@ -146,6 +152,9 @@ public class InventoryController {
         itemImage.setImage(new Image("file:src/main/resources/Images/blank.png"));
     }
 
+    /**
+     * closes the inventory screen
+     */
     @FXML
     public void onClose() {
         SceneManager.hideAllOverlays();

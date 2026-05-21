@@ -19,6 +19,9 @@ public class HomeScreenController {
     @FXML
     private Label noPartyErrorLabel;
 
+    /**
+     * Sets up the home screen
+     */
     @FXML
     public void initialize() {
         if (GameManager.getDifficulty() == null) {
@@ -36,6 +39,9 @@ public class HomeScreenController {
         guildTitleLabel.setText(guildName + " Guild Hall");
     }
 
+    /**
+     * Refreshes the gold and expedition progress
+     */
     @FXML
     public void refreshGoldLabel() {
         goldLabel.setText("Gold: " + GameManager.getCurrency());
@@ -45,6 +51,9 @@ public class HomeScreenController {
         }
     }
 
+    /**
+     * If the party is valid then proceeds to expedition selection
+     */
     @FXML
     public void onStartAdventure() {
         if (GameManager.getActiveAdventurers().isEmpty()) {
@@ -61,27 +70,43 @@ public class HomeScreenController {
         SceneManager.switchView("expeditionSelection.fxml");
     }
 
+    /**
+     * Opens the shop
+     */
     @FXML
     public void onShop() {
         SceneManager.switchView("shop.fxml");
     }
 
+    /**
+     * 
+     * opens the inventory
+     */
     @FXML
     public void onInventory() {
         HomeScreenManager.setLastScreen("fromHomeScreen");
         SceneManager.showOverlay("inventory.fxml");
     }
 
+    /**
+     * Shows the quit confirmation overlay
+     */
     @FXML
     public void quitConfirm() {
         SceneManager.showOverlay("quitConfirm.fxml");
     }
 
+    /**
+     * Opens the adventurers overlay
+     */
     public void onAdventurers() {
         HomeScreenManager.setLastScreen("fromHomeScreen");
         SceneManager.showOverlay("adventurers.fxml");
     }
 
+    /**
+     * Opens the forfeit confirmation overlay
+     */
     @FXML
     public void onForfeit() {
         SceneManager.showOverlay("forfeitConfirm.fxml");

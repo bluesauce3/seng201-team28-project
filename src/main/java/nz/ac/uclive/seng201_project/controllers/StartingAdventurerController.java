@@ -23,6 +23,9 @@ public class StartingAdventurerController {
     private final List<String> usedAdventurerNames = new ArrayList<String>();
     private final Random rand = new Random();
 
+    /**
+     * Fills the boxes with random unused adventurers
+     */
     @FXML
     public void initialize() {
 
@@ -34,6 +37,10 @@ public class StartingAdventurerController {
         resetBorders();
     }
 
+    /**
+     * Gets an unused random adventurer and returns it
+     * @return the unused random adventurer
+     */
     private Adventurer getUnusedAdventurer() {
         int len = AdventurerTypes.types.size();
         Adventurer adventurer = AdventurerTypes.getRandomAdventurer();
@@ -44,6 +51,9 @@ public class StartingAdventurerController {
         return adventurer;
     }
 
+    /**
+     * Confirms the adventurer selection and proceeds to home screen
+     */
     @FXML
     private void selectClicked() {
         if (selectedAdventurer == null) {
@@ -54,6 +64,10 @@ public class StartingAdventurerController {
         SceneManager.switchView("homeScreen.fxml");
     }
 
+    /**
+     * Selects the adventurer when clicked
+     * @param event the click event
+     */
     @FXML
     private void adventurerClicked(MouseEvent event) {
         VBox adventurer = (VBox) event.getSource();
@@ -63,6 +77,9 @@ public class StartingAdventurerController {
         selectedAdventurer = AdventurerTypes.getAdventurerByName(name.getText().replace("Name: ", ""));
     }
 
+    /**
+     * Resets the boarders to not be selected
+     */
     private void resetBorders() {
         for (VBox adventurerBox : adventurers) {
             Adventurer.resetBorder(adventurerBox);

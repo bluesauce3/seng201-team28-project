@@ -1,17 +1,22 @@
 package nz.ac.uclive.seng201_project.controllers;
 
+import java.util.List;
+import java.util.Random;
+
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.VBox;
-import nz.ac.uclive.seng201_project.*;
-
-import java.util.List;
-import java.util.Random;
+import nz.ac.uclive.seng201_project.Adventurer;
+import nz.ac.uclive.seng201_project.AdventurerTypes;
+import nz.ac.uclive.seng201_project.GameManager;
+import nz.ac.uclive.seng201_project.HomeScreenManager;
+import nz.ac.uclive.seng201_project.Item;
+import nz.ac.uclive.seng201_project.ItemTypes;
+import nz.ac.uclive.seng201_project.SceneManager;
 
 public class ShopController {
 
@@ -55,6 +60,10 @@ public class ShopController {
 
     private final Random rand = new Random();
 
+    /**
+     * Fills the shop with items and adventures and initialises all of the text.
+     * Only changes the shop after an expedition.
+     */
     @FXML
     public void initialize() {
         updateGoldLabel();
@@ -101,6 +110,15 @@ public class ShopController {
         }
     }
 
+    /**
+     * Loads item into shop and displays its details
+     * @param index the index of the item in the item types list
+     * @param imageView the image view to set the item image in
+     * @param nameLabel the label to set the item name in
+     * @param statsLabel the label to set the item stats in
+     * @param costLabel the label to set the item cost in
+     * @param buyButton the button to enable or disable based on purchase status
+     */
     private void loadItem(
             int index,
             ImageView imageView,
@@ -156,21 +174,38 @@ public class ShopController {
         buyButton.setDisable(HomeScreenManager.getPurchased(item.getName()) > 0);
     }
 
+    /**
+     * Buys item in item slot 1
+     * @param actionEvent the click event
+     */
     @FXML
     public void onBuyItemSlot1(ActionEvent actionEvent) {
         buyItem(0, actionEvent);
     }
 
+    /**
+     * Buys item in item slot 2
+     * @param actionEvent the click event
+     */
     @FXML
     public void onBuyItemSlot2(ActionEvent actionEvent) {
         buyItem(1, actionEvent);
     }
 
+    /**
+     * Buys item in item slot 3
+     * @param actionEvent the click event
+     */
     @FXML
     public void onBuyItemSlot3(ActionEvent actionEvent) {
         buyItem(2, actionEvent);
     }
 
+    /**
+     * Buys the item in the {@code index} given.
+     * @param index the index of the item slot to buy the item from
+     * @param actionEvent the action event
+     */
     private void buyItem(int index, ActionEvent actionEvent) {
         int itemIndex = HomeScreenManager.getShopItemIndexes().get(index);
         Button button = (Button) actionEvent.getSource();
@@ -195,21 +230,38 @@ public class ShopController {
         HomeScreenManager.addPurchase(item.getName());
     }
 
+    /**
+     * Buys the adventurer in slot 1
+     * @param actionEvent the click event
+     */
     @FXML
     public void onBuyAdventurerSlot1(ActionEvent actionEvent) {
         hireAdventurer(0, actionEvent);
     }
 
+    /**
+     * Buys the adventurer in slot 2
+     * @param actionEvent the click event
+     */
     @FXML
     public void onBuyAdventurerSlot2(ActionEvent actionEvent) {
         hireAdventurer(1, actionEvent);
     }
 
+    /**
+     * Buys the adventurer in slot 3
+     * @param actionEvent the click event
+     */
     @FXML
     public void onBuyAdventurerSlot3(ActionEvent actionEvent) {
         hireAdventurer(2, actionEvent);
     }
 
+    /**
+     * Buys the adventurer in the {@code index} given.
+     * @param index the index of the adventurer slot to buy the adventurer from
+     * @param actionEvent the action event
+     */
     private void hireAdventurer(int index, ActionEvent actionEvent) {
         int adventurerIndex = HomeScreenManager.getShopAdventurerIndexes().get(index);
         Button button = (Button) actionEvent.getSource();
@@ -240,20 +292,28 @@ public class ShopController {
 
     }
 
+    /**
+     * goes back to the home screen
+     */
     @FXML
     public void onBack() {
         SceneManager.switchView("homeScreen.fxml");
     }
 
+    /**
+     * updates the gold text on screen
+     */
     private void updateGoldLabel() {
         goldLabel.setText("Gold: " + GameManager.getCurrency());
     }
 
+    /**
+     * Changes the first letter to uppercase to be displayed on the card nicely
+     * @param text the text to capitalize
+     * @return the capitalized text
+     */
     private String capitalize(String text) {
         return text.substring(0, 1).toUpperCase() + text.substring(1);
-    }
-
-    public void adventurerClicked(MouseEvent mouseEvent) {
     }
 
 }
