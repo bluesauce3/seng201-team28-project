@@ -43,7 +43,7 @@
                             <children>
                                 <Label style="-fx-font-size: 12; -fx-text-fill: #aaaaaa; -fx-font-weight: bold;" text="🎲  ROLLS WON" />
                                 <Label fx:id="choicesWonLabel" style="-fx-font-size: 42; -fx-font-weight: bold; -fx-text-fill: #6ec6ff;" text="0 / 0" />
-                                <Label fx:id="choicesPctLabel" style="-fx-font-size: 14; -fx-text-fill: #6ec6ff;" text="— % success" />
+                                <Label fx:id="choicesPctLabel" style="-fx-font-size: 14; -fx-text-fill: #6ec6ff;" text="- % success" />
                             </children>
                         </VBox>
 
