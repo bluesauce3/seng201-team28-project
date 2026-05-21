@@ -10,7 +10,7 @@ import java.util.Objects;
 import java.util.Random;
 
 public class AdventurerTypes {
-    public static List<Adventurer> types = new ArrayList<Adventurer>();
+    public static final List<Adventurer> types = new ArrayList<>();
 
     static {
         try {
@@ -22,6 +22,12 @@ public class AdventurerTypes {
         }
     }
 
+    /**
+     * Loads adventurers from JSON.
+     * @param json the name of the JSON file.
+     * @return a list of adventurers loaded from JSON.
+     * @throws IOException if an I/O error occurs.
+     */
     public static List<Adventurer> loadAdventurerType(String json) throws IOException {
         ObjectMapper mapper = new ObjectMapper();
 
@@ -37,19 +43,34 @@ public class AdventurerTypes {
                 .toList();
     }
 
+    /**
+     * Gets an adventurer by name.
+     * @param name the name of the adventurer to get.
+     * @return a new {@code Adventurer} instance with the name.
+     * @throws Error if no adventurer is found.
+     */
     public static Adventurer getAdventurerByName(String name) {
         for (Adventurer adventurer : types) {
             if (Objects.equals(adventurer.getName(), name)) {
                 return new Adventurer(adventurer);
             }
         }
-        throw new Error("Adventurer not found by name!!!");
+        throw new Error("Adventurer not found by name: " + name);
     }
 
+    /**
+     * Gets a random adventurer.
+     * @param rand the random number.
+     * @return a new {@code Adventurer} instance with a random adventurer.
+     */
     public static Adventurer getRandomAdventurer(Random rand) {
         return new Adventurer(types.get(rand.nextInt(types.size())));
     }
 
+    /**
+     * Gets a random adventurer.
+     * @return a new {@code Adventurer} instance with a random adventurer.
+     */
     public static Adventurer getRandomAdventurer() {
         Random rand = new Random();
         return getRandomAdventurer(rand);
