@@ -39,7 +39,6 @@ public class ExpeditionSelectionController {
     @FXML private Label expeditionPay3;
 
     @FXML private Label goldLabel;
-    @FXML private Label adventurerPayLabel;
     @FXML private Label expeditionProgressLabel;
     @FXML private Label statusLabel;
     @FXML private Button startButton;
@@ -52,7 +51,6 @@ public class ExpeditionSelectionController {
         refreshCurrencyLabel();
         refreshProgressLabel();
         loadOrReuseExpeditionOffers();
-        adventurerPayLabel.setText("Base Adventurer Pay: " + getBaseAdventurerPay());
         if (getSelectedExpedition() == null) {
             statusLabel.setText("Pick one contract. You cannot leave until it ends.");
         }

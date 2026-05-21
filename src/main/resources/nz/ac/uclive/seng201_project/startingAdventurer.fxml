@@ -9,14 +9,18 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="600.0" prefWidth="800.0" style="-fx-background-color: linear-gradient(to bottom, #1a1a2e, #16213e);" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.uclive.seng201_project.controllers.StartingAdventurerController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1080.0" prefWidth="1920.0" style="-fx-background-color: linear-gradient(to bottom, #1a1a2e, #16213e);" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.uclive.seng201_project.controllers.StartingAdventurerController">
 
    <VBox alignment="TOP_CENTER" spacing="30" style="-fx-padding: 40;" AnchorPane.bottomAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0" AnchorPane.topAnchor="0">
 
       <!-- HEADER -->
       <VBox alignment="CENTER" spacing="10">
-         <Label style="-fx-font-size: 32; -fx-font-weight: bold; -fx-text-fill: #ffd700;" text="⚔ CHOOSE YOUR ADVENTURER ⚔" />
+         <Label style="-fx-font-weight: bold; -fx-text-fill: #ffd700;" text="⚔ CHOOSE YOUR ADVENTURER ⚔">
+            <font>
+               <Font size="48.0" />
+            </font></Label>
          <Separator prefWidth="400" style="-fx-border-color: #ffd700; -fx-border-width: 2;" />
       </VBox>
 
@@ -28,7 +32,7 @@
          <!-- Adventurer Card Template -->
          <VBox fx:id="adventurer1" alignment="TOP_CENTER" onMouseClicked="#adventurerClicked" prefWidth="180" spacing="10" style="-fx-background-color: rgba(255,255,255,0.05); -fx-border-color: rgb(79, 194, 247); -fx-border-radius: 14; -fx-padding: 15; -fx-cursor: hand; -fx-border-width: 3;" HBox.hgrow="ALWAYS">
 
-            <ImageView fx:id="image1" fitHeight="240.0" fitWidth="240.0">
+            <ImageView fx:id="image1" fitHeight="320.0" fitWidth="320.0">
                <image>
                   <Image url="@../../../../Images/fish.png" />
                </image>
@@ -39,18 +43,33 @@
                <ImageView><image><Image url="@../../../../Images/blank.png" /></image></ImageView>
             </HBox>
 
-            <Label style="-fx-font-size: 18; -fx-font-weight: bold; -fx-underline: true;" textFill="WHITE" />
+            <Label style="-fx-font-weight: bold; -fx-underline: true;" text="Name" textFill="WHITE">
+               <font>
+                  <Font size="50.0" />
+               </font></Label>
 
-            <Label text="Stamina:" textFill="WHITE" />
-            <Label text="Perception:" textFill="WHITE" />
-            <Label text="Hiring Cost:" textFill="WHITE" />
-            <Label text="Pay:" textFill="WHITE" />
+            <Label text="Stamina:" textFill="WHITE">
+               <font>
+                  <Font size="32.0" />
+               </font></Label>
+            <Label text="Perception:" textFill="WHITE">
+               <font>
+                  <Font size="32.0" />
+               </font></Label>
+            <Label text="Hiring Cost:" textFill="WHITE">
+               <font>
+                  <Font size="32.0" />
+               </font></Label>
+            <Label text="Pay:" textFill="WHITE">
+               <font>
+                  <Font size="32.0" />
+               </font></Label>
          </VBox>
 
          <!-- Adventurer 2 -->
          <VBox fx:id="adventurer2" alignment="TOP_CENTER" onMouseClicked="#adventurerClicked" prefWidth="180" spacing="10" style="-fx-background-color: rgba(255,255,255,0.05); -fx-border-color: rgb(79, 194, 247); -fx-border-radius: 14; -fx-padding: 15; -fx-cursor: hand; -fx-border-width: 3;" HBox.hgrow="ALWAYS">
 
-            <ImageView fx:id="image11" fitHeight="240.0" fitWidth="240.0">
+            <ImageView fx:id="image11" fitHeight="320.0" fitWidth="320.0">
                <image>
                   <Image url="@../../../../Images/fish.png" />
                </image>
@@ -61,18 +80,33 @@
                <ImageView><image><Image url="@../../../../Images/blank.png" /></image></ImageView>
             </HBox>
 
-            <Label style="-fx-font-size: 18; -fx-font-weight: bold; -fx-underline: true;" text="Name" textFill="WHITE" />
+            <Label style="-fx-font-weight: bold; -fx-underline: true;" text="Name" textFill="WHITE">
+               <font>
+                  <Font size="50.0" />
+               </font></Label>
 
-            <Label text="Stamina:" textFill="WHITE" />
-            <Label text="Perception:" textFill="WHITE" />
-            <Label text="Hiring Cost:" textFill="WHITE" />
-            <Label text="Pay:" textFill="WHITE" />
+            <Label text="Stamina:" textFill="WHITE">
+               <font>
+                  <Font size="32.0" />
+               </font></Label>
+            <Label text="Perception:" textFill="WHITE">
+               <font>
+                  <Font size="32.0" />
+               </font></Label>
+            <Label text="Hiring Cost:" textFill="WHITE">
+               <font>
+                  <Font size="32.0" />
+               </font></Label>
+            <Label text="Pay:" textFill="WHITE">
+               <font>
+                  <Font size="32.0" />
+               </font></Label>
          </VBox>
 
          <!-- Adventurer 3 -->
          <VBox fx:id="adventurer3" alignment="TOP_CENTER" onMouseClicked="#adventurerClicked" prefWidth="180" spacing="10" style="-fx-background-color: rgba(255,255,255,0.05); -fx-border-color: rgb(79, 194, 247); -fx-border-radius: 14; -fx-padding: 15; -fx-cursor: hand; -fx-border-width: 3;" HBox.hgrow="ALWAYS">
 
-            <ImageView fx:id="image111" fitHeight="240.0" fitWidth="240.0">
+            <ImageView fx:id="image111" fitHeight="320.0" fitWidth="320.0">
                <image>
                   <Image url="@../../../../Images/fish.png" />
                </image>
@@ -83,12 +117,27 @@
                <ImageView><image><Image url="@../../../../Images/blank.png" /></image></ImageView>
             </HBox>
 
-            <Label style="-fx-font-size: 18; -fx-font-weight: bold; -fx-underline: true;" textFill="WHITE" />
+            <Label style="-fx-font-weight: bold; -fx-underline: true;" text="Name" textFill="WHITE">
+               <font>
+                  <Font size="50.0" />
+               </font></Label>
 
-            <Label text="Stamina:" textFill="WHITE" />
-            <Label text="Perception:" textFill="WHITE" />
-            <Label text="Hiring Cost:" textFill="WHITE" />
-            <Label text="Pay:" textFill="WHITE" />
+            <Label text="Stamina:" textFill="WHITE">
+               <font>
+                  <Font size="32.0" />
+               </font></Label>
+            <Label text="Perception:" textFill="WHITE">
+               <font>
+                  <Font size="32.0" />
+               </font></Label>
+            <Label text="Hiring Cost:" textFill="WHITE">
+               <font>
+                  <Font size="32.0" />
+               </font></Label>
+            <Label text="Pay:" textFill="WHITE">
+               <font>
+                  <Font size="32.0" />
+               </font></Label>
          </VBox>
 
       </HBox>
@@ -96,7 +145,10 @@
       <Region VBox.vgrow="ALWAYS" />
 
       <!-- BUTTON -->
-      <Button fx:id="selectButton" onAction="#selectClicked" prefWidth="300" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-padding: 15; -fx-text-fill: white; -fx-background-color: linear-gradient(to bottom, #d4a574, #8b4513); -fx-border-radius: 8; -fx-background-radius: 8; -fx-cursor: hand;" text="⚡ SELECT ADVENTURER" />
+      <Button fx:id="selectButton" onAction="#selectClicked" prefWidth="500.0" style="-fx-font-weight: bold; -fx-padding: 15; -fx-text-fill: white; -fx-background-color: linear-gradient(to bottom, #d4a574, #8b4513); -fx-border-radius: 8; -fx-background-radius: 8; -fx-cursor: hand;" text="⚡ SELECT ADVENTURER">
+         <font>
+            <Font size="30.0" />
+         </font></Button>
 
    </VBox>
 </AnchorPane>

@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.Group?>
+<?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.image.Image?>
@@ -10,6 +12,9 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.TilePane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Arc?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.shape.Polygon?>
 <?import javafx.scene.text.Font?>
 
 <AnchorPane prefHeight="720.0" prefWidth="1200.0" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.uclive.seng201_project.controllers.ExpeditionGameplayController">
@@ -58,7 +63,30 @@
             </children>
         </VBox>
 
-        <StackPane fx:id="wheelOverlay" managed="false" style="-fx-background-color: rgba(0,0,0,0.35);" visible="false" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
+        <StackPane fx:id="wheelOverlay" managed="false" style="-fx-background-color: rgba(0,0,0,0.35);" visible="false" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+            <children>
+                <VBox fx:id="wheelPanel" alignment="TOP_CENTER" maxHeight="360.0" maxWidth="210.0" minHeight="360.0" minWidth="210.0" prefHeight="360.0" prefWidth="210.0" spacing="8.0" style="-fx-background-color: rgba(0,0,0,0.85); -fx-padding: 14; -fx-background-radius: 12; -fx-border-color: #d8f3dc; -fx-border-radius: 12;">
+                    <children>
+                        <Label text="Success Wheel" textFill="WHITE" />
+                        <StackPane alignment="CENTER" prefHeight="150.0" prefWidth="150.0">
+                            <children>
+                                <Group fx:id="chanceRingGroup">
+                                    <children>
+                                        <Arc fx:id="successArc" fill="TRANSPARENT" length="-180.0" radiusX="62.0" radiusY="62.0" startAngle="90.0" stroke="#00d24a" strokeLineCap="BUTT" strokeWidth="18.0" />
+                                        <Arc fx:id="failureArc" fill="TRANSPARENT" length="-180.0" radiusX="62.0" radiusY="62.0" startAngle="-90.0" stroke="#ff0000" strokeLineCap="BUTT" strokeWidth="18.0" />
+                                    </children>
+                                </Group>
+                                <Circle fill="TRANSPARENT" radius="62.0" stroke="#dff3ff00" strokeWidth="2.0" />
+                                <Polygon fill="#ffd166" points="0,-75,-12,-60,12,-60" stroke="#fff3c9" strokeWidth="1.0" />
+                            </children>
+                        </StackPane>
+                        <Label fx:id="chanceLabel" text="Success Chance: -" textFill="#dff3ff" />
+                        <Label fx:id="rollLabel" text="Roll: -" textFill="#ffd166" />
+                        <Button fx:id="continueRollButton" mnemonicParsing="false" onAction="#onContinueAfterRoll" text="Continue" visible="false" />
+                    </children>
+                </VBox>
+            </children>
+        </StackPane>
 
                 <Label fx:id="goldLabel" text="Gold: 0" textFill="#ffd166" AnchorPane.rightAnchor="20.0" AnchorPane.topAnchor="20.0">
          <font>
