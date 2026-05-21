@@ -5,15 +5,11 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="c2607788-73be-4732-884b-ee960fbeda4f" name="Changes" comment="more tests, and now adventurer and item now inherit from abstract class which is good for">
-      <change afterPath="$PROJECT_DIR$/src/test/java/nz/ac/uclive/seng201_project/MainApplicationTest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/java/nz/ac/uclive/seng201_project/SceneManagerTest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/java/nz/ac/uclive/seng201_project/ExpeditionLoaderTest.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/build.gradle" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/MainApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/MainApplication.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/controllers/TitleController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/controllers/TitleController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/nz/ac/uclive/seng201_project/title.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/nz/ac/uclive/seng201_project/title.fxml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/nz/ac/uclive/seng201_project/GameManagerTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/nz/ac/uclive/seng201_project/GameManagerTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/nz/ac/uclive/seng201_project/ExpeditionDefinitionTest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/nz/ac/uclive/seng201_project/SceneManagerTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/nz/ac/uclive/seng201_project/SceneManagerTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -91,6 +87,7 @@
     "Gradle.Build SENG201-Project.executor": "Run",
     "Gradle.C:/Users/theoc/Desktop/SENG201-Project.executor": "Run",
     "Gradle.Download Sources.executor": "Run",
+    "Gradle.ExpeditionLoaderTest.executor": "Run",
     "Gradle.GameManagerTest.executor": "Run",
     "Gradle.HomeScreenManagerTest.executor": "Run",
     "Gradle.ItemTest.executor": "Run",
@@ -155,8 +152,8 @@
       <command value="gradlew run" />
     </option>
   </component>
-  <component name="RunManager" selected="Gradle.SceneManagerTest">
-    <configuration name="GameManagerTest" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+  <component name="RunManager" selected="Gradle.ExpeditionLoaderTest">
+    <configuration name="ExpeditionLoaderTest" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
         <option name="executionName" />
         <option name="externalProjectPath" value="$PROJECT_DIR$" />
@@ -169,7 +166,7 @@
           <list>
             <option value=":test" />
             <option value="--tests" />
-            <option value="&quot;nz.ac.uclive.seng201_project.GameManagerTest&quot;" />
+            <option value="&quot;nz.ac.uclive.seng201_project.ExpeditionLoaderTest&quot;" />
           </list>
         </option>
         <option name="vmOptions" />
@@ -291,11 +288,11 @@
     </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="Gradle.ExpeditionLoaderTest" />
         <item itemvalue="Gradle.SceneManagerTest" />
         <item itemvalue="Gradle.MainApplicationTest" />
         <item itemvalue="Gradle.SENG201-Project [run]" />
         <item itemvalue="Gradle.HomeScreenManagerTest" />
-        <item itemvalue="Gradle.GameManagerTest" />
       </list>
     </recent_temporary>
   </component>
@@ -725,7 +722,7 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/SceneManager.java</url>
-          <line>30</line>
+          <line>31</line>
           <option name="timeStamp" value="14" />
         </line-breakpoint>
         <breakpoint enabled="true" type="java-exception">

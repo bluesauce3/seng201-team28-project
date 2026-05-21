@@ -67,5 +67,4 @@ class SceneManagerTest extends ApplicationTest {
         assertFalse(testContainer.getChildren().isEmpty());
         assertEquals(1, testContainer.getChildren().size());
     }
-
 }
