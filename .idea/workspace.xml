@@ -4,14 +4,13 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="c2607788-73be-4732-884b-ee960fbeda4f" name="Changes" comment="all junit tests done for now">
+    <list default="true" id="c2607788-73be-4732-884b-ee960fbeda4f" name="Changes" comment="all junit tests done for now again">
       <change beforePath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gradle/file-system.probe" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/file-system.probe" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/Adventurer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/Adventurer.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/GameManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/GameManager.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/nz/ac/uclive/seng201_project/AdventurerTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/nz/ac/uclive/seng201_project/AdventurerTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/nz/ac/uclive/seng201_project/MainApplicationTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/nz/ac/uclive/seng201_project/MainApplicationTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/controllers/GameOverController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/controllers/GameOverController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/nz/ac/uclive/seng201_project/forfeitConfirm.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/nz/ac/uclive/seng201_project/forfeitConfirm.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/nz/ac/uclive/seng201_project/gameOver.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/nz/ac/uclive/seng201_project/gameOver.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/nz/ac/uclive/seng201_project/homeScreen.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/nz/ac/uclive/seng201_project/homeScreen.fxml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -155,7 +154,7 @@
       <command value="gradlew run" />
     </option>
   </component>
-  <component name="RunManager" selected="Gradle.Tests in 'SENG201_Project.test'">
+  <component name="RunManager" selected="Gradle.SENG201-Project [run]">
     <configuration name="ExpeditionLoaderTest" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
         <option name="executionName" />
@@ -289,8 +288,8 @@
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="Gradle.Tests in 'SENG201_Project.test'" />
         <item itemvalue="Gradle.SENG201-Project [run]" />
+        <item itemvalue="Gradle.Tests in 'SENG201_Project.test'" />
         <item itemvalue="Gradle.ExpeditionLoaderTest" />
         <item itemvalue="Gradle.SceneManagerTest" />
         <item itemvalue="Gradle.MainApplicationTest" />
@@ -339,7 +338,7 @@
       <workItem from="1778890838715" duration="11403000" />
       <workItem from="1779165224983" duration="915000" />
       <workItem from="1779262344683" duration="42106000" />
-      <workItem from="1779341609922" duration="10103000" />
+      <workItem from="1779341609922" duration="11113000" />
     </task>
     <task id="LOCAL-00001" summary="Changed to Gradle, fully removed Maven">
       <option name="closed" value="true" />
@@ -677,7 +676,15 @@
       <option name="project" value="LOCAL" />
       <updated>1779341069125</updated>
     </task>
-    <option name="localTasksCounter" value="43" />
+    <task id="LOCAL-00043" summary="all junit tests done for now again">
+      <option name="closed" value="true" />
+      <created>1779359839746</created>
+      <option name="number" value="00043" />
+      <option name="presentableId" value="LOCAL-00043" />
+      <option name="project" value="LOCAL" />
+      <updated>1779359839747</updated>
+    </task>
+    <option name="localTasksCounter" value="44" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -695,7 +702,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="item and adventurer images appear in inventory screens" />
     <MESSAGE value="asd" />
     <MESSAGE value="test2" />
     <MESSAGE value="made borders thicker on cards" />
@@ -720,7 +726,8 @@
     <MESSAGE value="game manager tests done" />
     <MESSAGE value="more tests, and now adventurer and item now inherit from abstract class which is good for" />
     <MESSAGE value="all junit tests done for now" />
-    <option name="LAST_COMMIT_MESSAGE" value="all junit tests done for now" />
+    <MESSAGE value="all junit tests done for now again" />
+    <option name="LAST_COMMIT_MESSAGE" value="all junit tests done for now again" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

@@ -7,7 +7,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<StackPane xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.uclive.seng201_project.controllers.ForfeitConfirmController">
+<StackPane xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.uclive.seng201_project.controllers.ForfeitConfirmController">
    <children>
       <VBox alignment="CENTER" maxHeight="520.0" maxWidth="800.0" spacing="14.0" style="-fx-background-color: linear-gradient(to bottom, #1a1a2e, #16213e); -fx-border-color: #ffd166; -fx-border-width: 2; -fx-border-radius: 8; -fx-background-radius: 8;">
          <children>
@@ -16,8 +16,8 @@
                   <Font name="System Bold" size="30.0" />
                </font>
             </Label>
-            <Label alignment="CENTER" maxWidth="540.0" style="-fx-text-fill: #f4f1de; -fx-font-size: 16;" text="This will immediately end the current run and send you to the game over screen." wrapText="true" />
-            <Button mnemonicParsing="false" onAction="#confirmForfeit" prefHeight="32.0" prefWidth="120.0" style="-fx-background-color: linear-gradient(to bottom, #9b2226, #6a040f); -fx-cursor: hand; -fx-font-weight: bold;" text="Yes, Forfeit" textFill="WHITE" />
+            <Label alignment="CENTER" maxWidth="540.0" style="-fx-text-fill: #f4f1de; -fx-font-size: 16;" text="This will immediately end the current run and send you to the game over screen." textAlignment="CENTER" wrapText="true" />
+            <Button mnemonicParsing="false" onAction="#confirmForfeit" prefHeight="32.0" prefWidth="120.0" style="-fx-background-color: linear-gradient(to bottom, #9b2226, #6a040f); -fx-cursor: hand; -fx-font-weight: bold;" text="Forfeit" textFill="WHITE" />
             <Button mnemonicParsing="false" onAction="#cancelForfeit" prefHeight="32.0" prefWidth="120.0" style="-fx-background-color: linear-gradient(to bottom, #2e7d32, #1b5e20); -fx-cursor: hand; -fx-font-weight: bold;" text="Cancel" textFill="WHITE" />
          </children>
          <padding>

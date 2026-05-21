@@ -26,8 +26,7 @@ public class GameOverController {
     }
 
     @FXML
-    public void onBackToTitle() {
-        GameManager.resetGameSession();
-        SceneManager.switchView("title.fxml");
+    public void onExit() {
+        SceneManager.stage.close();
     }
 }
