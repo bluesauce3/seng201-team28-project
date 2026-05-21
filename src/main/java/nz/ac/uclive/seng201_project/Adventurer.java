@@ -39,6 +39,8 @@ public class Adventurer extends Entity {
     private String imagePath;
     private boolean locked = false;
 
+    public static Adventurer BLANK = new Adventurer("", "None", -1, -1, -1, -1);
+
     private final Map<String, Map<String, String>> typeMap = Map.of(
             "Fish", Map.of(
                     "color", "linear-gradient(to bottom, #4ECF97, #0F6649)"
@@ -48,6 +50,9 @@ public class Adventurer extends Entity {
             ),
             "Mythical", Map.of(
                     "color", "linear-gradient(to bottom, #4230FF, #180F85)"
+            ),
+            "None", Map.of(
+                    "color", "rgba(255,255,255,0.05)"
             )
     );
 

@@ -181,7 +181,6 @@ public class GameManager {
         }
         return false;
     }
-
     /**
      * Locks the active party after expedition and unlocks adventurers that are locked.
      * Adventurers that get locked get moved to the bench.

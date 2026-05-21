@@ -54,6 +54,6 @@ public class AdventurerTest {
     @Test
     void shouldReturnFormattedAdventurerName() {
         Adventurer adventurer = new Adventurer(AdventurerTypes.getAdventurerByName("Man"));
-        assertEquals("Man Adventurer", adventurer.toString());
+        assertEquals("Adventurer: Man", adventurer.toString());
     }
 }

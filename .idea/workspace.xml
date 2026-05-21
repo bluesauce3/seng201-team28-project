@@ -4,12 +4,14 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="c2607788-73be-4732-884b-ee960fbeda4f" name="Changes" comment="more tests, and now adventurer and item now inherit from abstract class which is good for">
-      <change afterPath="$PROJECT_DIR$/src/test/java/nz/ac/uclive/seng201_project/ExpeditionLoaderTest.java" afterDir="false" />
+    <list default="true" id="c2607788-73be-4732-884b-ee960fbeda4f" name="Changes" comment="all junit tests done for now">
       <change beforePath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/file-system.probe" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/file-system.probe" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/nz/ac/uclive/seng201_project/ExpeditionDefinitionTest.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/nz/ac/uclive/seng201_project/SceneManagerTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/nz/ac/uclive/seng201_project/SceneManagerTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/Adventurer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/Adventurer.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/GameManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/GameManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/nz/ac/uclive/seng201_project/AdventurerTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/nz/ac/uclive/seng201_project/AdventurerTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/nz/ac/uclive/seng201_project/MainApplicationTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/nz/ac/uclive/seng201_project/MainApplicationTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -98,6 +100,7 @@
     "Gradle.SENG201-Project [run].executor": "Run",
     "Gradle.SceneManagerTest.executor": "Run",
     "Gradle.SceneManagerTest.shouldOpenScene.executor": "Debug",
+    "Gradle.Tests in 'SENG201_Project.test'.executor": "Run",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
@@ -152,7 +155,7 @@
       <command value="gradlew run" />
     </option>
   </component>
-  <component name="RunManager" selected="Gradle.ExpeditionLoaderTest">
+  <component name="RunManager" selected="Gradle.Tests in 'SENG201_Project.test'">
     <configuration name="ExpeditionLoaderTest" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
         <option name="executionName" />
@@ -167,33 +170,6 @@
             <option value=":test" />
             <option value="--tests" />
             <option value="&quot;nz.ac.uclive.seng201_project.ExpeditionLoaderTest&quot;" />
-          </list>
-        </option>
-        <option name="vmOptions" />
-      </ExternalSystemSettings>
-      <ExternalSystemDebugServerProcess>false</ExternalSystemDebugServerProcess>
-      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
-      <ExternalSystemDebugDisabled>false</ExternalSystemDebugDisabled>
-      <DebugAllEnabled>false</DebugAllEnabled>
-      <RunAsTest>true</RunAsTest>
-      <GradleProfilingDisabled>false</GradleProfilingDisabled>
-      <GradleCoverageDisabled>false</GradleCoverageDisabled>
-      <method v="2" />
-    </configuration>
-    <configuration name="HomeScreenManagerTest" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
-      <ExternalSystemSettings>
-        <option name="executionName" />
-        <option name="externalProjectPath" value="$PROJECT_DIR$" />
-        <option name="externalSystemIdString" value="GRADLE" />
-        <option name="scriptParameters" value="" />
-        <option name="taskDescriptions">
-          <list />
-        </option>
-        <option name="taskNames">
-          <list>
-            <option value=":test" />
-            <option value="--tests" />
-            <option value="&quot;nz.ac.uclive.seng201_project.HomeScreenManagerTest&quot;" />
           </list>
         </option>
         <option name="vmOptions" />
@@ -286,13 +262,38 @@
       <GradleCoverageDisabled>false</GradleCoverageDisabled>
       <method v="2" />
     </configuration>
+    <configuration name="Tests in 'SENG201_Project.test'" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+      <ExternalSystemSettings>
+        <option name="executionName" />
+        <option name="externalProjectPath" value="$PROJECT_DIR$" />
+        <option name="externalSystemIdString" value="GRADLE" />
+        <option name="scriptParameters" value="" />
+        <option name="taskDescriptions">
+          <list />
+        </option>
+        <option name="taskNames">
+          <list>
+            <option value=":test" />
+          </list>
+        </option>
+        <option name="vmOptions" />
+      </ExternalSystemSettings>
+      <ExternalSystemDebugServerProcess>false</ExternalSystemDebugServerProcess>
+      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
+      <ExternalSystemDebugDisabled>false</ExternalSystemDebugDisabled>
+      <DebugAllEnabled>false</DebugAllEnabled>
+      <RunAsTest>true</RunAsTest>
+      <GradleProfilingDisabled>false</GradleProfilingDisabled>
+      <GradleCoverageDisabled>false</GradleCoverageDisabled>
+      <method v="2" />
+    </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="Gradle.Tests in 'SENG201_Project.test'" />
+        <item itemvalue="Gradle.SENG201-Project [run]" />
         <item itemvalue="Gradle.ExpeditionLoaderTest" />
         <item itemvalue="Gradle.SceneManagerTest" />
         <item itemvalue="Gradle.MainApplicationTest" />
-        <item itemvalue="Gradle.SENG201-Project [run]" />
-        <item itemvalue="Gradle.HomeScreenManagerTest" />
       </list>
     </recent_temporary>
   </component>
@@ -338,6 +339,7 @@
       <workItem from="1778890838715" duration="11403000" />
       <workItem from="1779165224983" duration="915000" />
       <workItem from="1779262344683" duration="42106000" />
+      <workItem from="1779341609922" duration="10103000" />
     </task>
     <task id="LOCAL-00001" summary="Changed to Gradle, fully removed Maven">
       <option name="closed" value="true" />
@@ -667,7 +669,15 @@
       <option name="project" value="LOCAL" />
       <updated>1779328782425</updated>
     </task>
-    <option name="localTasksCounter" value="42" />
+    <task id="LOCAL-00042" summary="all junit tests done for now">
+      <option name="closed" value="true" />
+      <created>1779341069125</created>
+      <option name="number" value="00042" />
+      <option name="presentableId" value="LOCAL-00042" />
+      <option name="project" value="LOCAL" />
+      <updated>1779341069125</updated>
+    </task>
+    <option name="localTasksCounter" value="43" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -685,7 +695,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="cann attach items o adventurer now, but theres an issue with inventory. they dont leave the inventory when attached" />
     <MESSAGE value="item and adventurer images appear in inventory screens" />
     <MESSAGE value="asd" />
     <MESSAGE value="test2" />
@@ -710,7 +719,8 @@
     <MESSAGE value="more tests added" />
     <MESSAGE value="game manager tests done" />
     <MESSAGE value="more tests, and now adventurer and item now inherit from abstract class which is good for" />
-    <option name="LAST_COMMIT_MESSAGE" value="more tests, and now adventurer and item now inherit from abstract class which is good for" />
+    <MESSAGE value="all junit tests done for now" />
+    <option name="LAST_COMMIT_MESSAGE" value="all junit tests done for now" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -731,5 +741,8 @@
         </breakpoint>
       </breakpoints>
     </breakpoint-manager>
+  </component>
+  <component name="com.intellij.coverage.CoverageDataManagerImpl">
+    <SUITE FILE_PATH="coverage/SENG201_Project$Tests_in__SENG201_Project_test_.ic" NAME="Tests in 'SENG201_Project.test' Coverage Results" MODIFIED="1779348704984" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
   </component>
 </project>
