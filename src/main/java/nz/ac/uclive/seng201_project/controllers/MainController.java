@@ -16,8 +16,6 @@ public class MainController {
     private static final double BASE_WIDTH = 1920.0;
     private static final double BASE_HEIGHT = 1080.0;
 
-    private static MediaPlayer mediaPlayer;
-
     @FXML
     private StackPane viewport;
 
@@ -34,13 +32,13 @@ public class MainController {
      */
     @FXML
     public void initialize() {
-        mediaPlayer = new MediaPlayer(new Media(getClass().getResource("/sounds/background.mp3").toExternalForm()));
+        MediaPlayer mediaPlayer = new MediaPlayer(new Media(getClass().getResource("/sounds/background.mp3").toExternalForm()));
         mediaPlayer.play();
         mediaPlayer.setCycleCount(MediaPlayer.INDEFINITE);
 
         setupScaleHandling();
         SceneManager.setMainContainer(mainContainer);
-        SceneManager.switchView("startingAdventurer.fxml");
+        SceneManager.switchView("homeScreen.fxml");
 
     }
 
