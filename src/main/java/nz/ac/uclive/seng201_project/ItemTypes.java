@@ -24,6 +24,11 @@ public class ItemTypes {
         }
     }
 
+    /**
+     * Get an item by its name.
+     * @param name the name of the item to get.
+     * @return a new {@code Item} instance with the name.
+     */
     public static Item getItemByName(String name) {
         for (Item item : types) {
             if (Objects.equals(item.getName(), name)) {
@@ -33,6 +38,10 @@ public class ItemTypes {
         throw new Error("Item not found by name!!!");
     }
 
+    /**
+     * Get a random item.
+     * @return a new {@code Item} instance with a random item.
+     */
     public static Item getRandomItem() {
         Random rand = new Random();
         return new Item(types.get(rand.nextInt(types.size())));
