@@ -389,5 +389,6 @@ public class Adventurer extends Entity {
 
     public void changeAdventurersBaseStats(String stat, double change) {
         baseStats.replace(stat, baseStats.get(stat) + change);
+        recalculateStats();
     }
 }
