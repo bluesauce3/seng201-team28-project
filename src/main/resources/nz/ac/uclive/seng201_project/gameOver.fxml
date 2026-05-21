@@ -7,7 +7,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="720.0" prefWidth="1200.0" style="-fx-background-color: linear-gradient(to bottom, #0b132b, #1c2541, #3a506b);" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.uclive.seng201_project.controllers.GameOverController">
+<AnchorPane prefHeight="720.0" prefWidth="1200.0" style="-fx-background-color: linear-gradient(to bottom, #0b132b, #1c2541, #3a506b);" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.uclive.seng201_project.controllers.GameOverController">
     <children>
         <VBox alignment="CENTER" spacing="24.0" style="-fx-background-color: rgba(0,0,0,0.28); -fx-background-radius: 22; -fx-border-color: #ffd166; -fx-border-width: 2; -fx-border-radius: 22; -fx-padding: 36;" AnchorPane.leftAnchor="240.0" AnchorPane.rightAnchor="240.0" AnchorPane.topAnchor="110.0" AnchorPane.bottomAnchor="110.0">
             <children>

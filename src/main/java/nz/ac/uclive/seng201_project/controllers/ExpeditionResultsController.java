@@ -1,11 +1,8 @@
 package nz.ac.uclive.seng201_project.controllers;
 
-import java.util.Map;
-
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
-import javafx.scene.control.ProgressBar;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Border;
@@ -35,6 +32,10 @@ public class ExpeditionResultsController {
     @FXML private Label difficultyRateLabel;
     @FXML private HBox adventurerCardsBox;
 
+    //TODO: move into fmxl
+    /**
+     * Initializes the expedition results screen with the results of the last expedition, including gold changes, choice success rates, and difficulty scaling for the next expedition.
+     */
     @FXML
     public void initialize() {
         expeditionNameLabel.setText(GameManager.getLastExpeditionName());
@@ -71,6 +72,7 @@ public class ExpeditionResultsController {
         buildAdventurerCards();
     }
 
+    // TODO: move into fxml
     private void buildDifficultyPanel() {
         Difficulty diff = GameManager.getDifficulty();
         int completed = GameManager.getCurrExpedition(); // already incremented
@@ -78,8 +80,9 @@ public class ExpeditionResultsController {
         double ratePerRun;
         switch (diff) {
             case EASY -> ratePerRun = 0.75;
+            case MEDIUM -> ratePerRun = 1.50;
             case HARD -> ratePerRun = 2.25;
-            default  -> ratePerRun = 1.50;
+            default -> ratePerRun = 1.50;
         }
 
         if (GameManager.hasCompletedAllExpeditions()) {
@@ -94,12 +97,9 @@ public class ExpeditionResultsController {
         }
     }
 
+    //TODO: move into fxml
     private void buildAdventurerCards() {
-        Map<Adventurer, double[]> staminas = GameManager.getLastAdventurerStaminas();
         for (Adventurer adv : GameManager.getLastParty()) {
-            double[] s = staminas.getOrDefault(adv, new double[]{0.0, adv.getStat("Stamina")});
-            double remaining = Math.max(0, s[0]);
-            double initial = Math.max(1, s[1]);
 
             VBox card = new VBox(7);
             card.setAlignment(Pos.TOP_CENTER);
@@ -132,33 +132,7 @@ public class ExpeditionResultsController {
             nameLabel.setWrapText(true);
             nameLabel.setStyle("-fx-font-size: 13; -fx-font-weight: bold; -fx-text-fill: white;");
             card.getChildren().add(nameLabel);
-
-            // Stamina text
-            String staminaColor = remaining > initial * 0.5 ? "#9effa1" : (remaining > 0 ? "#ffd700" : "#ff6b6b");
-            Label staminaLabel = new Label(String.format("%.0f / %.0f  \u2764", remaining, initial));
-            staminaLabel.setStyle("-fx-font-size: 12; -fx-text-fill: " + staminaColor + ";");
-            card.getChildren().add(staminaLabel);
-
-            // Stamina bar
-            ProgressBar bar = new ProgressBar(remaining / initial);
-            bar.setPrefWidth(135);
-            String barColor = remaining > initial * 0.5 ? "#2ecc71" : (remaining > 0 ? "#f39c12" : "#e74c3c");
-            bar.setStyle("-fx-accent: " + barColor + ";");
-            card.getChildren().add(bar);
-
-            // Stamina change vs start
-            double spent = initial - remaining;
-            Label usageLabel = new Label(String.format("-%.0f used this run", spent));
-            usageLabel.setStyle("-fx-font-size: 11; -fx-text-fill: #8899aa;");
-            card.getChildren().add(usageLabel);
-
-            // Resting / Exhausted badge
-            boolean exhausted = remaining <= 0;
-            Label badge = new Label(exhausted ? "\uD83D\uDCA4  EXHAUSTED" : "\uD83D\uDCA4  RESTING");
-            badge.setStyle("-fx-font-size: 11; -fx-font-weight: bold; -fx-text-fill: "
-                    + (exhausted ? "#ff6b6b" : "#ddbb66") + ";");
-            card.getChildren().add(badge);
-
+            
             adventurerCardsBox.getChildren().add(card);
         }
     }

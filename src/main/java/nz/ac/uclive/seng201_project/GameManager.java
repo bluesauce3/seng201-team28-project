@@ -1,9 +1,7 @@
 package nz.ac.uclive.seng201_project;
 
 import java.util.ArrayList;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
 
 import nz.ac.uclive.seng201_project.enums.Difficulty;
 
@@ -37,7 +35,6 @@ public class GameManager {
     private static int lastWonChoices = 0;
     private static int lastTotalChoices = 0;
     private static List<Adventurer> lastParty = new ArrayList<>();
-    private static Map<Adventurer, double[]> lastAdventurerStaminas = new LinkedHashMap<>();
 
     public static void setDifficulty(Difficulty newDifficulty) {
         difficulty = newDifficulty;
@@ -210,12 +207,11 @@ public class GameManager {
      * @param wonChoices number of choices won during the expedition.
      * @param totalChoices total number of choices during the expedition.
      * @param party the active adventurers in the expedition.
-     * @param staminas the stamina of the adventurers.
      */
     public static void setLastExpeditionResult(
             String name, String summary, int goldChange, int totalGold,
             int wonChoices, int totalChoices,
-            List<Adventurer> party, Map<Adventurer, double[]> staminas) {
+            List<Adventurer> party) {
         lastExpeditionName = name == null ? "" : name;
         lastExpeditionSummary = summary == null ? "" : summary;
         lastGoldChange = goldChange;
@@ -223,7 +219,6 @@ public class GameManager {
         lastWonChoices = wonChoices;
         lastTotalChoices = totalChoices;
         lastParty = new ArrayList<>(party);
-        lastAdventurerStaminas = new LinkedHashMap<>(staminas);
     }
 
     public static String getLastExpeditionName() { return lastExpeditionName; }
@@ -233,7 +228,6 @@ public class GameManager {
     public static int getLastWonChoices() { return lastWonChoices; }
     public static int getLastTotalChoices() { return lastTotalChoices; }
     public static List<Adventurer> getLastParty() { return lastParty; }
-    public static Map<Adventurer, double[]> getLastAdventurerStaminas() { return lastAdventurerStaminas; }
 
     /**
      * Removes item from inventory.
