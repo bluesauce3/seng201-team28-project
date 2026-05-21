@@ -15,9 +15,8 @@ public class ExpeditionSelectionManager {
         if (currentExpedition == null) {
             return false;
         }
-        double payMultiplier = currentExpedition.payMultiplier <= 0 ? 1.0 : currentExpedition.payMultiplier;
         int basePay = getBaseAdventurerPay();
-        int totalPay = (int) Math.ceil(basePay * payMultiplier);
+        int totalPay = (int) Math.ceil(basePay * currentExpedition.payMultiplier);
         if (GameManager.getCurrency() < totalPay) {
             return false;
         }
