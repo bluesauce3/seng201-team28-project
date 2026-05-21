@@ -226,7 +226,7 @@ public class ExpeditionGameplayController {
                 Math.max(0, currentStamina - option.staminaCost));
 
         refreshAdventurerCards();
-
+        
         if (option.baseSuccessChance < 0) {
             applyOutcome(option, option.success, actingAdventurer, false, 0, 0);
             return;
@@ -237,12 +237,13 @@ public class ExpeditionGameplayController {
 
         boolean success = roll <= chance;
 
+        ExpeditionGameplayManager.controller = this; 
+
         ExpeditionGameplayManager.pendingOption = option;
         ExpeditionGameplayManager.pendingActingAdventurer = actingAdventurer;
         ExpeditionGameplayManager.pendingChance = chance;
         ExpeditionGameplayManager.pendingRoll = roll;
         ExpeditionGameplayManager.pendingSuccess = success;
-        ExpeditionGameplayManager.controller = this;
 
         ExpeditionDefinition.ExpeditionOutcome outcome =
                 success ? option.success : option.failure;
@@ -674,6 +675,7 @@ public class ExpeditionGameplayController {
      * When the continue button is pressed after the wheel is rolled,
      * applies the outcome and resets all nessesary variables.
      */
+    @FXML
     public void onContinueAfterRoll() {
 
         awaitingContinue = false;
