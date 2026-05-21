@@ -17,7 +17,7 @@
     </ImageView>
    <StackPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="0.0" prefWidth="0.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
       <children>
-          <Text boundsType="VISUAL" fill="#220d79" strokeType="OUTSIDE" strokeWidth="0.0" text="Underwater Wonders" textAlignment="CENTER" translateY="-20.0">
+          <Text fx:id="titleText" boundsType="VISUAL" fill="#220d79" strokeType="OUTSIDE" strokeWidth="0.0" text="Underwater Wonders" textAlignment="CENTER" translateY="-20.0">
               <font>
                 <Font name="MS Reference Specialty" size="72.0" />
               </font>

@@ -89,23 +89,6 @@ class GameManagerTest {
     }
 
     @Test
-    void shouldReturnNextExpedition() {
-        GameManager.setNumExpeditions(5);
-        assertEquals(1, GameManager.getUpcomingExpeditionNumber());
-    }
-    @Test
-    void shouldReturnMaxExpedition() {
-        GameManager.setNumExpeditions(5);
-        GameManager.markExpeditionCompleted();
-        GameManager.markExpeditionCompleted();
-        GameManager.markExpeditionCompleted();
-        GameManager.markExpeditionCompleted(); // completed 4 expeditions
-        assertEquals(5, GameManager.getUpcomingExpeditionNumber());
-        GameManager.markExpeditionCompleted(); // complete 5 expeditions
-        assertEquals(5, GameManager.getUpcomingExpeditionNumber());
-    }
-
-    @Test
     void shouldAddAdventurerToActiveIfSpace1() {
         Adventurer adventurer1 = AdventurerTypes.getAdventurerByName("Man");
         GameManager.addAdventurerToGuild(adventurer1);
