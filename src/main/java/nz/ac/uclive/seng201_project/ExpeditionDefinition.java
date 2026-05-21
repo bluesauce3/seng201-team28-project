@@ -1,7 +1,5 @@
 package nz.ac.uclive.seng201_project;
 
-import javafx.scene.image.Image;
-
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;

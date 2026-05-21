@@ -26,16 +26,32 @@ public class HomeScreenManager {
 
     private static List<String> addBackToUnpurchased =  new ArrayList<>();
 
+    /**
+     * The amount of times an item/adventurer has been bought.
+     * @param itemName the name of the item/adventurer.
+     * @return the amount of times the item/adventurer has been bought.
+     */
     public static int getPurchased(String itemName) {
         return purchasedItemsAndAdventurers.getOrDefault(itemName, 0);
     }
 
+    /**
+     * Adds a purchase of an item or adventurer to the map.
+     * @param name the name of the item/adventurer.
+     */
     public static void addPurchase(String name) {
         purchasedItemsAndAdventurers.put(name, getPurchased(name) + 1);
     }
+    /**
+     * Removes item/adventurer from the map.
+     * @param name the name of the item/adventurer.
+     */
     public static void removePurchase(String name) {
         addBackToUnpurchased.add(name);
     }
+    /**
+     * Allows items/adventurers that were sold to be purchased again.
+     */
     public static void addRemovedBackToPurchasable() {
         for (String name : addBackToUnpurchased) {
             purchasedItemsAndAdventurers.remove(name);
@@ -49,12 +65,25 @@ public class HomeScreenManager {
         return shopAdventurerIndexes;
     }
 
+    /**
+     * Adds an item to the shop by its index.
+     * @param itemIndex the index of the item to add to the shop.
+     */
     public static void addShopItemIndex(int itemIndex) {
         shopItemIndexes.add(itemIndex);
     }
 
-    public static void addShopAdventurerIndex(int adventurerIndex) {shopAdventurerIndexes.add(adventurerIndex);}
+    /**
+     * Adds an adventurer to the shop by its index.
+     * @param adventurerIndex the index of the adventurer to add to the shop.
+     */
+    public static void addShopAdventurerIndex(int adventurerIndex) {
+        shopAdventurerIndexes.add(adventurerIndex);
+    }
 
+    /**
+     * Clears the shop stock.
+     */
     public static void clearShopStock() {
         shopItemIndexes.clear();
         shopAdventurerIndexes.clear();
@@ -100,6 +129,10 @@ public class HomeScreenManager {
         HomeScreenManager.selectedAttachedItemIndex = selectedAttachedItemIndex;
     }
 
+    /**
+     * Run on (@code GameManager.resetGameSession()).
+     * Resets the variables for a new game.
+     */
     public static void resetSessionState() {
         lastScreen = null;
         selectedAdventurer = null;

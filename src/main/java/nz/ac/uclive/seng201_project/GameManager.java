@@ -6,7 +6,6 @@ import java.util.List;
 import java.util.Map;
 
 import nz.ac.uclive.seng201_project.enums.Difficulty;
-import nz.ac.uclive.seng201_project.enums.GameState;
 
 public class GameManager {
     public enum GameOverType {
@@ -18,7 +17,6 @@ public class GameManager {
     private static int numExpeditions;
     private static int currExpedition = 0;
     private static int currency;
-    private static GameState gameState;
     private static String guildName;
     private static boolean shopNeedsReplenishing = true;
     private static boolean expeditionOffersNeedRefresh = true;
@@ -329,7 +327,6 @@ public class GameManager {
         numExpeditions = 0;
         currExpedition = 0;
         currency = 0;
-        gameState = null;
         guildName = null;
         shopNeedsReplenishing = true;
         expeditionOffersNeedRefresh = true;

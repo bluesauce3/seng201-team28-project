@@ -24,6 +24,10 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 public class ExpeditionLoader {
     private static final ObjectMapper MAPPER = new ObjectMapper();
 
+    /**
+     * Loads all expeditions from /jsons/expeditions.
+     * @return a list of all expeditions.
+     */
     public static List<ExpeditionDefinition> loadAllExpeditions() {
         List<ExpeditionDefinition> expeditions = new ArrayList<>();
         List<String> fileNames = listExpeditionJsonFiles();
@@ -47,6 +51,10 @@ public class ExpeditionLoader {
         return expeditions;
     }
 
+    /**
+     * Lists all JSON files in /jsons/expeditions.
+     * @return a list of JSON file names.
+     */
     private static List<String> listExpeditionJsonFiles() {
         List<String> files = new ArrayList<>();
         URL folderUrl = GameManager.class.getResource("/jsons/expeditions");
@@ -73,6 +81,12 @@ public class ExpeditionLoader {
         return files;
     }
 
+    /**
+     * Collects file names from the folder and puts them in a list.
+     * @param folder the folder to search for JSON files.
+     * @param out the list to store the JSON file names.
+     * @throws IOException if an I/O error occurs.
+     */
     private static void collectJsonFileNames(Path folder, List<String> out) throws IOException {
         if (!Files.exists(folder)) {
             return;

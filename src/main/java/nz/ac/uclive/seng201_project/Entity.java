@@ -1,7 +1,6 @@
 package nz.ac.uclive.seng201_project;
 
 import javafx.scene.Node;
-import javafx.scene.image.ImageView;
 
 public abstract class Entity {
 

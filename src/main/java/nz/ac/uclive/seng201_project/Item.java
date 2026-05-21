@@ -1,12 +1,13 @@
 package nz.ac.uclive.seng201_project;
 
+import java.util.List;
+import java.util.Objects;
+
 import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import javafx.scene.Node;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-
-import java.util.List;
-import java.util.Objects;
 
 public class Item extends Entity{
 
@@ -30,31 +31,37 @@ public class Item extends Entity{
             List<String> operation,
             List<Double> effect
     ) {
-        this.setName(name);
-        this.setCost(cost);
-        this.setStat(stat);
-        this.setOperation(operation);
-        this.setEffect(effect);
+        this.name = name;
+        this.cost = cost;
+        this.stat = stat;
+        this.operation = operation;
+        this.effect = effect;
         imagePath = "file:src/main/resources/Images/" + name.toLowerCase().replaceAll(" ", "") + ".png";
     }
 
     public Item(Item other) {
-        this.setName(other.getName());
-        this.setCost(other.getCost());
-        this.setStat(other.getStat());
-        this.setOperation(other.getOperation());
-        this.setEffect(other.getEffect());
+        this.name = other.getName();
+        this.cost = other.getCost();
+        this.stat = other.getStat();
+        this.operation = other.getOperation();
+        this.effect = other.getEffect();
         this.imagePath = other.imagePath;
     }
 
+    @Override
     public String getName() {
         return name;
     }
 
+    @Override
     public int getCost() {
         return (int) Math.round(cost);
     }
 
+    /**
+     * Sets image in the inventory or shop.
+      * @param itemImageViewNode the {@code ImageView} node to set the item card on.
+     */
     @Override
     public void setCard(Node itemImageViewNode) {
         ImageView itemImageView = (ImageView) itemImageViewNode;
@@ -63,10 +70,18 @@ public class Item extends Entity{
         itemImageView.setPickOnBounds(true);
     }
 
+    /**
+     * Hides the item from the inventory or shop.
+     * @param itemImageView the {@code ImageView} node to hide the item card on.
+     */
     public static void hideItem(Node itemImageView) {
         itemImageView.setVisible(false);
         itemImageView.setDisable(true);
     }
+    /**
+     * Shows the item in the inventory or shop.
+     * @param itemImageView the {@code ImageView} node to show the item card on.
+     */
     public static void showItem(Node itemImageView) {
         itemImageView.setVisible(true);
         itemImageView.setDisable(false);
@@ -74,6 +89,7 @@ public class Item extends Entity{
 
     /**
      * Apply item effects
+     * @param adventurer the {@code Adventurer} to apply the item effects to.
      */
     public void attach(Adventurer adventurer) {
 
@@ -109,6 +125,7 @@ public class Item extends Entity{
 
     /**
      * Remove item effects
+     * @param adventurer the {@code Adventurer} to remove the item effects from.
      */
     public void remove(Adventurer adventurer) {
 
@@ -149,6 +166,7 @@ public class Item extends Entity{
         return imagePath;
     }
 
+    @Override
     public void setName(String name) {
         this.name = name;
     }
