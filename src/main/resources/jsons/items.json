@@ -147,14 +147,14 @@
     "effect": [3]
   },
   {
-    "name": "Warrior Wrap",
+    "name": "War Helmet",
     "cost": 8.0,
     "stat": ["Strength", "Agility"],
     "operation": ["+", "+"],
     "effect": [2, 1]
   },
   {
-    "name": "Quicksilver Scales",
+    "name": "Silver Scale ",
     "cost": 8.0,
     "stat": ["Agility", "Strength"],
     "operation": ["+", "-"],
@@ -182,10 +182,17 @@
     "effect": [2, 1]
   },
   {
-    "name": "Trident Fragment",
+    "name": "Trident Shard",
     "cost": 11.0,
     "stat": ["Strength", "Perception", "Pay"],
     "operation": ["+", "+", "-"],
     "effect": [3, 1, 1]
+  },
+  {
+    "name": "Grog",
+    "cost": 14.0,
+    "stat": ["Perception"],
+    "operation": ["-"],
+    "effect": [5]
   }
 ]

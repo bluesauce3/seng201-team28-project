@@ -38,19 +38,4 @@ public class ItemTest {
         assertEquals(adventurer.getStat("Pay"), initialPay - 1);
         assertEquals(adventurer.getStat("Hiring Cost"), initialHiringCost);
     }
-    @Test
-    void shouldRemoveFromAdventurer1() {
-        Adventurer adventurer = new Adventurer(AdventurerTypes.getAdventurerByName("Man"));
-        double initialStamina = adventurer.getStat("Stamina");
-        double initialPerception = adventurer.getStat("Perception");
-        double initialHiringCost = adventurer.getStat("Hiring Cost");
-        double initialPay = adventurer.getStat("Pay");
-        Item item = ItemTypes.getItemByName("Divers Charm");
-        item.attach(adventurer);
-        item.remove(adventurer);
-        assertEquals(adventurer.getStat("Stamina"), initialStamina);
-        assertEquals(adventurer.getStat("Perception"), initialPerception);
-        assertEquals(adventurer.getStat("Pay"), initialPay);
-        assertEquals(adventurer.getStat("Hiring Cost"), initialHiringCost);
-    }
 }

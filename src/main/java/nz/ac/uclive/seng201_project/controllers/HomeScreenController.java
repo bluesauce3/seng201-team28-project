@@ -91,10 +91,6 @@ public class HomeScreenController {
     /**
      * Shows the quit confirmation overlay
      */
-    @FXML
-    public void quitConfirm() {
-        SceneManager.showOverlay("quitConfirm.fxml");
-    }
 
     /**
      * Opens the adventurers overlay
