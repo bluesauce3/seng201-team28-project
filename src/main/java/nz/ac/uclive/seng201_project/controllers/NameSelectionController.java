@@ -1,9 +1,10 @@
 package nz.ac.uclive.seng201_project.controllers;
 
-import javafx.fxml.*;
-import javafx.scene.control.*;
-import javafx.scene.layout.*;
-import javafx.scene.text.*;
+import javafx.fxml.FXML;
+import javafx.scene.control.Button;
+import javafx.scene.control.TextField;
+import javafx.scene.layout.StackPane;
+import javafx.scene.text.Text;
 import nz.ac.uclive.seng201_project.GameManager;
 import nz.ac.uclive.seng201_project.SceneManager;
 

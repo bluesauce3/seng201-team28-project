@@ -24,8 +24,8 @@ public class DiffSelectionController {
     private final int HARDSTARTINGCURRENCY = 50;
 
     /**
-     * Swap between selected difficulty based on toggleButton presses
-     * @param event event.getSource().getId() used to id button which was pressed
+     * Swaps the selected difficulty.
+     * @param event the button click event.
      */
     @FXML
     public void selectDifficulty(ActionEvent event) {
@@ -48,6 +48,10 @@ public class DiffSelectionController {
         }
     }
 
+    /**
+     * Sets the difficulty to a default and sets the buttons colours.
+     * Updates the label showing the number of expeditions selected.
+     */
     @FXML
     public void initialize() {
         // Default to Medium so the user can always continue even without an explicit click.
@@ -74,6 +78,9 @@ public class DiffSelectionController {
         });
     }
 
+    /**
+     * Goes to the next screen and saves values.
+     */
     @FXML
     public void proceed() {
         // Persist expedition count selected on this screen.

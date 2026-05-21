@@ -11,6 +11,9 @@ public class GameOverController {
     @FXML private Label expeditionSummaryLabel;
     @FXML private Label goldSummaryLabel;
 
+    /**
+     * Set text on screen
+     */
     @FXML
     public void initialize() {
         titleLabel.setText(GameManager.getGameOverTitle());
@@ -19,12 +22,18 @@ public class GameOverController {
         goldSummaryLabel.setText("Final Gold: " + GameManager.getCurrency());
     }
 
+    /**
+     * Resets the game and goes to name selection screen
+     */
     @FXML
     public void onPlayAgain() {
         GameManager.resetGameSession();
         SceneManager.switchView("nameSelection.fxml");
     }
 
+    /**
+     * Exits the game
+     */
     @FXML
     public void onExit() {
         SceneManager.stage.close();

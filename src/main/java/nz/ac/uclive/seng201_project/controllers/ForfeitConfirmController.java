@@ -6,6 +6,9 @@ import nz.ac.uclive.seng201_project.GameManager.GameOverType;
 import nz.ac.uclive.seng201_project.SceneManager;
 
 public class ForfeitConfirmController {
+    /**
+     * When confirmed, ends the game
+     */
     @FXML
     public void confirmForfeit() {
         GameManager.setGameOver(
@@ -16,6 +19,9 @@ public class ForfeitConfirmController {
         SceneManager.switchView("gameOver.fxml");
     }
 
+    /**
+     * When cancelled, goes back to home screen
+     */
     @FXML
     public void cancelForfeit() {
         SceneManager.hideAllOverlays();
