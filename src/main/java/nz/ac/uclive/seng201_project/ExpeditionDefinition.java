@@ -5,9 +5,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Data model for a single expedition definition loaded from JSON.
- */
 public class ExpeditionDefinition {
     public String id;
     public String name;
@@ -21,6 +18,9 @@ public class ExpeditionDefinition {
 
     private transient Map<String, ExpeditionNode> nodeById;
 
+    /**
+     * Indexes nodes by ID.
+     */
     public void indexNodes() {
         nodeById = new HashMap<>();
         for (ExpeditionNode node : nodes) {
@@ -30,6 +30,11 @@ public class ExpeditionDefinition {
         }
     }
 
+    /**
+     * Gets node by ID.
+     * @param nodeId the ID of the node.
+     * @return the node with that ID.
+     */
     public ExpeditionNode getNode(String nodeId) {
         if (nodeById == null) {
             indexNodes();
@@ -51,7 +56,6 @@ public class ExpeditionDefinition {
         public String nextNodeId;
         public double staminaCost = 1.0;
 
-        // Set baseSuccessChance < 0 for choices that do not require a success roll.
         public double baseSuccessChance = -1.0;
         public String stat = "Perception";
         public double statWeight = 6.0;

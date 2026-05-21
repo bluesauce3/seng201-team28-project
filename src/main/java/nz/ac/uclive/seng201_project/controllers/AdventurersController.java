@@ -37,6 +37,9 @@ public class AdventurersController {
     private boolean itemJustClicked = false;
     private String itemClickedName;
 
+    /**
+     * Loads adventurer cards and sets up the gold label.
+     */
     @FXML
     public void initialize() {
         refreshGoldLabel();
@@ -47,6 +50,9 @@ public class AdventurersController {
         goldLabel.setText("Gold: " + GameManager.getCurrency());
     }
 
+    /**
+     * Loads adventurer cards.
+     */
     @FXML void loadAdventurerCards() {
         boolean hideButtons = HomeScreenManager.getLastScreen().equals("fromInventory");
         List<Node> activeAdventurerCardNodes = active.getChildren();
@@ -75,6 +81,10 @@ public class AdventurersController {
         }
     }
 
+    /**
+     * When the attach button is clicked it opens the inventory to select an item.
+     * @param event the event triggered by attach button
+     */
     @FXML
     public void onAttach(ActionEvent event) {
         Button button = (Button) event.getSource();
@@ -88,6 +98,11 @@ public class AdventurersController {
         HomeScreenManager.setLastScreen("fromAdventurers");
         SceneManager.showOverlay("inventory.fxml");
     }
+
+    /**
+     * When an attached item is clicked, it can then be swpped with another item or removed.
+     * @param event the mouse event triggered by clicking an attached item
+     */
     @FXML
     public void onAttachedItemClick(MouseEvent event) {
         itemJustClicked = true;
@@ -100,6 +115,10 @@ public class AdventurersController {
                 .replace(".png", "");
     }
 
+    /**
+     * When an adventurer card is clicked, depending in where it came from it will either attatch an item, swap an item, or transfer the adventurer to a different party.
+     * @param event the mouse event triggered by clicking an adventurer card
+     */
     public void onCardClick(MouseEvent event) {
         System.out.println("item just clicked: " + itemJustClicked);
         System.out.println("item already clicked: " + itemAlreadyClicked);
@@ -188,6 +207,9 @@ public class AdventurersController {
 
     }
 
+    /**
+     * returns to the last open screen.
+     */
     @FXML
     public void onClose() {
         SceneManager.hideAllOverlays();
@@ -198,6 +220,10 @@ public class AdventurersController {
         }
     }
 
+    /**
+     * Tries to sell the adventurer.
+     * @param event the event triggered by clicking the sell button.
+     */
     @FXML
     public void onSell(ActionEvent event) {
         Button sellButton = (Button) event.getSource();
@@ -224,6 +250,11 @@ public class AdventurersController {
         Adventurer.setBlankCard(adventurerVbox);
     }
 
+    /**
+     * Finds an adventurer in the guild by their name.
+     * @param name the name of the adventurer to find.
+     * @return the adventurer with the name.
+     */
     private Adventurer findGuildAdventurerByName(String name) {
         return GameManager.getAdventurers().stream()
                 .filter(adventurer -> Objects.equals(adventurer.getName(), name))
@@ -231,6 +262,10 @@ public class AdventurersController {
                 .orElse(null);
     }
 
+    /**
+     * When the remove item button is clicked, it removes the item from the adventurer and adds it back to the inventory.
+     * @param event
+     */
     @FXML
     public void onRemoveItem(ActionEvent event) {
         Item removedItem = HomeScreenManager.getSelectedAttachedItemAdventurer().removeItem(HomeScreenManager.getSelectedAttachedItemIndex());

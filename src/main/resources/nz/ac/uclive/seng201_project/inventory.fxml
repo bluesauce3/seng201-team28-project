@@ -12,7 +12,7 @@
 
 <!-- Overlay: fills the full StackPane, semi-transparent backdrop + centred panel -->
 
-<StackPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" style="-fx-background-color: rgba(0,0,0,0.65);" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.uclive.seng201_project.controllers.InventoryController">
+<StackPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" style="-fx-background-color: rgba(0,0,0,0.65);" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.uclive.seng201_project.controllers.InventoryController">
 
     <!-- Centred panel -->
     <VBox alignment="TOP_CENTER" maxHeight="480" maxWidth="700" spacing="16" style="-fx-background-color: #1a1a2e; -fx-border-color: #ffd700; -fx-border-width: 2; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 30;">

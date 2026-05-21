@@ -45,7 +45,6 @@ public class ExpeditionGameplayController {
     @FXML private VBox adventurerCardsBox;
     @FXML private StackPane wheelOverlay;
     @FXML private Button continueRollButton;
-    @FXML private Button returnHomeButton;
     @FXML private Group chanceRingGroup;
     @FXML private Arc successArc;
     @FXML private Arc failureArc;
@@ -74,9 +73,12 @@ public class ExpeditionGameplayController {
     private int pendingRoll;
     private String expeditionProgressText;
 
+    /**
+     * Initializes the expedition gameplay screen.
+     */
     @FXML
     public void initialize() {
-        bindBackgroundToParent();
+        setsBackground();
         configureOptionsGridSizing();
         loadParty();
         refreshCurrencyLabel();
@@ -87,8 +89,6 @@ public class ExpeditionGameplayController {
         resultLabel.setText("Your whole active party goes on the expedition.");
         resetSpinUi();
         continueRollButton.setVisible(false);
-        returnHomeButton.setVisible(false);
-        returnHomeButton.setManaged(false);
         wheelOverlay.setVisible(false);
         wheelOverlay.setManaged(false);
 
@@ -96,8 +96,6 @@ public class ExpeditionGameplayController {
         if (selectedExpedition == null) {
             promptLabel.setText("No expedition selected.");
             resultLabel.setText("Return home and pick a contract first.");
-            returnHomeButton.setVisible(true);
-            returnHomeButton.setManaged(true);
             expeditionEnded = true;
             return;
         }
@@ -105,11 +103,17 @@ public class ExpeditionGameplayController {
         startExpedition(selectedExpedition);
     }
 
+    /**
+     * Sets the sizing of the choices buttons.
+     */
     private void configureOptionsGridSizing() {
         optionsGrid.widthProperty().addListener((obs, oldWidth, newWidth) -> updateOptionTileWidth());
         updateOptionTileWidth();
     }
 
+    /**
+     * Updates the sizing of the choices button.
+     */
     private void updateOptionTileWidth() {
         double contentWidth = optionsGrid.getWidth() - 8;
         if (contentWidth <= 0) {
@@ -124,7 +128,10 @@ public class ExpeditionGameplayController {
         }
     }
 
-    private void bindBackgroundToParent() {
+    /**
+     * Sets the background image to fit parent.
+     */
+    private void setsBackground() {
         Parent parent = backgroundImageView.getParent();
         if (parent != null) {
             backgroundImageView.fitWidthProperty().bind(parent.layoutBoundsProperty().map(bounds -> bounds.getWidth()));
@@ -132,6 +139,9 @@ public class ExpeditionGameplayController {
         }
     }
 
+    /**
+     * Loads the adventurers that are in the avtive party and gets their stats to display.
+     */
     private void loadParty() {
         party.clear();
         adventurerStamina.clear();
@@ -145,14 +155,16 @@ public class ExpeditionGameplayController {
         refreshAdventurerCards();
     }
 
+    /**
+     * Loads the current expedition and displays all nessesary information on the choices and intro.
+     * @param expedition the expedition to start.
+     */
     private void startExpedition(ExpeditionDefinition expedition) {
         if (expeditionLocked) {
             return;
         }
         if (party.isEmpty()) {
             expeditionEnded = true;
-            returnHomeButton.setVisible(true);
-            returnHomeButton.setManaged(true);
             promptLabel.setText("No Active Adventurers");
             resultLabel.setText("You need at least one active adventurer before starting an expedition.");
             return;
@@ -181,19 +193,10 @@ public class ExpeditionGameplayController {
         renderNode(currentNode);
     }
 
-    private void applyExpeditionPay() {
-        if (currentExpedition == null) {
-            return;
-        }
-        double payMultiplier = currentExpedition.payMultiplier <= 0 ? 1.0 : currentExpedition.payMultiplier;
-        int basePay = Math.round((float) GameManager.getActiveAdventurers().stream()
-                .mapToDouble(a -> a.getStat("Pay"))
-                .sum());
-        int totalPay = (int) Math.ceil(basePay * payMultiplier);
-        GameManager.changeCurrency(-totalPay);
-        resultLabel.setText("Expedition wages paid: -" + totalPay + " gold.");
-    }
-
+    /**
+     * Gets the current option that the player is at and displays it on the choices and text fields.
+     * @param node the current node of the expedition.
+     */
     private void renderNode(ExpeditionDefinition.ExpeditionNode node) {
         optionsGrid.getChildren().clear();
         setBackgroundImage(node.backgroundImage);
@@ -213,6 +216,14 @@ public class ExpeditionGameplayController {
         }
     }
 
+    /**
+     * Does nessesary checks 
+     * then applies stamina changes 
+     * then calculates the chance of succcess
+     * then determines success or failure
+     * then spins the wheel for visual
+     * @param option the option that was selected.
+     */
     private void onOptionSelected(ExpeditionDefinition.ExpeditionOption option) {
         if (awaitingContinue) {
             resultLabel.setText("Press Continue to apply the spin result first.");
@@ -268,6 +279,12 @@ public class ExpeditionGameplayController {
         });
     }
 
+    /**
+     * Calculates the chance of success based on the adventurers stats and difficulty.
+     * @param option the expedition option
+     * @param adventurer the adventurer selected
+     * @return the chance of success
+     */
     private double calculateChance(ExpeditionDefinition.ExpeditionOption option, Adventurer adventurer) {
         double statValue = adventurer.getStat(option.stat);
         double chance = option.baseSuccessChance + (statValue * option.statWeight);
@@ -282,6 +299,13 @@ public class ExpeditionGameplayController {
         return chance;
     }
 
+    //TODO: move the below into fxml
+    /**
+     * Updates the visual of the chance ring to match the current chance.
+     * @param chance the chance of success to display.
+     * @param success whether the player won
+     * @param onComplete a callback to run after the animation is complete.
+     */
     private void animateWheel(double chance, boolean success, Runnable onComplete) {
         chanceLabel.setText("Success Chance: " + Math.round(chance) + "%");
         rollLabel.setText("Roll: spinning...");
@@ -311,6 +335,21 @@ public class ExpeditionGameplayController {
         rotateTransition.play();
     }
 
+    /**
+     * Saves stats of roll
+     * then applies change in gold
+     * then applies change in stamina
+     * then updates the UI
+     * then creates a message to show to player
+     * then ends expidition if it is the last node or if all adventurers are dead
+     * then moves to the next node
+     * @param option the option that was selected.
+     * @param outcome the outcome of the roll.
+     * @param actingAdventurer the adventurer used.
+     * @param rolled whether the outcome was up to chance.
+     * @param chance the chance of success.
+     * @param roll the result of the roll.
+     */
     private void applyOutcome(
             ExpeditionDefinition.ExpeditionOption option,
             ExpeditionDefinition.ExpeditionOutcome outcome,
@@ -383,31 +422,24 @@ public class ExpeditionGameplayController {
         renderNode(currentNode);
     }
 
+    /**
+     * Ends the expedition
+     * Saves the expedition stats
+     * If all expeditions completed, it goes to game over screen
+     * continues to expedition results screen
+     * @param summary a summary of the expedition
+     */
     private void endExpedition(String summary) {
-        if (expeditionEnded) {
-            return;
-        }
-        expeditionEnded = true;
         resetSpinUi();
 
-        // Build stamina snapshot for results screen
-        String expName = (currentExpedition != null && currentExpedition.name != null)
-                ? currentExpedition.name : "Unknown Expedition";
+        String expName = currentExpedition.name;
         int goldChange = GameManager.getCurrency() - startingGold;
         int totalGold = GameManager.getCurrency();
 
-        java.util.Map<Adventurer, double[]> staminaSnapshot = new java.util.LinkedHashMap<>();
-        for (Adventurer adv : party) {
-            double initial = initialAdventurerStamina.getOrDefault(adv, adv.getStat("Stamina"));
-            double remaining = Math.max(0, adventurerStamina.getOrDefault(adv, 0.0));
-            staminaSnapshot.put(adv, new double[]{remaining, initial});
-        }
-
-        // Store result data before party is shuffled by lockPartyAfterExpedition
         GameManager.setLastExpeditionResult(
                 expName, summary, goldChange, totalGold,
                 wonChoices, totalChoices,
-                party, staminaSnapshot);
+                party);
 
         GameManager.markExpeditionCompleted();
         GameManager.lockPartyAfterExpedition();
@@ -427,28 +459,35 @@ public class ExpeditionGameplayController {
         SceneManager.switchView("expeditionResults.fxml");
     }
 
+    /**
+     * Sets the background image
+     * @param backgroundImage the path to the image
+     */
     private void setBackgroundImage(String backgroundImage) {
-        if (backgroundImage == null || backgroundImage.isBlank()) {
-            return;
+        InputStream stream = GameManager.class.getResourceAsStream("/" + backgroundImage);
+        if (stream == null) {
+            stream = GameManager.class.getResourceAsStream("/Images/Underwater.jpg");
         }
-
-        try (InputStream stream = GameManager.class.getResourceAsStream("/" + backgroundImage)) {
-            if (stream == null) {
-                return;
-            }
+        if (stream != null) {
             backgroundImageView.setImage(new Image(stream));
-        } catch (IOException ignored) {
         }
     }
 
+    /**
+     * Refreshes the gold label to display current gold.
+     */
     private void refreshCurrencyLabel() {
         goldLabel.setText("Gold: " + GameManager.getCurrency());
     }
 
+    /**
+     * Refreshes the progress label to show current expedition progress ( 2/5 ).
+     */
     private void refreshProgressLabel() {
         expeditionProgressLabel.setText("Expedition " + expeditionProgressText);
     }
 
+    //TODO: move the below into fxml
     private HBox buildOptionRow(ExpeditionDefinition.ExpeditionOption option) {
         HBox row = new HBox(10);
         row.setAlignment(Pos.CENTER_LEFT);
@@ -502,6 +541,11 @@ public class ExpeditionGameplayController {
         return row;
     }
 
+    /**
+     * Summarises what the player gets when they win the roll.
+     * @param outcome the outcome of the expedition option.
+     * @return the summarised output.
+     */
     private String summarisePositive(ExpeditionDefinition.ExpeditionOutcome outcome) {
         if (outcome == null) {
             return "None";
@@ -519,6 +563,11 @@ public class ExpeditionGameplayController {
         return summary.toString().trim();
     }
 
+    /**
+     * Summarises what the player loses when they fail the roll.
+     * @param outcome the outcome of the expedition option.
+     * @return the summarised output.
+     */
     private String summariseNegative(ExpeditionDefinition.ExpeditionOutcome outcome) {
         StringBuilder summary = new StringBuilder();
         if (outcome != null) {
@@ -535,6 +584,9 @@ public class ExpeditionGameplayController {
         return summary.toString().trim();
     }
 
+    /**
+     * Resets the spin UI for the next one
+     */
     private void resetSpinUi() {
         wheelOverlay.setVisible(false);
         wheelOverlay.setManaged(false);
@@ -549,6 +601,7 @@ public class ExpeditionGameplayController {
         pendingRoll = 0;
     }
 
+    //TODO: move the below into fxml
     private void refreshAdventurerCards() {
         if (adventurerCardsBox == null) {
             return;
@@ -614,6 +667,7 @@ public class ExpeditionGameplayController {
         }
     }
 
+    //TODO: move the below into fxml
     private String cardStyle(boolean selected, boolean exhausted) {
         String borderColor = selected ? "#ffd700" : exhausted ? "#ff3d3d" : "#4fc2f7";
         String background = exhausted ? "rgba(120,120,120,0.35)" : "rgba(255,255,255,0.08)";
@@ -645,22 +699,45 @@ public class ExpeditionGameplayController {
         return null;
     }
 
+    /**
+     * Gets the current stamina of the adventurer, or 0 if not found.
+     * @param adventurer the adventurer to check.
+     * @return the current stamina of the adventurer.
+     */
     private double getCurrentStamina(Adventurer adventurer) {
         return adventurerStamina.getOrDefault(adventurer, 0.0);
     }
 
+    /**
+     * Makes sure the stamina of an adventurer does not go below 0
+     * @param adventurer the adventurer to set the stamina of
+     * @param stamina the new stamina value to set
+     */
     private void setCurrentStamina(Adventurer adventurer, double stamina) {
         adventurerStamina.put(adventurer, Math.max(0, stamina));
     }
 
+    /**
+     * Checks if an adventurer is usable.
+     * @param adventurer the adventurer to check.
+     * @return {@code true} if adventurer can be used, {@code false} if not.
+     */
     private boolean isUsable(Adventurer adventurer) {
         return getCurrentStamina(adventurer) > 0.0001;
     }
 
+    /**
+     * Checks if there is a usable adventurer.
+     * @return {@code true} if there is a usable adventurer, {@code false} else.
+     */
     private boolean hasUsableAdventurer() {
         return party.stream().anyMatch(this::isUsable);
     }
 
+    /**
+     * Updates the chance ring to visually represent the current chance of success.
+     * @param chance the current chance of success as a percentage.
+     */
     private void updateChanceRing(double chance) {
         double clampedChance = Math.max(0, Math.min(100, chance));
         double successSweep = clampedChance * 3.6;
@@ -670,13 +747,12 @@ public class ExpeditionGameplayController {
         failureArc.setLength(-(360 - successSweep));
     }
 
+    /**
+     * When the continue button is pressed after the wheel is rolled,
+     * applies the outcome and resets all nessesary variables.
+     */
     @FXML
     public void onContinueAfterRoll() {
-        if (!awaitingContinue || pendingOption == null || pendingOutcome == null) {
-            return;
-        }
-
-        awaitingContinue = false;
         continueRollButton.setVisible(false);
 
         applyOutcome(
@@ -693,14 +769,5 @@ public class ExpeditionGameplayController {
         pendingActingAdventurer = null;
         pendingChance = 0;
         pendingRoll = 0;
-    }
-
-    @FXML
-    public void onReturnHome() {
-        if (!expeditionEnded) {
-            resultLabel.setText("You cannot leave until the selected expedition is finished.");
-            return;
-        }
-        SceneManager.switchView("homeScreen.fxml");
     }
 }

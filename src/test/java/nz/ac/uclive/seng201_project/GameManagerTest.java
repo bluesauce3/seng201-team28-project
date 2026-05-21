@@ -1,8 +1,6 @@
 package nz.ac.uclive.seng201_project;
 
-import java.util.Arrays;
 import java.util.List;
-import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -236,8 +234,7 @@ class GameManagerTest {
                 20,
                 4,
                 5,
-                GameManager.getActiveAdventurers(),
-                Map.of(GameManager.getActiveAdventurers().getFirst(), fullStamina)
+                GameManager.getActiveAdventurers()
                 );
         assertEquals("Expedition Name", GameManager.getLastExpeditionName());
         assertEquals("Expedition Summary", GameManager.getLastExpeditionSummary());
@@ -246,8 +243,6 @@ class GameManagerTest {
         assertEquals(4, GameManager.getLastWonChoices());
         assertEquals(5, GameManager.getLastTotalChoices());
         assertTrue(GameManager.getLastParty().contains(adventurer));
-        assertTrue(GameManager.getLastAdventurerStaminas().containsKey(adventurer));
-        assertTrue(Arrays.equals(GameManager.getLastAdventurerStaminas().get(adventurer), fullStamina));
     }
     @Test
     void shouldSetEmptyLastExpeditionResult() {
@@ -258,8 +253,7 @@ class GameManagerTest {
                 0,
                 0,
                 0,
-                List.of(),
-                Map.of()
+                List.of()
                 );
         assertEquals("", GameManager.getLastExpeditionName());
         assertEquals("", GameManager.getLastExpeditionSummary());
@@ -268,7 +262,6 @@ class GameManagerTest {
         assertEquals(0, GameManager.getLastWonChoices());
         assertEquals(0, GameManager.getLastTotalChoices());
         assertTrue(GameManager.getLastParty().isEmpty());
-        assertTrue(GameManager.getLastAdventurerStaminas().isEmpty());
     }
 
     @Test

@@ -17,7 +17,7 @@
 <?import javafx.scene.shape.Polygon?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="720.0" prefWidth="1200.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.uclive.seng201_project.controllers.ExpeditionGameplayController">
+<AnchorPane prefHeight="720.0" prefWidth="1200.0" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.uclive.seng201_project.controllers.ExpeditionGameplayController">
     <children>
         <ImageView fx:id="backgroundImageView" fitHeight="720.0" fitWidth="1200.0" preserveRatio="false" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
             <image>
@@ -56,7 +56,6 @@
                                 </Label>
                                 <TilePane fx:id="optionsGrid" hgap="10.0" prefColumns="2" prefHeight="210.0" prefTileHeight="95.0" prefTileWidth="360.0" style="-fx-padding: 4;" vgap="10.0" VBox.vgrow="ALWAYS" />
                                 <Label fx:id="resultLabel" text="Results appear here." textFill="#fff2a8" wrapText="true" />
-                                <Button fx:id="returnHomeButton" managed="false" mnemonicParsing="false" onAction="#onReturnHome" prefHeight="36.0" text="Return to Guild" visible="false" />
                             </children>
                         </VBox>
                     </children>
