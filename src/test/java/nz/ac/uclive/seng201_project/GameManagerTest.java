@@ -1,10 +1,16 @@
 package nz.ac.uclive.seng201_project;
 
-import org.junit.jupiter.api.*;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Map;
 
-import java.util.*;
-
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 class GameManagerTest {
 
@@ -40,30 +46,6 @@ class GameManagerTest {
         GameManager.getActiveAdventurers().clear();
         GameManager.getInventory().clear();
         GameManager.setNumExpeditions(5);
-    }
-
-    @Test
-    void shouldReturnFormattedGuild1() {
-        assertEquals("""
-                        Guild Name: null\
-                        
-                        All Adventurers: []\
-                        
-                        Active Adventurers: []""", GameManager.guildToString());
-
-    }
-    @Test
-    void shouldReturnFormattedGuild2() {
-        GameManager.setGuildName("NAME");
-        Adventurer adventurer = AdventurerTypes.getAdventurerByName("Man");
-        GameManager.addAdventurerToGuild(adventurer);
-        assertEquals("""
-                        Guild Name: NAME\
-                        
-                        All Adventurers: [Adventurer: Man]\
-                        
-                        Active Adventurers: [Adventurer: Man]""", GameManager.guildToString());
-
     }
 
     @Test

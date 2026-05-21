@@ -53,12 +53,6 @@ public class GameManager {
     public static String getGuildName() {
         return guildName;
     }
-
-    public static String guildToString() {
-        return "Guild Name: " + guildName +
-               "\nAll Adventurers: " + adventurers +
-               "\nActive Adventurers: " + activeAdventurers;
-    }
     public static void setCurrency(int newCurrency) {
         if (newCurrency < 0) {
             throw new IllegalArgumentException("Currency cannot be negative! (" + newCurrency + ")");
@@ -68,6 +62,14 @@ public class GameManager {
     public static int getCurrency() {
         return currency;
     }
+
+    /**
+     * Changes currency by {@code change} (positive or negative).
+     * Ensures that currency does not become negative.
+     * @param change the amount to change the currency by.
+     * @return the new currency value.
+     * @throws {@code IllegalArgumentException} if currency becomes negative.
+     */
     public static int changeCurrency(int change) {
         if (currency + change < 0) {
             throw new IllegalArgumentException("Currency cannot become negative! (" + (currency + change) + ")");
@@ -75,9 +77,16 @@ public class GameManager {
         currency += change;
         return currency;
     }
+    /**
+     * Sets the total number of expeditions.
+     * @param numExpeditions the total number of expeditions.
+     * @throws {@code IllegalArgumentException} if the number of expeditions is less than 5 or greater than 15.
+     */
     public static void setNumExpeditions(int numExpeditions) {
         if  (numExpeditions < 5) {
             throw new IllegalArgumentException("Number of expeditions cannot be less than 5! (" + numExpeditions + ")");
+        } else if (numExpeditions > 15) {
+            throw new IllegalArgumentException("Number of expeditions cannot be greater than 15! (" + numExpeditions + ")");
         }
         GameManager.numExpeditions = numExpeditions;
         currExpedition = 0;
@@ -91,18 +100,27 @@ public class GameManager {
         return currExpedition;
     }
 
-    public static int getUpcomingExpeditionNumber() {
-        return Math.min(currExpedition + 1, numExpeditions);
-    }
-
+    /**
+     * Gets the completed expedition progress text ("2/5").
+     * @return the completed expedition progress text.
+     */
     public static String getCompletedExpeditionProgressText() {
         return currExpedition + "/" + numExpeditions;
     }
 
+    /**
+     * Gets the current expedition progress text ("3/5").
+     * @return the current expedition progress text.
+     */
     public static String getCurrentExpeditionProgressText() {
-        return getUpcomingExpeditionNumber() + "/" + numExpeditions;
+        return (Math.min(currExpedition + 1, numExpeditions)) + "/" + numExpeditions;
     }
 
+    /**
+     * Adds an adventurer to the guild if the guild already has less than 10 adventurers.
+     * @param adventurer the adventurer to add to the guild.
+     * @return {@code true} if the adventurer was added, {@code false} otherwise.
+     */
     public static boolean addAdventurerToGuild(Adventurer adventurer) {
         if (adventurers.size() < 10) {
             adventurers.add(adventurer);
@@ -114,11 +132,11 @@ public class GameManager {
         return false;
     }
     /**
-     * Removes adventurer from guild and returns half {@code hiringCost} to player
-     * @param adventurer to sell from guild
+     * Removes adventurer from guild and returns half {@code hiringCost} to player.
+     * @param adventurer the adventurer to sell from the guild.
      * @return {@code true} if successfully sold,
-     *         {@code false} if only remaining active adventurer
-     * @throw {@code Error} if the adventurer is not currently in the guild
+     *         {@code false} if only remaining active adventurer.
+     * @throws {@code IllegalArgumentException} if the adventurer is not currently in the guild.
      */
     public static boolean sellAdventurerFromGuild(Adventurer adventurer) {
         if (!getAdventurers().contains(adventurer)) {
@@ -146,6 +164,11 @@ public class GameManager {
         return adventurers;
     }
 
+    /**
+     * Swaps the adventurer between active and bench if there is space and not locked.
+     * @param adventurer the adventurer to swap.
+     * @return {@code true} if adventurer was swapped, {@code false} otherwise.
+     */
     public static boolean swapAdventurer(Adventurer adventurer) {
         if (getActiveAdventurers().contains(adventurer)) {
             if (activeAdventurers.size() > 1 && adventurers.size() - activeAdventurers.size() < 5) {
@@ -161,19 +184,19 @@ public class GameManager {
         return false;
     }
 
+    /**
+     * Locks the active party after expedition and unlocks adventurers that are locked.
+     * Adventurers that get locked get moved to the bench.
+     */
     public static void lockPartyAfterExpedition() {
-        // Unlock adventurers who rested during the last expedition
         for (Adventurer adv : adventurers) {
             adv.setLocked(false);
         }
-        // Lock all adventurers who just participated
         List<Adventurer> justParticipated = new ArrayList<>(activeAdventurers);
         for (Adventurer adv : justParticipated) {
             adv.setLocked(true);
         }
-        // Move them off the active party
         activeAdventurers.removeAll(justParticipated);
-        // Move all available (unlocked) bench adventurers into active
         for (Adventurer adv : adventurers) {
             if (!adv.isLocked() && !activeAdventurers.contains(adv) && activeAdventurers.size() < 5) {
                 activeAdventurers.add(adv);
@@ -181,6 +204,17 @@ public class GameManager {
         }
     }
 
+    /**
+     * Sets the last expedition stats to be used on the end screen.
+     * @param name the name of the expedition.
+     * @param summary what caused the expedition to end.
+     * @param goldChange the amount of gold gained or lost.
+     * @param totalGold total amount of gold after the expedition.
+     * @param wonChoices number of choices won during the expedition.
+     * @param totalChoices total number of choices during the expedition.
+     * @param party the active adventurers in the expedition.
+     * @param staminas the stamina of the adventurers.
+     */
     public static void setLastExpeditionResult(
             String name, String summary, int goldChange, int totalGold,
             int wonChoices, int totalChoices,
@@ -204,6 +238,10 @@ public class GameManager {
     public static List<Adventurer> getLastParty() { return lastParty; }
     public static Map<Adventurer, double[]> getLastAdventurerStaminas() { return lastAdventurerStaminas; }
 
+    /**
+     * Removes item from inventory.
+     * @param item the item to be removed.
+     */
     public static void removeFromInventory(Item item) {
         inventory.remove(item);
     }
@@ -211,6 +249,10 @@ public class GameManager {
         return inventory;
     }
 
+    /**
+     * Adds item to inventory.
+     * @param item the item to be added.
+     */
     public static void addItemToInventory(Item item) {
         inventory.add(item);
     }
@@ -222,20 +264,36 @@ public class GameManager {
         return selectedExpedition;
     }
 
+    /**
+     * Clears the selected expedition (sets to null).
+     */
     public static void clearSelectedExpedition() {
         selectedExpedition = null;
     }
 
+    /**
+     * Increases {@code currExpedition} by 1 if it is less than {@code numExpeditions}.
+     */
     public static void markExpeditionCompleted() {
         if (currExpedition < numExpeditions) {
             currExpedition++;
         }
     }
 
+    /**
+     * Checks if the player has completed all expeditions.
+     * @return {@code true} if completed, {@code false} otherwise.
+     */
     public static boolean hasCompletedAllExpeditions() {
         return numExpeditions >= 5 && currExpedition >= numExpeditions;
     }
 
+    /**
+     * Sets the game over state.
+     * @param type the type of game over (victory or forfeit).
+     * @param title the title to display.
+     * @param message the message to display.
+     */
     public static void setGameOver(GameOverType type, String title, String message) {
         gameOverType = type;
         gameOverTitle = title == null || title.isBlank() ? "Game Over" : title;
@@ -254,12 +312,18 @@ public class GameManager {
         return gameOverMessage;
     }
 
+    /**
+     * Clears the game over state (sets to null).
+     */
     public static void clearGameOver() {
         gameOverType = null;
         gameOverTitle = "Game Over";
         gameOverMessage = "Your run has ended.";
     }
 
+    /**
+     * Resets all necessary variables for a new game.
+     */
     public static void resetGameSession() {
         difficulty = null;
         numExpeditions = 0;
