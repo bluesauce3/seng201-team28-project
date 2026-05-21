@@ -62,7 +62,7 @@
                                     style="-fx-font-size: 12; -fx-text-fill: #aaaaaa; -fx-font-weight: bold;" />
                                 <Label fx:id="choicesWonLabel" text="0 / 0"
                                     style="-fx-font-size: 42; -fx-font-weight: bold; -fx-text-fill: #6ec6ff;" />
-                                <Label fx:id="choicesPctLabel" text="— % success"
+                                <Label fx:id="choicesPctLabel" text=" % success"
                                     style="-fx-font-size: 14; -fx-text-fill: #6ec6ff;" />
                             </children>
                         </VBox>
@@ -101,7 +101,7 @@
                 </HBox>
 
                 <!-- ═══ Adventurers section ═══ -->
-                <Label text="ADVENTURERS — NOW RESTING  💤"
+                <Label text="ADVENTURERS - NOW RESTING  💤"
                     style="-fx-font-size: 15; -fx-font-weight: bold; -fx-text-fill: #ddbb66;
                            -fx-padding: 4 0 0 0;" />
 
