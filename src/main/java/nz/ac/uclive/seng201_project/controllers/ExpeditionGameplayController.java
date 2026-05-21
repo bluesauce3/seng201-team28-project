@@ -8,9 +8,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Random;
 
-import javafx.animation.RotateTransition;
 import javafx.fxml.FXML;
-import javafx.geometry.Bounds;
 import javafx.geometry.Pos;
 import javafx.scene.Group;
 import javafx.scene.Parent;
@@ -24,30 +22,19 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.layout.TilePane;
 import javafx.scene.layout.VBox;
 import javafx.scene.shape.Arc;
-import javafx.scene.transform.Rotate;
-import javafx.util.Duration;
-import nz.ac.uclive.seng201_project.Adventurer;
-import nz.ac.uclive.seng201_project.ExpeditionDefinition;
-import nz.ac.uclive.seng201_project.GameManager;
+import nz.ac.uclive.seng201_project.*;
 import nz.ac.uclive.seng201_project.GameManager.GameOverType;
-import nz.ac.uclive.seng201_project.HomeScreenManager;
-import nz.ac.uclive.seng201_project.SceneManager;
+
+import static nz.ac.uclive.seng201_project.ExpeditionGameplayManager.pendingSuccess;
 
 public class ExpeditionGameplayController {
     @FXML private ImageView backgroundImageView;
     @FXML private Label expeditionProgressLabel;
     @FXML private Label goldLabel;
-    @FXML private Label chanceLabel;
-    @FXML private Label rollLabel;
     @FXML private Label promptLabel;
     @FXML private Label resultLabel;
     @FXML private TilePane optionsGrid;
     @FXML private VBox adventurerCardsBox;
-    @FXML private StackPane wheelOverlay;
-    @FXML private Button continueRollButton;
-    @FXML private Group chanceRingGroup;
-    @FXML private Arc successArc;
-    @FXML private Arc failureArc;
 
     private final Random random = new Random();
 
@@ -60,17 +47,13 @@ public class ExpeditionGameplayController {
     private int startingGold;
     private int totalChoices = 0;
     private int wonChoices = 0;
-    private boolean pendingSuccess = false;
+
     private Adventurer selectedAdventurer;
     private boolean expeditionLocked;
     private boolean expeditionEnded;
-    private boolean awaitingContinue;
+    public static boolean awaitingContinue;
 
-    private ExpeditionDefinition.ExpeditionOption pendingOption;
-    private ExpeditionDefinition.ExpeditionOutcome pendingOutcome;
-    private Adventurer pendingActingAdventurer;
-    private double pendingChance;
-    private int pendingRoll;
+
     private String expeditionProgressText;
 
     /**
@@ -87,10 +70,6 @@ public class ExpeditionGameplayController {
 
         promptLabel.setText("Preparing expedition...");
         resultLabel.setText("Your whole active party goes on the expedition.");
-        resetSpinUi();
-        continueRollButton.setVisible(false);
-        wheelOverlay.setVisible(false);
-        wheelOverlay.setManaged(false);
 
         ExpeditionDefinition selectedExpedition = GameManager.getSelectedExpedition();
         if (selectedExpedition == null) {
@@ -207,7 +186,6 @@ public class ExpeditionGameplayController {
             return;
         }
 
-        resetSpinUi();
         refreshAdventurerCards();
         resultLabel.setText("Choose an option and click an adventurer card below to set who acts.");
 
@@ -225,60 +203,53 @@ public class ExpeditionGameplayController {
      * @param option the option that was selected.
      */
     private void onOptionSelected(ExpeditionDefinition.ExpeditionOption option) {
+
         if (awaitingContinue) {
             resultLabel.setText("Press Continue to apply the spin result first.");
             return;
         }
 
         Adventurer actingAdventurer = selectedAdventurer;
+
         if (actingAdventurer == null) {
-            resultLabel.setText("Select an adventurer card with remaining stamina first.");
+            resultLabel.setText("Select an adventurer first.");
             return;
         }
 
         double currentStamina = getCurrentStamina(actingAdventurer);
-        if (currentStamina == 0) {
-            resultLabel.setText(actingAdventurer.getName() + " does not have enough stamina for that action.");
+
+        if (currentStamina <= 0.0001) {
+            resultLabel.setText("No stamina left.");
             return;
         }
 
-        if (currentStamina < option.staminaCost) {
-            setCurrentStamina(actingAdventurer, 0);
-        }else{
-            setCurrentStamina(actingAdventurer, currentStamina - option.staminaCost);
-        }
+        setCurrentStamina(actingAdventurer,
+                Math.max(0, currentStamina - option.staminaCost));
+
         refreshAdventurerCards();
-
-        if (option.baseSuccessChance < 0) {
-            applyOutcome(option, option.success, actingAdventurer, false, 0, 0);
-            return;
-        }
 
         double chance = calculateChance(option, actingAdventurer);
         int roll = random.nextInt(100) + 1;
-        boolean success = roll <= chance;
-        pendingSuccess = success;
-        ExpeditionDefinition.ExpeditionOutcome outcome = success ? option.success : option.failure;
 
-        wheelOverlay.setVisible(true);
-        wheelOverlay.setManaged(true);
+        boolean success = roll <= chance;
+
+        ExpeditionGameplayManager.pendingOption = option;
+        ExpeditionGameplayManager.pendingActingAdventurer = actingAdventurer;
+        ExpeditionGameplayManager.pendingChance = chance;
+        ExpeditionGameplayManager.pendingRoll = roll;
+        ExpeditionGameplayManager.pendingSuccess = success;
+
+        ExpeditionDefinition.ExpeditionOutcome outcome =
+                success ? option.success : option.failure;
+
+        ExpeditionGameplayManager.pendingOutcome = outcome;
+
         updateChanceRing(chance);
 
-        pendingOption = option;
-        pendingOutcome = outcome;
-        pendingActingAdventurer = actingAdventurer;
-        pendingChance = chance;
-        pendingRoll = roll;
+        awaitingContinue = true;
 
-        animateWheel(chance, success, () -> {
-            awaitingContinue = true;
-            continueRollButton.setVisible(true);
-            continueRollButton.setManaged(true);
-            rollLabel.setText("Roll: " + roll + (success ? " (SUCCESS)" : " (FAILURE)"));
-            resultLabel.setText("Spin finished. Press Continue to apply this outcome.");
-        });
+        SceneManager.showOverlay("spinner.fxml");
     }
-
     /**
      * Calculates the chance of success based on the adventurers stats and difficulty.
      * @param option the expedition option
@@ -297,42 +268,6 @@ public class ExpeditionGameplayController {
         chance = Math.max(option.minChance, chance);
         chance = Math.min(option.maxChance, chance);
         return chance;
-    }
-
-    //TODO: move the below into fxml
-    /**
-     * Updates the visual of the chance ring to match the current chance.
-     * @param chance the chance of success to display.
-     * @param success whether the player won
-     * @param onComplete a callback to run after the animation is complete.
-     */
-    private void animateWheel(double chance, boolean success, Runnable onComplete) {
-        chanceLabel.setText("Success Chance: " + Math.round(chance) + "%");
-        rollLabel.setText("Roll: spinning...");
-
-        double successSweep = chance * 3.6;
-        double targetBandStart = success ? 0.0 : successSweep;
-        double targetBandWidth = success ? successSweep : (360.0 - successSweep);
-        double targetInBand = targetBandWidth <= 0.0 ? 0.0 : random.nextDouble() * targetBandWidth;
-        double targetDegreesFromTop = targetBandStart + targetInBand;
-
-        double alignRotation = (360.0 - targetDegreesFromTop) % 360.0;
-        double spinRotation = (random.nextInt(5) + 5) * 360.0 + alignRotation;
-
-        chanceRingGroup.setRotate(0);
-
-        Bounds bounds = chanceRingGroup.getBoundsInParent();
-        double pivotX = bounds.getCenterX();
-        double pivotY = bounds.getCenterY();
-        
-        Rotate rotationPivot = new Rotate(0, pivotX, pivotY);
-        chanceRingGroup.getTransforms().clear();
-        chanceRingGroup.getTransforms().add(rotationPivot);
-        
-        RotateTransition rotateTransition = new RotateTransition(Duration.seconds(3.2), chanceRingGroup);
-        rotateTransition.setByAngle(spinRotation);
-        rotateTransition.setOnFinished(event -> onComplete.run());
-        rotateTransition.play();
     }
 
     /**
@@ -364,7 +299,7 @@ public class ExpeditionGameplayController {
 
         if (rolled) {
             totalChoices++;
-            if (pendingSuccess) wonChoices++;
+            if (ExpeditionGameplayManager.pendingSuccess) wonChoices++;
         }
 
         GameManager.changeCurrency(outcome.goldChange);
@@ -430,7 +365,6 @@ public class ExpeditionGameplayController {
      * @param summary a summary of the expedition
      */
     private void endExpedition(String summary) {
-        resetSpinUi();
 
         String expName = currentExpedition.name;
         int goldChange = GameManager.getCurrency() - startingGold;
@@ -584,22 +518,6 @@ public class ExpeditionGameplayController {
         return summary.toString().trim();
     }
 
-    /**
-     * Resets the spin UI for the next one
-     */
-    private void resetSpinUi() {
-        wheelOverlay.setVisible(false);
-        wheelOverlay.setManaged(false);
-        continueRollButton.setVisible(false);
-        chanceLabel.setText("Success Chance: -");
-        rollLabel.setText("Roll: -");
-        awaitingContinue = false;
-        pendingOption = null;
-        pendingOutcome = null;
-        pendingActingAdventurer = null;
-        pendingChance = 0;
-        pendingRoll = 0;
-    }
 
     //TODO: move the below into fxml
     private void refreshAdventurerCards() {
@@ -753,21 +671,18 @@ public class ExpeditionGameplayController {
      */
     @FXML
     public void onContinueAfterRoll() {
-        continueRollButton.setVisible(false);
+
+        awaitingContinue = false;
 
         applyOutcome(
-            pendingOption,
-            pendingOutcome,
-            pendingActingAdventurer,
-            true,
-            pendingChance,
-            pendingRoll
+                ExpeditionGameplayManager.pendingOption,
+                ExpeditionGameplayManager.pendingOutcome,
+                ExpeditionGameplayManager.pendingActingAdventurer,
+                true,
+                ExpeditionGameplayManager.pendingChance,
+                ExpeditionGameplayManager.pendingRoll
         );
 
-        pendingOption = null;
-        pendingOutcome = null;
-        pendingActingAdventurer = null;
-        pendingChance = 0;
-        pendingRoll = 0;
+        ExpeditionGameplayManager.clear();
     }
 }
