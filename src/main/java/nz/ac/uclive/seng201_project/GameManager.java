@@ -69,7 +69,7 @@ public class GameManager {
      */
     public static int changeCurrency(int change) {
         if (currency + change < 0) {
-            throw new IllegalArgumentException("Currency cannot become negative! (" + (currency + change) + ")");
+            currency = 0;
         }
         currency += change;
         return currency;

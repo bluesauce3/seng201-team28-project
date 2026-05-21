@@ -2,6 +2,7 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
@@ -28,17 +29,18 @@
         <HBox spacing="20">
             <Label fx:id="expeditionProgressLabel" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #9effa1;" text="Expedition 0/0" />
 
-            <Label fx:id="goldLabel" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #ffd166;" text="Gold: 0" />
+            <Label fx:id="goldLabel" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #ffd166;" text="Gold: 0" />
         </HBox>
 
         <!-- PROMPT (BIG FOCUS) -->
-        <Label fx:id="promptLabel" style="                    -fx-font-size: 30px;                    -fx-font-weight: bold;                    -fx-text-fill: white;                    -fx-padding: 14;                    -fx-background-color: rgba(255,255,255,0.06);                    -fx-background-radius: 14;                    -fx-border-color: #6ec6ff;                    -fx-border-radius: 14;                " text="PROMPT" wrapText="true" />
+        <Label fx:id="promptLabel" style="                    -fx-font-size: 30px;                    -fx-font-weight: bold;                    -fx-text-fill: white;                    -fx-padding: 14;                    -fx-background-color: rgba(255,255,255,0.06);                    -fx-background-radius: 14;                    -fx-border-color: #6ec6ff;                    -fx-border-radius: 14;                " text="PROMPT" translateY="-6.0" wrapText="true" />
 
-        <HBox spacing="18" VBox.vgrow="ALWAYS">
+        <HBox spacing="18" translateY="-5.0" VBox.vgrow="ALWAYS">
 
-            <VBox prefWidth="420" spacing="10" style="                       -fx-background-color: rgba(255,255,255,0.05);                       -fx-background-radius: 14;                       -fx-padding: 12;                       -fx-border-color: rgba(79,194,247,0.25);                       -fx-border-radius: 14;                   ">
+            <ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefWidth="420" style="-fx-background: transparent; -fx-background-color: transparent; -fx-border-color: rgba(79,194,247,0.25); -fx-border-radius: 14;" vbarPolicy="NEVER" VBox.vgrow="ALWAYS">
+                <VBox spacing="10" style="-fx-background-color: rgba(255,255,255,0.05); -fx-background-radius: 14; -fx-padding: 12;">
 
-                <Label style="-fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold;" text="Adventurers" />
+                <Label style="-fx-text-fill: white; -fx-font-size: 32px; -fx-font-weight: bold;" text="Adventurers" />
 
                 <VBox fx:id="adventurerCardsBox" spacing="10">
                     <HBox fx:id="adventurerCard1" onMouseClicked="#onAdventurerClicked" prefHeight="90" spacing="10" style="                               -fx-background-color: rgba(255,255,255,0.08);                               -fx-background-radius: 10;                               -fx-border-color: #4fc2f7;                               -fx-border-radius: 10;                               -fx-padding: 8;                               -fx-cursor: hand;                           " VBox.vgrow="ALWAYS">
@@ -48,7 +50,10 @@
                         <VBox spacing="2">
                             <Label fx:id="name1" style="-fx-text-fill: white; -fx-font-size: 26; -fx-font-weight: bold;" text="Adventurer 1" />
 
-                            <Label fx:id="type1" style="-fx-text-fill: #d6e5fa; -fx-font-size: 22;" text="Type | Perception" />
+                            <Label fx:id="type1" style="-fx-text-fill: #d6e5fa; -fx-font-size: 22;" text="Type:" />
+                        <Label fx:id="type11" style="-fx-text-fill: #d6e5fa; -fx-font-size: 22;" text="Perception:" />
+                        <Label fx:id="type12" style="-fx-text-fill: #d6e5fa; -fx-font-size: 22;" text="Strength:" />
+                        <Label fx:id="type13" style="-fx-text-fill: #d6e5fa; -fx-font-size: 22;" text="Agility: " />
 
                             <Label fx:id="stamina1" style="-fx-text-fill: #9effa1; -fx-font-size: 22; -fx-font-weight: bold;" text="Stamina" />
                         </VBox>
@@ -59,9 +64,10 @@
 
                         <VBox spacing="2">
                             <Label fx:id="name2" style="-fx-text-fill: white; -fx-font-size: 26; -fx-font-weight: bold;" text="Adventurer 2" />
-
-                            <Label fx:id="type2" style="-fx-text-fill: #d6e5fa; -fx-font-size: 22;" text="Type | Perception" />
-
+                            <Label fx:id="type2" style="-fx-text-fill: #d6e5fa; -fx-font-size: 22;" text="Type:" />
+                        <Label fx:id="type21" style="-fx-text-fill: #d6e5fa; -fx-font-size: 22;" text="Perception:" />
+                        <Label fx:id="type22" style="-fx-text-fill: #d6e5fa; -fx-font-size: 22;" text="Strength:" />
+                        <Label fx:id="type23" style="-fx-text-fill: #d6e5fa; -fx-font-size: 22;" text="Agility:" />
                             <Label fx:id="stamina2" style="-fx-text-fill: #9effa1; -fx-font-size: 22; -fx-font-weight: bold;" text="Stamina" />
                         </VBox>
                     </HBox>
@@ -71,9 +77,10 @@
 
                         <VBox spacing="2">
                             <Label fx:id="name3" style="-fx-text-fill: white; -fx-font-size: 26; -fx-font-weight: bold;" text="Adventurer 3" />
-
-                            <Label fx:id="type3" style="-fx-text-fill: #d6e5fa; -fx-font-size: 22;" text="Type | Perception" />
-
+                            <Label fx:id="type3" style="-fx-text-fill: #d6e5fa; -fx-font-size: 22;" text="Type:" />
+                        <Label fx:id="type31" style="-fx-text-fill: #d6e5fa; -fx-font-size: 22;" text="Perception:" />
+                        <Label fx:id="type32" style="-fx-text-fill: #d6e5fa; -fx-font-size: 22;" text="Strength:" />
+                        <Label fx:id="type33" style="-fx-text-fill: #d6e5fa; -fx-font-size: 22;" text="Agility:" />
                             <Label fx:id="stamina3" style="-fx-text-fill: #9effa1; -fx-font-size: 22; -fx-font-weight: bold;" text="Stamina" />
                         </VBox>
                     </HBox>
@@ -83,9 +90,10 @@
 
                         <VBox spacing="2">
                             <Label fx:id="name4" style="-fx-text-fill: white; -fx-font-size: 26; -fx-font-weight: bold;" text="Adventurer 4" />
-
-                            <Label fx:id="type4" style="-fx-text-fill: #d6e5fa; -fx-font-size: 22;" text="Type | Perception" />
-
+                            <Label fx:id="type4" style="-fx-text-fill: #d6e5fa; -fx-font-size: 22;" text="Type:" />
+                        <Label fx:id="type41" style="-fx-text-fill: #d6e5fa; -fx-font-size: 22;" text="Perception:" />
+                        <Label fx:id="type42" style="-fx-text-fill: #d6e5fa; -fx-font-size: 22;" text="Strength:" />
+                        <Label fx:id="type43" style="-fx-text-fill: #d6e5fa; -fx-font-size: 22;" text="Agility:" />
                             <Label fx:id="stamina4" style="-fx-text-fill: #9effa1; -fx-font-size: 22; -fx-font-weight: bold;" text="Stamina" />
                         </VBox>
                     </HBox>
@@ -95,14 +103,16 @@
 
                         <VBox spacing="2">
                             <Label fx:id="name5" style="-fx-text-fill: white; -fx-font-size: 26; -fx-font-weight: bold;" text="Adventurer 5" />
-
-                            <Label fx:id="type5" style="-fx-text-fill: #d6e5fa; -fx-font-size: 22;" text="Type | Perception" />
-
+                            <Label fx:id="type5" style="-fx-text-fill: #d6e5fa; -fx-font-size: 22;" text="Type:" />
+                        <Label fx:id="type51" style="-fx-text-fill: #d6e5fa; -fx-font-size: 22;" text="Perception:" />
+                        <Label fx:id="type52" style="-fx-text-fill: #d6e5fa; -fx-font-size: 22;" text="Strength:" />
+                        <Label fx:id="type53" style="-fx-text-fill: #d6e5fa; -fx-font-size: 22;" text="Agility:" />
                             <Label fx:id="stamina5" style="-fx-text-fill: #9effa1; -fx-font-size: 22; -fx-font-weight: bold;" text="Stamina" />
                         </VBox>
                     </HBox>
                 </VBox>
-            </VBox>
+                </VBox>
+            </ScrollPane>
 
             <!-- OPTIONS -->
             <GridPane fx:id="optionsGrid" hgap="20" style="                           -fx-background-color: rgba(255,255,255,0.04);                           -fx-background-radius: 14;                           -fx-padding: 18;                           -fx-border-color: rgba(255,255,255,0.08);                           -fx-border-radius: 14;                       " vgap="20" HBox.hgrow="ALWAYS" VBox.vgrow="ALWAYS">
@@ -114,116 +124,116 @@
                <ColumnConstraints hgrow="ALWAYS" maxWidth="1.7976931348623157E308" minWidth="10.0" prefWidth="0.0" />
                <ColumnConstraints hgrow="ALWAYS" maxWidth="1.7976931348623157E308" minWidth="10.0" prefWidth="0.0" />
             </columnConstraints>
-                <HBox fx:id="option1" onMouseClicked="#onOptionSelected" prefHeight="95" spacing="30.0" style="-fx-background-color: rgba(0,0,0,0.58); -fx-background-radius: 20; -fx-padding: 20; -fx-cursor: hand; -fx-border-color: white; -fx-border-radius: 20;">
+                <VBox fx:id="option1" alignment="TOP_CENTER" onMouseClicked="#onOptionSelected" prefHeight="95" spacing="80.0" style="-fx-background-color: rgba(0,0,0,0.58); -fx-background-radius: 20; -fx-padding: 20; -fx-cursor: hand; -fx-border-color: white; -fx-border-radius: 20;">
 
-                    <Label fx:id="optionText1" style="-fx-font-size: 30; -fx-font-weight: bold;" text="Option 1" textFill="WHITE" textOverrun="CLIP" wrapText="true" HBox.hgrow="ALWAYS" />
+                    <Label fx:id="optionText1" alignment="CENTER" contentDisplay="CENTER" style="-fx-font-size: 30; -fx-font-weight: bold;" text="Option 1" textAlignment="CENTER" textFill="WHITE" textOverrun="CLIP" wrapText="true" HBox.hgrow="ALWAYS" />
 
-                    <VBox minWidth="280.0" spacing="3" HBox.hgrow="ALWAYS">
-                        <Label fx:id="chance1" style="-fx-text-fill: #e6f6ff;" text="Success Chance: 95%">
+                    <VBox alignment="BOTTOM_CENTER" minWidth="280.0" spacing="3" HBox.hgrow="ALWAYS">
+                        <Label fx:id="chance1" alignment="CENTER" prefWidth="600.0" style="-fx-text-fill: #e6f6ff;" text="Success Chance: 95%" textAlignment="CENTER">
                      <font>
-                        <Font size="28.0" />
+                        <Font size="26.0" />
                      </font></Label>
-                        <Label fx:id="cost1" style="-fx-text-fill: #ffd166;" text="Cost: Stamina -1.0">
+                        <Label fx:id="cost1" alignment="CENTER" prefWidth="600.0" style="-fx-text-fill: #ffd166;" text="Cost: Stamina -1.0 and then more">
                      <font>
-                        <Font size="28.0" />
+                        <Font size="26.0" />
                      </font></Label>
-                        <Label fx:id="gain1" prefWidth="73.0" style="-fx-text-fill: #76ff9a;" text="Gain" wrapText="true">
+                        <Label fx:id="gain1" alignment="CENTER" prefWidth="600.0" style="-fx-text-fill: #76ff9a;" text="Gain" wrapText="true">
                      <font>
-                        <Font size="28.0" />
+                        <Font size="26.0" />
                      </font></Label>
-                        <Label fx:id="loss1" style="-fx-text-fill: #ff8f8f;" text="Loss" wrapText="true">
+                        <Label fx:id="loss1" alignment="CENTER" prefWidth="600.0" style="-fx-text-fill: #ff8f8f;" text="Loss" textAlignment="CENTER" wrapText="true">
                      <font>
-                        <Font size="28.0" />
+                        <Font size="26.0" />
                      </font></Label>
                     </VBox>
                <padding>
                   <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                </padding>
-                </HBox>
-                <HBox fx:id="option2" onMouseClicked="#onOptionSelected" prefHeight="95" spacing="30.0" style="-fx-background-color: rgba(0,0,0,0.58); -fx-background-radius: 20; -fx-padding: 20; -fx-cursor: hand; -fx-border-color: white; -fx-border-radius: 20;" GridPane.columnIndex="1">
+                </VBox>
+                <VBox fx:id="option2" alignment="TOP_CENTER" onMouseClicked="#onOptionSelected" prefHeight="95" spacing="80.0" style="-fx-background-color: rgba(0,0,0,0.58); -fx-background-radius: 20; -fx-padding: 20; -fx-cursor: hand; -fx-border-color: white; -fx-border-radius: 20;" GridPane.columnIndex="1">
 
-                    <Label fx:id="optionText2" style="-fx-font-size: 30; -fx-font-weight: bold;" text="Option 2" textFill="WHITE" textOverrun="CLIP" wrapText="true" HBox.hgrow="ALWAYS" />
+                    <Label fx:id="optionText2" alignment="CENTER" contentDisplay="CENTER" style="-fx-font-size: 30; -fx-font-weight: bold;" text="Option 2" textAlignment="CENTER" textFill="WHITE" textOverrun="CLIP" wrapText="true" HBox.hgrow="ALWAYS" />
 
-                    <VBox minWidth="280.0" spacing="3" HBox.hgrow="ALWAYS">
-                        <Label fx:id="chance2" style="-fx-text-fill: #e6f6ff;" text="Chance">
+                    <VBox alignment="BOTTOM_CENTER" minWidth="280.0" spacing="3" HBox.hgrow="ALWAYS">
+                        <Label fx:id="chance2" alignment="CENTER" prefWidth="600.0" style="-fx-text-fill: #e6f6ff;" text="Chance" textAlignment="CENTER">
                      <font>
-                        <Font size="28.0" />
+                        <Font size="26.0" />
                      </font></Label>
-                        <Label fx:id="cost2" style="-fx-text-fill: #ffd166;" text="Cost">
+                        <Label fx:id="cost2" alignment="CENTER" prefWidth="600.0" style="-fx-text-fill: #ffd166;" text="Cost: Stamina -1.0 and then more" textAlignment="CENTER">
                      <font>
-                        <Font size="28.0" />
+                        <Font size="26.0" />
                      </font></Label>
-                        <Label fx:id="gain2" style="-fx-text-fill: #76ff9a;" text="Gain" wrapText="true">
+                        <Label fx:id="gain2" alignment="CENTER" prefWidth="600.0" style="-fx-text-fill: #76ff9a;" text="Gain" textAlignment="CENTER" wrapText="true">
                      <font>
-                        <Font size="28.0" />
+                        <Font size="26.0" />
                      </font></Label>
-                        <Label fx:id="loss2" style="-fx-text-fill: #ff8f8f;" text="Loss" wrapText="true">
+                        <Label fx:id="loss2" alignment="CENTER" prefWidth="600.0" style="-fx-text-fill: #ff8f8f;" text="Loss" textAlignment="CENTER" wrapText="true">
                      <font>
-                        <Font size="28.0" />
+                        <Font size="26.0" />
                      </font></Label>
                     </VBox>
                <padding>
                   <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                </padding>
-                </HBox>
-                <HBox fx:id="option3" onMouseClicked="#onOptionSelected" prefHeight="95" spacing="30.0" style="-fx-background-color: rgba(0,0,0,0.58); -fx-background-radius: 20; -fx-padding: 20; -fx-cursor: hand; -fx-border-color: white; -fx-border-radius: 20;" GridPane.rowIndex="1">
+                </VBox>
+                <VBox fx:id="option3" alignment="TOP_CENTER" onMouseClicked="#onOptionSelected" prefHeight="95" spacing="80.0" style="-fx-background-color: rgba(0,0,0,0.58); -fx-background-radius: 20; -fx-padding: 20; -fx-cursor: hand; -fx-border-color: white; -fx-border-radius: 20;" GridPane.rowIndex="1">
 
-                    <Label fx:id="optionText3" style="-fx-font-size: 30; -fx-font-weight: bold;" text="Option 3" textFill="WHITE" textOverrun="CLIP" wrapText="true" HBox.hgrow="ALWAYS" />
+                    <Label fx:id="optionText3" alignment="CENTER" contentDisplay="CENTER" style="-fx-font-size: 30; -fx-font-weight: bold;" text="Option 3" textAlignment="CENTER" textFill="WHITE" textOverrun="CLIP" wrapText="true" HBox.hgrow="ALWAYS" />
 
-                    <VBox minWidth="280.0" spacing="3" HBox.hgrow="ALWAYS">
-                        <Label fx:id="chance3" style="-fx-text-fill: #e6f6ff;" text="Chance">
+                    <VBox alignment="BOTTOM_CENTER" minWidth="280.0" spacing="3" HBox.hgrow="ALWAYS">
+                        <Label fx:id="chance3" alignment="CENTER" prefWidth="600.0" style="-fx-text-fill: #e6f6ff;" text="Chance" textAlignment="CENTER">
                      <font>
-                        <Font size="28.0" />
+                        <Font size="26.0" />
                      </font></Label>
-                        <Label fx:id="cost3" style="-fx-text-fill: #ffd166;" text="Cost">
+                        <Label fx:id="cost3" alignment="CENTER" prefWidth="600.0" style="-fx-text-fill: #ffd166;" text="Cost" textAlignment="CENTER">
                      <font>
-                        <Font size="28.0" />
+                        <Font size="26.0" />
                      </font></Label>
-                        <Label fx:id="gain3" style="-fx-text-fill: #76ff9a;" text="Gain" wrapText="true">
+                        <Label fx:id="gain3" alignment="CENTER" prefWidth="600.0" style="-fx-text-fill: #76ff9a;" text="Gain" textAlignment="CENTER" wrapText="true">
                      <font>
-                        <Font size="28.0" />
+                        <Font size="26.0" />
                      </font></Label>
-                        <Label fx:id="loss3" style="-fx-text-fill: #ff8f8f;" text="Loss" wrapText="true">
+                        <Label fx:id="loss3" alignment="CENTER" prefWidth="600.0" style="-fx-text-fill: #ff8f8f;" text="Loss" textAlignment="CENTER" wrapText="true">
                      <font>
-                        <Font size="28.0" />
+                        <Font size="26.0" />
                      </font></Label>
                     </VBox>
                <padding>
                   <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                </padding>
-                </HBox>
-                <HBox fx:id="option4" onMouseClicked="#onOptionSelected" prefHeight="95" spacing="30.0" style="-fx-background-color: rgba(0,0,0,0.58); -fx-background-radius: 20; -fx-padding: 20; -fx-cursor: hand; -fx-border-color: white; -fx-border-radius: 20;" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                </VBox>
+                <VBox fx:id="option4" alignment="TOP_CENTER" onMouseClicked="#onOptionSelected" prefHeight="95" spacing="80.0" style="-fx-background-color: rgba(0,0,0,0.58); -fx-background-radius: 20; -fx-padding: 20; -fx-cursor: hand; -fx-border-color: white; -fx-border-radius: 20;" GridPane.columnIndex="1" GridPane.rowIndex="1">
 
-                    <Label fx:id="optionText4" style="-fx-font-size: 30; -fx-font-weight: bold;" text="Option 4" textFill="WHITE" textOverrun="CLIP" wrapText="true" HBox.hgrow="ALWAYS" />
+                    <Label fx:id="optionText4" alignment="CENTER" contentDisplay="CENTER" style="-fx-font-size: 30; -fx-font-weight: bold;" text="Option 4" textAlignment="CENTER" textFill="WHITE" textOverrun="CLIP" wrapText="true" HBox.hgrow="ALWAYS" />
 
-                    <VBox minWidth="280.0" spacing="3" HBox.hgrow="ALWAYS">
-                        <Label fx:id="chance4" style="-fx-text-fill: #e6f6ff;" text="Chance">
+                    <VBox alignment="BOTTOM_CENTER" minWidth="280.0" spacing="3" HBox.hgrow="ALWAYS">
+                        <Label fx:id="chance4" alignment="CENTER" prefWidth="600.0" style="-fx-text-fill: #e6f6ff;" text="Chance" textAlignment="CENTER">
                      <font>
-                        <Font size="28.0" />
+                        <Font size="26.0" />
                      </font></Label>
-                        <Label fx:id="cost4" style="-fx-text-fill: #ffd166;" text="Cost">
+                        <Label fx:id="cost4" alignment="CENTER" prefWidth="600.0" style="-fx-text-fill: #ffd166;" text="Cost" textAlignment="CENTER">
                      <font>
-                        <Font size="28.0" />
+                        <Font size="26.0" />
                      </font></Label>
-                        <Label fx:id="gain4" style="-fx-text-fill: #76ff9a;" text="Gain" wrapText="true">
+                        <Label fx:id="gain4" alignment="CENTER" prefWidth="600.0" style="-fx-text-fill: #76ff9a;" text="Gain" wrapText="true">
                      <font>
-                        <Font size="28.0" />
+                        <Font size="26.0" />
                      </font></Label>
-                        <Label fx:id="loss4" style="-fx-text-fill: #ff8f8f;" text="Loss" wrapText="true">
+                        <Label fx:id="loss4" alignment="CENTER" prefWidth="600.0" style="-fx-text-fill: #ff8f8f;" text="Loss" textAlignment="CENTER" wrapText="true">
                      <font>
-                        <Font size="28.0" />
+                        <Font size="26.0" />
                      </font></Label>
                     </VBox>
                <padding>
                   <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                </padding>
-                </HBox>
+                </VBox>
             </GridPane>
 
         </HBox>
 
         <!-- RESULT (BOTTOM FOCUS AREA) -->
-        <Label fx:id="resultLabel" style="                    -fx-font-size: 18px;                    -fx-font-weight: bold;                    -fx-text-fill: white;                    -fx-padding: 12;                    -fx-background-color: rgba(0,0,0,0.55);                    -fx-background-radius: 12;                    -fx-border-color: rgba(255,209,102,0.7);                    -fx-border-radius: 12;                " text="Result" wrapText="true" />
+        <Label fx:id="resultLabel" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: white; -fx-padding: 6; -fx-background-color: rgba(0,0,0,0.55); -fx-background-radius: 12; -fx-border-color: rgba(255,209,102,0.7); -fx-border-radius: 12;" text="Result" translateY="-10.0" wrapText="true" />
 
     </VBox>
 

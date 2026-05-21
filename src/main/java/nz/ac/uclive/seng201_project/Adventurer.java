@@ -403,7 +403,7 @@ public class Adventurer extends Entity {
     }
 
     public void changeAdventurersBaseStats(String stat, double change) {
-        baseStats.replace(stat, baseStats.get(stat) + change);
+        baseStats.replace(stat, baseStats.get(stat) + change < 0 ? 0 : baseStats.get(stat) + change);
         recalculateStats();
     }
 }

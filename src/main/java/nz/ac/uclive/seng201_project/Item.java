@@ -110,7 +110,7 @@ public class Item extends Entity{
 
                 adventurer.setStat(
                         currentStat,
-                        adventurer.getStat(currentStat) - currentEffect
+                        adventurer.getStat(currentStat) - currentEffect < 0 ? 0 : adventurer.getStat(currentStat) - currentEffect
                 );
 
             } else if (Objects.equals(currentOperation, "*")) {
@@ -118,42 +118,6 @@ public class Item extends Entity{
                 adventurer.setStat(
                         currentStat,
                         adventurer.getStat(currentStat) * currentEffect
-                );
-            }
-        }
-    }
-
-    /**
-     * Remove item effects
-     * @param adventurer the {@code Adventurer} to remove the item effects from.
-     */
-    public void remove(Adventurer adventurer) {
-
-        for (int i = 0; i < getStat().size(); i++) {
-
-            String currentStat = getStat().get(i);
-            String currentOperation = getOperation().get(i);
-            double currentEffect = getEffect().get(i);
-
-            if (Objects.equals(currentOperation, "+")) {
-
-                adventurer.setStat(
-                        currentStat,
-                        adventurer.getStat(currentStat) - currentEffect
-                );
-
-            } else if (Objects.equals(currentOperation, "-")) {
-
-                adventurer.setStat(
-                        currentStat,
-                        adventurer.getStat(currentStat) + currentEffect
-                );
-
-            } else if (Objects.equals(currentOperation, "*")) {
-
-                adventurer.setStat(
-                        currentStat,
-                        adventurer.getStat(currentStat) / currentEffect
                 );
             }
         }

@@ -14,7 +14,9 @@ import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
-import javafx.scene.layout.*;
+import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
 import nz.ac.uclive.seng201_project.Adventurer;
 import nz.ac.uclive.seng201_project.ExpeditionDefinition;
 import nz.ac.uclive.seng201_project.ExpeditionGameplayManager;
@@ -49,7 +51,7 @@ public class ExpeditionGameplayController {
     private boolean expeditionEnded;
     public static boolean awaitingContinue;
 
-    private List<HBox> optionsBoxes;
+    private List<VBox> optionsBoxes;
     private List<HBox>  adventurerCardsBoxes;
 
     private String expeditionProgressText;
@@ -61,7 +63,7 @@ public class ExpeditionGameplayController {
     public void initialize() {
         optionsBoxes = optionsGrid.getChildren()
                 .stream()
-                .map(node -> (HBox) node)
+                .map(node -> (VBox) node)
                 .toList();
         adventurerCardsBoxes = adventurerCardsBox.getChildren()
                 .stream()
@@ -183,8 +185,8 @@ public class ExpeditionGameplayController {
      * @param event {@code event.getSource()} is the HBox that was selected.
      */
     public void onOptionSelected(MouseEvent event) {
-        HBox optionHBox = (HBox) event.getSource();
-        ExpeditionDefinition.ExpeditionOption option = currentNode.options.get(optionsBoxes.indexOf(optionHBox));
+        VBox optionVBox = (VBox) event.getSource();
+        ExpeditionDefinition.ExpeditionOption option = currentNode.options.get(optionsBoxes.indexOf(optionVBox));
         if (awaitingContinue) {
             resultLabel.setText("Press Continue to apply the spin result first.");
             return;
@@ -409,7 +411,7 @@ public class ExpeditionGameplayController {
         expeditionProgressLabel.setText("Expedition " + expeditionProgressText);
     }
 
-    private void buildOptionHBox(ExpeditionDefinition.ExpeditionOption option, HBox currentOptionHBox) {
+    private void buildOptionHBox(ExpeditionDefinition.ExpeditionOption option, VBox currentOptionHBox) {
         List<Node> children = currentOptionHBox.getChildren();
         Label optionLabel = (Label) children.getFirst();
         optionLabel.setText(option.text == null ? "" : option.text);
@@ -423,14 +425,14 @@ public class ExpeditionGameplayController {
             chanceText = "Success Chance: " + Math.round(calculateChance(option, selectedAdventurer)) + "%";
         }
         ((Label) optionStats.get(0)).setText(chanceText);
-        ((Label) optionStats.get(1)).setText("Cost:\nStamina -" + String.format("%.1f", option.staminaCost));
+        ((Label) optionStats.get(1)).setText("Cost: Stamina -" + String.format("%.1f", option.staminaCost));
         ((Label) optionStats.get(2)).setText("Gain: " + summarisePositive(option.success));
         ((Label) optionStats.get(3)).setText("Loss: " + summariseNegative(option.failure));
         currentOptionHBox.setVisible(true);
     }
 
     private void hideAllOptionHBoxes() {
-        for (HBox option : optionsBoxes) {
+        for (VBox option : optionsBoxes) {
             option.setVisible(false);
         }
     }
@@ -505,13 +507,15 @@ public class ExpeditionGameplayController {
                 .map(node -> (Label) node)
                 .toList();
         adventurerStatLabels.get(0).setText(adventurer.getName());
-        adventurerStatLabels.get(1).setText("Type: " + adventurer.getType()
-                + "  |  Perception: " + adventurer.getStat("Perception"));
-        adventurerStatLabels.get(2).setText("Stamina: " + String.format("%.1f", currentStamina)
+        adventurerStatLabels.get(1).setText("Type: " + adventurer.getType());
+        adventurerStatLabels.get(2).setText("Perception: " + adventurer.getStat("Perception"));
+        adventurerStatLabels.get(3).setText("Strength: " + adventurer.getStat("Strength"));
+        adventurerStatLabels.get(4).setText("Agility: " + adventurer.getStat("Agility"));
+        adventurerStatLabels.get(5).setText("Stamina: " + String.format("%.1f", currentStamina)
                 + " / " + String.format("%.1f", adventurer.getStat("Stamina")));
-        adventurerStatLabels.get(2).setStyle(exhausted
-                ? "-fx-text-fill: #ff8f8f; -fx-font-size: 11; -fx-font-weight: bold;"
-                : "-fx-text-fill: #9effa1; -fx-font-size: 11; -fx-font-weight: bold;");
+        adventurerStatLabels.get(5).setStyle(exhausted
+                ? "-fx-text-fill: #ff8f8f; -fx-font-size: 26; -fx-font-weight: bold;"
+                : "-fx-text-fill: #9effa1; -fx-font-size: 26; -fx-font-weight: bold;");
 
 
     }

@@ -7,6 +7,7 @@ import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.Group;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.layout.StackPane;
 import javafx.scene.shape.Arc;
 import javafx.util.Duration;
@@ -20,6 +21,7 @@ public class SpinnerController {
     @FXML private Arc successArc;
     @FXML private Arc failureArc;
     @FXML private Button continueRollButton;
+    @FXML private Label chanceLabel;
 
     private final Random rand = new Random();
 
@@ -33,8 +35,8 @@ public class SpinnerController {
     private void setupWheel(double successAngle) {
         successArc.setStartAngle(90);
         successArc.setLength(360);
-        failureArc.setStartAngle(90 - successAngle);
-        System.out.println("Chance: " + (successAngle / 3.6) + "%, Success Sweep: " + successAngle + " degrees");
+        failureArc.setStartAngle(90);
+        chanceLabel.setText((int)(successAngle / 3.6) + "%");
         failureArc.setLength((360 - successAngle));
     }
 
@@ -47,12 +49,12 @@ public class SpinnerController {
         boolean success = ExpeditionGameplayManager.pendingSuccess;
 
         double targetAngle = success
-                ? rand.nextDouble() * successAngle
-                : successAngle + rand.nextDouble() * (360 - successAngle);
+                ? rand.nextDouble() * (360 - successAngle) + successAngle
+                : rand.nextDouble() * (360 - successAngle);
 
-        double rotations = (rand.nextInt(3) + 4) * 360;
+        double rotations = (rand.nextInt(3) + 10) * 360;
 
-        double finalAngle = rotations + (360 - targetAngle) + 180;
+        double finalAngle = rotations + targetAngle;
 
         RotateTransition rt = new RotateTransition(Duration.seconds(2.5), wheel);
         rt.setByAngle(finalAngle);
