@@ -17,6 +17,10 @@ public class AdventurerStats {
                 ", pay=" + pay;
     }
 
+    /**
+     * Sets the type of the adventurer based on JSON string.
+     * @param json the JSON string with adventurer type.
+     */
     public void setType(String json) {
         switch (json) {
             case "fishes" -> this.type = "Fish";

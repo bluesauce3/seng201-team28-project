@@ -5,6 +5,15 @@ import javafx.scene.layout.StackPane;
 import nz.ac.uclive.seng201_project.SceneManager;
 
 public class MainController {
+    private static final double BASE_WIDTH = 1920.0;
+    private static final double BASE_HEIGHT = 1080.0;
+
+    @FXML
+    private StackPane viewport;
+
+    @FXML
+    private StackPane scaledRoot;
+
     /**
      * Parent container all game scenes will be in
      */
@@ -15,7 +24,27 @@ public class MainController {
      */
     @FXML
     public void initialize() {
+        setupScaleHandling();
         SceneManager.setMainContainer(mainContainer);
         SceneManager.switchView("startingAdventurer.fxml");
+    }
+
+    private void setupScaleHandling() {
+        scaledRoot.setMinSize(BASE_WIDTH, BASE_HEIGHT);
+        scaledRoot.setMaxSize(BASE_WIDTH, BASE_HEIGHT);
+
+        viewport.widthProperty().addListener((obs, oldWidth, newWidth) -> applyScale());
+        viewport.heightProperty().addListener((obs, oldHeight, newHeight) -> applyScale());
+        applyScale();
+    }
+
+    private void applyScale() {
+        if (viewport.getWidth() <= 0 || viewport.getHeight() <= 0) {
+            return;
+        }
+
+        double scale = Math.min(viewport.getWidth() / BASE_WIDTH, viewport.getHeight() / BASE_HEIGHT);
+        scaledRoot.setScaleX(scale);
+        scaledRoot.setScaleY(scale);
     }
 }

@@ -97,6 +97,10 @@ public class Adventurer extends Entity {
         );
     }
 
+    /**
+     * Attaches an item to the adventurer.
+     * @param item the item to attach.
+     */
     public void attachItem(Item item) {
         if (item == null) {
             return;
@@ -111,6 +115,12 @@ public class Adventurer extends Entity {
         System.err.println("ITEMS FULL");
     }
 
+    /**
+     * Attaches an item to the adventurer at an index.
+     * @param item the item to attach.
+     * @param index the index of where the item should go.
+     * @return the item that was at that index.
+     */
     public Item attachItem(Item item, int index) {
         if (item == null || index < 0 || index >= items.size()) {
             return null;
@@ -125,6 +135,11 @@ public class Adventurer extends Entity {
         return items;
     }
 
+    /**
+     * Removes an item from the adventurer at an index.
+     * @param index the index of the item to remove.
+     * @return the item that was removed.
+     */
     public Item removeItem(int index) {
         if (index < 0 || index >= items.size()) {
             return null;
@@ -137,6 +152,9 @@ public class Adventurer extends Entity {
         return item;
     }
 
+    /**
+     * Recalculates the adventurer's stats based on attached items.
+     */
     private void recalculateStats() {
         stats.clear();
         stats.putAll(baseStats);
@@ -147,14 +165,28 @@ public class Adventurer extends Entity {
         }
     }
 
+    /**
+     * Gets the value of a stat.
+     * @param stat the name of the stat.
+     * @return the value of the stat.
+     */
     public double getStat(String stat) {
         return stats.get(stat);
     }
 
+    /**
+     * Sets the value of a stat.
+     * @param stat the name of the stat.
+     * @param newValue the new value of the stat.
+     */
     public void setStat(String stat, double newValue) {
         stats.replace(stat, newValue);
     }
 
+    /**
+     * Sets the adventurer card in the shop.
+     * @param adventurerVBox the VBox of the adventurer card.
+     */
     public void setCard(Node adventurerVBox) {
         VBox adventurer = (VBox) adventurerVBox;
         List<Node> children = adventurer.getChildren();
@@ -177,6 +209,10 @@ public class Adventurer extends Entity {
         }
     }
 
+    /**
+     * Resets the border of the adventurer.
+     * @param adventurerBox the VBox of the adventurer.
+     */
     public static void resetBorder(VBox adventurerBox) {
         adventurerBox.setBorder(new Border(new BorderStroke(
                 Color.rgb(79, 194, 247),
@@ -186,6 +222,10 @@ public class Adventurer extends Entity {
         )));
     }
 
+    /**
+     * Sets the border of the adventurer when selected.
+     * @param adventurerBox the VBox of the adventurer.
+     */
     public static void setSelectedBorder(VBox adventurerBox) {
         adventurerBox.setBorder(new Border(new BorderStroke(
                 Color.YELLOW,
@@ -195,6 +235,10 @@ public class Adventurer extends Entity {
         )));
     }
 
+    /**
+    * Sets the border of the adventurer when resting.
+    * @param adventurerBox the VBox of the adventurer.
+    */
     public static void setRestingBorder(VBox adventurerBox) {
         adventurerBox.setBorder(new Border(new BorderStroke(
                 Color.ORANGE,
@@ -204,6 +248,10 @@ public class Adventurer extends Entity {
         )));
     }
 
+    /**
+     * Sets the border of the adventurer to blank.
+     * @param adventurerBox the VBox of the adventurer.
+     */
     public static void setBlankBorder(VBox adventurerBox) {
         adventurerBox.setBorder(new Border(new BorderStroke(
                 Color.TRANSPARENT,
@@ -213,6 +261,12 @@ public class Adventurer extends Entity {
         )));
     }
 
+    /**
+     * Sets the images and stats of the adventurer card.
+     * @param children the children of the adventurer VBox.
+     * @param adventurerImageView the ImageView of the adventurer.
+     * @param itemImageViews the HBox containing the item ImageViews.
+     */
     private void setImagesAndStats(List<Node> children, ImageView adventurerImageView, HBox itemImageViews) {
         adventurerImageView.setImage(new Image(imagePath));
         boolean noItems = true;
@@ -259,6 +313,10 @@ public class Adventurer extends Entity {
         }
     }
 
+    /**
+     * Sets the adventurer card to blank.
+     * @param adventurerVBox the VBox of the adventurer card.
+     */
     public static void setBlankCard(Node adventurerVBox) {
         VBox adventurer = (VBox) adventurerVBox;
         List<Node> children = adventurer.getChildren();
@@ -303,6 +361,11 @@ public class Adventurer extends Entity {
         }
     }
 
+    /**
+     * Changes visual of selected item in the adventurer card.
+     * @param adventurerVbox the VBox of the adventurer card.
+     * @param selectedItemIndex the index of the selected item.
+     */
     public static void setSelectedItemEffect(VBox adventurerVbox, int selectedItemIndex) {
         HBox items = (HBox) adventurerVbox.getChildren().get(1);
         items.getChildren()
