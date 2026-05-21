@@ -1,12 +1,22 @@
 package nz.ac.uclive.seng201_project.controllers;
 
 import javafx.fxml.FXML;
+import javafx.scene.Cursor;
+import javafx.scene.Node;
+import javafx.scene.input.MouseEvent;
+import javafx.scene.control.Button;
 import javafx.scene.layout.StackPane;
+import javafx.scene.media.Media;
+import javafx.scene.media.MediaPlayer;
 import nz.ac.uclive.seng201_project.SceneManager;
+
+import java.awt.*;
 
 public class MainController {
     private static final double BASE_WIDTH = 1920.0;
     private static final double BASE_HEIGHT = 1080.0;
+
+    private static MediaPlayer mediaPlayer;
 
     @FXML
     private StackPane viewport;
@@ -20,13 +30,18 @@ public class MainController {
     @FXML
     private StackPane mainContainer;
     /**
-     * Initialize mainContainer in SceneManager and open title screen
+     * Initialize viewport, scale, and mainContainer in SceneManager, initializes music and sfx, and opens title screen
      */
     @FXML
     public void initialize() {
+        mediaPlayer = new MediaPlayer(new Media(getClass().getResource("/sounds/background.mp3").toExternalForm()));
+        mediaPlayer.play();
+        mediaPlayer.setCycleCount(MediaPlayer.INDEFINITE);
+
         setupScaleHandling();
         SceneManager.setMainContainer(mainContainer);
         SceneManager.switchView("startingAdventurer.fxml");
+
     }
 
     private void setupScaleHandling() {
