@@ -2,6 +2,8 @@ package nz.ac.uclive.seng201_project;
 
 import org.junit.jupiter.api.*;
 
+import java.util.*;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class GameManagerTest {
@@ -37,6 +39,7 @@ class GameManagerTest {
         GameManager.getAdventurers().clear();
         GameManager.getActiveAdventurers().clear();
         GameManager.getInventory().clear();
+        GameManager.setNumExpeditions(5);
     }
 
     @Test
@@ -205,6 +208,7 @@ class GameManagerTest {
         assertTrue(GameManager.sellAdventurerFromGuild(adventurer));
         assertEquals(1, GameManager.getInventory().size());
     }
+
     @Test
     void shouldSwapAdventurerWhenSpaceInActive() {
         Adventurer adventurer = addAdventurersToBench(1);
@@ -226,5 +230,170 @@ class GameManagerTest {
         assertTrue(GameManager.getActiveAdventurers().contains(adventurer));
         assertTrue(GameManager.getAdventurers().contains(adventurer));
     }
+//    @Test
+//    void shouldWaitForAdventurerToSwapWithSelected() {
+//        Adventurer adventurer = addAdventurers(10);
+//        GameManager.swapAdventurer(adventurer);
+//        assertEquals("THE ADVENTURER TO BE SWAPPED", adventurer);
+//    }
+
+    @Test
+    void shouldAlwaysLeaveMaxFiveAdventurersActiveAndBench() {
+        addAdventurers(10);
+        GameManager.lockPartyAfterExpedition();
+        assertEquals(5, GameManager.getActiveAdventurers().size());
+        assertEquals(10, GameManager.getAdventurers().size());
+    }
+    @Test
+    void shouldLeaveActiveEmptyIfAllExhausted() {
+        Adventurer adventurer = addAdventurers(1);
+        GameManager.lockPartyAfterExpedition();
+        assertEquals(0, GameManager.getActiveAdventurers().size());
+        assertTrue(GameManager.getAdventurers().contains(adventurer));
+    }
+    @Test
+    void shouldHaveAllBenchAdventurersLocked() {
+        Adventurer adventurer = addAdventurers(1);
+        GameManager.lockPartyAfterExpedition();
+        assertFalse(GameManager.getActiveAdventurers().contains(adventurer));
+        assertTrue(GameManager.getAdventurers().contains(adventurer));
+        assertTrue(adventurer.isLocked());
+    }
+
+    @Test
+    void shouldSetLastExpeditionResult() {
+        Adventurer adventurer = addAdventurers(1);
+        double[] fullStamina = new double[]{adventurer.getStat("Stamina"), adventurer.getStat("Stamina")};
+        GameManager.setLastExpeditionResult(
+                "Expedition Name",
+                "Expedition Summary",
+                10,
+                20,
+                4,
+                5,
+                GameManager.getActiveAdventurers(),
+                Map.of(GameManager.getActiveAdventurers().getFirst(), fullStamina)
+                );
+        assertEquals("Expedition Name", GameManager.getLastExpeditionName());
+        assertEquals("Expedition Summary", GameManager.getLastExpeditionSummary());
+        assertEquals(10, GameManager.getLastGoldChange());
+        assertEquals(20, GameManager.getLastTotalGold());
+        assertEquals(4, GameManager.getLastWonChoices());
+        assertEquals(5, GameManager.getLastTotalChoices());
+        assertTrue(GameManager.getLastParty().contains(adventurer));
+        assertTrue(GameManager.getLastAdventurerStaminas().containsKey(adventurer));
+        assertTrue(Arrays.equals(GameManager.getLastAdventurerStaminas().get(adventurer), fullStamina));
+    }
+    @Test
+    void shouldSetEmptyLastExpeditionResult() {
+        GameManager.setLastExpeditionResult(
+                null,
+                null,
+                0,
+                0,
+                0,
+                0,
+                List.of(),
+                Map.of()
+                );
+        assertEquals("", GameManager.getLastExpeditionName());
+        assertEquals("", GameManager.getLastExpeditionSummary());
+        assertEquals(0, GameManager.getLastGoldChange());
+        assertEquals(0, GameManager.getLastTotalGold());
+        assertEquals(0, GameManager.getLastWonChoices());
+        assertEquals(0, GameManager.getLastTotalChoices());
+        assertTrue(GameManager.getLastParty().isEmpty());
+        assertTrue(GameManager.getLastAdventurerStaminas().isEmpty());
+    }
+
+    @Test
+    void shouldIncrementExpeditionNumber() {
+        assertEquals(0, GameManager.getCurrExpedition());
+        GameManager.markExpeditionCompleted();
+        assertEquals(1, GameManager.getCurrExpedition());
+    }
+    @Test
+    void shouldNotIncrementExpeditionNumber() {
+        for (int i = 0; i < 5; i++) {
+            GameManager.markExpeditionCompleted();
+        }
+        int expeditionNumberInitial = GameManager.getCurrExpedition();
+        GameManager.markExpeditionCompleted();
+        assertEquals(expeditionNumberInitial, GameManager.getCurrExpedition());
+    }
+
+    @Test
+    void shouldReturnCompletedAll() {
+        for (int i = 0; i < 5; i++) {
+            GameManager.markExpeditionCompleted();
+        }
+        assertTrue(GameManager.hasCompletedAllExpeditions());
+    }
+    @Test
+    void shouldNotReturnCompletedAll() {
+        for (int i = 0; i < 4; i++) {
+            GameManager.markExpeditionCompleted();
+        }
+        assertFalse(GameManager.hasCompletedAllExpeditions());
+    }
+
+    @Test
+    void shouldSetGameOver() {
+        GameManager.setGameOver(
+                GameManager.GameOverType.VICTORY,
+                "YOU WIN",
+                "Congratulations!"
+        );
+        assertEquals(GameManager.GameOverType.VICTORY, GameManager.getGameOverType());
+        assertEquals("YOU WIN", GameManager.getGameOverTitle());
+        assertEquals("Congratulations!", GameManager.getGameOverMessage());
+    }
+    @Test
+    void shouldSetGameOverWhenBlank() {
+        GameManager.setGameOver(
+                GameManager.GameOverType.FORFEIT,
+                null,
+                null
+        );
+        assertEquals(GameManager.GameOverType.FORFEIT, GameManager.getGameOverType());
+        assertEquals("Game Over", GameManager.getGameOverTitle());
+        assertEquals("Your run has ended.", GameManager.getGameOverMessage());
+    }
+    @Test
+    void shouldClearGameOver() {
+        GameManager.setGameOver(
+                GameManager.GameOverType.VICTORY,
+                "YOU WIN",
+                "Congratulations!"
+        );
+        GameManager.clearGameOver();
+        assertNull(GameManager.getGameOverType());
+        assertEquals("Game Over", GameManager.getGameOverTitle());
+        assertEquals("Your run has ended.", GameManager.getGameOverMessage());
+    }
+
+    @Test
+    void shouldResetGameSession() {
+        GameManager.resetGameSession();
+        assertNull(GameManager.getDifficulty());
+        assertEquals(0, GameManager.getNumExpeditions());
+        assertEquals(0, GameManager.getCurrExpedition());
+        assertEquals(0, GameManager.getCurrency());
+        assertNull(GameManager.getGuildName());
+        assertTrue(GameManager.shopNeedsReplenishing());
+        assertTrue(GameManager.expeditionOffersNeedRefresh());
+        assertNull(GameManager.getSelectedExpedition());
+        assertTrue(GameManager.getCachedExpeditionOffers().isEmpty());
+        assertNull(GameManager.getGameOverType());
+        assertEquals("Game Over", GameManager.getGameOverTitle());
+        assertEquals("Your run has ended.", GameManager.getGameOverMessage());
+        assertTrue(GameManager.getAdventurers().isEmpty());
+        assertTrue(GameManager.getActiveAdventurers().isEmpty());
+        assertTrue(GameManager.getInventory().isEmpty());
+    }
+
+
+
+
 
 }

@@ -141,7 +141,7 @@ public class AdventurersController {
                 // select item
                 HomeScreenManager.setSelectedAttachedItemIndex(itemIndex);
                 HomeScreenManager.setSelectedAttachedItemAdventurer(selectedAdventurer);
-                Adventurer.setSelectedEffect(adventurerVbox, itemIndex);
+                Adventurer.setSelectedItemEffect(adventurerVbox, itemIndex);
                 removeItemButton.setVisible(true);
                 itemAlreadyClicked = true;
             }

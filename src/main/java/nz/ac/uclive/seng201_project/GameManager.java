@@ -233,7 +233,7 @@ public class GameManager {
     }
 
     public static boolean hasCompletedAllExpeditions() {
-        return numExpeditions > 0 && currExpedition >= numExpeditions;
+        return numExpeditions >= 5 && currExpedition >= numExpeditions;
     }
 
     public static void setGameOver(GameOverType type, String title, String message) {

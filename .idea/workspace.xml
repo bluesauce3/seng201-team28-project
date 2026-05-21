@@ -4,11 +4,13 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="c2607788-73be-4732-884b-ee960fbeda4f" name="Changes" comment="lots of tests added">
+    <list default="true" id="c2607788-73be-4732-884b-ee960fbeda4f" name="Changes" comment="more tests added">
       <change beforePath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/file-system.probe" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/file-system.probe" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/Adventurer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/Adventurer.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/GameManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/GameManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/controllers/AdventurersController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/controllers/AdventurersController.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/test/java/nz/ac/uclive/seng201_project/GameManagerTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/nz/ac/uclive/seng201_project/GameManagerTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -87,7 +89,7 @@
     "Gradle.Build SENG201-Project.executor": "Run",
     "Gradle.C:/Users/theoc/Desktop/SENG201-Project.executor": "Run",
     "Gradle.Download Sources.executor": "Run",
-    "Gradle.GameManagerTest.executor": "Debug",
+    "Gradle.GameManagerTest.executor": "Run",
     "Gradle.ItemTest.executor": "Run",
     "Gradle.SENG201-Project [:nz.ac.uclive.seng201_project.Launcher.main()].executor": "Run",
     "Gradle.SENG201-Project [:nz.ac.uclive.seng201_project.MainApplication.main()].executor": "Run",
@@ -332,7 +334,7 @@
       <workItem from="1778742585679" duration="11781000" />
       <workItem from="1778890838715" duration="11403000" />
       <workItem from="1779165224983" duration="915000" />
-      <workItem from="1779262344683" duration="23239000" />
+      <workItem from="1779262344683" duration="28571000" />
     </task>
     <task id="LOCAL-00001" summary="Changed to Gradle, fully removed Maven">
       <option name="closed" value="true" />
@@ -638,7 +640,15 @@
       <option name="project" value="LOCAL" />
       <updated>1779278645538</updated>
     </task>
-    <option name="localTasksCounter" value="39" />
+    <task id="LOCAL-00039" summary="more tests added">
+      <option name="closed" value="true" />
+      <created>1779285971198</created>
+      <option name="number" value="00039" />
+      <option name="presentableId" value="LOCAL-00039" />
+      <option name="project" value="LOCAL" />
+      <updated>1779285971198</updated>
+    </task>
+    <option name="localTasksCounter" value="40" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -656,7 +666,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="added adventurers to shop, no funcitonality yet" />
     <MESSAGE value="shop adventurers load, cant be bought yet" />
     <MESSAGE value="adventurers can be bought. need to add attach item functionality" />
     <MESSAGE value="cann attach items o adventurer now, but theres an issue with inventory. they dont leave the inventory when attached" />
@@ -681,7 +690,8 @@
     <MESSAGE value="added images to adventurer and item classes" />
     <MESSAGE value="item and adventurer test classes done" />
     <MESSAGE value="lots of tests added" />
-    <option name="LAST_COMMIT_MESSAGE" value="lots of tests added" />
+    <MESSAGE value="more tests added" />
+    <option name="LAST_COMMIT_MESSAGE" value="more tests added" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

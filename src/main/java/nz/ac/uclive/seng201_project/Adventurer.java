@@ -224,8 +224,9 @@ public class Adventurer {
             itemImageView.setPickOnBounds(true);
         }
         if (noItems) {
-            itemImageViews.setStyle("-fx-background-color: transparent;");
+            itemImageViews.setVisible(false);
         } else {
+            itemImageViews.setVisible(true);
             itemImageViews.setStyle(
                     "-fx-background-color: #ffffff49; " +
                             "-fx-background-radius: 8;");
@@ -261,7 +262,7 @@ public class Adventurer {
         HBox itemImages = (HBox) children.get(1);
         //format the adventurer card
         adventurer.setStyle("-fx-background-color: rgba(255,255,255,0.05)");
-        itemImages.setStyle("-fx-background-color: transparent;");
+        itemImages.setVisible(false);
         adventurerImage.setImage(new Image(Item.BLANK.getImagePath()));
         for (Node itemImage : itemImages.getChildren()) {
             ((ImageView)itemImage).setImage(new Image(Item.BLANK.getImagePath()));
@@ -298,7 +299,7 @@ public class Adventurer {
         }
     }
 
-    public static void setSelectedEffect(VBox adventurerVbox, int selectedItemIndex) {
+    public static void setSelectedItemEffect(VBox adventurerVbox, int selectedItemIndex) {
         HBox items = (HBox) adventurerVbox.getChildren().get(1);
         items.getChildren()
                 .get(selectedItemIndex)
