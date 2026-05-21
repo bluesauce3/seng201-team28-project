@@ -30,9 +30,9 @@
   {
     "name": "Barnacle Boots",
     "cost": 6.0,
-    "stat": ["Stamina"],
-    "operation": ["+"],
-    "effect": [2]
+    "stat": ["Stamina", "Agility"],
+    "operation": ["+", "-"],
+    "effect": [2, 1]
   },
   {
     "name": "Driftwood Charm",
@@ -44,9 +44,9 @@
   {
     "name": "Turtle Shell",
     "cost": 7.0,
-    "stat": ["Stamina", "Pay"],
-    "operation": ["+", "-"],
-    "effect": [2, 1]
+    "stat": ["Stamina", "Strength", "Agility"],
+    "operation": ["+", "+", "-"],
+    "effect": [2, 2, 1]
   },
   {
     "name": "Pearl Earrings",
@@ -72,9 +72,9 @@
   {
     "name": "Kelp Cape",
     "cost": 5.0,
-    "stat": ["Stamina"],
+    "stat": ["Agility"],
     "operation": ["+"],
-    "effect": [1]
+    "effect": [2]
   },
   {
     "name": "Conch Horn",
@@ -100,7 +100,7 @@
   {
     "name": "Rope Harness",
     "cost": 5.0,
-    "stat": ["Stamina"],
+    "stat": ["Strength"],
     "operation": ["+"],
     "effect": [2]
   },
@@ -131,5 +131,61 @@
     "stat": ["Stamina", "Perception", "Pay"],
     "operation": ["+", "+", "-"],
     "effect": [1, 2, 1]
+  },
+  {
+    "name": "Iron Gauntlet",
+    "cost": 7.0,
+    "stat": ["Strength"],
+    "operation": ["+"],
+    "effect": [3]
+  },
+  {
+    "name": "Sea Sprint Fins",
+    "cost": 6.0,
+    "stat": ["Agility"],
+    "operation": ["+"],
+    "effect": [3]
+  },
+  {
+    "name": "Warrior Wrap",
+    "cost": 8.0,
+    "stat": ["Strength", "Agility"],
+    "operation": ["+", "+"],
+    "effect": [2, 1]
+  },
+  {
+    "name": "Quicksilver Scales",
+    "cost": 8.0,
+    "stat": ["Agility", "Strength"],
+    "operation": ["+", "-"],
+    "effect": [3, 1]
+  },
+  {
+    "name": "Kraken Ink",
+    "cost": 10.0,
+    "stat": ["Strength", "Agility"],
+    "operation": ["*", "*"],
+    "effect": [1.15, 1.1]
+  },
+  {
+    "name": "Coral Bracers",
+    "cost": 6.0,
+    "stat": ["Strength", "Pay"],
+    "operation": ["+", "-"],
+    "effect": [2, 1]
+  },
+  {
+    "name": "Eel Skin Belt",
+    "cost": 7.0,
+    "stat": ["Agility", "Stamina"],
+    "operation": ["+", "+"],
+    "effect": [2, 1]
+  },
+  {
+    "name": "Trident Fragment",
+    "cost": 11.0,
+    "stat": ["Strength", "Perception", "Pay"],
+    "operation": ["+", "+", "-"],
+    "effect": [3, 1, 1]
   }
 ]

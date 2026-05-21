@@ -1,20 +1,142 @@
 [
   {
-    "title": "Bandit Ambush!",
-    "text": "Your party was ambushed by bandits on the way back, losing some gold but avoiding injury.",
+    "title": "Shark Encounter!",
+    "text": "A great white shark chased your party back to the surface, forcing them to abandon some of their salvage.",
     "currencyChange": -20,
-    "statsChange": -1
+    "statsChange": 0,
+    "statToChange": ""
   },
   {
-    "title": "Hidden Treasure!",
-    "text": "Your party stumbled upon a hidden treasure chest on the way back, gaining some extra gold.",
+    "title": "Sunken Chest!",
+    "text": "Your party stumbled across a barnacle-covered treasure chest wedged between two rocks, gaining some extra gold.",
     "currencyChange": 20,
-    "statsChange": 1
+    "statsChange": 0,
+    "statToChange": ""
   },
   {
-    "title": "Strange Illness",
-    "text": "A strange illness has afflicted your party, reducing their stats for the next expedition.",
-    "currencyChange": 20,
-    "statsChange": -1
+    "title": "Deep Sea Sickness",
+    "text": "The pressure and darkness of the deep has left your party disoriented and weakened.",
+    "currencyChange": 0,
+    "statsChange": -1,
+    "statToChange": "Stamina"
+  },
+  {
+    "title": "Jellyfish Swarm",
+    "text": "Your party swam straight into a jellyfish bloom. Multiple stings leave them sluggish and slow.",
+    "currencyChange": 0,
+    "statsChange": -1,
+    "statToChange": "Agility"
+  },
+  {
+    "title": "Favourable Current",
+    "text": "A warm ocean current swept your party along at speed, giving them a real feel for reading the tides.",
+    "currencyChange": 0,
+    "statsChange": 1,
+    "statToChange": "Agility"
+  },
+  {
+    "title": "Coral Cut",
+    "text": "Brushing past a sharp coral formation left several party members with nasty cuts, sapping their endurance.",
+    "currencyChange": 0,
+    "statsChange": -1,
+    "statToChange": "Stamina"
+  },
+  {
+    "title": "Pearl Discovery",
+    "text": "Wedged inside a giant clam, your party discovered a flawless black pearl worth a small fortune.",
+    "currencyChange": 15,
+    "statsChange": 0,
+    "statToChange": ""
+  },
+  {
+    "title": "Riptide",
+    "text": "A sudden riptide dragged the party off course. Fighting the current back left everyone exhausted.",
+    "currencyChange": 0,
+    "statsChange": -1,
+    "statToChange": "Stamina"
+  },
+  {
+    "title": "Dolphin Escort",
+    "text": "A pod of friendly dolphins guided your party through a maze of caves to a hidden cache of coins.",
+    "currencyChange": 30,
+    "statsChange": 1,
+    "statToChange": "Agility"
+  },
+  {
+    "title": "Sea Witchs Blessing",
+    "text": "A mysterious figure in the deep offered your party a glowing vial of seawater. Their senses feel sharper.",
+    "currencyChange": 0,
+    "statsChange": 2,
+    "statToChange": "Perception"
+  },
+  {
+    "title": "Whirlpool Scare",
+    "text": "A whirlpool formed without warning and the party barely escaped, leaving behind a pouch of gold in the panic.",
+    "currencyChange": -15,
+    "statsChange": 0,
+    "statToChange": ""
+  },
+  {
+    "title": "Ancient Runes",
+    "text": "Carved into an undersea cliff face, strange glowing runes fill your party minds with hidden knowledge.",
+    "currencyChange": 0,
+    "statsChange": 1,
+    "statToChange": "Perception"
+  },
+  {
+    "title": "Storm Surge",
+    "text": "A surface storm churned the waters above, battering the party against the seafloor and leaving them battered.",
+    "currencyChange": -10,
+    "statsChange": -1,
+    "statToChange": "Stamina"
+  },
+  {
+    "title": "Bioluminescent Path",
+    "text": "Glowing sea creatures lit a path your party had never noticed before, revealing a cache of coins along the route.",
+    "currencyChange": 25,
+    "statsChange": 1,
+    "statToChange": "Perception"
+  },
+  {
+    "title": "Kraken Sighting",
+    "text": "The silhouette of a colossal kraken passed overhead. The sight has left your party too shaken to fight properly.",
+    "currencyChange": 0,
+    "statsChange": -2,
+    "statToChange": "Strength"
+  },
+  {
+    "title": "Tidal Blessing",
+    "text": "An unusually powerful tide washed over the party during rest, and they awoke feeling stronger than ever.",
+    "currencyChange": 0,
+    "statsChange": 2,
+    "statToChange": "Strength"
+  },
+  {
+    "title": "Sunken Armoury",
+    "text": "Your party discovered a wrecked warship and raided its armoury, returning stronger for it.",
+    "currencyChange": 10,
+    "statsChange": 1,
+    "statToChange": "Strength"
+  },
+  {
+    "title": "Toxic Algae Bloom",
+    "text": "A thick bloom of toxic algae clouded the water, blinding and disorienting everyone in the party.",
+    "currencyChange": 0,
+    "statsChange": -1,
+    "statToChange": "Perception"
+  },
+  {
+    "title": "Merfolk Trade",
+    "text": "A passing merfolk merchant exchanged rare trinkets for a handful of your gold.",
+    "currencyChange": -10,
+    "statsChange": 2,
+    "statToChange": "Agility"
+  },
+  {
+    "title": "Treasure Map Fragment",
+    "text": "Tucked inside a shipwreck, your party found a waterlogged map fragment leading to buried coins.",
+    "currencyChange": 35,
+    "statsChange": 0,
+    "statToChange": ""
   }
 ]
