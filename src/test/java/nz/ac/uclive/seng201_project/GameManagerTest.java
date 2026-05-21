@@ -203,7 +203,7 @@ class GameManagerTest {
     @Test
     void shouldAddNoItemBackToInventoryWhenNoneAttached() {
         Adventurer adventurer = addAdventurers(10);
-        adventurer.insertItem(ItemTypes.getItemByName("Jandals"));
+        adventurer.attachItem(ItemTypes.getItemByName("Jandals"));
         assertEquals(0, GameManager.getInventory().size());
         assertTrue(GameManager.sellAdventurerFromGuild(adventurer));
         assertEquals(1, GameManager.getInventory().size());

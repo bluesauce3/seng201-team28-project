@@ -112,4 +112,8 @@ public class HomeScreenManager {
         shopAdventurerIndexes.clear();
         addBackToUnpurchased.clear();
     }
+
+    public static Adventurer getAdventurerToAttachTo() {
+        return adventurerToAttachTo;
+    }
 }

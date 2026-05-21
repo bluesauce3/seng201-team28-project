@@ -53,12 +53,12 @@ public class AdventurersController {
         List<Adventurer> activeAdventurers = GameManager.getActiveAdventurers();
         for (int i = 0; i < activeAdventurerCardNodes.size(); i++) {
             if (i < activeAdventurers.size()) {
-                activeAdventurers.get(i).setAdventurerCard((VBox) activeAdventurerCardNodes.get(i));
+                activeAdventurers.get(i).setCard((VBox) activeAdventurerCardNodes.get(i));
                 if (hideButtons) {
                     ((VBox) activeAdventurerCardNodes.get(i)).getChildren().getLast().setVisible(false);
                 }
             } else {
-                Adventurer.setBlankAdventurerCard((VBox) activeAdventurerCardNodes.get(i));
+                Adventurer.setBlankCard((VBox) activeAdventurerCardNodes.get(i));
             }
         }
         List<Node> benchAdventurerCardNodes = bench.getChildren();
@@ -68,9 +68,9 @@ public class AdventurersController {
                 .toList();
         for (int i = 0; i < benchAdventurerCardNodes.size(); i++) {
             if (i < benchAdventurers.size()) {
-                benchAdventurers.get(i).setAdventurerCard((VBox) benchAdventurerCardNodes.get(i));
+                benchAdventurers.get(i).setCard((VBox) benchAdventurerCardNodes.get(i));
             } else {
-                Adventurer.setBlankAdventurerCard((VBox) benchAdventurerCardNodes.get(i));
+                Adventurer.setBlankCard((VBox) benchAdventurerCardNodes.get(i));
             }
         }
     }
@@ -130,9 +130,9 @@ public class AdventurersController {
                         .getItems()
                         .get(HomeScreenManager.getSelectedAttachedItemIndex());
                 HomeScreenManager.getSelectedAttachedItemAdventurer()
-                        .insertItem(clickedItem, HomeScreenManager.getSelectedAttachedItemIndex());
+                        .attachItem(clickedItem, HomeScreenManager.getSelectedAttachedItemIndex());
                 selectedAdventurer
-                        .insertItem(temp_item, itemIndex);
+                        .attachItem(temp_item, itemIndex);
                 HomeScreenManager.setSelectedAttachedItemIndex(404);
                 loadAdventurerCards();
                 removeItemButton.setVisible(false);
@@ -150,7 +150,7 @@ public class AdventurersController {
             if (itemAlreadyClicked) {
                 // swap that item to this adventurer
                 Item removedItem = HomeScreenManager.getSelectedAttachedItemAdventurer().removeItem(HomeScreenManager.getSelectedAttachedItemIndex());
-                selectedAdventurer.insertItem(removedItem);
+                selectedAdventurer.attachItem(removedItem);
                 removeItemButton.setVisible(false);
                 itemAlreadyClicked = false;
             } else if (!itemAlreadyClicked) {
@@ -159,7 +159,7 @@ public class AdventurersController {
                     if (selectedAdventurer == null) {
                         return;
                     }
-                    selectedAdventurer.insertItem(HomeScreenManager.getSelectedItem());
+                    selectedAdventurer.attachItem(HomeScreenManager.getSelectedItem());
                     GameManager.removeFromInventory(HomeScreenManager.getSelectedItem());
                     SceneManager.hideAllOverlays();
                     SceneManager.showOverlay("inventory.fxml");
@@ -221,7 +221,7 @@ public class AdventurersController {
             return;
         }
         refreshGoldLabel();
-        Adventurer.setBlankAdventurerCard(adventurerVbox);
+        Adventurer.setBlankCard(adventurerVbox);
     }
 
     private Adventurer findGuildAdventurerByName(String name) {

@@ -19,11 +19,8 @@ import java.util.Map;
  * Each has a name and different stats that will affect their impact on the expedition.
  * Can hold an <code>Item</code> which can affect the adventurer
  */
-public class Adventurer {
-    /**
-     * A name so adventurers can easily be told apart.
-     */
-    private final String name;
+public class Adventurer extends Entity {
+
     private final String type;
     /**
      * Adventurer stats and costs are stored in this map
@@ -55,7 +52,7 @@ public class Adventurer {
     );
 
     public Adventurer(String name, String type, double stamina, double perception, double hiringCost, double pay) {
-        this.name = name;
+        this.setName(name);
         this.type = type;
 
         stats.put("Stamina", stamina);
@@ -86,7 +83,7 @@ public class Adventurer {
 
     public Adventurer(Adventurer other) {
         this(
-                other.name,
+                other.getName(),
                 other.type,
                 other.stats.get("Stamina"),
                 other.stats.get("Perception"),
@@ -95,7 +92,7 @@ public class Adventurer {
         );
     }
 
-    public void insertItem(Item item) {
+    public void attachItem(Item item) {
         if (item == null) {
             return;
         }
@@ -109,7 +106,7 @@ public class Adventurer {
         System.err.println("ITEMS FULL");
     }
 
-    public Item insertItem(Item item, int index) {
+    public Item attachItem(Item item, int index) {
         if (item == null || index < 0 || index >= items.size()) {
             return null;
         }
@@ -150,10 +147,11 @@ public class Adventurer {
     }
 
     public void setStat(String stat, double newValue) {
-        stats.replace(stat, (double) newValue);
+        stats.replace(stat, newValue);
     }
 
-    public void setAdventurerCard(VBox adventurer) {
+    public void setCard(Node adventurerVBox) {
+        VBox adventurer = (VBox) adventurerVBox;
         List<Node> children = adventurer.getChildren();
         ImageView adventurerImageView = (ImageView) children.getFirst();
         HBox itemImagesHBox = (HBox) children.get(1);
@@ -214,14 +212,14 @@ public class Adventurer {
         adventurerImageView.setImage(new Image(imagePath));
         boolean noItems = true;
         for (int i = 0; i < items.size(); i++) {
-            Image itemImage = new Image(Item.BLANK.getImagePath());
-            if (items.get(i) != null) {
-                itemImage = new Image(items.get(i).getImagePath());
+            Node itemImageView = itemImageViews.getChildren().get(i);
+            Item item = items.get(i);
+            if (item != null) {
+                item.setCard(itemImageView);
                 noItems = false;
+            } else {
+                Item.hideItem(itemImageView);
             }
-            ImageView itemImageView = (ImageView) itemImageViews.getChildren().get(i);
-            itemImageView.setImage(itemImage);
-            itemImageView.setPickOnBounds(true);
         }
         if (noItems) {
             itemImageViews.setVisible(false);
@@ -234,7 +232,7 @@ public class Adventurer {
         }
         List<Node> statLabels = children.subList(2, 7);
         List<Object> statValues = List.of(
-                name,
+                getName(),
                 stats.get("Stamina"),
                 stats.get("Perception"),
                 stats.get("Hiring Cost"),
@@ -256,7 +254,8 @@ public class Adventurer {
         }
     }
 
-    public static void setBlankAdventurerCard(VBox adventurer) {
+    public static void setBlankCard(Node adventurerVBox) {
+        VBox adventurer = (VBox) adventurerVBox;
         List<Node> children = adventurer.getChildren();
         ImageView adventurerImage = (ImageView) children.getFirst();
         HBox itemImages = (HBox) children.get(1);
@@ -265,7 +264,7 @@ public class Adventurer {
         itemImages.setVisible(false);
         adventurerImage.setImage(new Image(Item.BLANK.getImagePath()));
         for (Node itemImage : itemImages.getChildren()) {
-            ((ImageView)itemImage).setImage(new Image(Item.BLANK.getImagePath()));
+            Item.hideItem((ImageView) itemImage);
         }
         for (int j=2; j<children.size(); j++) {
             Node child = children.get(j);
@@ -308,14 +307,15 @@ public class Adventurer {
 
     @Override
     public String toString() {
-        return "Adventurer: " + name;
+        return "Adventurer: " + getName();
     }
 
     public String getType() {
         return type;
     }
 
-    public String getName() {
-        return name;
+    @Override
+    public int getCost() {
+        return (int) getStat("Hiring Cost");
     }
 }

@@ -5,7 +5,6 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.*;
-import javafx.scene.paint.Color;
 import nz.ac.uclive.seng201_project.*;
 
 import java.util.*;
@@ -30,7 +29,7 @@ public class StartingAdventurerController {
         adventurers = List.of(adventurer1, adventurer2, adventurer3);
         for (VBox adventurerCard : adventurers) {
             Adventurer adventurer = getUnusedAdventurer();
-            adventurer.setAdventurerCard(adventurerCard);
+            adventurer.setCard(adventurerCard);
         }
         resetBorders();
     }

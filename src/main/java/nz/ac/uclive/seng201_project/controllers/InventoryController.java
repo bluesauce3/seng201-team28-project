@@ -70,14 +70,14 @@ public class InventoryController {
         itemNameLabel.setText(selected.getName());
         itemTypeLabel.setText("Type: Attachable");
         StringBuilder statsText = new StringBuilder();
-        if (selected.stat != null) {
-            for (int i = 0; i < selected.stat.size(); i++) {
-                String op = selected.operation.get(i);
-                double eff = selected.effect.get(i);
-                String stat = selected.stat.get(i);
+        if (selected.getStat() != null) {
+            for (int i = 0; i < selected.getStat().size(); i++) {
+                String op = selected.getOperation().get(i);
+                double eff = selected.getEffect().get(i);
+                String stat = selected.getStat().get(i);
                 String formatted = (eff == Math.floor(eff)) ? String.valueOf((int) eff) : String.valueOf(eff);
                 statsText.append(op).append(formatted).append(" ").append(stat);
-                if (i < selected.stat.size() - 1) statsText.append("  |  ");
+                if (i < selected.getStat().size() - 1) statsText.append("  |  ");
             }
         }
         itemStatsLabel.setText(statsText.toString());
@@ -112,7 +112,7 @@ public class InventoryController {
         Item selected = inventoryListView.getSelectionModel().getSelectedItem();
         if (selected == null) return;
         if (HomeScreenManager.getLastScreen().equals("fromAdventurers")) {
-            HomeScreenManager.getSelectedAdventurer().insertItem(selected);
+            HomeScreenManager.getSelectedAdventurer().attachItem(selected);
             GameManager.removeFromInventory(selected);
             if (GameManager.getInventory().isEmpty()) {
                 HomeScreenManager.setLastScreen("fromHomeScreen");

@@ -94,7 +94,7 @@ public class ShopController {
             Adventurer adventurer = AdventurerTypes.types.get(HomeScreenManager
                     .getShopAdventurerIndexes()
                     .get(i));
-            adventurer.setAdventurerCard(adventurerCards.get(i));
+            adventurer.setCard(adventurerCards.get(i));
             if (HomeScreenManager.getPurchased(adventurer.getName()) > 0) {
                 adventurerCards.get(i).getChildren().getLast().setDisable(true);
             }
@@ -115,21 +115,21 @@ public class ShopController {
 
         Item item = ItemTypes.types.get(index);
 
-        nameLabel.setText(item.name);
+        nameLabel.setText(item.getName());
 
         StringBuilder statsText = new StringBuilder();
 
-        for (int i = 0; i < item.stat.size(); i++) {
-            String operation = item.operation.get(i);
-            double effect = item.effect.get(i);
-            String stat = item.stat.get(i);
+        for (int i = 0; i < item.getStat().size(); i++) {
+            String operation = item.getOperation().get(i);
+            double effect = item.getEffect().get(i);
+            String stat = item.getStat().get(i);
 
             statsText.append(operation)
                     .append(effect)
                     .append(" ")
                     .append(capitalize(stat));
 
-            if (i < item.stat.size() - 1) {
+            if (i < item.getStat().size() - 1) {
                 statsText.append(" | ");
             }
         }
@@ -143,7 +143,7 @@ public class ShopController {
 
         try {
             String imagePath = "/Images/"
-                    + item.name.toLowerCase().replace(" ", "")
+                    + item.getName().toLowerCase().replace(" ", "")
                     + ".png";
 
             imageView.setImage(new Image(
@@ -151,9 +151,9 @@ public class ShopController {
             ));
 
         } catch (Exception e) {
-            System.err.println("Missing image for " + item.name);
+            System.err.println("Missing image for " + item.getName());
         }
-        buyButton.setDisable(HomeScreenManager.getPurchased(item.name) > 0);
+        buyButton.setDisable(HomeScreenManager.getPurchased(item.getName()) > 0);
     }
 
     @FXML
@@ -192,7 +192,7 @@ public class ShopController {
 
         button.setDisable(true);
         GameManager.addItemToInventory(item);
-        HomeScreenManager.addPurchase(item.name);
+        HomeScreenManager.addPurchase(item.getName());
     }
 
     @FXML

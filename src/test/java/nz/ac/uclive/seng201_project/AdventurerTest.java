@@ -11,7 +11,7 @@ public class AdventurerTest {
     void shouldAttachItemFirstAvailableSlot1() {
         Adventurer adventurer = new Adventurer(AdventurerTypes.getAdventurerByName("Man"));
         Item item = new Item("Test Item", 0.0, List.of(), List.of(), List.of());
-        adventurer.insertItem(item);
+        adventurer.attachItem(item);
         assertSame(adventurer.getItems().getFirst(), item);
     }
     @Test
@@ -19,15 +19,15 @@ public class AdventurerTest {
         Adventurer adventurer = new Adventurer(AdventurerTypes.getAdventurerByName("Man"));
         Item item1 = new Item("Test Item 1", 0.0, List.of(), List.of(), List.of());
         Item item2 = new Item("Test Item 2", 0.0, List.of(), List.of(), List.of());
-        adventurer.insertItem(item1);
-        adventurer.insertItem(item2);
+        adventurer.attachItem(item1);
+        adventurer.attachItem(item2);
         assertSame(adventurer.getItems().get(1), item2);
     }
     @Test
     void shouldAttachItemToIndexedSlot1() {
         Adventurer adventurer = new Adventurer(AdventurerTypes.getAdventurerByName("Man"));
         Item item1 = new Item("Test Item 1", 0.0, List.of(), List.of(), List.of());
-        adventurer.insertItem(item1, 0);
+        adventurer.attachItem(item1, 0);
         assertSame(adventurer.getItems().getFirst(), item1);
     }
     @Test
@@ -35,14 +35,14 @@ public class AdventurerTest {
         Adventurer adventurer = new Adventurer(AdventurerTypes.getAdventurerByName("Man"));
         Item item1 = new Item("Test Item 1", 0.0, List.of(), List.of(), List.of());
         Item item2 = new Item("Test Item 2", 0.0, List.of(), List.of(), List.of());
-        adventurer.insertItem(item1, 1);
-        assertSame(item1, adventurer.insertItem(item2, 1));
+        adventurer.attachItem(item1, 1);
+        assertSame(item1, adventurer.attachItem(item2, 1));
     }
     @Test
     void shouldRemoveItemFromIndexedSlot1() {
         Adventurer adventurer = new Adventurer(AdventurerTypes.getAdventurerByName("Man"));
         Item item1 = new Item("Test Item 1", 0.0, List.of(), List.of(), List.of());
-        adventurer.insertItem(item1, 0);
+        adventurer.attachItem(item1, 0);
         assertSame(item1, adventurer.removeItem(0));
     }
     @Test
