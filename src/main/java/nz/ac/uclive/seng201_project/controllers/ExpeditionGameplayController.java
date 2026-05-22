@@ -1,7 +1,12 @@
 package nz.ac.uclive.seng201_project.controllers;
 
 import java.io.InputStream;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Random;
 
 import javafx.fxml.FXML;
 import javafx.scene.Node;
@@ -19,6 +24,7 @@ import nz.ac.uclive.seng201_project.ExpeditionGameplayManager;
 import nz.ac.uclive.seng201_project.GameManager;
 import nz.ac.uclive.seng201_project.GameManager.GameOverType;
 import nz.ac.uclive.seng201_project.HomeScreenManager;
+import nz.ac.uclive.seng201_project.Item;
 import nz.ac.uclive.seng201_project.SceneManager;
 
 /**
@@ -378,6 +384,26 @@ public class ExpeditionGameplayController {
         HomeScreenManager.addRemovedBackToPurchasable();
 
         if (GameManager.hasCompletedAllExpeditions()) {
+
+
+            int goldToAdd = 0;
+            for (Adventurer adv : GameManager.getAdventurers()) {
+                goldToAdd += (int)(adv.getCost() * 0.5);
+                for (Item item : adv.getItems()) {
+                    if (item != null) {
+                        goldToAdd += (int)(item.getCost() * 0.5);
+                    }
+                }
+            }
+            List<Item> inventoryItems = GameManager.getInventory();
+            for (Item item : inventoryItems) {
+                if (item != null) {
+                    goldToAdd += (int)(item.getCost() * 0.5);
+                }
+            }
+
+            GameManager.changeCurrency(goldToAdd);
+
             GameManager.setGameOver(
                     GameOverType.VICTORY,
                     "Victory",

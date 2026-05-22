@@ -151,10 +151,7 @@
       <Region VBox.vgrow="ALWAYS" />
 
       <!-- BUTTON -->
-      <Button fx:id="selectButton" onAction="#selectClicked" prefWidth="500.0" style="-fx-font-weight: bold; -fx-text-size: 30; -fx-padding: 15; -fx-text-fill: white; -fx-background-color: linear-gradient(to bottom, #d4a574, #8b4513); -fx-border-radius: 8; -fx-background-radius: 8; -fx-cursor: hand;" text="⚡ SELECT ADVENTURER" translateY="-150.0">
-         <font>
-            <Font size="24.0" />
-         </font></Button>
+      <Button fx:id="selectButton" onAction="#selectClicked" prefWidth="500.0" style="-fx-font-weight: bold; -fx-text-size: 40; -fx-padding: 15; -fx-text-fill: white; -fx-background-color: linear-gradient(to bottom, #d4a574, #8b4513); -fx-border-radius: 8; -fx-background-radius: 8; -fx-cursor: hand;" text="⚡ SELECT ADVENTURER" translateY="-150.0"/>
 
    </VBox>
 </AnchorPane>

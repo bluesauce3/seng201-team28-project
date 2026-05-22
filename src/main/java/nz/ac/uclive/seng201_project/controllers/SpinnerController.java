@@ -62,7 +62,7 @@ public class SpinnerController {
         boolean success = ExpeditionGameplayManager.pendingSuccess;
 
         double targetAngle = success
-                ? rand.nextDouble() * (360 - successAngle) + successAngle
+                ?  (360 - successAngle) + successAngle * rand.nextDouble()
                 : rand.nextDouble() * (360 - successAngle);
 
         double rotations = (rand.nextInt(3) + 10) * 360;

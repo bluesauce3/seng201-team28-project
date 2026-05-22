@@ -136,7 +136,7 @@ public class ExpeditionSelectionController {
         String desc = expedition.description == null ? "" : expedition.description;
         String events = "Min Events: " + Math.max(5, expedition.minimumEvents);
         double payMultiplier = expedition.payMultiplier <= 0 ? 1.0 : expedition.payMultiplier;
-        String payLabel = "Cost to Start: " + (int) Math.ceil(getBaseAdventurerPay() * payMultiplier) + "g";
+        String payLabel = "Cost to Start: " + (int) Math.ceil(getBaseAdventurerPay() * payMultiplier) + "g (This is based on your active adventurers' pay)";
 
         List<String> labelData = List.of(name, desc, events, payLabel);
 
