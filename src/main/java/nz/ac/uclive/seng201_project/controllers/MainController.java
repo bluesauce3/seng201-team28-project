@@ -35,7 +35,7 @@ public class MainController {
 
         setupScaleHandling();
         SceneManager.setMainContainer(mainContainer);
-        SceneManager.switchView("homeScreen.fxml");
+        SceneManager.switchView("title.fxml");
 
     }
 
