@@ -4,9 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="c2607788-73be-4732-884b-ee960fbeda4f" name="Changes" comment="look good">
-      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
-    </list>
+    <list default="true" id="c2607788-73be-4732-884b-ee960fbeda4f" name="Changes" comment="read me" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -337,22 +335,6 @@
       <workItem from="1779262344683" duration="42106000" />
       <workItem from="1779341609922" duration="21201000" />
       <workItem from="1779378014610" duration="561000" />
-    </task>
-    <task id="LOCAL-00005" summary="can fully select starting adventurer">
-      <option name="closed" value="true" />
-      <created>1777863262374</created>
-      <option name="number" value="00005" />
-      <option name="presentableId" value="LOCAL-00005" />
-      <option name="project" value="LOCAL" />
-      <updated>1777863262374</updated>
-    </task>
-    <task id="LOCAL-00006" summary="images all added">
-      <option name="closed" value="true" />
-      <created>1777864438848</created>
-      <option name="number" value="00006" />
-      <option name="presentableId" value="LOCAL-00006" />
-      <option name="project" value="LOCAL" />
-      <updated>1777864438848</updated>
     </task>
     <task id="LOCAL-00007" summary="idk what this is">
       <option name="closed" value="true" />
@@ -730,7 +712,23 @@
       <option name="project" value="LOCAL" />
       <updated>1779419246296</updated>
     </task>
-    <option name="localTasksCounter" value="54" />
+    <task id="LOCAL-00054" summary="read me">
+      <option name="closed" value="true" />
+      <created>1779419792289</created>
+      <option name="number" value="00054" />
+      <option name="presentableId" value="LOCAL-00054" />
+      <option name="project" value="LOCAL" />
+      <updated>1779419792289</updated>
+    </task>
+    <task id="LOCAL-00055" summary="read me">
+      <option name="closed" value="true" />
+      <created>1779419848935</created>
+      <option name="number" value="00055" />
+      <option name="presentableId" value="LOCAL-00055" />
+      <option name="project" value="LOCAL" />
+      <updated>1779419848935</updated>
+    </task>
+    <option name="localTasksCounter" value="56" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -748,7 +746,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="fixed merge issue?" />
     <MESSAGE value="can swap adventurers between active and bench" />
     <MESSAGE value="item popup implemented" />
     <MESSAGE value="can swap items on adventurer and between adventurers" />
@@ -773,7 +770,8 @@
     <MESSAGE value="implemented fxml stuff" />
     <MESSAGE value="more expeditions" />
     <MESSAGE value="look good" />
-    <option name="LAST_COMMIT_MESSAGE" value="look good" />
+    <MESSAGE value="read me" />
+    <option name="LAST_COMMIT_MESSAGE" value="read me" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
