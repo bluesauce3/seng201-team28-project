@@ -81,4 +81,4 @@ Build a distributable zip:
 ```
 
 The zip is output to `build/distributions/SENG201_Project-1.0-SNAPSHOT.zip`.
-Extract it and run `bin\SENG201_Project.bat` (Windows) or `bin/SENG201_Project` (macOS/Linux) to launch the game.
+Extract it and run `bin/SENG201_Project` (Linux) to launch the game.
