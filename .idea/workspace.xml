@@ -4,34 +4,14 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="c2607788-73be-4732-884b-ee960fbeda4f" name="Changes" comment="implemented fxml stuff">
-      <change afterPath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/four_currents.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/fourfold_drift.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/gilded_grotto.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/perilous_pearlway.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/sapphire_sinkhole.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/whispering_rift.json" afterDir="false" />
+    <list default="true" id="c2607788-73be-4732-884b-ee960fbeda4f" name="Changes" comment="more expeditions">
       <change beforePath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/Adventurer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/Adventurer.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/ExpeditionDefinition.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/ExpeditionDefinition.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/GameManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/GameManager.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/controllers/AdventurersController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/controllers/AdventurersController.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/controllers/ExpeditionGameplayController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/controllers/ExpeditionGameplayController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/abyssal_trench.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/abyssal_trench.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/coral_palace.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/coral_palace.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/deep_migration_route.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/deep_migration_route.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/expedition_template.example.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/expedition_template.example.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/frozen_reef.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/frozen_reef.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/ghost_ship_graveyard.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/ghost_ship_graveyard.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/kelp_forest.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/kelp_forest.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/old_castle.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/old_castle.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/sunken_market.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/sunken_market.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/sunken_ruins.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/sunken_ruins.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/volcanic_depths.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/volcanic_depths.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/nz/ac/uclive/seng201_project/diffSelection.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/nz/ac/uclive/seng201_project/diffSelection.fxml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/resources/nz/ac/uclive/seng201_project/expeditionGameplay.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/nz/ac/uclive/seng201_project/expeditionGameplay.fxml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/nz/ac/uclive/seng201_project/startingAdventurer.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/nz/ac/uclive/seng201_project/startingAdventurer.fxml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/nz/ac/uclive/seng201_project/GameManagerTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/nz/ac/uclive/seng201_project/GameManagerTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/nz/ac/uclive/seng201_project/expeditionSelection.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/nz/ac/uclive/seng201_project/expeditionSelection.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/nz/ac/uclive/seng201_project/nameSelection.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/nz/ac/uclive/seng201_project/nameSelection.fxml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -99,50 +79,50 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Application.Launcher.executor": "Profiler#1",
-    "Gradle.AdventurerStatsTest.executor": "Run",
-    "Gradle.AdventurerTest.executor": "Run",
-    "Gradle.AdventurerTypesTest.executor": "Run",
-    "Gradle.AdventurerTypesTest.shouldReturnAdventurerByName.executor": "Run",
-    "Gradle.Build SENG201-Project.executor": "Run",
-    "Gradle.C:/Users/theoc/Desktop/SENG201-Project.executor": "Run",
-    "Gradle.Download Sources.executor": "Run",
-    "Gradle.ExpeditionLoaderTest.executor": "Run",
-    "Gradle.ExpeditionSelectionManagerTest.executor": "Run",
-    "Gradle.GameManagerTest.executor": "Run",
-    "Gradle.HomeScreenManagerTest.executor": "Run",
-    "Gradle.ItemTest.executor": "Run",
-    "Gradle.MainApplicationTest.executor": "Run",
-    "Gradle.SENG201-Project [:nz.ac.uclive.seng201_project.Launcher.main()].executor": "Run",
-    "Gradle.SENG201-Project [:nz.ac.uclive.seng201_project.MainApplication.main()].executor": "Run",
-    "Gradle.SENG201-Project [build].executor": "Run",
-    "Gradle.SENG201-Project [run].executor": "Run",
-    "Gradle.SceneManagerTest.executor": "Run",
-    "Gradle.SceneManagerTest.shouldOpenScene.executor": "Debug",
-    "Gradle.Tests in 'SENG201_Project.test'.executor": "Run",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "SHELLCHECK.PATH": "I do mind",
-    "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary": "JUnit5",
-    "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit5": "",
-    "extract.method.default.visibility": "private",
-    "git-widget-placeholder": "main",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "C:/Users/theoc/Desktop/SENG201-Project/src/main/resources/nz/ac/uclive/seng201_project",
-    "nodejs_package_manager_path": "npm",
-    "project.structure.last.edited": "Project",
-    "project.structure.proportion": "0.0",
-    "project.structure.side.proportion": "0.0",
-    "settings.editor.selected.configurable": "reference.settingsdialog.project.gradle",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Application.Launcher.executor&quot;: &quot;Profiler#1&quot;,
+    &quot;Gradle.AdventurerStatsTest.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.AdventurerTest.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.AdventurerTypesTest.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.AdventurerTypesTest.shouldReturnAdventurerByName.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.Build SENG201-Project.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.C:/Users/theoc/Desktop/SENG201-Project.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.Download Sources.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.ExpeditionLoaderTest.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.ExpeditionSelectionManagerTest.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.GameManagerTest.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.HomeScreenManagerTest.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.ItemTest.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.MainApplicationTest.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.SENG201-Project [:nz.ac.uclive.seng201_project.Launcher.main()].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.SENG201-Project [:nz.ac.uclive.seng201_project.MainApplication.main()].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.SENG201-Project [build].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.SENG201-Project [run].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.SceneManagerTest.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.SceneManagerTest.shouldOpenScene.executor&quot;: &quot;Debug&quot;,
+    &quot;Gradle.Tests in 'SENG201_Project.test'.executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
+    &quot;SHELLCHECK.PATH&quot;: &quot;I do mind&quot;,
+    &quot;com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary&quot;: &quot;JUnit5&quot;,
+    &quot;com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit5&quot;: &quot;&quot;,
+    &quot;extract.method.default.visibility&quot;: &quot;private&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/theoc/Desktop/SENG201-Project/src/main/resources/nz/ac/uclive/seng201_project&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Project&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;reference.settingsdialog.project.gradle&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="CreateClassDialog.RecentsKey">
       <recent name="nz.ac.uclive.seng201_project" />
@@ -363,14 +343,6 @@
       <workItem from="1779262344683" duration="42106000" />
       <workItem from="1779341609922" duration="21201000" />
       <workItem from="1779378014610" duration="561000" />
-    </task>
-    <task id="LOCAL-00003" summary="made stuff bigger">
-      <option name="closed" value="true" />
-      <created>1777587672062</created>
-      <option name="number" value="00003" />
-      <option name="presentableId" value="LOCAL-00003" />
-      <option name="project" value="LOCAL" />
-      <updated>1777587672062</updated>
     </task>
     <task id="LOCAL-00004" summary="made home screen, adventurers all have images">
       <option name="closed" value="true" />
@@ -756,7 +728,15 @@
       <option name="project" value="LOCAL" />
       <updated>1779405886371</updated>
     </task>
-    <option name="localTasksCounter" value="52" />
+    <task id="LOCAL-00052" summary="more expeditions">
+      <option name="closed" value="true" />
+      <created>1779415694048</created>
+      <option name="number" value="00052" />
+      <option name="presentableId" value="LOCAL-00052" />
+      <option name="project" value="LOCAL" />
+      <updated>1779415694048</updated>
+    </task>
+    <option name="localTasksCounter" value="53" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -774,7 +754,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="backgrounds" />
     <MESSAGE value="can sell items, and made complete text bigger" />
     <MESSAGE value="fixed merge issue?" />
     <MESSAGE value="can swap adventurers between active and bench" />
@@ -799,7 +778,8 @@
     <MESSAGE value="items smaller" />
     <MESSAGE value="more junit tests" />
     <MESSAGE value="implemented fxml stuff" />
-    <option name="LAST_COMMIT_MESSAGE" value="implemented fxml stuff" />
+    <MESSAGE value="more expeditions" />
+    <option name="LAST_COMMIT_MESSAGE" value="more expeditions" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

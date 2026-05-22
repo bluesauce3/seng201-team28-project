@@ -164,6 +164,7 @@ public class ExpeditionGameplayController {
      * @param node the current node of the expedition.
      */
     private void renderNode(ExpeditionDefinition.ExpeditionNode node) {
+        System.out.println("re render node");
         setBackgroundImage(node.backgroundImage);
         promptLabel.setText(node.text == null ? "" : node.text);
 
@@ -177,6 +178,7 @@ public class ExpeditionGameplayController {
 
         hideAllOptionHBoxes();
         for (int i = 0; i < node.options.size(); i++) {
+            System.out.println("build options");
             buildOptionHBox(node.options.get(i), optionsBoxes.get(i));
         }
     }
@@ -450,7 +452,7 @@ public class ExpeditionGameplayController {
     private void buildOptionHBox(ExpeditionDefinition.ExpeditionOption option, VBox currentOptionHBox) {
         List<Node> children = currentOptionHBox.getChildren();
         Label optionLabel = (Label) children.getFirst();
-        if (Objects.equals(option.typeRequired, "")) {
+        if (Objects.equals(option.typeRequired, "") || Objects.equals(option.typeRequired, selectedAdventurer.getType())) {
             optionLabel.setText(option.text == null ? "" : option.text);
         } else {
             optionLabel.setText("\uD83D\uDD12 Requires " + option.typeRequired);
@@ -658,6 +660,8 @@ public class ExpeditionGameplayController {
      * @param event the mouse event triggered by clicking an adventurer card
      */
     public void onAdventurerClicked(MouseEvent event) {
+        System.out.println("adventurer clicked");
+        renderNode(currentNode);
         HBox adventurerCardBox = (HBox) event.getSource();
         Adventurer adventurer = GameManager.getActiveAdventurers().get(adventurerCardsBoxes.indexOf(adventurerCardBox));
 

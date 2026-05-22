@@ -56,7 +56,7 @@
                               <Font size="28.0" />
                            </font></Label>
 
-                                <Label fx:id="expeditionPay1" style=" -fx-text-fill: #ffd166;" text="Total Adventurer Pay: 0.0">
+                                <Label fx:id="expeditionPay1" style=" -fx-text-fill: #ffd166;" text="Total Adventurer Pay: 0.0 and ites really long so that its testabale" textAlignment="CENTER" textOverrun="CLIP" wrapText="true">
                            <font>
                               <Font size="28.0" />
                            </font></Label>
@@ -83,7 +83,7 @@
                               <Font size="28.0" />
                            </font></Label>
 
-                                <Label fx:id="expeditionPay2" style=" -fx-text-fill: #ffd166;" text="Total Adventurer Pay: 0.0">
+                                <Label fx:id="expeditionPay2" style=" -fx-text-fill: #ffd166;" text="Total Adventurer Pay: 0.0" textAlignment="CENTER" textOverrun="CLIP" wrapText="true">
                            <font>
                               <Font size="28.0" />
                            </font></Label>
@@ -110,7 +110,7 @@
                               <Font size="28.0" />
                            </font></Label>
 
-                                <Label fx:id="expeditionPay3" style=" -fx-text-fill: #ffd166;" text="Total Adventurer Pay: 0.0">
+                                <Label fx:id="expeditionPay3" style=" -fx-text-fill: #ffd166;" text="Total Adventurer Pay: 0.0" textAlignment="CENTER" textOverrun="CLIP" wrapText="true">
                            <font>
                               <Font size="28.0" />
                            </font></Label>
