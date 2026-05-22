@@ -9,6 +9,9 @@ import nz.ac.uclive.seng201_project.*;
 
 import java.util.*;
 
+/**
+ * Controller for the starting adventurer selection screen.
+ */
 public class StartingAdventurerController {
     @FXML private HBox threeAdventurers;
 

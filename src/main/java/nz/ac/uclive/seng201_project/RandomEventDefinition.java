@@ -2,6 +2,9 @@ package nz.ac.uclive.seng201_project;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
+/**
+ * A class to hold the definition of a random event.
+ */
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class RandomEventDefinition {
     private String title;

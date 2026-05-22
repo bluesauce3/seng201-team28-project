@@ -8,6 +8,9 @@ import javafx.scene.text.Text;
 import nz.ac.uclive.seng201_project.GameManager;
 import nz.ac.uclive.seng201_project.SceneManager;
 
+/**
+ * Controller for the name selection screen.
+ */
 public class NameSelectionController {
     @FXML private StackPane nameSelection;
     @FXML private TextField nameTextField;

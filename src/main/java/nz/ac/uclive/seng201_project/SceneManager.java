@@ -8,6 +8,9 @@ import javafx.scene.Parent;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 
+/**
+ * A class to manage the switching of scenes and overlays in the game.
+ */
 public class SceneManager {
 
     public static Stage stage;

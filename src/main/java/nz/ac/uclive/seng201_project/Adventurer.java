@@ -64,6 +64,17 @@ public class Adventurer extends Entity {
             )
     );
 
+    /**
+     * Constructor for Adventurer.
+     * @param name the name of the adventurer
+     * @param type the type of the adventurer
+     * @param stamina the stamina of the adventurer
+     * @param perception the perception of the adventurer
+     * @param strength the strength of the adventurer
+     * @param agility the agility of the adventurer
+     * @param hiringCost the cost to hire the adventurer
+     * @param pay the pay required for the adventurer per expedition
+     */
     public Adventurer(String name, String type, double stamina, double perception, double strength, double agility, double hiringCost, double pay) {
         this.setName(name);
         this.type = type;
@@ -85,6 +96,10 @@ public class Adventurer extends Entity {
         imagePath = "file:src/main/resources/Images/" + name.toLowerCase().replaceAll(" ", "") + ".png";
     }
 
+    /**
+     * Constructor for Adventurer using AdventurerStats.
+     * @param adventurerStats the AdventurerStats object.
+     */
     public Adventurer(AdventurerStats adventurerStats) {
         this(
                 adventurerStats.name,
@@ -98,6 +113,10 @@ public class Adventurer extends Entity {
         );
     }
 
+    /**
+     * Constructor for Adventurer using another Adventurer.
+     * @param other the Adventurer object to copy.
+     */
     public Adventurer(Adventurer other) {
         this(
                 other.getName(),
@@ -315,6 +334,13 @@ public class Adventurer extends Entity {
         setStatLabel(children, "Pay", stats.get("Pay"));
     }
 
+
+    /**
+     * Sets the value of a stat label on the adventurer card.
+     * @param children the children of the adventurer VBox.
+     * @param statName the name of the stat.
+     * @param value the value of the stat.
+     */
     private void setStatLabel(List<Node> children, String statName, Double value) {
         if (value == null) {
             return;
@@ -369,6 +395,10 @@ public class Adventurer extends Entity {
         this.locked = locked;
     }
 
+    /**
+     * Resets the effects on the items.
+     * @param adventurerVbox the VBox of the adventurer card.
+     */
     public static void resetEffects(VBox adventurerVbox) {
         HBox items = (HBox) adventurerVbox.getChildren().get(1);
         for (Node item : items.getChildren()) {
@@ -402,6 +432,11 @@ public class Adventurer extends Entity {
         return (int) getStat("Hiring Cost");
     }
 
+    /**
+     * Changes the base adventurer stats
+     * @param stat the stat to change
+     * @param change the amount to change the stat by
+     */
     public void changeAdventurersBaseStats(String stat, double change) {
         baseStats.replace(stat, baseStats.get(stat) + change < 0 ? 0 : baseStats.get(stat) + change);
         recalculateStats();

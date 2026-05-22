@@ -7,6 +7,9 @@ import javafx.scene.layout.AnchorPane;
 import javafx.scene.text.Text;
 import nz.ac.uclive.seng201_project.SceneManager;
 
+/**
+ * Controller for the title screen.
+ */
 public class TitleController {
     @FXML
     public Button playButton;

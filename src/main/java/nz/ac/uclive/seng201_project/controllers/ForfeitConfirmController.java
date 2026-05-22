@@ -5,6 +5,9 @@ import nz.ac.uclive.seng201_project.GameManager;
 import nz.ac.uclive.seng201_project.GameManager.GameOverType;
 import nz.ac.uclive.seng201_project.SceneManager;
 
+/**
+ * Controller for the forfeit confirmation overlay.
+ */
 public class ForfeitConfirmController {
     /**
      * When confirmed, ends the game

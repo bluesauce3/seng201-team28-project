@@ -5,6 +5,9 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * A class to hold the definition of an expedition.
+ */
 public class ExpeditionDefinition {
     public String id;
     public String name;

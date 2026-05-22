@@ -19,7 +19,9 @@ import nz.ac.uclive.seng201_project.GameManager;
 import nz.ac.uclive.seng201_project.HomeScreenManager;
 import nz.ac.uclive.seng201_project.Item;
 import nz.ac.uclive.seng201_project.SceneManager;
-
+/**
+ * Controller for the adventurers screen.
+ */
 public class AdventurersController {
     @FXML
     private Label goldLabel;
@@ -46,6 +48,9 @@ public class AdventurersController {
         loadAdventurerCards();
     }
 
+    /**
+     * Refreshes the gold text on screen
+     */
     private void refreshGoldLabel() {
         goldLabel.setText("Gold: " + GameManager.getCurrency());
     }

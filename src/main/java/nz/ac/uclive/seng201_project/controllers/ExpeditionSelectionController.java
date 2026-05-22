@@ -19,6 +19,9 @@ import static nz.ac.uclive.seng201_project.ExpeditionSelectionManager.setSelecte
 import nz.ac.uclive.seng201_project.GameManager;
 import nz.ac.uclive.seng201_project.SceneManager;
 
+/**
+ * Controller for the expedition selection screen.
+ */
 public class ExpeditionSelectionController {
     @FXML private VBox expeditionCard1;
     @FXML private Label expeditionName1;
@@ -45,6 +48,9 @@ public class ExpeditionSelectionController {
 
     private List<VBox> expeditionCards;
 
+    /**
+     * Loads all expedition cards and displays details
+     */
     @FXML
     public void initialize() {
         expeditionCards = List.of(expeditionCard1, expeditionCard2, expeditionCard3);
@@ -56,6 +62,9 @@ public class ExpeditionSelectionController {
         }
     }
 
+    /**
+     * Replenished the expeditions that can be chosen
+     */
     private void loadOrReuseExpeditionOffers() {
         List<ExpeditionDefinition> cachedOffers = GameManager.getCachedExpeditionOffers();
         if (!GameManager.expeditionOffersNeedRefresh() && !cachedOffers.isEmpty()) {
@@ -66,19 +75,31 @@ public class ExpeditionSelectionController {
         loadExpeditionOffers();
     }
 
+    /**
+     * Refreshes the currency label.
+     */
     private void refreshCurrencyLabel() {
         goldLabel.setText("Gold: " + GameManager.getCurrency());
     }
 
+    /**
+     * Refreshes the expedition progress label.
+     */
     private void refreshProgressLabel() {
         expeditionProgressLabel.setText("Expedition: " + GameManager.getCurrentExpeditionProgressText());
     }
 
+    /**
+     * Loads the expedition offers.
+     */
     private void loadExpeditionOffers() {
         loadThreeRandomExpeditions();
         showOfferedExpeditions();
     }
 
+    /**
+     * Displays the offered expeditions.
+     */
     @FXML
     private void showOfferedExpeditions() {
         for (int i = 0; i < expeditionCards.size(); i++) {
@@ -104,6 +125,11 @@ public class ExpeditionSelectionController {
         }
     }
 
+    /**
+     * Fills the expedition card with expedition details.
+     * @param card the VBox container for the expedition
+     * @param expedition the expedition to display
+     */
     @FXML
     private void populateCard(VBox card, ExpeditionDefinition expedition) {
         String name = expedition.name == null ? "Unnamed Expedition" : expedition.name;
@@ -120,6 +146,10 @@ public class ExpeditionSelectionController {
         }
     }
 
+    /**
+     * Selects the expedition clicked
+     * @param event the mouse click event
+     */
     @FXML
     @SuppressWarnings("unused")
     private void onExpeditionClicked(MouseEvent event) {
@@ -153,11 +183,17 @@ public class ExpeditionSelectionController {
         statusLabel.setText("Selected: " + getSelectedExpedition().name + ". Press Start Expedition.");
     }
 
+    /**
+     * Sets the border of the selected expedition card
+     */
     @FXML
     private void setSelectedBorder(VBox clickedCard) {
         clickedCard.setStyle(clickedCard.getStyle() + "; -fx-border-color: #ffd700; -fx-border-width: 3;");
     }
 
+    /**
+     * Resets card borders
+     */
     @FXML
     private void resetCardBorders() {
         for (VBox card : expeditionCards) {
@@ -171,6 +207,9 @@ public class ExpeditionSelectionController {
         }
     }
 
+    /**
+     * Try load the expedition in {@code expeditionGameplay.fxml}.
+     */
     @FXML
     @SuppressWarnings("unused")
     private void onStartExpedition() {
@@ -186,6 +225,9 @@ public class ExpeditionSelectionController {
         SceneManager.switchView("expeditionGameplay.fxml");
     }
 
+    /**
+     * Returns to the home screen
+     */
     @FXML
     @SuppressWarnings("unused")
     private void onReturnHome() {

@@ -13,6 +13,9 @@ import nz.ac.uclive.seng201_project.HomeScreenManager;
 import nz.ac.uclive.seng201_project.Item;
 import nz.ac.uclive.seng201_project.SceneManager;
 
+/**
+ * Controller for the inventory screen.
+ */
 public class InventoryController {
 
     @FXML private ListView<Item> inventoryListView;

@@ -10,6 +10,9 @@ import nz.ac.uclive.seng201_project.GameManager;
 import nz.ac.uclive.seng201_project.SceneManager;
 import nz.ac.uclive.seng201_project.enums.Difficulty;
 
+/**
+ * Controller for the difficulty selection screen.
+ */
 public class DiffSelectionController {
     @FXML private Button easyButton;
     @FXML private Button normalButton;

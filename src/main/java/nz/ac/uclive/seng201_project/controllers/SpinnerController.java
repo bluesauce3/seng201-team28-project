@@ -14,6 +14,9 @@ import javafx.util.Duration;
 import nz.ac.uclive.seng201_project.ExpeditionGameplayManager;
 import nz.ac.uclive.seng201_project.SceneManager;
 
+/**
+ * Controller for the spinner overlay used for random chance rolls.
+ */
 public class SpinnerController {
 
     @FXML private StackPane root;
@@ -25,6 +28,9 @@ public class SpinnerController {
 
     private final Random rand = new Random();
 
+    /**
+     * Hides the spinner for later use
+     */
     @FXML
     public void initialize() {
         continueRollButton.setVisible(false);
@@ -32,6 +38,10 @@ public class SpinnerController {
         Platform.runLater(this::spin);
     }
 
+    /**
+     * Sets up the wheel parameters so wheel can be rolled with given {@code successAngle}
+     * @param successAngle the angle representing the success chance
+     */
     private void setupWheel(double successAngle) {
         successArc.setStartAngle(90);
         successArc.setLength(360);
@@ -40,6 +50,9 @@ public class SpinnerController {
         failureArc.setLength((360 - successAngle));
     }
 
+    /**
+     * Visualy spins the wheel (win/loss already determined)
+     */
     private void spin() {
 
         double chance = ExpeditionGameplayManager.pendingChance;
@@ -70,6 +83,9 @@ public class SpinnerController {
         });
     }
 
+    /**
+     * Hides the overlay
+     */
     @FXML
     public void onContinue() {
         SceneManager.hideOverlay();

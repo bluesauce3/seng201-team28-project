@@ -1,17 +1,14 @@
 package nz.ac.uclive.seng201_project.controllers;
 
 import javafx.fxml.FXML;
-import javafx.scene.Cursor;
-import javafx.scene.Node;
-import javafx.scene.input.MouseEvent;
-import javafx.scene.control.Button;
 import javafx.scene.layout.StackPane;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 import nz.ac.uclive.seng201_project.SceneManager;
 
-import java.awt.*;
-
+/**
+ * Controller for the main application screen.
+ */
 public class MainController {
     private static final double BASE_WIDTH = 1920.0;
     private static final double BASE_HEIGHT = 1080.0;
@@ -42,6 +39,9 @@ public class MainController {
 
     }
 
+    /**
+     * Sets up scale by screen size
+     */
     private void setupScaleHandling() {
         scaledRoot.setMinSize(BASE_WIDTH, BASE_HEIGHT);
         scaledRoot.setMaxSize(BASE_WIDTH, BASE_HEIGHT);
@@ -51,6 +51,9 @@ public class MainController {
         applyScale();
     }
 
+    /**
+     * Applies the scaling to keep aspect ratio
+     */
     private void applyScale() {
         if (viewport.getWidth() <= 0 || viewport.getHeight() <= 0) {
             return;

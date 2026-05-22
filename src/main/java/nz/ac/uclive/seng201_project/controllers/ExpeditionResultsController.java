@@ -19,6 +19,9 @@ import nz.ac.uclive.seng201_project.GameManager;
 import nz.ac.uclive.seng201_project.SceneManager;
 import nz.ac.uclive.seng201_project.enums.Difficulty;
 
+/**
+ * Controller for the expedition results screen.
+ */
 public class ExpeditionResultsController {
 
     @FXML private Label expeditionNameLabel;
@@ -36,7 +39,6 @@ public class ExpeditionResultsController {
     @FXML private Label randomEventText; 
     @FXML private Label randomEventEffects;
 
-    //TODO: move into fmxl
     /**
      * Initializes the expedition results screen with the results of the last expedition, including gold changes, choice success rates, and difficulty scaling for the next expedition.
      */
@@ -79,8 +81,13 @@ public class ExpeditionResultsController {
 
     }
 
+
+    /**
+     * Rolls for a random event to occur after the expedition
+     * after each epedition it gets more likely to happen
+     */
     private void rollForRandomEvent(){
-        final float BASE_CHANCE = 0.5f;
+        final float BASE_CHANCE = 0.15f;
         int completed = GameManager.getCurrExpedition();
         float chance = BASE_CHANCE * (completed - GameManager.getLastExpeditionToHaveRandomEvent());
         if (Math.random() < chance) {
@@ -92,6 +99,10 @@ public class ExpeditionResultsController {
         }
     }
 
+    /**
+     * applies the a random event by loading from json
+     * applies the changes and displays the changes to the player
+     */
     private void applyRandomEvent() {
         List<RandEvents> events;
         ObjectMapper mapper = new ObjectMapper();
@@ -123,7 +134,10 @@ public class ExpeditionResultsController {
         }
         randomEventEffects.setVisible(true);
     }
-    // TODO: move into fxml
+
+    /**
+     * Builds the difficulty panel based on the current game state.
+     */
     private void buildDifficultyPanel() {
         Difficulty diff = GameManager.getDifficulty();
         int completed = GameManager.getCurrExpedition(); // already incremented
@@ -148,7 +162,9 @@ public class ExpeditionResultsController {
         }
     }
 
-    //TODO: move into fxml
+    /**
+     * Builds the adventurer cards based on the last party.
+     */
     private void buildAdventurerCards() {
         List<VBox> adventurerVBoxes = adventurerCardsBox.getChildren()
                 .stream().map(node -> (VBox) node)
@@ -160,12 +176,20 @@ public class ExpeditionResultsController {
         }
     }
 
+    /**
+     * Builds the adventurer HBox to show the adventurers image and name.
+     * @param adventurer the adventurer to display
+     * @param adventurerVBox the VBox container for the adventurer
+     */
     private void buildAdventurerHBox(Adventurer adventurer, VBox adventurerVBox) {
         showAdventurer(adventurerVBox);
         ((ImageView) adventurerVBox.getChildren().getFirst()).setImage(new Image(adventurer.getImagePath()));
         ((Label) adventurerVBox.getChildren().getLast()).setText("\uD83D\uDD12 " + adventurer.getName());
     }
 
+    /**
+     * Hides all adventurers.
+     */
     private void hideAllAdventurers() {
         List<VBox> adventurerVBoxes = adventurerCardsBox.getChildren().stream().map(node -> (VBox) node).toList();
         for (VBox adventurerVBox : adventurerVBoxes) {
@@ -174,11 +198,18 @@ public class ExpeditionResultsController {
         }
     }
 
+    /**
+     * Sets adventurer to visable
+     * @param adventurerVBox the VBox container for the adventurer
+     */
     private void showAdventurer(VBox adventurerVBox) {
         adventurerVBox.setVisible(true);
         adventurerVBox.setManaged(true);
     }
 
+    /**
+     * return the player to the home screen
+     */
     @FXML
     public void onReturnHome() {
         if (GameManager.hasCompletedAllExpeditions()) {
@@ -188,7 +219,9 @@ public class ExpeditionResultsController {
         }
     }
 }
-
+/**
+ * Class that holds the properties of random events.
+ */
 class RandEvents {
     public String title;
     public String text;

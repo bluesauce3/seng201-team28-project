@@ -1,5 +1,8 @@
 package nz.ac.uclive.seng201_project;
 
+/**
+ * A class to hold the stats of an adventurer for display purposes.
+ */
 public class AdventurerStats {
     public String name;
     public String type;

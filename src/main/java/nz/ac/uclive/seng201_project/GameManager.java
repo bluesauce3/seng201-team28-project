@@ -5,6 +5,9 @@ import java.util.List;
 
 import nz.ac.uclive.seng201_project.enums.Difficulty;
 
+/**
+ * A class to manage the overall game state and variables.
+ */
 public class GameManager {
     public enum GameOverType {
         VICTORY,
@@ -50,6 +53,10 @@ public class GameManager {
     public static String getGuildName() {
         return guildName;
     }
+    /**
+     * Sets the currency to a new value. Currency cannot be negative.
+     * @param newCurrency the new currency value.
+     */
     public static void setCurrency(int newCurrency) {
         if (newCurrency < 0) {
             throw new IllegalArgumentException("Currency cannot be negative! (" + newCurrency + ")");
@@ -365,8 +372,13 @@ public class GameManager {
         return lastExpeditionToHaveRandomEvent;
     }
 
+    /**
+     * Changes all the active adventurers' base stats.
+     * @param stat the stat to change
+     * @param change the amount to change the stat by
+     */
     public static void changeAllAdventurersBaseStats(String stat, double change) {
-        for (Adventurer adv : adventurers) {
+        for (Adventurer adv : activeAdventurers) {
              adv.changeAdventurersBaseStats(stat, change);
         }
     }

@@ -9,6 +9,11 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Random;
 
+/**
+ * A class to hold the different types of adventurers that can be hired.
+ * Methods to get them by name or randomly. 
+ * The adventurers are loaded from JSON files in the resources folder.
+ */
 public class AdventurerTypes {
     public static final List<Adventurer> types = new ArrayList<>();
 

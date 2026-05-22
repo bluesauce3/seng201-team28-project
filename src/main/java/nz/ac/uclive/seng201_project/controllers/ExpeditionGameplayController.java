@@ -25,6 +25,9 @@ import nz.ac.uclive.seng201_project.GameManager.GameOverType;
 import nz.ac.uclive.seng201_project.HomeScreenManager;
 import nz.ac.uclive.seng201_project.SceneManager;
 
+/**
+ * Controller for the expedition gameplay screen.
+ */
 public class ExpeditionGameplayController {
     @FXML private ImageView backgroundImageView;
     @FXML private Label expeditionProgressLabel;
@@ -411,6 +414,11 @@ public class ExpeditionGameplayController {
         expeditionProgressLabel.setText("Expedition " + expeditionProgressText);
     }
 
+    /**
+     * Builds the option boxes to show the current options of the expedition node.
+     * @param option the expedition option to display
+     * @param currentOptionHBox the HBox container for the option
+     */
     private void buildOptionHBox(ExpeditionDefinition.ExpeditionOption option, VBox currentOptionHBox) {
         List<Node> children = currentOptionHBox.getChildren();
         Label optionLabel = (Label) children.getFirst();
@@ -431,6 +439,9 @@ public class ExpeditionGameplayController {
         currentOptionHBox.setVisible(true);
     }
 
+    /**
+     * Hides all option HBoxes.
+     */
     private void hideAllOptionHBoxes() {
         for (VBox option : optionsBoxes) {
             option.setVisible(false);
@@ -481,7 +492,10 @@ public class ExpeditionGameplayController {
     }
 
 
-    //TODO: move the below into fxml
+
+    /**
+     * Shows current stamina and highlights the selected one.
+     */
     private void refreshAdventurerCards() {
         if (selectedAdventurer != null) {
             resultLabel.setText("Selected adventurer: " + selectedAdventurer.getName());
@@ -493,6 +507,11 @@ public class ExpeditionGameplayController {
         }
     }
 
+    /**
+     * Builds the adventurer cards to show stats.
+     * @param adventurer the adventurer to display
+     * @param adventurerHBox the HBox container for the adventurer
+     */
     private void buildAdventurerHBox(Adventurer adventurer, HBox adventurerHBox) {
         double currentStamina = getCurrentStamina(adventurer);
         boolean exhausted = currentStamina <= 0.0001;
@@ -520,7 +539,12 @@ public class ExpeditionGameplayController {
 
     }
 
-    //TODO: move the below into fxml
+    /**
+     * Changes the visuals of the adventurer based on its state.
+     * @param selected whether the adventurer is selected or not.
+     * @param exhausted whether the adventurer is exhausted or not.
+     * @return the style string for the adventurer card.
+     */
     private String cardStyle(boolean selected, boolean exhausted) {
         String borderColor = selected ? "#ffd700" : exhausted ? "#ff3d3d" : "#4fc2f7";
         String background = exhausted ? "rgba(120,120,120,0.35)" : "rgba(255,255,255,0.08)";
@@ -533,6 +557,9 @@ public class ExpeditionGameplayController {
                 + " -fx-cursor: hand;";
     }
 
+    /**
+     * Hides all adventurer cards.
+     */
     private void hideAllAdventurerCards() {
         for (HBox adventurerBox : adventurerCardsBoxes) {
             adventurerBox.setVisible(false);
@@ -594,7 +621,10 @@ public class ExpeditionGameplayController {
 
         ExpeditionGameplayManager.clear();
     }
-
+    /**
+     * When an adventurer card is clicked it selects it.
+     * @param event the mouse event triggered by clicking an adventurer card
+     */
     public void onAdventurerClicked(MouseEvent event) {
         HBox adventurerCardBox = (HBox) event.getSource();
         Adventurer adventurer = GameManager.getActiveAdventurers().get(adventurerCardsBoxes.indexOf(adventurerCardBox));

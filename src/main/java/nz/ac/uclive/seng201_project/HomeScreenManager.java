@@ -7,6 +7,9 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * A class to manage the state of the home screen and the shop.
+ */
 public class HomeScreenManager {
 
     private static final List<Integer> shopItemIndexes = new ArrayList<Integer>();

@@ -5,6 +5,9 @@ import javafx.scene.control.Label;
 import nz.ac.uclive.seng201_project.GameManager;
 import nz.ac.uclive.seng201_project.SceneManager;
 
+/**
+ * Controller for the game over screen.
+ */
 public class GameOverController {
     @FXML private Label titleLabel;
     @FXML private Label messageLabel;

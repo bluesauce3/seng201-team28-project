@@ -9,6 +9,9 @@ import nz.ac.uclive.seng201_project.HomeScreenManager;
 import nz.ac.uclive.seng201_project.SceneManager;
 import nz.ac.uclive.seng201_project.enums.Difficulty;
 
+/**
+ * Controller for the home screen.
+ */
 public class HomeScreenController {
     @FXML
     private Label guildTitleLabel;

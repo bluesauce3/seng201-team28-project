@@ -18,6 +18,9 @@ import nz.ac.uclive.seng201_project.Item;
 import nz.ac.uclive.seng201_project.ItemTypes;
 import nz.ac.uclive.seng201_project.SceneManager;
 
+/**
+ * Controller for the shop screen.
+ */
 public class ShopController {
 
     public VBox adventurer1;

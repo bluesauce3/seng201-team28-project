@@ -8,6 +8,9 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Random;
 
+/**
+ * A class to hold the different types of items that can be bought in the shop.
+ */
 public class ItemTypes {
 
     public static final List<Item> types;

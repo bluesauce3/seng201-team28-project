@@ -9,6 +9,9 @@ import javafx.scene.Node;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 
+/**
+ * A class to represent an item that can be bought in the shop.
+ */
 public class Item extends Entity{
 
     private String name;
@@ -123,6 +126,10 @@ public class Item extends Entity{
         }
     }
 
+    /**
+     * Gets the image path for the item
+     * @return the image path for the item
+     */
     public String getImagePath() {
         if (imagePath == null) {
             imagePath = "file:src/main/resources/Images/" + getName().toLowerCase().replaceAll(" ", "") + ".png";
