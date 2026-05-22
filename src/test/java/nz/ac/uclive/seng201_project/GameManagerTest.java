@@ -59,9 +59,8 @@ class GameManagerTest {
     }
     @Test
     void shouldNotReturnNegativeCurrencyChange() {
-        assertThrows(IllegalArgumentException.class, () -> {
-            GameManager.changeCurrency(-1);
-        });
+        GameManager.changeCurrency(-1);
+        assertEquals(0, GameManager.getCurrency());
     }
     @Test
     void shouldReturnPositiveCurrencyChange() {

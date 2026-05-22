@@ -1,12 +1,12 @@
 {
-  "id": "deep_migration_route",
+  "id": "deep_migration_route_expanded",
   "name": "Deep Migration Route",
-  "description": "Follow massive underwater migration paths filled with predators, drifting cargo, and hidden rewards.",
+  "description": "Follow massive underwater migration paths filled with predators, drifting cargo, hidden relics, and dangerous currents.",
   "introText": "Your crew tracks an ancient migration route where giant sea creatures travel through the abyss each season.",
   "backgroundImage": "Images/deep_ravine.png",
   "startNodeId": "migration_edge",
-  "minimumEvents": 10,
-  "payMultiplier": 1.3,
+  "minimumEvents": 14,
+  "payMultiplier": 1.35,
   "nodes": [
     {
       "id": "migration_edge",
@@ -18,19 +18,43 @@
           "text": "Follow the migration deeper.",
           "staminaCost": 0.9,
           "nextNodeId": "feeding_ground",
-          "baseSuccessChance": -1,
-          "success": {
-            "resultText": "You move alongside the migrating creatures."
-          }
+          "typeRequired": ""
         },
         {
           "id": "scan_currents",
           "text": "Scan the currents for drifting salvage.",
           "staminaCost": 0.8,
           "nextNodeId": "feeding_ground",
+          "typeRequired": ""
+        },
+        {
+          "id": "dive_below",
+          "text": "Dive beneath the migration to avoid predators.",
+          "staminaCost": 1.0,
+          "nextNodeId": "feeding_ground",
+          "typeRequired": "Fish",
           "baseSuccessChance": -1,
+          "success": { "resultText": "You slip beneath the shadows unnoticed." }
+        },
+        {
+          "id": "resonate_route",
+          "text": "Use resonance to sense safe paths.",
+          "staminaCost": 0.7,
+          "nextNodeId": "feeding_ground",
+          "typeRequired": "Mythical",
+          "baseSuccessChance": 60,
+          "stat": "Perception",
+          "statWeight": 7.0,
           "success": {
-            "resultText": "You spot glints of metal drifting toward the feeding grounds."
+            "resultText": "You detect a calm corridor through the migration.",
+            "goldChange": 8,
+            "nextNodeId": "feeding_ground"
+          },
+          "failure": {
+            "resultText": "The resonance scatters among the massive creatures.",
+            "goldChange": -2,
+            "staminaChange": -0.3,
+            "nextNodeId": "feeding_ground"
           }
         }
       ]
@@ -46,6 +70,7 @@
           "text": "Search the debris field.",
           "staminaCost": 0.8,
           "nextNodeId": "predator_pass",
+          "typeRequired": "",
           "baseSuccessChance": 43,
           "stat": "Perception",
           "statWeight": 7.0,
@@ -58,6 +83,27 @@
             "resultText": "Sharp coral tears open one of your supply bags.",
             "goldChange": -5,
             "staminaChange": -0.7,
+            "nextNodeId": "predator_pass"
+          }
+        },
+        {
+          "id": "harvest_shells",
+          "text": "Collect rare migration shells.",
+          "staminaCost": 0.7,
+          "nextNodeId": "predator_pass",
+          "typeRequired": "",
+          "baseSuccessChance": 48,
+          "stat": "Perception",
+          "statWeight": 6.8,
+          "success": {
+            "resultText": "You gather shimmering shells worth a tidy sum.",
+            "goldChange": 12,
+            "nextNodeId": "predator_pass"
+          },
+          "failure": {
+            "resultText": "A shell snaps and startles nearby predators.",
+            "goldChange": -4,
+            "staminaChange": -0.5,
             "nextNodeId": "predator_pass"
           }
         }
@@ -74,6 +120,7 @@
           "text": "Quietly sneak past the predators.",
           "staminaCost": 1.0,
           "nextNodeId": "ancient_bones",
+          "typeRequired": "",
           "baseSuccessChance": 39,
           "stat": "Perception",
           "statWeight": 7.4,
@@ -88,6 +135,36 @@
             "staminaChange": -1.1,
             "nextNodeId": "ancient_bones"
           }
+        },
+        {
+          "id": "bait_predators",
+          "text": "Throw bait to distract them.",
+          "staminaCost": 0.8,
+          "nextNodeId": "ancient_bones",
+          "typeRequired": "",
+          "baseSuccessChance": 45,
+          "stat": "Perception",
+          "statWeight": 6.9,
+          "success": {
+            "resultText": "The predators chase the bait, leaving the path clear.",
+            "goldChange": 10,
+            "nextNodeId": "ancient_bones"
+          },
+          "failure": {
+            "resultText": "The bait drifts away too quickly.",
+            "goldChange": -3,
+            "staminaChange": -0.4,
+            "nextNodeId": "ancient_bones"
+          }
+        },
+        {
+          "id": "dart_through",
+          "text": "Dash through at high speed.",
+          "staminaCost": 1.2,
+          "nextNodeId": "ancient_bones",
+          "typeRequired": "Fish",
+          "baseSuccessChance": -1,
+          "success": { "resultText": "You slip past the predators effortlessly." }
         }
       ]
     },
@@ -102,6 +179,7 @@
           "text": "Search beneath the giant skeleton.",
           "staminaCost": 0.9,
           "nextNodeId": "migration_fork",
+          "typeRequired": "",
           "baseSuccessChance": 36,
           "stat": "Stamina",
           "statWeight": 7.6,
@@ -114,6 +192,27 @@
             "resultText": "The skeleton collapses and crushes part of your haul.",
             "goldChange": -10,
             "staminaChange": -1.2,
+            "nextNodeId": "migration_fork"
+          }
+        },
+        {
+          "id": "inspect_ribs",
+          "text": "Inspect the ribcage for hidden relics.",
+          "staminaCost": 0.7,
+          "nextNodeId": "migration_fork",
+          "typeRequired": "",
+          "baseSuccessChance": 44,
+          "stat": "Perception",
+          "statWeight": 7.1,
+          "success": {
+            "resultText": "You find relics wedged between ancient bones.",
+            "goldChange": 14,
+            "nextNodeId": "migration_fork"
+          },
+          "failure": {
+            "resultText": "A rib shifts and startles you.",
+            "goldChange": -4,
+            "staminaChange": -0.5,
             "nextNodeId": "migration_fork"
           }
         }
@@ -130,18 +229,17 @@
           "text": "Climb over the coral ridge for a better vantage.",
           "staminaCost": 1.0,
           "nextNodeId": "ridge_overlook",
+          "typeRequired": "",
           "baseSuccessChance": 40,
           "stat": "Stamina",
           "statWeight": 7.0,
-          "minChance": 10,
-          "maxChance": 90,
           "success": {
             "resultText": "You reach the top and spot drifting treasure clusters.",
             "goldChange": 12,
             "nextNodeId": "ridge_overlook"
           },
           "failure": {
-            "resultText": "Loose coral scrapes your gear as you climb.",
+            "resultText": "Loose coral scrapes your gear.",
             "goldChange": -5,
             "staminaChange": -0.8,
             "nextNodeId": "ridge_overlook"
@@ -152,11 +250,10 @@
           "text": "Follow the deeper channel beneath the ridge.",
           "staminaCost": 0.9,
           "nextNodeId": "deep_channel_run",
+          "typeRequired": "",
           "baseSuccessChance": 42,
           "stat": "Perception",
           "statWeight": 7.2,
-          "minChance": 5,
-          "maxChance": 95,
           "success": {
             "resultText": "You find a hidden migration pocket filled with relics.",
             "goldChange": 15,
@@ -167,6 +264,27 @@
             "goldChange": -6,
             "staminaChange": -0.9,
             "nextNodeId": "deep_channel_run"
+          }
+        },
+        {
+          "id": "resonate_ridge",
+          "text": "Use resonance to sense the safer route.",
+          "staminaCost": 0.6,
+          "nextNodeId": "ridge_overlook",
+          "typeRequired": "Mythical",
+          "baseSuccessChance": 58,
+          "stat": "Perception",
+          "statWeight": 6.9,
+          "success": {
+            "resultText": "You detect a calm path over the ridge.",
+            "goldChange": 10,
+            "nextNodeId": "ridge_overlook"
+          },
+          "failure": {
+            "resultText": "The resonance scatters among the coral.",
+            "goldChange": -3,
+            "staminaChange": -0.4,
+            "nextNodeId": "ridge_overlook"
           }
         }
       ]
@@ -182,9 +300,27 @@
           "text": "Descend toward the main route.",
           "staminaCost": 0.8,
           "nextNodeId": "migration_exit",
-          "baseSuccessChance": -1,
+          "typeRequired": ""
+        },
+        {
+          "id": "scan_horizon",
+          "text": "Scan the horizon for drifting relics.",
+          "staminaCost": 0.6,
+          "nextNodeId": "migration_exit",
+          "typeRequired": "",
+          "baseSuccessChance": 50,
+          "stat": "Perception",
+          "statWeight": 7.0,
           "success": {
-            "resultText": "You rejoin the migration route as it rises toward calmer waters."
+            "resultText": "You spot a relic cluster and collect it.",
+            "goldChange": 12,
+            "nextNodeId": "migration_exit"
+          },
+          "failure": {
+            "resultText": "The scan reveals nothing useful.",
+            "goldChange": -2,
+            "staminaChange": -0.3,
+            "nextNodeId": "migration_exit"
           }
         }
       ]
@@ -200,11 +336,10 @@
           "text": "Push forward through the tight channel.",
           "staminaCost": 1.0,
           "nextNodeId": "migration_exit",
+          "typeRequired": "",
           "baseSuccessChance": 37,
           "stat": "Stamina",
           "statWeight": 7.3,
-          "minChance": 10,
-          "maxChance": 90,
           "success": {
             "resultText": "You slip through and catch up with the migration.",
             "goldChange": 11,
@@ -214,6 +349,27 @@
             "resultText": "You scrape against jagged coral and lose supplies.",
             "goldChange": -7,
             "staminaChange": -1.0,
+            "nextNodeId": "migration_exit"
+          }
+        },
+        {
+          "id": "hide_pocket",
+          "text": "Hide in a small coral pocket until the surge passes.",
+          "staminaCost": 0.5,
+          "nextNodeId": "migration_exit",
+          "typeRequired": "",
+          "baseSuccessChance": 55,
+          "stat": "Perception",
+          "statWeight": 6.5,
+          "success": {
+            "resultText": "You find a small relic stash in the pocket.",
+            "goldChange": 9,
+            "nextNodeId": "migration_exit"
+          },
+          "failure": {
+            "resultText": "The pocket collapses slightly.",
+            "goldChange": -3,
+            "staminaChange": -0.4,
             "nextNodeId": "migration_exit"
           }
         }

@@ -80,6 +80,9 @@ public class AdventurersController {
         for (int i = 0; i < benchAdventurerCardNodes.size(); i++) {
             if (i < benchAdventurers.size()) {
                 benchAdventurers.get(i).setCard((VBox) benchAdventurerCardNodes.get(i));
+                if (hideButtons) {
+                    ((VBox) activeAdventurerCardNodes.get(i)).getChildren().getLast().setVisible(false);
+                }
             } else {
                 Adventurer.setBlankCard((VBox) benchAdventurerCardNodes.get(i));
             }
@@ -183,11 +186,12 @@ public class AdventurersController {
                     if (selectedAdventurer == null) {
                         return;
                     }
-                    selectedAdventurer.attachItem(HomeScreenManager.getSelectedItem());
-                    GameManager.removeFromInventory(HomeScreenManager.getSelectedItem());
-                    SceneManager.hideAllOverlays();
-                    SceneManager.showOverlay("inventory.fxml");
-                    HomeScreenManager.setLastScreen("fromHomeScreen");
+                    if (selectedAdventurer.attachItem(HomeScreenManager.getSelectedItem())) {
+                        GameManager.removeFromInventory(HomeScreenManager.getSelectedItem());
+                        SceneManager.hideAllOverlays();
+                        SceneManager.showOverlay("inventory.fxml");
+                        HomeScreenManager.setLastScreen("fromHomeScreen");
+                    }
                 } else if (Objects.equals(HomeScreenManager.getLastScreen(), "fromHomeScreen")) {
                     boolean swapped = GameManager.swapAdventurer(selectedAdventurer);
                     if (!swapped && selectedAdventurer.isLocked()) {

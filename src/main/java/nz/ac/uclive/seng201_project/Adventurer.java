@@ -134,18 +134,18 @@ public class Adventurer extends Entity {
      * Attaches an item to the adventurer.
      * @param item the item to attach.
      */
-    public void attachItem(Item item) {
+    public boolean attachItem(Item item) {
         if (item == null) {
-            return;
+            return false;
         }
         for (int i = 0; i < items.size(); i++) {
             if (items.get(i) == null) {
                 items.set(i, item);
                 recalculateStats();
-                return;
+                return true;
             }
         }
-        System.err.println("ITEMS FULL");
+        return false;
     }
 
     /**

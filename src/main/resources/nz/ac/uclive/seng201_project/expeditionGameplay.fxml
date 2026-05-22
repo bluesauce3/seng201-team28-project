@@ -137,7 +137,7 @@
                      <font>
                         <Font size="26.0" />
                      </font></Label>
-                        <Label fx:id="gain1" alignment="CENTER" prefWidth="600.0" style="-fx-text-fill: #76ff9a;" text="Gain" wrapText="true">
+                        <Label fx:id="gain1" alignment="CENTER" prefWidth="600.0" style="-fx-text-fill: #76ff9a;" text="Gain " wrapText="true">
                      <font>
                         <Font size="26.0" />
                      </font></Label>
@@ -152,7 +152,7 @@
                 </VBox>
                 <VBox fx:id="option2" alignment="TOP_CENTER" onMouseClicked="#onOptionSelected" prefHeight="95" spacing="80.0" style="-fx-background-color: rgba(0,0,0,0.58); -fx-background-radius: 20; -fx-padding: 20; -fx-cursor: hand; -fx-border-color: white; -fx-border-radius: 20;" GridPane.columnIndex="1">
 
-                    <Label fx:id="optionText2" alignment="CENTER" contentDisplay="CENTER" maxWidth="600.0" style="-fx-font-size: 30; -fx-font-weight: bold;" text="Option 2" textAlignment="CENTER" textFill="WHITE" wrapText="true" />
+                    <Label fx:id="optionText2" alignment="CENTER" contentDisplay="CENTER" maxWidth="1.7976931348623157E308" style="-fx-font-size: 30; -fx-font-weight: bold;" text="Option 2" textAlignment="CENTER" textFill="WHITE" wrapText="true" />
 
                     <VBox alignment="BOTTOM_CENTER" minWidth="280.0" spacing="3" HBox.hgrow="ALWAYS">
                         <Label fx:id="chance2" alignment="CENTER" prefWidth="600.0" style="-fx-text-fill: #e6f6ff;" text="Chance" textAlignment="CENTER">

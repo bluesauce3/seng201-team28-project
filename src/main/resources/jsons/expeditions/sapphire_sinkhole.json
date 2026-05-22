@@ -1,0 +1,272 @@
+{
+  "id": "sapphire_sinkhole",
+  "name": "The Sapphire Sinkhole",
+  "description": "A deep circular sinkhole filled with glowing blue water and ancient ruins spiraling downward.",
+  "introText": "The water grows unnaturally still as you approach the Sapphire Sinkhole. Blue light pulses from far below.",
+  "backgroundImage": "Images/dark_cavern.png",
+  "startNodeId": "sinkhole_rim",
+  "minimumEvents": 9,
+  "payMultiplier": 1.42,
+  "nodes": [
+    {
+      "id": "sinkhole_rim",
+      "text": "The rim of the sinkhole drops sharply into a spiraling descent.",
+      "backgroundImage": "Images/dark_cavern.png",
+      "options": [
+        {
+          "id": "spiral_down",
+          "text": "Follow the spiral path downward.",
+          "staminaCost": 0.7,
+          "nextNodeId": "spiral_passage",
+          "typeRequired": ""
+        },
+        {
+          "id": "dive_center",
+          "text": "Dive straight into the glowing center.",
+          "staminaCost": 1.0,
+          "nextNodeId": "pressure_drop",
+          "typeRequired": "Fish"
+        },
+        {
+          "id": "scan_depths",
+          "text": "Scan the depths before descending.",
+          "staminaCost": 0.4,
+          "nextNodeId": "spiral_passage",
+          "typeRequired": "",
+          "baseSuccessChance": 55,
+          "stat": "Perception",
+          "statWeight": 6.8,
+          "minChance": 10,
+          "maxChance": 95,
+          "success": {
+            "resultText": "You detect a safe route spiraling downward.",
+            "goldChange": 6,
+            "nextNodeId": "spiral_passage"
+          },
+          "failure": {
+            "resultText": "The scan distorts from the strange energy.",
+            "goldChange": -2,
+            "staminaChange": -0.4,
+            "nextNodeId": "spiral_passage"
+          }
+        }
+      ]
+    },
+
+    {
+      "id": "spiral_passage",
+      "text": "Ancient carvings line the spiraling stone walls.",
+      "backgroundImage": "Images/ancient_hall.png",
+      "options": [
+        {
+          "id": "inspect_carvings",
+          "text": "Inspect the carvings.",
+          "staminaCost": 0.5,
+          "nextNodeId": "glyph_chamber",
+          "typeRequired": "",
+          "baseSuccessChance": 50,
+          "stat": "Perception",
+          "statWeight": 7.0,
+          "success": {
+            "resultText": "You decipher symbols pointing toward hidden treasure.",
+            "goldChange": 10,
+            "nextNodeId": "glyph_chamber"
+          },
+          "failure": {
+            "resultText": "The carvings crumble at your touch.",
+            "goldChange": -3,
+            "staminaChange": -0.5,
+            "nextNodeId": "glyph_chamber"
+          }
+        },
+        {
+          "id": "continue_down",
+          "text": "Continue descending the spiral.",
+          "staminaCost": 0.6,
+          "nextNodeId": "collapsed_bridge",
+          "typeRequired": ""
+        }
+      ]
+    },
+
+    {
+      "id": "pressure_drop",
+      "text": "A sudden drop in pressure squeezes your body as you descend rapidly.",
+      "backgroundImage": "Images/deep_ravine.png",
+      "options": [
+        {
+          "id": "brace_pressure",
+          "text": "Brace yourself and push through.",
+          "staminaCost": 1.1,
+          "nextNodeId": "collapsed_bridge",
+          "typeRequired": "",
+          "baseSuccessChance": 45,
+          "stat": "Stamina",
+          "statWeight": 7.5,
+          "success": {
+            "resultText": "You withstand the crushing pressure.",
+            "goldChange": 8,
+            "nextNodeId": "collapsed_bridge"
+          },
+          "failure": {
+            "resultText": "The pressure overwhelms you.",
+            "goldChange": -6,
+            "staminaChange": -1.0,
+            "nextNodeId": "collapsed_bridge"
+          }
+        },
+        {
+          "id": "mythic_resonance",
+          "text": "Use your innate resonance to stabilize the pressure.",
+          "staminaCost": 0.6,
+          "nextNodeId": "collapsed_bridge",
+          "typeRequired": "Mythical",
+          "baseSuccessChance": -1,
+          "success": {
+            "resultText": "Your presence calms the turbulent pressure.",
+            "goldChange": 12
+          }
+        },
+        {
+          "id": "retreat_safely",
+          "text": "Retreat slightly and take a safer descent.",
+          "staminaCost": 0.5,
+          "nextNodeId": "collapsed_bridge",
+          "typeRequired": ""
+        }
+      ]
+    },
+
+    {
+      "id": "glyph_chamber",
+      "text": "A chamber filled with glowing glyphs pulses with blue energy.",
+      "backgroundImage": "Images/ancient_hall.png",
+      "options": [
+        {
+          "id": "touch_glyphs",
+          "text": "Touch the glowing glyphs.",
+          "staminaCost": 0.7,
+          "nextNodeId": "sinkhole_floor",
+          "typeRequired": "",
+          "baseSuccessChance": 40,
+          "stat": "Perception",
+          "statWeight": 7.2,
+          "success": {
+            "resultText": "The glyphs reveal a hidden offering.",
+            "goldChange": 14,
+            "nextNodeId": "sinkhole_floor"
+          },
+          "failure": {
+            "resultText": "The glyphs flare painfully.",
+            "goldChange": -5,
+            "staminaChange": -0.8,
+            "nextNodeId": "sinkhole_floor"
+          }
+        },
+        {
+          "id": "ignore_glyphs",
+          "text": "Ignore the glyphs and move on.",
+          "staminaCost": 0.3,
+          "nextNodeId": "sinkhole_floor",
+          "typeRequired": ""
+        }
+      ]
+    },
+
+    {
+      "id": "collapsed_bridge",
+      "text": "A stone bridge once spanned this gap, now collapsed into rubble.",
+      "backgroundImage": "Images/deep_ravine.png",
+      "options": [
+        {
+          "id": "jump_gap",
+          "text": "Leap across the broken gap.",
+          "staminaCost": 0.9,
+          "nextNodeId": "sinkhole_floor",
+          "typeRequired": "",
+          "baseSuccessChance": 48,
+          "stat": "Agility",
+          "statWeight": 7.0,
+          "success": {
+            "resultText": "You clear the gap with a strong push.",
+            "goldChange": 8,
+            "nextNodeId": "sinkhole_floor"
+          },
+          "failure": {
+            "resultText": "You slip and scrape against the stone.",
+            "goldChange": -4,
+            "staminaChange": -0.7,
+            "nextNodeId": "sinkhole_floor"
+          }
+        },
+        {
+          "id": "climb_rubble",
+          "text": "Climb down and across the rubble.",
+          "staminaCost": 0.7,
+          "nextNodeId": "sinkhole_floor",
+          "typeRequired": "",
+          "baseSuccessChance": -1,
+          "success": { "resultText": "You carefully navigate the rubble." }
+        }
+      ]
+    },
+
+    {
+      "id": "sinkhole_floor",
+      "text": "The bottom of the sinkhole glows with a massive sapphire crystal formation.",
+      "backgroundImage": "Images/treasure_trove.png",
+      "options": [
+        {
+          "id": "harvest_crystal",
+          "text": "Harvest a piece of the sapphire crystal.",
+          "staminaCost": 1.0,
+          "nextNodeId": "sinkhole_exit",
+          "typeRequired": "",
+          "baseSuccessChance": 42,
+          "stat": "Strength",
+          "statWeight": 7.6,
+          "success": {
+            "resultText": "You break off a valuable shard.",
+            "goldChange": 20,
+            "nextNodeId": "sinkhole_exit"
+          },
+          "failure": {
+            "resultText": "The crystal resists your efforts.",
+            "goldChange": -7,
+            "staminaChange": -1.0,
+            "nextNodeId": "sinkhole_exit"
+          }
+        },
+        {
+          "id": "study_crystal",
+          "text": "Study the crystal's energy.",
+          "staminaCost": 0.5,
+          "nextNodeId": "sinkhole_exit",
+          "typeRequired": "",
+          "baseSuccessChance": 55,
+          "stat": "Perception",
+          "statWeight": 6.5,
+          "success": {
+            "resultText": "You learn its resonance pattern and gain insight.",
+            "goldChange": 10,
+            "nextNodeId": "sinkhole_exit"
+          },
+          "failure": {
+            "resultText": "The energy overwhelms your senses.",
+            "goldChange": -3,
+            "staminaChange": -0.5,
+            "nextNodeId": "sinkhole_exit"
+          }
+        }
+      ]
+    },
+
+    {
+      "id": "sinkhole_exit",
+      "text": "You ascend from the sinkhole as the blue glow fades behind you.",
+      "backgroundImage": "Images/dark_cavern.png",
+      "endExpedition": true,
+      "options": []
+    }
+  ]
+}

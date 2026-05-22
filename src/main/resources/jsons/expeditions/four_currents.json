@@ -1,0 +1,358 @@
+{
+  "id": "four_currents",
+  "name": "The Four Currents",
+  "description": "A crossroads of powerful underwater currents, each leading to a different forgotten region.",
+  "introText": "You arrive at the Confluence, where four ancient currents diverge into unknown waters.",
+  "backgroundImage": "Images/coral_reef.png",
+  "startNodeId": "confluence",
+  "minimumEvents": 5,
+  "payMultiplier": 1.25,
+  "nodes": [
+
+    {
+      "id": "confluence",
+      "text": "Four powerful currents spiral outward, each glowing with a different hue.",
+      "backgroundImage": "Images/coral_reef.png",
+      "options": [
+        {
+          "id": "take_blue_current",
+          "text": "Follow the calm blue current.",
+          "staminaCost": 0.6,
+          "nextNodeId": "blue_1",
+          "typeRequired": ""
+        },
+        {
+          "id": "take_red_current",
+          "text": "Follow the heated red current.",
+          "staminaCost": 0.9,
+          "nextNodeId": "red_1",
+          "typeRequired": ""
+        },
+        {
+          "id": "take_green_current",
+          "text": "Follow the swirling green current.",
+          "staminaCost": 0.7,
+          "nextNodeId": "green_1",
+          "typeRequired": "Fish"
+        },
+        {
+          "id": "take_black_current",
+          "text": "Follow the silent black current.",
+          "staminaCost": 1.0,
+          "nextNodeId": "black_1",
+          "typeRequired": "Mythical"
+        }
+      ]
+    },
+    {
+      "id": "blue_1",
+      "text": "The blue current carries you into a serene kelp valley.",
+      "backgroundImage": "Images/kelp_forest.png",
+      "options": [
+        {
+          "id": "blue_continue",
+          "text": "Drift deeper into the valley.",
+          "staminaCost": 0.5,
+          "nextNodeId": "blue_2",
+          "typeRequired": ""
+        }
+      ]
+    },
+
+    {
+      "id": "blue_2",
+      "text": "Schools of shimmering fish scatter as you pass.",
+      "backgroundImage": "Images/kelp_forest.png",
+      "options": [
+        {
+          "id": "blue_collect_scales",
+          "text": "Collect fallen shimmering scales.",
+          "staminaCost": 0.4,
+          "nextNodeId": "blue_3",
+          "typeRequired": "",
+          "baseSuccessChance": 60,
+          "stat": "Perception",
+          "statWeight": 6.0,
+          "success": { "resultText": "You gather a handful of glowing scales.", "goldChange": 10 },
+          "failure": { "resultText": "The scales drift away.", "goldChange": -2, "staminaChange": -0.3 }
+        }
+      ]
+    },
+
+    {
+      "id": "blue_3",
+      "text": "A gentle current pushes you toward a quiet grotto.",
+      "backgroundImage": "Images/dark_cavern.png",
+      "options": [
+        {
+          "id": "blue_enter_grotto",
+          "text": "Enter the grotto.",
+          "staminaCost": 0.6,
+          "nextNodeId": "blue_4",
+          "typeRequired": ""
+        }
+      ]
+    },
+
+    {
+      "id": "blue_4",
+      "text": "Inside, a small pool glows with soft blue light.",
+      "backgroundImage": "Images/ancient_hall.png",
+      "options": [
+        {
+          "id": "blue_dive_pool",
+          "text": "Dive into the glowing pool.",
+          "staminaCost": 0.7,
+          "nextNodeId": "blue_5",
+          "typeRequired": "",
+          "baseSuccessChance": 55,
+          "stat": "Perception",
+          "statWeight": 6.5,
+          "success": { "resultText": "You find a hidden offering bowl.", "goldChange": 12 },
+          "failure": { "resultText": "You find nothing but silt.", "goldChange": -3, "staminaChange": -0.4 }
+        }
+      ]
+    },
+
+    {
+      "id": "blue_5",
+      "text": "You drift upward as the blue current fades.",
+      "backgroundImage": "Images/kelp_forest.png",
+      "endExpedition": true,
+      "options": []
+    },
+    {
+      "id": "red_1",
+      "text": "The water grows warmer as volcanic stone surrounds you.",
+      "backgroundImage": "Images/volcano.png",
+      "options": [
+        {
+          "id": "red_forward",
+          "text": "Push deeper into the heated passage.",
+          "staminaCost": 0.9,
+          "nextNodeId": "red_2",
+          "typeRequired": ""
+        }
+      ]
+    },
+
+    {
+      "id": "red_2",
+      "text": "Steam vents erupt unpredictably around you.",
+      "backgroundImage": "Images/volcano.png",
+      "options": [
+        {
+          "id": "red_dodge_vents",
+          "text": "Dodge the steam vents.",
+          "staminaCost": 0.8,
+          "nextNodeId": "red_3",
+          "typeRequired": "",
+          "baseSuccessChance": 45,
+          "stat": "Agility",
+          "statWeight": 7.0,
+          "success": { "resultText": "You avoid the bursts of steam.", "goldChange": 8 },
+          "failure": { "resultText": "A vent scorches you.", "goldChange": -6, "staminaChange": -1.0 }
+        }
+      ]
+    },
+
+    {
+      "id": "red_3",
+      "text": "A molten glow pulses from a nearby cavern.",
+      "backgroundImage": "Images/volcano.png",
+      "options": [
+        {
+          "id": "red_enter_cavern",
+          "text": "Enter the glowing cavern.",
+          "staminaCost": 0.7,
+          "nextNodeId": "red_4",
+          "typeRequired": ""
+        }
+      ]
+    },
+
+    {
+      "id": "red_4",
+      "text": "You find a cluster of rare volcanic crystals.",
+      "backgroundImage": "Images/treasure_trove.png",
+      "options": [
+        {
+          "id": "red_collect_crystals",
+          "text": "Collect the crystals.",
+          "staminaCost": 1.0,
+          "nextNodeId": "red_5",
+          "typeRequired": "",
+          "baseSuccessChance": 40,
+          "stat": "Strength",
+          "statWeight": 7.5,
+          "success": { "resultText": "You pry loose several valuable crystals.", "goldChange": 20 },
+          "failure": { "resultText": "The crystals shatter.", "goldChange": -8, "staminaChange": -1.1 }
+        }
+      ]
+    },
+
+    {
+      "id": "red_5",
+      "text": "You escape the volcanic region as the red current dissipates.",
+      "backgroundImage": "Images/volcano.png",
+      "endExpedition": true,
+      "options": []
+    },
+    {
+      "id": "green_1",
+      "text": "The green current leads into a twisting kelp labyrinth.",
+      "backgroundImage": "Images/kelp_forest.png",
+      "options": [
+        {
+          "id": "green_forward",
+          "text": "Swim deeper into the maze.",
+          "staminaCost": 0.6,
+          "nextNodeId": "green_2",
+          "typeRequired": ""
+        }
+      ]
+    },
+
+    {
+      "id": "green_2",
+      "text": "Strange glowing spores drift through the water.",
+      "backgroundImage": "Images/kelp_forest.png",
+      "options": [
+        {
+          "id": "green_collect_spores",
+          "text": "Collect the spores.",
+          "staminaCost": 0.5,
+          "nextNodeId": "green_3",
+          "typeRequired": "",
+          "baseSuccessChance": 50,
+          "stat": "Perception",
+          "statWeight": 6.8,
+          "success": { "resultText": "You gather a handful of glowing spores.", "goldChange": 9 },
+          "failure": { "resultText": "The spores scatter.", "goldChange": -3, "staminaChange": -0.4 }
+        }
+      ]
+    },
+
+    {
+      "id": "green_3",
+      "text": "A narrow passage winds upward.",
+      "backgroundImage": "Images/deep_ravine.png",
+      "options": [
+        {
+          "id": "green_climb",
+          "text": "Ascend through the passage.",
+          "staminaCost": 0.7,
+          "nextNodeId": "green_4",
+          "typeRequired": ""
+        }
+      ]
+    },
+
+    {
+      "id": "green_4",
+      "text": "You find a hidden grove of bioluminescent coral.",
+      "backgroundImage": "Images/coral_reef.png",
+      "options": [
+        {
+          "id": "green_harvest_coral",
+          "text": "Harvest some coral.",
+          "staminaCost": 0.8,
+          "nextNodeId": "green_5",
+          "typeRequired": "",
+          "baseSuccessChance": 55,
+          "stat": "Agility",
+          "statWeight": 6.5,
+          "success": { "resultText": "You collect a few glowing fragments.", "goldChange": 11 },
+          "failure": { "resultText": "The coral snaps loudly, startling predators.", "goldChange": -4, "staminaChange": -0.6 }
+        }
+      ]
+    },
+
+    {
+      "id": "green_5",
+      "text": "You emerge from the kelp maze as the green current fades.",
+      "backgroundImage": "Images/kelp_forest.png",
+      "endExpedition": true,
+      "options": []
+    },
+
+    {
+      "id": "black_1",
+      "text": "The black current drags you into a silent abyss.",
+      "backgroundImage": "Images/dark_cavern.png",
+      "options": [
+        {
+          "id": "black_forward",
+          "text": "Continue into the darkness.",
+          "staminaCost": 0.8,
+          "nextNodeId": "black_2",
+          "typeRequired": ""
+        }
+      ]
+    },
+
+    {
+      "id": "black_2",
+      "text": "Faint whispers echo from unseen depths.",
+      "backgroundImage": "Images/dark_cavern.png",
+      "options": [
+        {
+          "id": "black_listen",
+          "text": "Listen to the whispers.",
+          "staminaCost": 0.5,
+          "nextNodeId": "black_3",
+          "typeRequired": "",
+          "baseSuccessChance": 45,
+          "stat": "Perception",
+          "statWeight": 7.0,
+          "success": { "resultText": "You understand fragments of an ancient warning.", "goldChange": 7 },
+          "failure": { "resultText": "The whispers drain your focus.", "goldChange": -5, "staminaChange": -0.7 }
+        }
+      ]
+    },
+
+    {
+      "id": "black_3",
+      "text": "A massive shadow moves in the distance.",
+      "backgroundImage": "Images/deep_ravine.png",
+      "options": [
+        {
+          "id": "black_hide",
+          "text": "Hide behind a rock formation.",
+          "staminaCost": 0.6,
+          "nextNodeId": "black_4",
+          "typeRequired": ""
+        }
+      ]
+    },
+
+    {
+      "id": "black_4",
+      "text": "The shadow passes, revealing a forgotten shrine.",
+      "backgroundImage": "Images/ancient_hall.png",
+      "options": [
+        {
+          "id": "black_search_shrine",
+          "text": "Search the shrine.",
+          "staminaCost": 0.9,
+          "nextNodeId": "black_5",
+          "typeRequired": "",
+          "baseSuccessChance": 50,
+          "stat": "Perception",
+          "statWeight": 7.2,
+          "success": { "resultText": "You find a relic pulsing with dark energy.", "goldChange": 18 },
+          "failure": { "resultText": "A trap drains your strength.", "goldChange": -8, "staminaChange": -1.0 }
+        }
+      ]
+    },
+
+    {
+      "id": "black_5",
+      "text": "You escape the abyss as the black current dissolves.",
+      "backgroundImage": "Images/dark_cavern.png",
+      "endExpedition": true,
+      "options": []
+    }
+
+  ]
+}

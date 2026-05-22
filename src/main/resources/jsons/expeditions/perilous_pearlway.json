@@ -1,0 +1,242 @@
+{
+  "id": "perilous_pearlway",
+  "name": "The Perilous Pearlway",
+  "description": "A dangerous route filled with rare pearls and unstable caverns.",
+  "introText": "You enter a shimmering corridor where pearl dust drifts like snow.",
+  "backgroundImage": "Images/coral_reef.png",
+  "startNodeId": "pearl_entry",
+  "minimumEvents": 6,
+  "payMultiplier": 1.6,
+  "nodes": [
+    {
+      "id": "pearl_entry",
+      "text": "Pearl dust sparkles in the water, hinting at treasure deeper inside.",
+      "backgroundImage": "Images/coral_reef.png",
+      "options": [
+        {
+          "id": "entry_forward",
+          "text": "Swim deeper into the Pearlway.",
+          "staminaCost": 0.5,
+          "nextNodeId": "shimmer_tunnel",
+          "typeRequired": ""
+        },
+        {
+          "id": "entry_collect",
+          "text": "Collect loose pearl dust.",
+          "staminaCost": 0.4,
+          "nextNodeId": "shimmer_tunnel",
+          "typeRequired": "",
+          "baseSuccessChance": 22,
+          "stat": "Perception",
+          "statWeight": 7.0,
+          "minChance": 5,
+          "maxChance": 85,
+          "success": {
+            "resultText": "You gather a handful of rare dust.",
+            "goldChange": 18,
+            "staminaChange": 0.0,
+            "nextNodeId": "shimmer_tunnel"
+          },
+          "failure": {
+            "resultText": "The dust slips through your fingers.",
+            "goldChange": -1,
+            "staminaChange": -0.1,
+            "nextNodeId": "shimmer_tunnel"
+          }
+        }
+      ]
+    },
+
+    {
+      "id": "shimmer_tunnel",
+      "text": "A narrow tunnel glows with embedded pearls.",
+      "backgroundImage": "Images/ancient_hall.png",
+      "options": [
+        {
+          "id": "tunnel_pry",
+          "text": "Try to pry out a large pearl.",
+          "staminaCost": 0.7,
+          "nextNodeId": "fork_split",
+          "typeRequired": "",
+          "baseSuccessChance": 18,
+          "stat": "Strength",
+          "statWeight": 7.5,
+          "minChance": 5,
+          "maxChance": 80,
+          "success": {
+            "resultText": "You free a massive pearl worth a fortune.",
+            "goldChange": 30,
+            "staminaChange": 0.0,
+            "nextNodeId": "fork_split"
+          },
+          "failure": {
+            "resultText": "The pearl cracks and dissolves.",
+            "goldChange": -2,
+            "staminaChange": -0.2,
+            "nextNodeId": "fork_split"
+          }
+        },
+        {
+          "id": "tunnel_squeeze",
+          "text": "Squeeze through a tight gap.",
+          "staminaCost": 0.6,
+          "nextNodeId": "fork_split",
+          "typeRequired": "Fish",
+          "baseSuccessChance": -1,
+          "success": { "resultText": "You slip through effortlessly." }
+        },
+        {
+          "id": "tunnel_ignore",
+          "text": "Ignore the pearls and move on.",
+          "staminaCost": 0.3,
+          "nextNodeId": "fork_split",
+          "typeRequired": ""
+        }
+      ]
+    },
+
+    {
+      "id": "fork_split",
+      "text": "The path splits into two unstable routes.",
+      "backgroundImage": "Images/deep_ravine.png",
+      "options": [
+        {
+          "id": "fork_left",
+          "text": "Take the left path lined with glowing shells.",
+          "staminaCost": 0.6,
+          "nextNodeId": "shell_room",
+          "typeRequired": ""
+        },
+        {
+          "id": "fork_right",
+          "text": "Take the right path filled with swirling dust.",
+          "staminaCost": 0.6,
+          "nextNodeId": "dust_chamber",
+          "typeRequired": ""
+        },
+        {
+          "id": "fork_resonate",
+          "text": "Use resonance to sense the safer path.",
+          "staminaCost": 0.4,
+          "nextNodeId": "shell_room",
+          "typeRequired": "Mythical",
+          "baseSuccessChance": 70,
+          "stat": "Perception",
+          "statWeight": 6.0,
+          "success": {
+            "resultText": "You detect a faint pulse guiding you left.",
+            "goldChange": 10,
+            "nextNodeId": "shell_room"
+          },
+          "failure": {
+            "resultText": "The resonance fades quickly.",
+            "goldChange": -1,
+            "staminaChange": -0.1,
+            "nextNodeId": "shell_room"
+          }
+        }
+      ]
+    },
+
+    {
+      "id": "shell_room",
+      "text": "A chamber filled with giant clams, each glowing faintly.",
+      "backgroundImage": "Images/treasure_trove.png",
+      "options": [
+        {
+          "id": "shell_open",
+          "text": "Try to open a giant clam.",
+          "staminaCost": 0.8,
+          "nextNodeId": "pearl_exit",
+          "typeRequired": "",
+          "baseSuccessChance": 20,
+          "stat": "Strength",
+          "statWeight": 7.2,
+          "success": {
+            "resultText": "Inside is a flawless pearl.",
+            "goldChange": 40,
+            "nextNodeId": "pearl_exit"
+          },
+          "failure": {
+            "resultText": "The clam snaps shut harmlessly.",
+            "goldChange": -2,
+            "staminaChange": -0.2,
+            "nextNodeId": "pearl_exit"
+          }
+        },
+        {
+          "id": "shell_search",
+          "text": "Search the sand around the clams.",
+          "staminaCost": 0.4,
+          "nextNodeId": "pearl_exit",
+          "typeRequired": "",
+          "baseSuccessChance": 24,
+          "stat": "Perception",
+          "statWeight": 6.5,
+          "success": {
+            "resultText": "You find a small but valuable pearl.",
+            "goldChange": 15,
+            "nextNodeId": "pearl_exit"
+          },
+          "failure": {
+            "resultText": "You find only empty shells.",
+            "goldChange": -1,
+            "staminaChange": -0.1,
+            "nextNodeId": "pearl_exit"
+          }
+        },
+        {
+          "id": "shell_pass",
+          "text": "Leave the clams alone.",
+          "staminaCost": 0.2,
+          "nextNodeId": "pearl_exit",
+          "typeRequired": ""
+        }
+      ]
+    },
+
+    {
+      "id": "dust_chamber",
+      "text": "Pearl dust swirls in thick clouds.",
+      "backgroundImage": "Images/dark_cavern.png",
+      "options": [
+        {
+          "id": "dust_grab",
+          "text": "Grab a handful of dense dust.",
+          "staminaCost": 0.5,
+          "nextNodeId": "pearl_exit",
+          "typeRequired": "",
+          "baseSuccessChance": 15,
+          "stat": "Agility",
+          "statWeight": 7.0,
+          "success": {
+            "resultText": "You catch a rare cluster worth a fortune.",
+            "goldChange": 35,
+            "nextNodeId": "pearl_exit"
+          },
+          "failure": {
+            "resultText": "The dust slips away.",
+            "goldChange": -1,
+            "staminaChange": -0.1,
+            "nextNodeId": "pearl_exit"
+          }
+        },
+        {
+          "id": "dust_wait",
+          "text": "Wait for the dust to settle.",
+          "staminaCost": 0.3,
+          "nextNodeId": "pearl_exit",
+          "typeRequired": ""
+        }
+      ]
+    },
+
+    {
+      "id": "pearl_exit",
+      "text": "You leave the Pearlway carrying whatever treasure you managed to secure.",
+      "backgroundImage": "Images/coral_reef.png",
+      "endExpedition": true,
+      "options": []
+    }
+  ]
+}

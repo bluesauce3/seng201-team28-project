@@ -56,8 +56,9 @@ public class ExpeditionDefinition {
     public static class ExpeditionOption {
         public String id;
         public String text;
-        public String nextNodeId;
         public double staminaCost = 1.0;
+        public String nextNodeId;
+        public String typeRequired;
 
         public double baseSuccessChance = -1.0;
         public String stat = "Perception";

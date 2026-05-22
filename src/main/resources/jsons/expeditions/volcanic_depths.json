@@ -18,6 +18,7 @@
           "text": "Navigate between the vents carefully.",
           "staminaCost": 1.0,
           "nextNodeId": "lava_chasm",
+          "typeRequired": "",
           "baseSuccessChance": -1,
           "success": {
             "resultText": "You slip through the vents without taking damage."
@@ -28,6 +29,7 @@
           "text": "Scan the vent walls for rare minerals.",
           "staminaCost": 0.9,
           "nextNodeId": "lava_chasm",
+          "typeRequired": "",
           "baseSuccessChance": -1,
           "success": {
             "resultText": "You detect pockets of valuable ore deeper ahead."
@@ -45,6 +47,7 @@
           "id": "cross_bridge",
           "text": "Cross a fragile basalt bridge.",
           "staminaCost": 1.1,
+          "typeRequired": "",
           "baseSuccessChance": 38,
           "stat": "Stamina",
           "statWeight": 7.0,
@@ -72,6 +75,7 @@
           "id": "harvest_obsidian",
           "text": "Harvest the sharp obsidian clusters.",
           "staminaCost": 0.9,
+          "typeRequired": "",
           "baseSuccessChance": 40,
           "stat": "Perception",
           "statWeight": 7.2,
@@ -99,6 +103,7 @@
           "id": "rush_through",
           "text": "Rush through before the heat spikes.",
           "staminaCost": 1.0,
+          "typeRequired": "",
           "baseSuccessChance": 42,
           "stat": "Stamina",
           "statWeight": 7.4,
@@ -118,6 +123,7 @@
           "id": "slow_crawl",
           "text": "Move slowly along the cooler edges.",
           "staminaCost": 0.8,
+          "typeRequired": "",
           "baseSuccessChance": 39,
           "stat": "Perception",
           "statWeight": 7.0,

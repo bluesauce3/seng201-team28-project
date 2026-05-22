@@ -1,12 +1,12 @@
 {
-  "id": "frozen_reef",
+  "id": "frozen_reef_expanded",
   "name": "Frozen Reef",
-  "description": "An icy underwater reef where frozen wrecks hide preserved treasure.",
+  "description": "An icy underwater reef where frozen wrecks hide preserved treasure, unstable tunnels, and ancient ice‑locked relics.",
   "introText": "Far beneath drifting ice sheets, an abandoned trade route lies perfectly preserved in freezing waters.",
   "backgroundImage": "Images/dark_cavern.png",
   "startNodeId": "ice_drop",
-  "minimumEvents": 9,
-  "payMultiplier": 1.35,
+  "minimumEvents": 13,
+  "payMultiplier": 1.38,
   "nodes": [
     {
       "id": "ice_drop",
@@ -18,19 +18,43 @@
           "text": "Follow an old anchor chain downward.",
           "staminaCost": 0.8,
           "nextNodeId": "frozen_wreck",
-          "baseSuccessChance": -1,
-          "success": {
-            "resultText": "You descend beside a frozen merchant vessel."
-          }
+          "typeRequired": ""
         },
         {
           "id": "scan_ice",
           "text": "Inspect the drifting ice for embedded relics.",
           "staminaCost": 0.9,
           "nextNodeId": "frozen_wreck",
+          "typeRequired": ""
+        },
+        {
+          "id": "dive_gap",
+          "text": "Dive through a narrow ice gap.",
+          "staminaCost": 0.7,
+          "nextNodeId": "frozen_wreck",
+          "typeRequired": "Fish",
           "baseSuccessChance": -1,
+          "success": { "resultText": "You slip through the tight ice channel." }
+        },
+        {
+          "id": "resonate_ice",
+          "text": "Use resonance to detect safe descent paths.",
+          "staminaCost": 0.6,
+          "nextNodeId": "frozen_wreck",
+          "typeRequired": "Mythical",
+          "baseSuccessChance": 58,
+          "stat": "Perception",
+          "statWeight": 7.0,
           "success": {
-            "resultText": "You spot glimmers of metal trapped in the ice sheets."
+            "resultText": "You sense a stable route through the ice.",
+            "goldChange": 6,
+            "nextNodeId": "frozen_wreck"
+          },
+          "failure": {
+            "resultText": "The resonance scatters in the cold water.",
+            "goldChange": -2,
+            "staminaChange": -0.3,
+            "nextNodeId": "frozen_wreck"
           }
         }
       ]
@@ -46,11 +70,10 @@
           "text": "Break through the frozen hull.",
           "staminaCost": 1.0,
           "nextNodeId": "ice_tunnel",
+          "typeRequired": "",
           "baseSuccessChance": 42,
           "stat": "Stamina",
           "statWeight": 7.0,
-          "minChance": 10,
-          "maxChance": 95,
           "success": {
             "resultText": "You recover preserved trade goods and coins.",
             "goldChange": 16,
@@ -60,6 +83,27 @@
             "resultText": "The ice fractures violently and damages equipment.",
             "goldChange": -6,
             "staminaChange": -1.0,
+            "nextNodeId": "ice_tunnel"
+          }
+        },
+        {
+          "id": "chip_window",
+          "text": "Chip open a frozen window.",
+          "staminaCost": 0.7,
+          "nextNodeId": "ice_tunnel",
+          "typeRequired": "",
+          "baseSuccessChance": 48,
+          "stat": "Perception",
+          "statWeight": 6.8,
+          "success": {
+            "resultText": "You slip inside and find intact cargo.",
+            "goldChange": 12,
+            "nextNodeId": "ice_tunnel"
+          },
+          "failure": {
+            "resultText": "The window collapses inward.",
+            "goldChange": -4,
+            "staminaChange": -0.5,
             "nextNodeId": "ice_tunnel"
           }
         }
@@ -76,6 +120,7 @@
           "text": "Push through the unstable tunnel.",
           "staminaCost": 0.9,
           "nextNodeId": "crystal_cavern",
+          "typeRequired": "",
           "baseSuccessChance": 40,
           "stat": "Perception",
           "statWeight": 7.2,
@@ -88,6 +133,27 @@
             "resultText": "Falling ice forces you to abandon supplies.",
             "goldChange": -5,
             "staminaChange": -0.8,
+            "nextNodeId": "crystal_cavern"
+          }
+        },
+        {
+          "id": "crawl_edge",
+          "text": "Crawl along the tunnel’s cold outer edge.",
+          "staminaCost": 0.7,
+          "nextNodeId": "crystal_cavern",
+          "typeRequired": "",
+          "baseSuccessChance": 46,
+          "stat": "Perception",
+          "statWeight": 6.9,
+          "success": {
+            "resultText": "You find a hidden stash frozen into the wall.",
+            "goldChange": 10,
+            "nextNodeId": "crystal_cavern"
+          },
+          "failure": {
+            "resultText": "A frost shelf collapses behind you.",
+            "goldChange": -3,
+            "staminaChange": -0.4,
             "nextNodeId": "crystal_cavern"
           }
         }
@@ -104,6 +170,7 @@
           "text": "Harvest the rare frozen crystals.",
           "staminaCost": 1.1,
           "nextNodeId": "ice_bridge",
+          "typeRequired": "",
           "baseSuccessChance": 36,
           "stat": "Perception",
           "statWeight": 7.8,
@@ -113,9 +180,30 @@
             "nextNodeId": "ice_bridge"
           },
           "failure": {
-            "resultText": "The cavern trembles and crystals shatter around you.",
+            "resultText": "The cavern trembles and crystals shatter.",
             "goldChange": -10,
             "staminaChange": -1.2,
+            "nextNodeId": "ice_bridge"
+          }
+        },
+        {
+          "id": "chip_small",
+          "text": "Chip off smaller crystal fragments.",
+          "staminaCost": 0.7,
+          "nextNodeId": "ice_bridge",
+          "typeRequired": "",
+          "baseSuccessChance": 50,
+          "stat": "Perception",
+          "statWeight": 6.7,
+          "success": {
+            "resultText": "You collect several small but valuable shards.",
+            "goldChange": 12,
+            "nextNodeId": "ice_bridge"
+          },
+          "failure": {
+            "resultText": "A shard breaks and startles you.",
+            "goldChange": -3,
+            "staminaChange": -0.4,
             "nextNodeId": "ice_bridge"
           }
         }
@@ -132,13 +220,12 @@
           "text": "Cross the brittle ice bridge.",
           "staminaCost": 1.0,
           "nextNodeId": "frozen_garden",
+          "typeRequired": "",
           "baseSuccessChance": 39,
           "stat": "Stamina",
           "statWeight": 7.1,
-          "minChance": 10,
-          "maxChance": 90,
           "success": {
-            "resultText": "You cross safely and spot relics embedded in the ice below.",
+            "resultText": "You cross safely and spot relics embedded in the ice.",
             "goldChange": 12,
             "nextNodeId": "frozen_garden"
           },
@@ -154,22 +241,30 @@
           "text": "Climb along the cavern wall instead.",
           "staminaCost": 0.9,
           "nextNodeId": "frozen_garden",
+          "typeRequired": "",
           "baseSuccessChance": 41,
           "stat": "Perception",
           "statWeight": 7.3,
-          "minChance": 5,
-          "maxChance": 95,
           "success": {
-            "resultText": "You find a hidden stash of preserved coins wedged in the ice.",
+            "resultText": "You find a hidden stash of preserved coins.",
             "goldChange": 15,
             "nextNodeId": "frozen_garden"
           },
           "failure": {
-            "resultText": "Loose frost sends you sliding and you lose supplies.",
+            "resultText": "Loose frost sends you sliding.",
             "goldChange": -7,
             "staminaChange": -0.9,
             "nextNodeId": "frozen_garden"
           }
+        },
+        {
+          "id": "fish_dive_crevasse",
+          "text": "Dive into the crevasse to retrieve relics.",
+          "staminaCost": 0.8,
+          "nextNodeId": "frozen_garden",
+          "typeRequired": "Fish",
+          "baseSuccessChance": -1,
+          "success": { "resultText": "You retrieve relics wedged deep in the ice." }
         }
       ]
     },
@@ -184,20 +279,40 @@
           "text": "Chip artifacts free from the frozen coral.",
           "staminaCost": 1.0,
           "nextNodeId": "surface_escape",
+          "typeRequired": "",
           "baseSuccessChance": 38,
           "stat": "Perception",
           "statWeight": 7.4,
-          "minChance": 5,
-          "maxChance": 90,
           "success": {
             "resultText": "You recover several well‑preserved relics.",
             "goldChange": 18,
             "nextNodeId": "surface_escape"
           },
           "failure": {
-            "resultText": "The coral fractures and sends shards scattering.",
+            "resultText": "The coral fractures and scatters shards.",
             "goldChange": -8,
             "staminaChange": -1.1,
+            "nextNodeId": "surface_escape"
+          }
+        },
+        {
+          "id": "resonate_coral",
+          "text": "Use resonance to detect hidden relics.",
+          "staminaCost": 0.7,
+          "nextNodeId": "surface_escape",
+          "typeRequired": "Mythical",
+          "baseSuccessChance": 55,
+          "stat": "Perception",
+          "statWeight": 6.9,
+          "success": {
+            "resultText": "You sense relics buried deep in the ice.",
+            "goldChange": 14,
+            "nextNodeId": "surface_escape"
+          },
+          "failure": {
+            "resultText": "The resonance fades into the frost.",
+            "goldChange": -3,
+            "staminaChange": -0.4,
             "nextNodeId": "surface_escape"
           }
         }

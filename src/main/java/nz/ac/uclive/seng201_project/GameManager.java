@@ -77,8 +77,9 @@ public class GameManager {
     public static int changeCurrency(int change) {
         if (currency + change < 0) {
             currency = 0;
+        } else {
+            currency += change;
         }
-        currency += change;
         return currency;
     }
     /**

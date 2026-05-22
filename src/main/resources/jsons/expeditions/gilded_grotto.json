@@ -1,0 +1,306 @@
+{
+  "id": "gilded_grotto",
+  "name": "The Gilded Grotto",
+  "description": "A maze of submerged caverns rumored to contain gold-veined stone and ancient offerings.",
+  "introText": "You approach a cavern mouth shimmering with flecks of gold dust drifting through the water.",
+  "backgroundImage": "Images/dark_cavern.png",
+  "startNodeId": "grotto_entry",
+  "minimumEvents": 9,
+  "payMultiplier": 1.45,
+  "nodes": [
+    {
+      "id": "grotto_entry",
+      "text": "Golden particles swirl in the water, illuminating the cavern walls.",
+      "backgroundImage": "Images/dark_cavern.png",
+      "options": [
+        {
+          "id": "enter_carefully",
+          "text": "Enter the grotto carefully.",
+          "staminaCost": 0.6,
+          "nextNodeId": "shimmer_hall",
+          "typeRequired": "",
+          "baseSuccessChance": -1,
+          "success": { "resultText": "You slip quietly into the glowing cavern." }
+        },
+        {
+          "id": "rush_inside",
+          "text": "Rush inside before the current shifts.",
+          "staminaCost": 1.0,
+          "nextNodeId": "collapsed_arch",
+          "typeRequired": "",
+          "baseSuccessChance": -1,
+          "success": { "resultText": "You dart through the entrance as the current surges." }
+        },
+        {
+          "id": "inspect_gold",
+          "text": "Examine the drifting gold dust.",
+          "staminaCost": 0.4,
+          "nextNodeId": "shimmer_hall",
+          "typeRequired": "",
+          "baseSuccessChance": 52,
+          "stat": "Perception",
+          "statWeight": 6.8,
+          "minChance": 10,
+          "maxChance": 95,
+          "success": {
+            "resultText": "You identify the dust as flakes from a nearby vein.",
+            "goldChange": 6,
+            "nextNodeId": "shimmer_hall"
+          },
+          "failure": {
+            "resultText": "The dust irritates your eyes.",
+            "goldChange": -2,
+            "staminaChange": -0.4,
+            "nextNodeId": "shimmer_hall"
+          }
+        }
+      ]
+    },
+
+    {
+      "id": "shimmer_hall",
+      "text": "A long hall of glittering stone stretches ahead.",
+      "backgroundImage": "Images/ancient_hall.png",
+      "options": [
+        {
+          "id": "follow_glitter",
+          "text": "Follow the brightest glittering trail.",
+          "staminaCost": 0.7,
+          "nextNodeId": "golden_fork",
+          "typeRequired": "",
+          "baseSuccessChance": -1,
+          "success": { "resultText": "The glitter intensifies as you move deeper." }
+        },
+        {
+          "id": "hug_wall",
+          "text": "Stay close to the cavern wall.",
+          "staminaCost": 0.5,
+          "nextNodeId": "echo_tunnel",
+          "typeRequired": "",
+          "baseSuccessChance": -1,
+          "success": { "resultText": "You avoid loose stones and hidden cracks." }
+        }
+      ]
+    },
+
+    {
+      "id": "collapsed_arch",
+      "text": "A collapsed stone arch blocks part of the path.",
+      "backgroundImage": "Images/deep_ravine.png",
+      "options": [
+        {
+          "id": "clear_rubble",
+          "text": "Clear the rubble.",
+          "staminaCost": 1.1,
+          "nextNodeId": "golden_fork",
+          "typeRequired": "Human",
+          "baseSuccessChance": 48,
+          "stat": "Strength",
+          "statWeight": 7.4,
+          "success": {
+            "resultText": "You clear a narrow path through the debris.",
+            "goldChange": 10,
+            "nextNodeId": "golden_fork"
+          },
+          "failure": {
+            "resultText": "The rubble shifts dangerously.",
+            "goldChange": -6,
+            "staminaChange": -1.0,
+            "nextNodeId": "golden_fork"
+          }
+        },
+        {
+          "id": "squeeze_gap",
+          "text": "Squeeze through a small gap.",
+          "staminaCost": 0.8,
+          "nextNodeId": "golden_fork",
+          "typeRequired": "Fish",
+          "baseSuccessChance": -1,
+          "success": { "resultText": "You slip through the narrow opening." }
+        },
+        {
+          "id": "careful_climb",
+          "text": "Climb over the collapsed arch.",
+          "staminaCost": 0.9,
+          "nextNodeId": "golden_fork",
+          "typeRequired": "",
+          "baseSuccessChance": 50,
+          "stat": "Agility",
+          "statWeight": 6.8,
+          "minChance": 10,
+          "maxChance": 95,
+          "success": {
+            "resultText": "You carefully climb over the rubble without disturbing it.",
+            "goldChange": 6,
+            "nextNodeId": "golden_fork"
+          },
+          "failure": {
+            "resultText": "Loose stones shift beneath you.",
+            "goldChange": -3,
+            "staminaChange": -0.6,
+            "nextNodeId": "golden_fork"
+          }
+        }
+      ]
+    },
+
+    {
+      "id": "echo_tunnel",
+      "text": "A narrow tunnel echoes with distant metallic clinks.",
+      "backgroundImage": "Images/dark_cavern.png",
+      "options": [
+        {
+          "id": "investigate_sound",
+          "text": "Investigate the metallic sounds.",
+          "staminaCost": 0.7,
+          "nextNodeId": "lost_cache",
+          "typeRequired": "",
+          "baseSuccessChance": 50,
+          "stat": "Perception",
+          "statWeight": 7.0,
+          "success": {
+            "resultText": "You find a hidden stash of old mining tools.",
+            "goldChange": 12,
+            "nextNodeId": "lost_cache"
+          },
+          "failure": {
+            "resultText": "You find nothing but loose stones.",
+            "goldChange": -3,
+            "staminaChange": -0.5,
+            "nextNodeId": "lost_cache"
+          }
+        },
+        {
+          "id": "ignore_sound",
+          "text": "Ignore the sounds and move on.",
+          "staminaCost": 0.4,
+          "nextNodeId": "golden_fork",
+          "typeRequired": "",
+          "baseSuccessChance": -1,
+          "success": { "resultText": "You continue deeper into the grotto." }
+        }
+      ]
+    },
+
+    {
+      "id": "lost_cache",
+      "text": "A small alcove contains rusted tools and cracked containers.",
+      "backgroundImage": "Images/shipwreck.png",
+      "options": [
+        {
+          "id": "search_cache",
+          "text": "Search the containers.",
+          "staminaCost": 0.8,
+          "nextNodeId": "golden_fork",
+          "typeRequired": "",
+          "baseSuccessChance": 42,
+          "stat": "Perception",
+          "statWeight": 7.3,
+          "success": {
+            "resultText": "You find a few intact gold nuggets.",
+            "goldChange": 14,
+            "nextNodeId": "golden_fork"
+          },
+          "failure": {
+            "resultText": "The containers crumble to dust.",
+            "goldChange": -4,
+            "staminaChange": -0.6,
+            "nextNodeId": "golden_fork"
+          }
+        }
+      ]
+    },
+
+    {
+      "id": "golden_fork",
+      "text": "The path splits into two shimmering tunnels.",
+      "backgroundImage": "Images/ancient_hall.png",
+      "options": [
+        {
+          "id": "left_tunnel",
+          "text": "Take the left tunnel, glowing faintly.",
+          "staminaCost": 0.6,
+          "nextNodeId": "gilded_pool",
+          "typeRequired": "",
+          "baseSuccessChance": -1,
+          "success": { "resultText": "You follow the soft glow." }
+        },
+        {
+          "id": "right_tunnel",
+          "text": "Take the right tunnel, sparkling brightly.",
+          "staminaCost": 0.9,
+          "nextNodeId": "ore_chamber",
+          "typeRequired": "",
+          "baseSuccessChance": -1,
+          "success": { "resultText": "The glitter intensifies as you advance." }
+        }
+      ]
+    },
+
+    {
+      "id": "gilded_pool",
+      "text": "A pool of golden-tinted water shimmers with strange energy.",
+      "backgroundImage": "Images/kelp_forest.png",
+      "options": [
+        {
+          "id": "dive_pool",
+          "text": "Dive into the pool.",
+          "staminaCost": 0.8,
+          "nextNodeId": "grotto_exit",
+          "typeRequired": "",
+          "baseSuccessChance": 58,
+          "stat": "Perception",
+          "statWeight": 6.5,
+          "success": {
+            "resultText": "You uncover a hidden offering bowl filled with coins.",
+            "goldChange": 18,
+            "nextNodeId": "grotto_exit"
+          },
+          "failure": {
+            "resultText": "You stir up silt and find nothing.",
+            "goldChange": -3,
+            "staminaChange": -0.5,
+            "nextNodeId": "grotto_exit"
+          }
+        }
+      ]
+    },
+
+    {
+      "id": "ore_chamber",
+      "text": "Veins of gold streak across the chamber walls.",
+      "backgroundImage": "Images/treasure_trove.png",
+      "options": [
+        {
+          "id": "mine_ore",
+          "text": "Break off chunks of ore.",
+          "staminaCost": 1.1,
+          "nextNodeId": "grotto_exit",
+          "typeRequired": "",
+          "baseSuccessChance": 40,
+          "stat": "Strength",
+          "statWeight": 7.8,
+          "success": {
+            "resultText": "You extract valuable ore.",
+            "goldChange": 22,
+            "nextNodeId": "grotto_exit"
+          },
+          "failure": {
+            "resultText": "The ore crumbles and collapses.",
+            "goldChange": -8,
+            "staminaChange": -1.0,
+            "nextNodeId": "grotto_exit"
+          }
+        }
+      ]
+    },
+
+    {
+      "id": "grotto_exit",
+      "text": "You exit the grotto as golden dust drifts behind you.",
+      "backgroundImage": "Images/dark_cavern.png",
+      "endExpedition": true,
+      "options": []
+    }
+  ]
+}

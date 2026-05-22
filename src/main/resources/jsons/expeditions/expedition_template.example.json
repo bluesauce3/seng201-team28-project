@@ -18,6 +18,7 @@
           "text": "Take route A.",
           "staminaCost": 1.0,
           "nextNodeId": "second_node",
+          "typeRequired": "Fish",
           "baseSuccessChance": -1,
           "success": {
             "resultText": "Route event text for this choice.",
@@ -37,6 +38,7 @@
           "text": "Attempt the risky action.",
           "staminaCost": 0.8,
           "nextNodeId": "end_node",
+          "typeRequired": "",
           "baseSuccessChance": 40,
           "stat": "Perception",
           "statWeight": 7.0,

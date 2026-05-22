@@ -1,0 +1,315 @@
+{
+  "id": "fourfold_drift",
+  "name": "The Fourfold Drift",
+  "description": "A simple but branching drift through four underwater currents.",
+  "introText": "You float into a calm region where four currents split in different directions.",
+  "backgroundImage": "Images/coral_reef.png",
+  "startNodeId": "start",
+  "minimumEvents": 5,
+  "payMultiplier": 1.1,
+  "nodes": [
+    {
+      "id": "start",
+      "text": "Four gentle currents drift outward.",
+      "backgroundImage": "Images/coral_reef.png",
+      "options": [
+        { "id": "path_a", "text": "Take the left current.", "staminaCost": 0.4, "nextNodeId": "a1", "typeRequired": "" },
+        { "id": "path_b", "text": "Take the right current.", "staminaCost": 0.4, "nextNodeId": "b1", "typeRequired": "" },
+        { "id": "path_c", "text": "Take the upward current.", "staminaCost": 0.4, "nextNodeId": "c1", "typeRequired": "" },
+        { "id": "path_d", "text": "Take the downward current.", "staminaCost": 0.4, "nextNodeId": "d1", "typeRequired": "" }
+      ]
+    },
+    {
+      "id": "a1",
+      "text": "You drift into a kelp-filled corridor.",
+      "backgroundImage": "Images/kelp_forest.png",
+      "options": [
+        { "id": "a1o1", "text": "Swim forward.", "staminaCost": 0.3, "nextNodeId": "a2a", "typeRequired": "" },
+        { "id": "a1o2", "text": "Dive lower.", "staminaCost": 0.3, "nextNodeId": "a2b", "typeRequired": "" },
+        { "id": "a1o3", "text": "Rise upward.", "staminaCost": 0.3, "nextNodeId": "a2c", "typeRequired": "" },
+        { "id": "a1o4", "text": "Circle around.", "staminaCost": 0.3, "nextNodeId": "a2d", "typeRequired": "" }
+      ]
+    },
+    {
+      "id": "b1",
+      "text": "A narrow rocky trench opens ahead.",
+      "backgroundImage": "Images/deep_ravine.png",
+      "options": [
+        { "id": "b1o1", "text": "Follow the trench.", "staminaCost": 0.3, "nextNodeId": "b2a", "typeRequired": "" },
+        { "id": "b1o2", "text": "Climb the wall.", "staminaCost": 0.3, "nextNodeId": "b2b", "typeRequired": "" },
+        { "id": "b1o3", "text": "Slip through a crack.", "staminaCost": 0.3, "nextNodeId": "b2c", "typeRequired": "" },
+        { "id": "b1o4", "text": "Backtrack slightly.", "staminaCost": 0.3, "nextNodeId": "b2d", "typeRequired": "" }
+      ]
+    },
+    {
+      "id": "c1",
+      "text": "Soft blue light filters from above.",
+      "backgroundImage": "Images/dark_cavern.png",
+      "options": [
+        { "id": "c1o1", "text": "Swim toward the light.", "staminaCost": 0.3, "nextNodeId": "c2a", "typeRequired": "" },
+        { "id": "c1o2", "text": "Move sideways.", "staminaCost": 0.3, "nextNodeId": "c2b", "typeRequired": "" },
+        { "id": "c1o3", "text": "Descend slightly.", "staminaCost": 0.3, "nextNodeId": "c2c", "typeRequired": "" },
+        { "id": "c1o4", "text": "Circle the chamber.", "staminaCost": 0.3, "nextNodeId": "c2d", "typeRequired": "" }
+      ]
+    },
+    {
+      "id": "d1",
+      "text": "A quiet cavern hums with faint vibrations.",
+      "backgroundImage": "Images/ancient_hall.png",
+      "options": [
+        { "id": "d1o1", "text": "Follow the hum.", "staminaCost": 0.3, "nextNodeId": "d2a", "typeRequired": "" },
+        { "id": "d1o2", "text": "Explore the walls.", "staminaCost": 0.3, "nextNodeId": "d2b", "typeRequired": "" },
+        { "id": "d1o3", "text": "Swim downward.", "staminaCost": 0.3, "nextNodeId": "d2c", "typeRequired": "" },
+        { "id": "d1o4", "text": "Move upward.", "staminaCost": 0.3, "nextNodeId": "d2d", "typeRequired": "" }
+      ]
+    },
+    {
+      "id": "a2a",
+      "text": "More kelp surrounds you.",
+      "backgroundImage": "Images/kelp_forest.png",
+      "options": [
+        { "id": "a2a1", "text": "Forward", "staminaCost": 0.3, "nextNodeId": "mid_a", "typeRequired": "" },
+        { "id": "a2a2", "text": "Left", "staminaCost": 0.3, "nextNodeId": "mid_b", "typeRequired": "" },
+        { "id": "a2a3", "text": "Right", "staminaCost": 0.3, "nextNodeId": "mid_c", "typeRequired": "" },
+        { "id": "a2a4", "text": "Back", "staminaCost": 0.3, "nextNodeId": "mid_d", "typeRequired": "" }
+      ]
+    },
+    {
+      "id": "a2b",
+      "text": "The kelp thickens.",
+      "backgroundImage": "Images/kelp_forest.png",
+      "options": [
+        { "id": "a2b1", "text": "Forward", "staminaCost": 0.3, "nextNodeId": "mid_a", "typeRequired": "" },
+        { "id": "a2b2", "text": "Left", "staminaCost": 0.3, "nextNodeId": "mid_b", "typeRequired": "" },
+        { "id": "a2b3", "text": "Right", "staminaCost": 0.3, "nextNodeId": "mid_c", "typeRequired": "" },
+        { "id": "a2b4", "text": "Back", "staminaCost": 0.3, "nextNodeId": "mid_d", "typeRequired": "" }
+      ]
+    },
+    {
+      "id": "a2c",
+      "text": "A clearing opens.",
+      "backgroundImage": "Images/kelp_forest.png",
+      "options": [
+        { "id": "a2c1", "text": "Forward", "staminaCost": 0.3, "nextNodeId": "mid_a", "typeRequired": "" },
+        { "id": "a2c2", "text": "Left", "staminaCost": 0.3, "nextNodeId": "mid_b", "typeRequired": "" },
+        { "id": "a2c3", "text": "Right", "staminaCost": 0.3, "nextNodeId": "mid_c", "typeRequired": "" },
+        { "id": "a2c4", "text": "Back", "staminaCost": 0.3, "nextNodeId": "mid_d", "typeRequired": "" }
+      ]
+    },
+    {
+      "id": "a2d",
+      "text": "The kelp sways gently.",
+      "backgroundImage": "Images/kelp_forest.png",
+      "options": [
+        { "id": "a2d1", "text": "Forward", "staminaCost": 0.3, "nextNodeId": "mid_a", "typeRequired": "" },
+        { "id": "a2d2", "text": "Left", "staminaCost": 0.3, "nextNodeId": "mid_b", "typeRequired": "" },
+        { "id": "a2d3", "text": "Right", "staminaCost": 0.3, "nextNodeId": "mid_c", "typeRequired": "" },
+        { "id": "a2d4", "text": "Back", "staminaCost": 0.3, "nextNodeId": "mid_d", "typeRequired": "" }
+      ]
+    },
+    {
+      "id": "b2a",
+      "text": "The trench narrows.",
+      "backgroundImage": "Images/deep_ravine.png",
+      "options": [
+        { "id": "b2a1", "text": "Forward", "staminaCost": 0.3, "nextNodeId": "mid_a", "typeRequired": "" },
+        { "id": "b2a2", "text": "Left", "staminaCost": 0.3, "nextNodeId": "mid_b", "typeRequired": "" },
+        { "id": "b2a3", "text": "Right", "staminaCost": 0.3, "nextNodeId": "mid_c", "typeRequired": "" },
+        { "id": "b2a4", "text": "Back", "staminaCost": 0.3, "nextNodeId": "mid_d", "typeRequired": "" }
+      ]
+    },
+    {
+      "id": "b2b",
+      "text": "Loose stones fall.",
+      "backgroundImage": "Images/deep_ravine.png",
+      "options": [
+        { "id": "b2b1", "text": "Forward", "staminaCost": 0.3, "nextNodeId": "mid_a", "typeRequired": "" },
+        { "id": "b2b2", "text": "Left", "staminaCost": 0.3, "nextNodeId": "mid_b", "typeRequired": "" },
+        { "id": "b2b3", "text": "Right", "staminaCost": 0.3, "nextNodeId": "mid_c", "typeRequired": "" },
+        { "id": "b2b4", "text": "Back", "staminaCost": 0.3, "nextNodeId": "mid_d", "typeRequired": "" }
+      ]
+    },
+    {
+      "id": "b2c",
+      "text": "A crack widens slightly.",
+      "backgroundImage": "Images/deep_ravine.png",
+      "options": [
+        { "id": "b2c1", "text": "Forward", "staminaCost": 0.3, "nextNodeId": "mid_a", "typeRequired": "" },
+        { "id": "b2c2", "text": "Left", "staminaCost": 0.3, "nextNodeId": "mid_b", "typeRequired": "" },
+        { "id": "b2c3", "text": "Right", "staminaCost": 0.3, "nextNodeId": "mid_c", "typeRequired": "" },
+        { "id": "b2c4", "text": "Back", "staminaCost": 0.3, "nextNodeId": "mid_d", "typeRequired": "" }
+      ]
+    },
+    {
+      "id": "b2d",
+      "text": "The trench echoes faintly.",
+      "backgroundImage": "Images/deep_ravine.png",
+      "options": [
+        { "id": "b2d1", "text": "Forward", "staminaCost": 0.3, "nextNodeId": "mid_a", "typeRequired": "" },
+        { "id": "b2d2", "text": "Left", "staminaCost": 0.3, "nextNodeId": "mid_b", "typeRequired": "" },
+        { "id": "b2d3", "text": "Right", "staminaCost": 0.3, "nextNodeId": "mid_c", "typeRequired": "" },
+        { "id": "b2d4", "text": "Back", "staminaCost": 0.3, "nextNodeId": "mid_d", "typeRequired": "" }
+      ]
+    },
+    {
+      "id": "c2a",
+      "text": "The light brightens.",
+      "backgroundImage": "Images/dark_cavern.png",
+      "options": [
+        { "id": "c2a1", "text": "Forward", "staminaCost": 0.3, "nextNodeId": "mid_a", "typeRequired": "" },
+        { "id": "c2a2", "text": "Left", "staminaCost": 0.3, "nextNodeId": "mid_b", "typeRequired": "" },
+        { "id": "c2a3", "text": "Right", "staminaCost": 0.3, "nextNodeId": "mid_c", "typeRequired": "" },
+        { "id": "c2a4", "text": "Back", "staminaCost": 0.3, "nextNodeId": "mid_d", "typeRequired": "" }
+      ]
+    },
+    {
+      "id": "c2b",
+      "text": "Shadows shift.",
+      "backgroundImage": "Images/dark_cavern.png",
+      "options": [
+        { "id": "c2b1", "text": "Forward", "staminaCost": 0.3, "nextNodeId": "mid_a", "typeRequired": "" },
+        { "id": "c2b2", "text": "Left", "staminaCost": 0.3, "nextNodeId": "mid_b", "typeRequired": "" },
+        { "id": "c2b3", "text": "Right", "staminaCost": 0.3, "nextNodeId": "mid_c", "typeRequired": "" },
+        { "id": "c2b4", "text": "Back", "staminaCost": 0.3, "nextNodeId": "mid_d", "typeRequired": "" }
+      ]
+    },
+    {
+      "id": "c2c",
+      "text": "The water cools.",
+      "backgroundImage": "Images/dark_cavern.png",
+      "options": [
+        { "id": "c2c1", "text": "Forward", "staminaCost": 0.3, "nextNodeId": "mid_a", "typeRequired": "" },
+        { "id": "c2c2", "text": "Left", "staminaCost": 0.3, "nextNodeId": "mid_b", "typeRequired": "" },
+        { "id": "c2c3", "text": "Right", "staminaCost": 0.3, "nextNodeId": "mid_c", "typeRequired": "" },
+        { "id": "c2c4", "text": "Back", "staminaCost": 0.3, "nextNodeId": "mid_d", "typeRequired": "" }
+      ]
+    },
+    {
+      "id": "c2d",
+      "text": "A faint hum echoes.",
+      "backgroundImage": "Images/dark_cavern.png",
+      "options": [
+        { "id": "c2d1", "text": "Forward", "staminaCost": 0.3, "nextNodeId": "mid_a", "typeRequired": "" },
+        { "id": "c2d2", "text": "Left", "staminaCost": 0.3, "nextNodeId": "mid_b", "typeRequired": "" },
+        { "id": "c2d3", "text": "Right", "staminaCost": 0.3, "nextNodeId": "mid_c", "typeRequired": "" },
+        { "id": "c2d4", "text": "Back", "staminaCost": 0.3, "nextNodeId": "mid_d", "typeRequired": "" }
+      ]
+    },
+    {
+      "id": "d2a",
+      "text": "The hum grows louder.",
+      "backgroundImage": "Images/ancient_hall.png",
+      "options": [
+        { "id": "d2a1", "text": "Forward", "staminaCost": 0.3, "nextNodeId": "mid_a", "typeRequired": "" },
+        { "id": "d2a2", "text": "Left", "staminaCost": 0.3, "nextNodeId": "mid_b", "typeRequired": "" },
+        { "id": "d2a3", "text": "Right", "staminaCost": 0.3, "nextNodeId": "mid_c", "typeRequired": "" },
+        { "id": "d2a4", "text": "Back", "staminaCost": 0.3, "nextNodeId": "mid_d", "typeRequired": "" }
+      ]
+    },
+    {
+      "id": "d2b",
+      "text": "The walls feel ancient.",
+      "backgroundImage": "Images/ancient_hall.png",
+      "options": [
+        { "id": "d2b1", "text": "Forward", "staminaCost": 0.3, "nextNodeId": "mid_a", "typeRequired": "" },
+        { "id": "d2b2", "text": "Left", "staminaCost": 0.3, "nextNodeId": "mid_b", "typeRequired": "" },
+        { "id": "d2b3", "text": "Right", "staminaCost": 0.3, "nextNodeId": "mid_c", "typeRequired": "" },
+        { "id": "d2b4", "text": "Back", "staminaCost": 0.3, "nextNodeId": "mid_d", "typeRequired": "" }
+      ]
+    },
+    {
+      "id": "d2c",
+      "text": "The floor drops slightly.",
+      "backgroundImage": "Images/ancient_hall.png",
+      "options": [
+        { "id": "d2c1", "text": "Forward", "staminaCost": 0.3, "nextNodeId": "mid_a", "typeRequired": "" },
+        { "id": "d2c2", "text": "Left", "staminaCost": 0.3, "nextNodeId": "mid_b", "typeRequired": "" },
+        { "id": "d2c3", "text": "Right", "staminaCost": 0.3, "nextNodeId": "mid_c", "typeRequired": "" },
+        { "id": "d2c4", "text": "Back", "staminaCost": 0.3, "nextNodeId": "mid_d", "typeRequired": "" }
+      ]
+    },
+    {
+      "id": "d2d",
+      "text": "The ceiling arches overhead.",
+      "backgroundImage": "Images/ancient_hall.png",
+      "options": [
+        { "id": "d2d1", "text": "Forward", "staminaCost": 0.3, "nextNodeId": "mid_a", "typeRequired": "" },
+        { "id": "d2d2", "text": "Left", "staminaCost": 0.3, "nextNodeId": "mid_b", "typeRequired": "" },
+        { "id": "d2d3", "text": "Right", "staminaCost": 0.3, "nextNodeId": "mid_c", "typeRequired": "" },
+        { "id": "d2d4", "text": "Back", "staminaCost": 0.3, "nextNodeId": "mid_d", "typeRequired": "" }
+      ]
+    },
+    {
+      "id": "mid_a",
+      "text": "You reach a calm open space.",
+      "backgroundImage": "Images/coral_reef.png",
+      "options": [
+        { "id": "mid_a1", "text": "Drift gently.", "staminaCost": 0.3, "nextNodeId": "end_a", "typeRequired": "" },
+        { "id": "mid_a2", "text": "Swim in a circle.", "staminaCost": 0.3, "nextNodeId": "end_b", "typeRequired": "" },
+        { "id": "mid_a3", "text": "Dive slightly.", "staminaCost": 0.3, "nextNodeId": "end_c", "typeRequired": "" },
+        { "id": "mid_a4", "text": "Rise slightly.", "staminaCost": 0.3, "nextNodeId": "end_d", "typeRequired": "" }
+      ]
+    },
+    {
+      "id": "mid_b",
+      "text": "You pass a few broken stones.",
+      "backgroundImage": "Images/deep_ravine.png",
+      "options": [
+        { "id": "mid_b1", "text": "Drift gently.", "staminaCost": 0.3, "nextNodeId": "end_a", "typeRequired": "" },
+        { "id": "mid_b2", "text": "Swim in a circle.", "staminaCost": 0.3, "nextNodeId": "end_b", "typeRequired": "" },
+        { "id": "mid_b3", "text": "Dive slightly.", "staminaCost": 0.3, "nextNodeId": "end_c", "typeRequired": "" },
+        { "id": "mid_b4", "text": "Rise slightly.", "staminaCost": 0.3, "nextNodeId": "end_d", "typeRequired": "" }
+      ]
+    },
+    {
+      "id": "mid_c",
+      "text": "You see a faint shimmer ahead.",
+      "backgroundImage": "Images/dark_cavern.png",
+      "options": [
+        { "id": "mid_c1", "text": "Drift gently.", "staminaCost": 0.3, "nextNodeId": "end_a", "typeRequired": "" },
+        { "id": "mid_c2", "text": "Swim in a circle.", "staminaCost": 0.3, "nextNodeId": "end_b", "typeRequired": "" },
+        { "id": "mid_c3", "text": "Dive slightly.", "staminaCost": 0.3, "nextNodeId": "end_c", "typeRequired": "" },
+        { "id": "mid_c4", "text": "Rise slightly.", "staminaCost": 0.3, "nextNodeId": "end_d", "typeRequired": "" }
+      ]
+    },
+    {
+      "id": "mid_d",
+      "text": "The water feels still and quiet.",
+      "backgroundImage": "Images/ancient_hall.png",
+      "options": [
+        { "id": "mid_d1", "text": "Drift gently.", "staminaCost": 0.3, "nextNodeId": "end_a", "typeRequired": "" },
+        { "id": "mid_d2", "text": "Swim in a circle.", "staminaCost": 0.3, "nextNodeId": "end_b", "typeRequired": "" },
+        { "id": "mid_d3", "text": "Dive slightly.", "staminaCost": 0.3, "nextNodeId": "end_c", "typeRequired": "" },
+        { "id": "mid_d4", "text": "Rise slightly.", "staminaCost": 0.3, "nextNodeId": "end_d", "typeRequired": "" }
+      ]
+    },
+    {
+      "id": "end_a",
+      "text": "You drift out of the currents feeling calm.",
+      "backgroundImage": "Images/coral_reef.png",
+      "endExpedition": true,
+      "options": []
+    },
+    {
+      "id": "end_b",
+      "text": "You leave the currents after a gentle spin.",
+      "backgroundImage": "Images/kelp_forest.png",
+      "endExpedition": true,
+      "options": []
+    },
+    {
+      "id": "end_c",
+      "text": "You exit the currents slightly deeper than before.",
+      "backgroundImage": "Images/deep_ravine.png",
+      "endExpedition": true,
+      "options": []
+    },
+    {
+      "id": "end_d",
+      "text": "You rise out of the currents toward brighter water.",
+      "backgroundImage": "Images/coral_reef.png",
+      "endExpedition": true,
+      "options": []
+    }
+  ]
+}

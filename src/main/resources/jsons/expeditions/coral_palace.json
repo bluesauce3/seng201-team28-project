@@ -1,12 +1,12 @@
 {
-  "id": "coral_palace",
+  "id": "coral_palace_expanded",
   "name": "Coral Palace",
-  "description": "A vibrant but unstable coral fortress filled with hidden treasure chambers.",
+  "description": "A vibrant but unstable coral fortress filled with hidden treasure chambers, shifting currents, and ancient traps.",
   "introText": "Colorful reefs conceal the remains of an underwater palace abandoned centuries ago.",
   "backgroundImage": "Images/coral_reef.png",
   "startNodeId": "reef_gate",
-  "minimumEvents": 8,
-  "payMultiplier": 1.15,
+  "minimumEvents": 12,
+  "payMultiplier": 1.2,
   "nodes": [
     {
       "id": "reef_gate",
@@ -18,20 +18,44 @@
           "text": "Enter through the open courtyard.",
           "staminaCost": 0.8,
           "nextNodeId": "garden_maze",
-          "baseSuccessChance": -1,
-          "success": {
-            "resultText": "You drift through schools of bright reef fish into the palace."
-          }
+          "typeRequired": ""
         },
         {
           "id": "side_passage",
           "text": "Slip through a narrow coral passage.",
           "staminaCost": 0.9,
           "nextNodeId": "garden_maze",
-          "baseSuccessChance": -1,
+          "typeRequired": ""
+        },
+        {
+          "id": "scan_arches",
+          "text": "Scan the coral arches for hidden compartments.",
+          "staminaCost": 0.6,
+          "nextNodeId": "garden_maze",
+          "typeRequired": "",
+          "baseSuccessChance": 52,
+          "stat": "Perception",
+          "statWeight": 6.8,
           "success": {
-            "resultText": "You squeeze through twisting coral tunnels toward the inner palace."
+            "resultText": "You find a small stash of coins wedged in coral.",
+            "goldChange": 8,
+            "nextNodeId": "garden_maze"
+          },
+          "failure": {
+            "resultText": "Loose coral dust blinds you briefly.",
+            "goldChange": -2,
+            "staminaChange": -0.3,
+            "nextNodeId": "garden_maze"
           }
+        },
+        {
+          "id": "fish_dive",
+          "text": "Dive under the coral shelf.",
+          "staminaCost": 0.7,
+          "nextNodeId": "garden_maze",
+          "typeRequired": "Fish",
+          "baseSuccessChance": -1,
+          "success": { "resultText": "You slip through a hidden gap beneath the reef." }
         }
       ]
     },
@@ -46,11 +70,10 @@
           "text": "Search for the hidden treasury route.",
           "staminaCost": 0.9,
           "nextNodeId": "royal_vault",
+          "typeRequired": "",
           "baseSuccessChance": 44,
           "stat": "Perception",
           "statWeight": 6.9,
-          "minChance": 5,
-          "maxChance": 95,
           "success": {
             "resultText": "You uncover pearl caches hidden beneath coral roots.",
             "goldChange": 13,
@@ -60,6 +83,48 @@
             "resultText": "You become tangled in razor coral and lose supplies.",
             "goldChange": -5,
             "staminaChange": -0.7,
+            "nextNodeId": "royal_vault"
+          }
+        },
+        {
+          "id": "cut_through",
+          "text": "Cut through thick coral walls.",
+          "staminaCost": 1.0,
+          "nextNodeId": "royal_vault",
+          "typeRequired": "Human",
+          "baseSuccessChance": 48,
+          "stat": "Strength",
+          "statWeight": 7.0,
+          "success": {
+            "resultText": "You carve a shortcut and find hidden trinkets.",
+            "goldChange": 10,
+            "nextNodeId": "royal_vault"
+          },
+          "failure": {
+            "resultText": "Your blade gets stuck in the coral.",
+            "goldChange": -4,
+            "staminaChange": -0.6,
+            "nextNodeId": "royal_vault"
+          }
+        },
+        {
+          "id": "resonate_maze",
+          "text": "Use resonance to sense safe paths.",
+          "staminaCost": 0.7,
+          "nextNodeId": "royal_vault",
+          "typeRequired": "Mythical",
+          "baseSuccessChance": 60,
+          "stat": "Perception",
+          "statWeight": 7.2,
+          "success": {
+            "resultText": "You detect a faint pulse guiding you forward.",
+            "goldChange": 12,
+            "nextNodeId": "royal_vault"
+          },
+          "failure": {
+            "resultText": "The resonance scatters among the coral.",
+            "goldChange": -3,
+            "staminaChange": -0.4,
             "nextNodeId": "royal_vault"
           }
         }
@@ -76,11 +141,10 @@
           "text": "Force the vault door open.",
           "staminaCost": 1.1,
           "nextNodeId": "throne_room",
+          "typeRequired": "",
           "baseSuccessChance": 39,
           "stat": "Stamina",
           "statWeight": 7.4,
-          "minChance": 10,
-          "maxChance": 90,
           "success": {
             "resultText": "The vault opens and reveals ancient royal treasure.",
             "goldChange": 22,
@@ -90,6 +154,27 @@
             "resultText": "The collapsing door crushes several valuable artifacts.",
             "goldChange": -9,
             "staminaChange": -1.1,
+            "nextNodeId": "throne_room"
+          }
+        },
+        {
+          "id": "inspect_statues",
+          "text": "Inspect the coral‑covered statues.",
+          "staminaCost": 0.7,
+          "nextNodeId": "throne_room",
+          "typeRequired": "",
+          "baseSuccessChance": 45,
+          "stat": "Perception",
+          "statWeight": 7.0,
+          "success": {
+            "resultText": "You find a hidden compartment containing coins.",
+            "goldChange": 14,
+            "nextNodeId": "throne_room"
+          },
+          "failure": {
+            "resultText": "A statue collapses and startles you.",
+            "goldChange": -4,
+            "staminaChange": -0.5,
             "nextNodeId": "throne_room"
           }
         }
@@ -105,22 +190,21 @@
           "id": "claim_crown",
           "text": "Take the jeweled crown from the throne.",
           "staminaCost": 0.9,
-          "nextNodeId": "reef_collapse",
+          "nextNodeId": "hidden_gallery",
+          "typeRequired": "",
           "baseSuccessChance": 35,
           "stat": "Perception",
           "statWeight": 7.6,
-          "minChance": 5,
-          "maxChance": 85,
           "success": {
             "resultText": "You secure the crown without disturbing the reef.",
             "goldChange": 26,
-            "nextNodeId": "reef_collapse"
+            "nextNodeId": "hidden_gallery"
           },
           "failure": {
-            "resultText": "The coral structure cracks and begins collapsing around you.",
+            "resultText": "The coral structure cracks and begins collapsing.",
             "goldChange": -10,
             "staminaChange": -1.4,
-            "nextNodeId": "reef_collapse"
+            "nextNodeId": "hidden_gallery"
           }
         },
         {
@@ -128,20 +212,40 @@
           "text": "Inspect the coral throne for hidden compartments.",
           "staminaCost": 0.8,
           "nextNodeId": "hidden_gallery",
+          "typeRequired": "",
           "baseSuccessChance": 40,
           "stat": "Perception",
           "statWeight": 7.2,
-          "minChance": 5,
-          "maxChance": 90,
           "success": {
-            "resultText": "You find a concealed passage leading deeper into the palace.",
+            "resultText": "You find a concealed passage leading deeper.",
             "goldChange": 10,
             "nextNodeId": "hidden_gallery"
           },
           "failure": {
-            "resultText": "A brittle coral panel snaps and cuts your gloves.",
+            "resultText": "A brittle coral panel snaps.",
             "goldChange": -4,
             "staminaChange": -0.7,
+            "nextNodeId": "hidden_gallery"
+          }
+        },
+        {
+          "id": "resonate_throne",
+          "text": "Use resonance to probe the throne.",
+          "staminaCost": 0.6,
+          "nextNodeId": "hidden_gallery",
+          "typeRequired": "Mythical",
+          "baseSuccessChance": 58,
+          "stat": "Perception",
+          "statWeight": 7.1,
+          "success": {
+            "resultText": "You detect a hidden relic chamber.",
+            "goldChange": 15,
+            "nextNodeId": "hidden_gallery"
+          },
+          "failure": {
+            "resultText": "The resonance is absorbed by the coral.",
+            "goldChange": -3,
+            "staminaChange": -0.4,
             "nextNodeId": "hidden_gallery"
           }
         }
@@ -158,11 +262,10 @@
           "text": "Carefully remove relics from the coral.",
           "staminaCost": 0.9,
           "nextNodeId": "reef_collapse",
+          "typeRequired": "",
           "baseSuccessChance": 37,
           "stat": "Perception",
           "statWeight": 7.3,
-          "minChance": 5,
-          "maxChance": 90,
           "success": {
             "resultText": "You salvage ornate relics preserved by coral.",
             "goldChange": 18,
@@ -172,6 +275,27 @@
             "resultText": "A coral shelf collapses and scatters valuables.",
             "goldChange": -8,
             "staminaChange": -1.0,
+            "nextNodeId": "reef_collapse"
+          }
+        },
+        {
+          "id": "read_murals",
+          "text": "Study the murals for clues.",
+          "staminaCost": 0.6,
+          "nextNodeId": "reef_collapse",
+          "typeRequired": "",
+          "baseSuccessChance": 48,
+          "stat": "Perception",
+          "statWeight": 6.8,
+          "success": {
+            "resultText": "You find a hidden coin purse behind a mural.",
+            "goldChange": 12,
+            "nextNodeId": "reef_collapse"
+          },
+          "failure": {
+            "resultText": "A mural tile breaks and startles you.",
+            "goldChange": -3,
+            "staminaChange": -0.4,
             "nextNodeId": "reef_collapse"
           }
         }
@@ -188,11 +312,10 @@
           "text": "Swim through the collapsing corridor.",
           "staminaCost": 1.0,
           "nextNodeId": "palace_exit",
+          "typeRequired": "",
           "baseSuccessChance": 38,
           "stat": "Stamina",
           "statWeight": 7.5,
-          "minChance": 10,
-          "maxChance": 90,
           "success": {
             "resultText": "You escape with your treasures intact.",
             "goldChange": 14,
@@ -204,6 +327,15 @@
             "staminaChange": -1.1,
             "nextNodeId": "palace_exit"
           }
+        },
+        {
+          "id": "side_tunnel",
+          "text": "Slip into a narrow side tunnel.",
+          "staminaCost": 0.8,
+          "nextNodeId": "palace_exit",
+          "typeRequired": "Fish",
+          "baseSuccessChance": -1,
+          "success": { "resultText": "You escape through a hidden coral gap." }
         }
       ]
     },

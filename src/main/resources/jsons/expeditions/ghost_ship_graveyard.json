@@ -1,12 +1,12 @@
 {
-  "id": "ghost_ship_graveyard",
+  "id": "ghost_ship_graveyard_expanded",
   "name": "Ghost Ship Graveyard",
-  "description": "A field of ruined ships haunted by dangerous currents and forgotten riches.",
+  "description": "A field of ruined ships haunted by dangerous currents, drifting relics, and cursed treasure.",
   "introText": "Countless wrecks rest tangled together in a cursed underwater graveyard.",
   "backgroundImage": "Images/shipwreck.png",
   "startNodeId": "wreck_field",
-  "minimumEvents": 8,
-  "payMultiplier": 1.25,
+  "minimumEvents": 14,
+  "payMultiplier": 1.3,
   "nodes": [
     {
       "id": "wreck_field",
@@ -18,19 +18,43 @@
           "text": "Explore the largest wreck.",
           "staminaCost": 0.9,
           "nextNodeId": "captains_quarters",
-          "baseSuccessChance": -1,
-          "success": {
-            "resultText": "You drift toward the shattered flagship."
-          }
+          "typeRequired": ""
         },
         {
           "id": "search_smaller_wrecks",
           "text": "Search the smaller wrecks nearby.",
           "staminaCost": 0.8,
           "nextNodeId": "captains_quarters",
+          "typeRequired": ""
+        },
+        {
+          "id": "dive_under_hull",
+          "text": "Dive beneath a shattered hull.",
+          "staminaCost": 0.7,
+          "nextNodeId": "chain_maze",
+          "typeRequired": "Fish",
           "baseSuccessChance": -1,
+          "success": { "resultText": "You slip beneath the wreck and find hidden cargo." }
+        },
+        {
+          "id": "resonate_wrecks",
+          "text": "Use resonance to detect cursed objects.",
+          "staminaCost": 0.6,
+          "nextNodeId": "captains_quarters",
+          "typeRequired": "Mythical",
+          "baseSuccessChance": 58,
+          "stat": "Perception",
+          "statWeight": 7.0,
           "success": {
-            "resultText": "You find scattered coins leading toward the flagship."
+            "resultText": "You sense a faint pulse from the flagship.",
+            "goldChange": 6,
+            "nextNodeId": "captains_quarters"
+          },
+          "failure": {
+            "resultText": "The resonance scatters among the wrecks.",
+            "goldChange": -2,
+            "staminaChange": -0.3,
+            "nextNodeId": "captains_quarters"
           }
         }
       ]
@@ -46,6 +70,7 @@
           "text": "Force open the rusted lockers.",
           "staminaCost": 0.8,
           "nextNodeId": "chain_maze",
+          "typeRequired": "",
           "baseSuccessChance": 44,
           "stat": "Stamina",
           "statWeight": 6.7,
@@ -58,6 +83,27 @@
             "resultText": "Rust clouds blind you while supplies drift away.",
             "goldChange": -5,
             "staminaChange": -0.7,
+            "nextNodeId": "chain_maze"
+          }
+        },
+        {
+          "id": "inspect_desk",
+          "text": "Search the captain’s desk.",
+          "staminaCost": 0.6,
+          "nextNodeId": "chain_maze",
+          "typeRequired": "",
+          "baseSuccessChance": 50,
+          "stat": "Perception",
+          "statWeight": 6.8,
+          "success": {
+            "resultText": "You find a sealed map case containing rare coins.",
+            "goldChange": 12,
+            "nextNodeId": "chain_maze"
+          },
+          "failure": {
+            "resultText": "The desk collapses and startles you.",
+            "goldChange": -3,
+            "staminaChange": -0.4,
             "nextNodeId": "chain_maze"
           }
         }
@@ -74,6 +120,7 @@
           "text": "Swim through the chains carefully.",
           "staminaCost": 1.0,
           "nextNodeId": "sunken_gallery",
+          "typeRequired": "",
           "baseSuccessChance": 40,
           "stat": "Perception",
           "statWeight": 7.3,
@@ -86,6 +133,27 @@
             "resultText": "Your gear snags on the chains and tears apart.",
             "goldChange": -7,
             "staminaChange": -1.1,
+            "nextNodeId": "sunken_gallery"
+          }
+        },
+        {
+          "id": "climb_chains",
+          "text": "Climb over the chain maze.",
+          "staminaCost": 0.9,
+          "nextNodeId": "sunken_gallery",
+          "typeRequired": "",
+          "baseSuccessChance": 46,
+          "stat": "Stamina",
+          "statWeight": 6.9,
+          "success": {
+            "resultText": "You find relics tangled in the upper chains.",
+            "goldChange": 14,
+            "nextNodeId": "sunken_gallery"
+          },
+          "failure": {
+            "resultText": "A chain shifts and knocks you downward.",
+            "goldChange": -4,
+            "staminaChange": -0.6,
             "nextNodeId": "sunken_gallery"
           }
         }
@@ -102,11 +170,10 @@
           "text": "Search the gallery for valuable relics.",
           "staminaCost": 0.9,
           "nextNodeId": "treasure_hold",
+          "typeRequired": "",
           "baseSuccessChance": 38,
           "stat": "Perception",
           "statWeight": 7.1,
-          "minChance": 5,
-          "maxChance": 90,
           "success": {
             "resultText": "You recover ornate relics preserved in the wreckage.",
             "goldChange": 14,
@@ -124,11 +191,10 @@
           "text": "Inspect a half‑buried cannon for hidden compartments.",
           "staminaCost": 0.8,
           "nextNodeId": "treasure_hold",
+          "typeRequired": "",
           "baseSuccessChance": 41,
           "stat": "Perception",
           "statWeight": 7.4,
-          "minChance": 5,
-          "maxChance": 95,
           "success": {
             "resultText": "You find a stash of coins hidden inside the cannon barrel.",
             "goldChange": 16,
@@ -140,6 +206,15 @@
             "staminaChange": -1.0,
             "nextNodeId": "treasure_hold"
           }
+        },
+        {
+          "id": "fish_dive_gallery",
+          "text": "Dive beneath the gallery floor.",
+          "staminaCost": 0.7,
+          "nextNodeId": "treasure_hold",
+          "typeRequired": "Fish",
+          "baseSuccessChance": -1,
+          "success": { "resultText": "You find relics wedged beneath the wreckage." }
         }
       ]
     },
@@ -154,6 +229,7 @@
           "text": "Recover the buried treasure chest.",
           "staminaCost": 1.1,
           "nextNodeId": "graveyard_fissure",
+          "typeRequired": "",
           "baseSuccessChance": 37,
           "stat": "Stamina",
           "statWeight": 7.6,
@@ -166,6 +242,27 @@
             "resultText": "The wreck shifts and crushes part of the treasure.",
             "goldChange": -12,
             "staminaChange": -1.4,
+            "nextNodeId": "graveyard_fissure"
+          }
+        },
+        {
+          "id": "resonate_hold",
+          "text": "Use resonance to detect hidden compartments.",
+          "staminaCost": 0.7,
+          "nextNodeId": "graveyard_fissure",
+          "typeRequired": "Mythical",
+          "baseSuccessChance": 55,
+          "stat": "Perception",
+          "statWeight": 7.0,
+          "success": {
+            "resultText": "You sense a hidden stash beneath the debris.",
+            "goldChange": 16,
+            "nextNodeId": "graveyard_fissure"
+          },
+          "failure": {
+            "resultText": "The resonance fades into the wreck.",
+            "goldChange": -3,
+            "staminaChange": -0.4,
             "nextNodeId": "graveyard_fissure"
           }
         }
@@ -182,11 +279,10 @@
           "text": "Descend into the fissure to recover more treasure.",
           "staminaCost": 1.0,
           "nextNodeId": "graveyard_exit",
+          "typeRequired": "",
           "baseSuccessChance": 39,
           "stat": "Perception",
           "statWeight": 7.2,
-          "minChance": 5,
-          "maxChance": 90,
           "success": {
             "resultText": "You gather rare coins trapped in the fissure currents.",
             "goldChange": 17,
@@ -204,11 +300,10 @@
           "text": "Leap across the fissure to reach safer ground.",
           "staminaCost": 0.9,
           "nextNodeId": "graveyard_exit",
+          "typeRequired": "",
           "baseSuccessChance": 40,
           "stat": "Stamina",
           "statWeight": 7.0,
-          "minChance": 10,
-          "maxChance": 90,
           "success": {
             "resultText": "You cross safely and avoid the unstable depths.",
             "goldChange": 10,

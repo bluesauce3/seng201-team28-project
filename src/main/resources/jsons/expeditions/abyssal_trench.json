@@ -1,12 +1,12 @@
 {
-  "id": "abyssal_trench",
+  "id": "abyssal_trench_expanded",
   "name": "Abyssal Trench",
-  "description": "A dangerous descent into crushing depths filled with rare minerals and strange creatures.",
+  "description": "A dangerous descent into crushing depths filled with rare minerals, strange creatures, and unstable machinery.",
   "introText": "Your crew lowers into the black trench where ancient cargo and glowing lifeforms drift through the darkness.",
   "backgroundImage": "Images/deep_ravine.png",
   "startNodeId": "descent",
-  "minimumEvents": 9,
-  "payMultiplier": 1.4,
+  "minimumEvents": 12,
+  "payMultiplier": 1.45,
   "nodes": [
     {
       "id": "descent",
@@ -18,19 +18,55 @@
           "text": "Follow the glowing creatures deeper.",
           "staminaCost": 0.9,
           "nextNodeId": "eel_nest",
-          "baseSuccessChance": -1,
-          "success": {
-            "resultText": "The glowing trail guides you into a hidden trench corridor."
-          }
+          "typeRequired": ""
         },
         {
           "id": "scan_wreckage",
           "text": "Investigate drifting wreckage nearby.",
           "staminaCost": 0.8,
           "nextNodeId": "cargo_hold",
-          "baseSuccessChance": -1,
+          "typeRequired": ""
+        },
+        {
+          "id": "pressure_dive",
+          "text": "Dive straight down through the pressure column.",
+          "staminaCost": 1.1,
+          "nextNodeId": "pressure_crack",
+          "typeRequired": "Fish",
+          "baseSuccessChance": 55,
+          "stat": "Stamina",
+          "statWeight": 6.5,
           "success": {
-            "resultText": "You drift toward shattered remains of an old cargo vessel."
+            "resultText": "You cut through the pressure with ease.",
+            "goldChange": 6,
+            "nextNodeId": "pressure_crack"
+          },
+          "failure": {
+            "resultText": "The pressure slows you down.",
+            "goldChange": -2,
+            "staminaChange": -0.4,
+            "nextNodeId": "pressure_crack"
+          }
+        },
+        {
+          "id": "resonate_path",
+          "text": "Use resonance to detect safe currents.",
+          "staminaCost": 0.6,
+          "nextNodeId": "eel_nest",
+          "typeRequired": "Mythical",
+          "baseSuccessChance": 65,
+          "stat": "Perception",
+          "statWeight": 7.0,
+          "success": {
+            "resultText": "You sense a safe route through the trench.",
+            "goldChange": 8,
+            "nextNodeId": "eel_nest"
+          },
+          "failure": {
+            "resultText": "The resonance scatters in the deep.",
+            "goldChange": -2,
+            "staminaChange": -0.3,
+            "nextNodeId": "eel_nest"
           }
         }
       ]
@@ -46,11 +82,10 @@
           "text": "Quietly swim between the ruins.",
           "staminaCost": 1.0,
           "nextNodeId": "pressure_crack",
+          "typeRequired": "",
           "baseSuccessChance": 41,
           "stat": "Perception",
           "statWeight": 7.0,
-          "minChance": 5,
-          "maxChance": 95,
           "success": {
             "resultText": "You avoid the eels and salvage rare batteries.",
             "goldChange": 14,
@@ -61,6 +96,38 @@
             "goldChange": -7,
             "staminaChange": -1.0,
             "nextNodeId": "pressure_crack"
+          }
+        },
+        {
+          "id": "shock_burst",
+          "text": "Trigger a controlled shock burst to distract them.",
+          "staminaCost": 0.9,
+          "nextNodeId": "pressure_crack",
+          "typeRequired": "Human",
+          "baseSuccessChance": 50,
+          "stat": "Stamina",
+          "statWeight": 6.8,
+          "success": {
+            "resultText": "The eels scatter, revealing hidden salvage.",
+            "goldChange": 12,
+            "nextNodeId": "pressure_crack"
+          },
+          "failure": {
+            "resultText": "The burst backfires and startles the nest.",
+            "goldChange": -5,
+            "staminaChange": -0.8,
+            "nextNodeId": "pressure_crack"
+          }
+        },
+        {
+          "id": "dart_through",
+          "text": "Dash through before they react.",
+          "staminaCost": 1.2,
+          "nextNodeId": "pressure_crack",
+          "typeRequired": "Fish",
+          "baseSuccessChance": -1,
+          "success": {
+            "resultText": "You slip through the nest untouched."
           }
         }
       ]
@@ -76,11 +143,10 @@
           "text": "Force open the crates.",
           "staminaCost": 0.9,
           "nextNodeId": "pressure_crack",
+          "typeRequired": "",
           "baseSuccessChance": 46,
           "stat": "Stamina",
           "statWeight": 6.8,
-          "minChance": 10,
-          "maxChance": 90,
           "success": {
             "resultText": "You recover valuable deep-sea minerals.",
             "goldChange": 16,
@@ -90,6 +156,27 @@
             "resultText": "One crate implodes violently and damages your tools.",
             "goldChange": -6,
             "staminaChange": -0.9,
+            "nextNodeId": "pressure_crack"
+          }
+        },
+        {
+          "id": "scan_crates",
+          "text": "Scan for safe crates to open.",
+          "staminaCost": 0.6,
+          "nextNodeId": "pressure_crack",
+          "typeRequired": "",
+          "baseSuccessChance": 52,
+          "stat": "Perception",
+          "statWeight": 7.2,
+          "success": {
+            "resultText": "You identify a crate filled with rare alloys.",
+            "goldChange": 14,
+            "nextNodeId": "pressure_crack"
+          },
+          "failure": {
+            "resultText": "The scan misfires and reveals nothing.",
+            "goldChange": -3,
+            "staminaChange": -0.4,
             "nextNodeId": "pressure_crack"
           }
         }
@@ -106,11 +193,10 @@
           "text": "Time your movement between the bursts.",
           "staminaCost": 1.1,
           "nextNodeId": "ancient_machine",
+          "typeRequired": "",
           "baseSuccessChance": 37,
           "stat": "Perception",
           "statWeight": 7.5,
-          "minChance": 5,
-          "maxChance": 90,
           "success": {
             "resultText": "You cross safely and collect crystallized vent fragments.",
             "goldChange": 18,
@@ -120,6 +206,48 @@
             "resultText": "A vent eruption scorches your diving gear.",
             "goldChange": -8,
             "staminaChange": -1.3,
+            "nextNodeId": "ancient_machine"
+          }
+        },
+        {
+          "id": "shield_push",
+          "text": "Use a thermal shield to push through.",
+          "staminaCost": 0.9,
+          "nextNodeId": "ancient_machine",
+          "typeRequired": "Human",
+          "baseSuccessChance": 48,
+          "stat": "Stamina",
+          "statWeight": 7.0,
+          "success": {
+            "resultText": "The shield absorbs the heat and you pass safely.",
+            "goldChange": 10,
+            "nextNodeId": "ancient_machine"
+          },
+          "failure": {
+            "resultText": "The shield overheats and cracks.",
+            "goldChange": -4,
+            "staminaChange": -0.6,
+            "nextNodeId": "ancient_machine"
+          }
+        },
+        {
+          "id": "resonate_heat",
+          "text": "Use resonance to sense safe timing.",
+          "staminaCost": 0.7,
+          "nextNodeId": "ancient_machine",
+          "typeRequired": "Mythical",
+          "baseSuccessChance": 60,
+          "stat": "Perception",
+          "statWeight": 6.5,
+          "success": {
+            "resultText": "You detect the rhythm of the vents perfectly.",
+            "goldChange": 12,
+            "nextNodeId": "ancient_machine"
+          },
+          "failure": {
+            "resultText": "The resonance scatters in the heat.",
+            "goldChange": -3,
+            "staminaChange": -0.4,
             "nextNodeId": "ancient_machine"
           }
         }
@@ -136,11 +264,10 @@
           "text": "Attempt to activate the machine.",
           "staminaCost": 1.0,
           "nextNodeId": "collapsed_spire",
+          "typeRequired": "",
           "baseSuccessChance": 34,
           "stat": "Perception",
           "statWeight": 8.0,
-          "minChance": 5,
-          "maxChance": 85,
           "success": {
             "resultText": "Hidden compartments open and reveal lost treasure.",
             "goldChange": 25,
@@ -150,6 +277,48 @@
             "resultText": "The machine shakes violently and releases dangerous debris.",
             "goldChange": -10,
             "staminaChange": -1.2,
+            "nextNodeId": "collapsed_spire"
+          }
+        },
+        {
+          "id": "extract_core",
+          "text": "Extract a glowing power core.",
+          "staminaCost": 1.2,
+          "nextNodeId": "collapsed_spire",
+          "typeRequired": "Human",
+          "baseSuccessChance": 45,
+          "stat": "Strength",
+          "statWeight": 7.0,
+          "success": {
+            "resultText": "You pull free a valuable energy core.",
+            "goldChange": 20,
+            "nextNodeId": "collapsed_spire"
+          },
+          "failure": {
+            "resultText": "The core cracks and releases a shockwave.",
+            "goldChange": -7,
+            "staminaChange": -1.0,
+            "nextNodeId": "collapsed_spire"
+          }
+        },
+        {
+          "id": "resonate_machine",
+          "text": "Use resonance to communicate with the machine.",
+          "staminaCost": 0.8,
+          "nextNodeId": "collapsed_spire",
+          "typeRequired": "Mythical",
+          "baseSuccessChance": 55,
+          "stat": "Perception",
+          "statWeight": 7.2,
+          "success": {
+            "resultText": "The machine responds and reveals a hidden cache.",
+            "goldChange": 18,
+            "nextNodeId": "collapsed_spire"
+          },
+          "failure": {
+            "resultText": "The resonance overloads and fizzles.",
+            "goldChange": -4,
+            "staminaChange": -0.5,
             "nextNodeId": "collapsed_spire"
           }
         }
@@ -166,11 +335,10 @@
           "text": "Climb over the unstable spire.",
           "staminaCost": 1.0,
           "nextNodeId": "abyssal_chasm",
+          "typeRequired": "",
           "baseSuccessChance": 38,
           "stat": "Stamina",
           "statWeight": 7.2,
-          "minChance": 10,
-          "maxChance": 90,
           "success": {
             "resultText": "You scale the spire and find embedded relic shards.",
             "goldChange": 14,
@@ -188,11 +356,10 @@
           "text": "Squeeze beneath the fallen structure.",
           "staminaCost": 0.9,
           "nextNodeId": "abyssal_chasm",
+          "typeRequired": "",
           "baseSuccessChance": 40,
           "stat": "Perception",
           "statWeight": 7.0,
-          "minChance": 5,
-          "maxChance": 95,
           "success": {
             "resultText": "You slip through and uncover a hidden coin cache.",
             "goldChange": 12,
@@ -202,6 +369,27 @@
             "resultText": "You get stuck briefly and drop supplies.",
             "goldChange": -5,
             "staminaChange": -0.8,
+            "nextNodeId": "abyssal_chasm"
+          }
+        },
+        {
+          "id": "shift_spire",
+          "text": "Try to shift the spire aside.",
+          "staminaCost": 1.2,
+          "nextNodeId": "abyssal_chasm",
+          "typeRequired": "Human",
+          "baseSuccessChance": 42,
+          "stat": "Strength",
+          "statWeight": 7.4,
+          "success": {
+            "resultText": "You move the spire enough to reveal hidden relics.",
+            "goldChange": 15,
+            "nextNodeId": "abyssal_chasm"
+          },
+          "failure": {
+            "resultText": "The spire collapses and forces you back.",
+            "goldChange": -6,
+            "staminaChange": -1.0,
             "nextNodeId": "abyssal_chasm"
           }
         }
@@ -218,11 +406,10 @@
           "text": "Dive deeper to collect drifting relics.",
           "staminaCost": 1.1,
           "nextNodeId": "escape_rise",
+          "typeRequired": "",
           "baseSuccessChance": 36,
           "stat": "Perception",
           "statWeight": 7.4,
-          "minChance": 5,
-          "maxChance": 90,
           "success": {
             "resultText": "You gather rare abyssal artifacts.",
             "goldChange": 20,
@@ -232,6 +419,38 @@
             "resultText": "A sudden current scatters your haul.",
             "goldChange": -9,
             "staminaChange": -1.1,
+            "nextNodeId": "escape_rise"
+          }
+        },
+        {
+          "id": "ride_current",
+          "text": "Ride a rising current upward.",
+          "staminaCost": 0.7,
+          "nextNodeId": "escape_rise",
+          "typeRequired": "Fish",
+          "baseSuccessChance": -1,
+          "success": {
+            "resultText": "You glide upward with minimal effort."
+          }
+        },
+        {
+          "id": "resonate_depths",
+          "text": "Use resonance to locate hidden relics.",
+          "staminaCost": 0.8,
+          "nextNodeId": "escape_rise",
+          "typeRequired": "Mythical",
+          "baseSuccessChance": 58,
+          "stat": "Perception",
+          "statWeight": 7.0,
+          "success": {
+            "resultText": "You detect relics buried in the silt.",
+            "goldChange": 16,
+            "nextNodeId": "escape_rise"
+          },
+          "failure": {
+            "resultText": "The resonance fades into the abyss.",
+            "goldChange": -3,
+            "staminaChange": -0.4,
             "nextNodeId": "escape_rise"
           }
         }

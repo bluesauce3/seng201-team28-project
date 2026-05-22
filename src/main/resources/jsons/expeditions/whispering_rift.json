@@ -1,0 +1,281 @@
+{
+  "id": "whispering_rift",
+  "name": "The Whispering Rift",
+  "description": "A deep underwater fissure where strange currents carry echoing whispers from unknown depths.",
+  "introText": "As you descend into the Whispering Rift, the water vibrates with faint voices that seem to call your name.",
+  "backgroundImage": "Images/dark_cavern.png",
+  "startNodeId": "rift_entry",
+  "minimumEvents": 8,
+  "payMultiplier": 1.4,
+  "nodes": [
+    {
+      "id": "rift_entry",
+      "text": "The entrance to the rift yawns open, its walls pulsing with faint blue light.",
+      "backgroundImage": "Images/dark_cavern.png",
+      "options": [
+        {
+          "id": "descend_main",
+          "text": "Descend along the main fissure.",
+          "staminaCost": 0.7,
+          "nextNodeId": "echo_chamber",
+          "typeRequired": "",
+          "baseSuccessChance": -1,
+          "success": {
+            "resultText": "You slip deeper into the glowing trench."
+          }
+        },
+        {
+          "id": "side_tunnel",
+          "text": "Investigate a narrow side tunnel.",
+          "staminaCost": 0.9,
+          "nextNodeId": "crystal_passage",
+          "typeRequired": "Fish",
+          "baseSuccessChance": -1,
+          "success": {
+            "resultText": "Your streamlined form fits easily into the tight passage."
+          }
+        },
+        {
+          "id": "listen_whispers",
+          "text": "Pause and listen to the whispers.",
+          "staminaCost": 0.3,
+          "nextNodeId": "echo_chamber",
+          "typeRequired": "",
+          "baseSuccessChance": 55,
+          "stat": "Perception",
+          "statWeight": 6.5,
+          "minChance": 10,
+          "maxChance": 95,
+          "success": {
+            "resultText": "You discern a pattern in the whispers, hinting at a safe route.",
+            "goldChange": 5,
+            "staminaChange": 0.0,
+            "nextNodeId": "echo_chamber"
+          },
+          "failure": {
+            "resultText": "The whispers overwhelm your senses.",
+            "goldChange": -2,
+            "staminaChange": -0.5,
+            "nextNodeId": "echo_chamber"
+          }
+        }
+      ]
+    },
+
+    {
+      "id": "echo_chamber",
+      "text": "A vast chamber amplifies every sound into eerie echoes.",
+      "backgroundImage": "Images/ancient_hall.png",
+      "options": [
+        {
+          "id": "cross_chamber",
+          "text": "Swim across the chamber.",
+          "staminaCost": 0.8,
+          "nextNodeId": "forked_depths",
+          "typeRequired": "",
+          "baseSuccessChance": -1,
+          "success": {
+            "resultText": "Your movements ripple through the chamber."
+          }
+        },
+        {
+          "id": "disturb_echoes",
+          "text": "Call out to test the echoes.",
+          "staminaCost": 0.4,
+          "nextNodeId": "forked_depths",
+          "typeRequired": "",
+          "baseSuccessChance": 45,
+          "stat": "Perception",
+          "statWeight": 7.0,
+          "minChance": 5,
+          "maxChance": 90,
+          "success": {
+            "resultText": "The echoes reveal hidden alcoves.",
+            "goldChange": 10,
+            "nextNodeId": "forked_depths"
+          },
+          "failure": {
+            "resultText": "The chamber reacts violently, shaking loose debris.",
+            "goldChange": -5,
+            "staminaChange": -0.7,
+            "nextNodeId": "forked_depths"
+          }
+        }
+      ]
+    },
+
+    {
+      "id": "crystal_passage",
+      "text": "Sharp crystal formations jut from the walls, glowing faintly.",
+      "backgroundImage": "Images/deep_ravine.png",
+      "options": [
+        {
+          "id": "careful_navigation",
+          "text": "Navigate carefully through the crystals.",
+          "staminaCost": 0.8,
+          "nextNodeId": "forked_depths",
+          "typeRequired": "",
+          "baseSuccessChance": 50,
+          "stat": "Agility",
+          "statWeight": 6.8,
+          "minChance": 10,
+          "maxChance": 95,
+          "success": {
+            "resultText": "You slip through without disturbing the formations.",
+            "goldChange": 8,
+            "nextNodeId": "forked_depths"
+          },
+          "failure": {
+            "resultText": "A crystal shard grazes you.",
+            "goldChange": -4,
+            "staminaChange": -0.6,
+            "nextNodeId": "forked_depths"
+          }
+        }
+      ]
+    },
+
+    {
+      "id": "forked_depths",
+      "text": "The rift splits into three distinct paths, each glowing with different hues.",
+      "backgroundImage": "Images/dark_cavern.png",
+      "options": [
+        {
+          "id": "blue_path",
+          "text": "Follow the calm blue glow.",
+          "staminaCost": 0.6,
+          "nextNodeId": "calm_pool",
+          "typeRequired": "",
+          "baseSuccessChance": -1,
+          "success": { "resultText": "You drift into a serene chamber." }
+        },
+        {
+          "id": "red_path",
+          "text": "Follow the pulsing red glow.",
+          "staminaCost": 1.0,
+          "nextNodeId": "lava_vent",
+          "typeRequired": "",
+          "baseSuccessChance": -1,
+          "success": { "resultText": "Heat intensifies as you approach volcanic vents." }
+        },
+        {
+          "id": "green_path",
+          "text": "Follow the swirling green mist.",
+          "staminaCost": 0.9,
+          "nextNodeId": "kelp_maze",
+          "typeRequired": "",
+          "baseSuccessChance": -1,
+          "success": { "resultText": "You enter a twisting maze of kelp." }
+        }
+      ]
+    },
+
+    {
+      "id": "calm_pool",
+      "text": "A tranquil pool reflects shimmering lights from above.",
+      "backgroundImage": "Images/kelp_forest.png",
+      "options": [
+        {
+          "id": "dive_deeper",
+          "text": "Dive into the pool’s depths.",
+          "staminaCost": 0.7,
+          "nextNodeId": "rift_exit",
+          "typeRequired": "",
+          "baseSuccessChance": 60,
+          "stat": "Perception",
+          "statWeight": 6.0,
+          "success": {
+            "resultText": "You find a hidden cache of ancient coins.",
+            "goldChange": 15,
+            "nextNodeId": "rift_exit"
+          },
+          "failure": {
+            "resultText": "You stir up silt and find nothing.",
+            "goldChange": -3,
+            "staminaChange": -0.5,
+            "nextNodeId": "rift_exit"
+          }
+        }
+      ]
+    },
+
+    {
+      "id": "lava_vent",
+      "text": "Volcanic vents spew bursts of superheated water.",
+      "backgroundImage": "Images/volcano.png",
+      "options": [
+        {
+          "id": "endure_heat",
+          "text": "Push through the heat.",
+          "staminaCost": 1.2,
+          "nextNodeId": "rift_exit",
+          "typeRequired": "",
+          "baseSuccessChance": 35,
+          "stat": "Stamina",
+          "statWeight": 8.0,
+          "minChance": 5,
+          "maxChance": 90,
+          "success": {
+            "resultText": "You withstand the heat and find rare minerals.",
+            "goldChange": 20,
+            "nextNodeId": "rift_exit"
+          },
+          "failure": {
+            "resultText": "The heat scorches you.",
+            "goldChange": -10,
+            "staminaChange": -1.2,
+            "nextNodeId": "rift_exit"
+          }
+        }
+      ]
+    },
+
+    {
+      "id": "kelp_maze",
+      "text": "Dense kelp strands twist into confusing patterns.",
+      "backgroundImage": "Images/kelp_forest.png",
+      "options": [
+        {
+          "id": "cut_through",
+          "text": "Cut through the kelp.",
+          "staminaCost": 0.9,
+          "nextNodeId": "rift_exit",
+          "typeRequired": "Human",
+          "baseSuccessChance": 50,
+          "stat": "Strength",
+          "statWeight": 7.0,
+          "success": {
+            "resultText": "You carve a path and uncover hidden relics.",
+            "goldChange": 12,
+            "nextNodeId": "rift_exit"
+          },
+          "failure": {
+            "resultText": "The kelp tangles around you.",
+            "goldChange": -6,
+            "staminaChange": -0.8,
+            "nextNodeId": "rift_exit"
+          }
+        },
+        {
+          "id": "weave_through",
+          "text": "Weave through the kelp strands.",
+          "staminaCost": 0.6,
+          "nextNodeId": "rift_exit",
+          "typeRequired": "",
+          "baseSuccessChance": -1,
+          "success": {
+            "resultText": "You slip through the maze with ease."
+          }
+        }
+      ]
+    },
+
+    {
+      "id": "rift_exit",
+      "text": "You emerge from the rift as the whispers fade into silence.",
+      "backgroundImage": "Images/dark_cavern.png",
+      "endExpedition": true,
+      "options": []
+    }
+  ]
+}

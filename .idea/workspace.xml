@@ -4,11 +4,34 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="c2607788-73be-4732-884b-ee960fbeda4f" name="Changes" comment="more junit tests">
+    <list default="true" id="c2607788-73be-4732-884b-ee960fbeda4f" name="Changes" comment="implemented fxml stuff">
+      <change afterPath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/four_currents.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/fourfold_drift.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/gilded_grotto.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/perilous_pearlway.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/sapphire_sinkhole.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/whispering_rift.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/controllers/ExpeditionResultsController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/controllers/ExpeditionResultsController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/nz/ac/uclive/seng201_project/expeditionResults.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/nz/ac/uclive/seng201_project/expeditionResults.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/Adventurer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/Adventurer.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/ExpeditionDefinition.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/ExpeditionDefinition.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/GameManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/GameManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/controllers/AdventurersController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/controllers/AdventurersController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/controllers/ExpeditionGameplayController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nz/ac/uclive/seng201_project/controllers/ExpeditionGameplayController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/abyssal_trench.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/abyssal_trench.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/coral_palace.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/coral_palace.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/deep_migration_route.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/deep_migration_route.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/expedition_template.example.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/expedition_template.example.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/frozen_reef.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/frozen_reef.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/ghost_ship_graveyard.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/ghost_ship_graveyard.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/kelp_forest.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/kelp_forest.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/old_castle.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/old_castle.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/sunken_market.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/sunken_market.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/sunken_ruins.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/sunken_ruins.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/volcanic_depths.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/jsons/expeditions/volcanic_depths.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/nz/ac/uclive/seng201_project/expeditionGameplay.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/nz/ac/uclive/seng201_project/expeditionGameplay.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/nz/ac/uclive/seng201_project/startingAdventurer.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/nz/ac/uclive/seng201_project/startingAdventurer.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/nz/ac/uclive/seng201_project/GameManagerTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/nz/ac/uclive/seng201_project/GameManagerTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -289,8 +312,8 @@
     <recent_temporary>
       <list>
         <item itemvalue="Gradle.SENG201-Project [run]" />
-        <item itemvalue="Gradle.ExpeditionSelectionManagerTest" />
         <item itemvalue="Gradle.Tests in 'SENG201_Project.test'" />
+        <item itemvalue="Gradle.ExpeditionSelectionManagerTest" />
         <item itemvalue="Gradle.ExpeditionLoaderTest" />
         <item itemvalue="Gradle.SceneManagerTest" />
       </list>
@@ -340,14 +363,6 @@
       <workItem from="1779262344683" duration="42106000" />
       <workItem from="1779341609922" duration="21201000" />
       <workItem from="1779378014610" duration="561000" />
-    </task>
-    <task id="LOCAL-00002" summary="Jsons loading properly now">
-      <option name="closed" value="true" />
-      <created>1777505357139</created>
-      <option name="number" value="00002" />
-      <option name="presentableId" value="LOCAL-00002" />
-      <option name="project" value="LOCAL" />
-      <updated>1777505357139</updated>
     </task>
     <task id="LOCAL-00003" summary="made stuff bigger">
       <option name="closed" value="true" />
@@ -733,7 +748,15 @@
       <option name="project" value="LOCAL" />
       <updated>1779404010408</updated>
     </task>
-    <option name="localTasksCounter" value="51" />
+    <task id="LOCAL-00051" summary="implemented fxml stuff">
+      <option name="closed" value="true" />
+      <created>1779405886371</created>
+      <option name="number" value="00051" />
+      <option name="presentableId" value="LOCAL-00051" />
+      <option name="project" value="LOCAL" />
+      <updated>1779405886371</updated>
+    </task>
+    <option name="localTasksCounter" value="52" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -751,7 +774,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="better expeditions" />
     <MESSAGE value="backgrounds" />
     <MESSAGE value="can sell items, and made complete text bigger" />
     <MESSAGE value="fixed merge issue?" />
@@ -776,7 +798,8 @@
     <MESSAGE value="more items" />
     <MESSAGE value="items smaller" />
     <MESSAGE value="more junit tests" />
-    <option name="LAST_COMMIT_MESSAGE" value="more junit tests" />
+    <MESSAGE value="implemented fxml stuff" />
+    <option name="LAST_COMMIT_MESSAGE" value="implemented fxml stuff" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -795,6 +818,6 @@
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
     <SUITE FILE_PATH="coverage/SENG201_Project$SENG201_Project__run_.ic" NAME="SENG201-Project [run] Coverage Results" MODIFIED="1779401385730" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
-    <SUITE FILE_PATH="coverage/SENG201_Project$Tests_in__SENG201_Project_test_.ic" NAME="Tests in 'SENG201_Project.test' Coverage Results" MODIFIED="1779401396050" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
+    <SUITE FILE_PATH="coverage/SENG201_Project$Tests_in__SENG201_Project_test_.ic" NAME="Tests in 'SENG201_Project.test' Coverage Results" MODIFIED="1779413433044" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
   </component>
 </project>

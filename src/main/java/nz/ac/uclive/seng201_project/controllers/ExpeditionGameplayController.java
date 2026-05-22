@@ -1,11 +1,7 @@
 package nz.ac.uclive.seng201_project.controllers;
 
 import java.io.InputStream;
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Random;
+import java.util.*;
 
 import javafx.fxml.FXML;
 import javafx.scene.Node;
@@ -200,6 +196,12 @@ public class ExpeditionGameplayController {
         if (actingAdventurer == null) {
             resultLabel.setText("Select an adventurer first.");
             return;
+        }
+        if (!(Objects.equals(option.typeRequired, ""))) {
+            if (!Objects.equals(selectedAdventurer.getType(), option.typeRequired)) {
+                resultLabel.setText("Select an adventurer of type " + option.typeRequired + " first.");
+                return;
+            }
         }
 
         double currentStamina = getCurrentStamina(actingAdventurer);
@@ -422,7 +424,11 @@ public class ExpeditionGameplayController {
     private void buildOptionHBox(ExpeditionDefinition.ExpeditionOption option, VBox currentOptionHBox) {
         List<Node> children = currentOptionHBox.getChildren();
         Label optionLabel = (Label) children.getFirst();
-        optionLabel.setText(option.text == null ? "" : option.text);
+        if (Objects.equals(option.typeRequired, "")) {
+            optionLabel.setText(option.text == null ? "" : option.text);
+        } else {
+            optionLabel.setText("\uD83D\uDD12 Requires " + option.typeRequired);
+        }
         List<Node> optionStats = ((VBox) children.getLast()).getChildren();
         String chanceText;
         if (option.baseSuccessChance < 0) {
