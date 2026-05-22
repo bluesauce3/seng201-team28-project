@@ -126,7 +126,7 @@
             </columnConstraints>
                 <VBox fx:id="option1" alignment="TOP_CENTER" onMouseClicked="#onOptionSelected" prefHeight="95" spacing="80.0" style="-fx-background-color: rgba(0,0,0,0.58); -fx-background-radius: 20; -fx-padding: 20; -fx-cursor: hand; -fx-border-color: white; -fx-border-radius: 20;">
 
-                    <Label fx:id="optionText1" alignment="CENTER" contentDisplay="CENTER" style="-fx-font-size: 30; -fx-font-weight: bold;" text="Option 1" textAlignment="CENTER" textFill="WHITE" textOverrun="CLIP" wrapText="true" HBox.hgrow="ALWAYS" />
+                    <Label fx:id="optionText1" alignment="CENTER" contentDisplay="CENTER" maxWidth="1.7976931348623157E308" style="-fx-font-size: 30; -fx-font-weight: bold;" text="Option 1" textAlignment="CENTER" textFill="WHITE" wrapText="true" />
 
                     <VBox alignment="BOTTOM_CENTER" minWidth="280.0" spacing="3" HBox.hgrow="ALWAYS">
                         <Label fx:id="chance1" alignment="CENTER" prefWidth="600.0" style="-fx-text-fill: #e6f6ff;" text="Success Chance: 95%" textAlignment="CENTER">
@@ -152,7 +152,7 @@
                 </VBox>
                 <VBox fx:id="option2" alignment="TOP_CENTER" onMouseClicked="#onOptionSelected" prefHeight="95" spacing="80.0" style="-fx-background-color: rgba(0,0,0,0.58); -fx-background-radius: 20; -fx-padding: 20; -fx-cursor: hand; -fx-border-color: white; -fx-border-radius: 20;" GridPane.columnIndex="1">
 
-                    <Label fx:id="optionText2" alignment="CENTER" contentDisplay="CENTER" style="-fx-font-size: 30; -fx-font-weight: bold;" text="Option 2" textAlignment="CENTER" textFill="WHITE" textOverrun="CLIP" wrapText="true" HBox.hgrow="ALWAYS" />
+                    <Label fx:id="optionText2" alignment="CENTER" contentDisplay="CENTER" maxWidth="600.0" style="-fx-font-size: 30; -fx-font-weight: bold;" text="Option 2" textAlignment="CENTER" textFill="WHITE" wrapText="true" />
 
                     <VBox alignment="BOTTOM_CENTER" minWidth="280.0" spacing="3" HBox.hgrow="ALWAYS">
                         <Label fx:id="chance2" alignment="CENTER" prefWidth="600.0" style="-fx-text-fill: #e6f6ff;" text="Chance" textAlignment="CENTER">
@@ -178,7 +178,7 @@
                 </VBox>
                 <VBox fx:id="option3" alignment="TOP_CENTER" onMouseClicked="#onOptionSelected" prefHeight="95" spacing="80.0" style="-fx-background-color: rgba(0,0,0,0.58); -fx-background-radius: 20; -fx-padding: 20; -fx-cursor: hand; -fx-border-color: white; -fx-border-radius: 20;" GridPane.rowIndex="1">
 
-                    <Label fx:id="optionText3" alignment="CENTER" contentDisplay="CENTER" style="-fx-font-size: 30; -fx-font-weight: bold;" text="Option 3" textAlignment="CENTER" textFill="WHITE" textOverrun="CLIP" wrapText="true" HBox.hgrow="ALWAYS" />
+                    <Label fx:id="optionText3" alignment="CENTER" contentDisplay="CENTER" maxWidth="1.7976931348623157E308" style="-fx-font-size: 30; -fx-font-weight: bold;" text="Option 3" textAlignment="CENTER" textFill="WHITE" wrapText="true" />
 
                     <VBox alignment="BOTTOM_CENTER" minWidth="280.0" spacing="3" HBox.hgrow="ALWAYS">
                         <Label fx:id="chance3" alignment="CENTER" prefWidth="600.0" style="-fx-text-fill: #e6f6ff;" text="Chance" textAlignment="CENTER">
@@ -204,7 +204,7 @@
                 </VBox>
                 <VBox fx:id="option4" alignment="TOP_CENTER" onMouseClicked="#onOptionSelected" prefHeight="95" spacing="80.0" style="-fx-background-color: rgba(0,0,0,0.58); -fx-background-radius: 20; -fx-padding: 20; -fx-cursor: hand; -fx-border-color: white; -fx-border-radius: 20;" GridPane.columnIndex="1" GridPane.rowIndex="1">
 
-                    <Label fx:id="optionText4" alignment="CENTER" contentDisplay="CENTER" style="-fx-font-size: 30; -fx-font-weight: bold;" text="Option 4" textAlignment="CENTER" textFill="WHITE" textOverrun="CLIP" wrapText="true" HBox.hgrow="ALWAYS" />
+                    <Label fx:id="optionText4" alignment="CENTER" contentDisplay="CENTER" maxWidth="1.7976931348623157E308" style="-fx-font-size: 30; -fx-font-weight: bold;" text="Option 4" textAlignment="CENTER" textFill="WHITE" wrapText="true" />
 
                     <VBox alignment="BOTTOM_CENTER" minWidth="280.0" spacing="3" HBox.hgrow="ALWAYS">
                         <Label fx:id="chance4" alignment="CENTER" prefWidth="600.0" style="-fx-text-fill: #e6f6ff;" text="Chance" textAlignment="CENTER">

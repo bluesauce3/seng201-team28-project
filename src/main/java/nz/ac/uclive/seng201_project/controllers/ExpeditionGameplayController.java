@@ -171,7 +171,7 @@ public class ExpeditionGameplayController {
         }
 
         refreshAdventurerCards();
-        resultLabel.setText("Choose an option and click an adventurer card below to set who acts.");
+        resultLabel.setText("Click through your adventurers above to see their chances for each option.");
 
         hideAllOptionHBoxes();
         for (int i = 0; i < node.options.size(); i++) {
@@ -533,8 +533,8 @@ public class ExpeditionGameplayController {
         adventurerStatLabels.get(5).setText("Stamina: " + String.format("%.1f", currentStamina)
                 + " / " + String.format("%.1f", adventurer.getStat("Stamina")));
         adventurerStatLabels.get(5).setStyle(exhausted
-                ? "-fx-text-fill: #ff8f8f; -fx-font-size: 26; -fx-font-weight: bold;"
-                : "-fx-text-fill: #9effa1; -fx-font-size: 26; -fx-font-weight: bold;");
+                ? "-fx-text-fill: #ff8f8f; -fx-font-size: 22; -fx-font-weight: bold;"
+                : "-fx-text-fill: #9effa1; -fx-font-size: 22; -fx-font-weight: bold;");
 
 
     }

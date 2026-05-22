@@ -25,7 +25,7 @@
             </children></VBox>
       
           <!-- Main Panel -->
-          <VBox alignment="TOP_CENTER" maxHeight="800.0" maxWidth="800" scaleX="1.2" scaleY="1.2" spacing="5.0" style="-fx-background-color: #1a1a2e; -fx-border-color: #ffd700; -fx-border-width: 2; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 30;">
+          <VBox alignment="TOP_CENTER" maxHeight="861.0" maxWidth="939.0" prefHeight="823.0" prefWidth="939.0" scaleX="1.2" scaleY="1.2" spacing="5.0" style="-fx-background-color: #1a1a2e; -fx-border-color: #ffd700; -fx-border-width: 2; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 30;">
       
               <!-- Header -->
               <HBox alignment="CENTER_LEFT" spacing="10.0">
@@ -42,7 +42,7 @@
                <children>
          
                         <!-- ACTIVE -->
-                     <VBox style="-fx-padding: 15; -fx-background-color: rgba(0,0,0,0.3); -fx-border-color: #2e7d32; -fx-border-width: 2; -fx-border-radius: 8; -fx-background-radius: 8;">
+                     <VBox prefHeight="365.0" prefWidth="875.0" style="-fx-padding: 15; -fx-background-color: rgba(0,0,0,0.3); -fx-border-color: #2e7d32; -fx-border-width: 2; -fx-border-radius: 8; -fx-background-radius: 8;">
          
                             <Label style="-fx-font-size: 16; -fx-font-weight: bold; -fx-text-fill: #2e7d32;" text="Active Party" />
                      <HBox fx:id="active" spacing="10.0">
@@ -312,10 +312,10 @@
                      </VBox>
          
                         <!-- BENCH -->
-                     <VBox style="-fx-padding: 15; -fx-background-color: rgba(0,0,0,0.3); -fx-border-color: #1565c0; -fx-border-width: 2; -fx-border-radius: 8; -fx-background-radius: 8;">
+                     <VBox prefHeight="351.0" prefWidth="875.0" style="-fx-padding: 15; -fx-background-color: rgba(0,0,0,0.3); -fx-border-color: #1565c0; -fx-border-width: 2; -fx-border-radius: 8; -fx-background-radius: 8;">
          
                             <Label style="-fx-font-size: 16; -fx-font-weight: bold; -fx-text-fill: #1565c0;" text="Bench" />
-                     <HBox fx:id="bench" prefHeight="100.0" prefWidth="200.0" spacing="10.0">
+                     <HBox fx:id="bench" prefHeight="292.0" prefWidth="842.0" spacing="10.0">
                         <children>
                            <VBox fx:id="adventurer12" alignment="TOP_CENTER" maxWidth="-Infinity" minHeight="260.0" minWidth="-Infinity" onMouseClicked="#onCardClick" prefWidth="160.0" spacing="5.0" style="-fx-background-color: rgba(255,255,255,0.05); -fx-border-color: white; -fx-border-radius: 8; -fx-padding: 15;">
                               <children>

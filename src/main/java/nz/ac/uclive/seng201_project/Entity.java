@@ -2,6 +2,9 @@ package nz.ac.uclive.seng201_project;
 
 import javafx.scene.Node;
 
+/**
+ * An abstract class representing an entity in the game.
+ */
 public abstract class Entity {
 
     private String name;
