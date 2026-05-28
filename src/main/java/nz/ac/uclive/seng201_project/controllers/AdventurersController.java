@@ -206,14 +206,13 @@ public class AdventurersController {
                         });
                         pause.play();
                     }
-                    loadAdventurerCards();
+
                 }
             }
             Adventurer.resetEffects(adventurerVbox);
             HomeScreenManager.setSelectedAttachedItemIndex(404);
-            loadAdventurerCards();
         }
-
+    loadAdventurerCards();
     }
 
     /**
